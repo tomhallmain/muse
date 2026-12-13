@@ -14,6 +14,7 @@ import music_tag
 from tts.output_cleanup import cleanup_default_output_directory, is_orphaned_output_wav
 from tts.providers import BaseTTSProvider, TTSProviderType, get_provider
 from tts.chunker import Chunker, ChunkingOptions
+from tts.speech_gate import SpeechGate, SpeechOrigin
 from utils.config import config
 from utils.job_queue import JobQueue
 from utils.app_paths import resource_path, tts_output_dir
@@ -41,6 +42,8 @@ class TTSConfig:
     delete_interim_files: bool = True
     auto_play: bool = True
     run_context: Optional[object] = None
+    # DJ speech: refused by SpeechGate while a music track is playing.
+    track_gated: bool = False
     skip_cjk: bool = True
     skip_redundant: bool = True
     chunking: ChunkingOptions = field(default_factory=ChunkingOptions)
@@ -191,6 +194,8 @@ class TextToSpeechRunner:
         self.counter = 0
         self.audio_paths = []
         self.used_audio_paths = []
+        # Gated speech only: output path -> who asked for it, to report a refusal.
+        self._speech_origins: dict[str, SpeechOrigin] = {}
         self.delete_interim_files = config.delete_interim_files if config.auto_play else False
         self.auto_play = config.auto_play
         self.run_context = config.run_context
@@ -283,8 +288,19 @@ class TextToSpeechRunner:
         try:
             if self.run_context and self.run_context.should_skip():
                 return
-            player = TextToSpeechRunner._play(filepath)
-            if not self._wait_for_playback(player, filepath):
+            origin = self._speech_origins.pop(filepath, None)
+            if self.config.track_gated and not SpeechGate.try_begin_speech():
+                # Whatever queued this, speaking now would be over a track.
+                SpeechGate.report_dropped(
+                    origin or SpeechOrigin.capture(os.path.basename(filepath)), filepath)
+                return
+            try:
+                player = TextToSpeechRunner._play(filepath)
+                finished = self._wait_for_playback(player, filepath)
+            finally:
+                if self.config.track_gated:
+                    SpeechGate.end_speech()
+            if not finished:
                 return
             next_job_output_path = self.speech_queue.take()
             if next_job_output_path is not None and os.path.exists(next_job_output_path):
@@ -369,6 +385,10 @@ class TextToSpeechRunner:
         try:
             self.generate_speech_file(text, output_path)
             self.audio_paths.append(output_path)
+            if self.config.track_gated:
+                # Captured here, on the thread that asked for the speech; playback
+                # runs on a thread of its own.
+                self._speech_origins[output_path] = SpeechOrigin.capture(text)
             self.add_speech_file_to_queue(output_path)
         except Exception as e:
             invocation.increment_error()
@@ -562,6 +582,8 @@ class TextToSpeechRunner:
             self.audio_paths = []
 
     def add_speech_file_to_queue(self, filepath):
+        if self.config.track_gated and filepath not in self._speech_origins:
+            self._speech_origins[filepath] = SpeechOrigin.capture(os.path.basename(filepath))
         if not self.auto_play or self.speech_queue.has_pending() or self.speech_queue.job_running:
             self.speech_queue.add(filepath)
         else:

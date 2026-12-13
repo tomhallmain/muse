@@ -53,6 +53,10 @@ class Config:
             Globals.ConfigKeys.TOPIC_DISCUSSION_CHANCE_FACTOR: 0.2,
             Globals.ConfigKeys.MIN_SECONDS_BETWEEN_SPOTS: 500,
         }
+        # DJ speech refused by the speech gate because a track was playing: show a
+        # toast, and "drop", "keep_copy" or "defer" it (see tts/speech_gate.py).
+        self.muse_dropped_speech_toast = True
+        self.muse_dropped_speech_handling = "drop"
         self.save_tts_output_topics = [Topic.LANGUAGE_LEARNING.value, Topic.POEM.value, Topic.RANDOM_WIKI_ARTICLE.value, Topic.APHORISM.value]
         self.prompts_directory = resource_path(Globals.DEFAULT_PROMPTS_DIRECTORY)
         self.tongue_twisters_dir = None
@@ -251,6 +255,7 @@ class Config:
 
         self.set_values(str,
             "affinity_preference",
+            "muse_dropped_speech_handling",
             "foreground_color",
             "background_color",
             "artists_file",
@@ -344,6 +349,7 @@ class Config:
             "search_enable_embedding_ranking",
             "search_enable_semantic_recall",
             "dj_persona_refresh_context",
+            "muse_dropped_speech_toast",
             "auto_fix_vlc_plugin_cache",
             "piper_auto_download",
             "llm_use_streaming",

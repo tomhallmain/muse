@@ -696,20 +696,6 @@ class Muse:
         track_context = self.generate_text(prompt)
         self.say_at_some_point(track_context, spot_profile, None)
 
-    def talk_about_icy_track(self, track, spot_profile) -> None:
-        """Speak a brief comment about a new track detected via ICY metadata.
-
-        Called in a background thread by ``Playback._on_icy_title_change``.
-        Uses the ``TRACK_CONTEXT_PRIOR`` prompt so the DJ introduces the song
-        now playing.  Silently exits on any error so polling is never disrupted.
-        """
-        if not self.voice.can_speak:
-            return
-        try:
-            self.talk_about_track_context(track, spot_profile, Topic.TRACK_CONTEXT_PRIOR)
-        except Exception:
-            logger.debug("talk_about_icy_track skipped", exc_info=True)
-
     def talk_about_playlist_context(self, spot_profile):
         # Counts are higher for upcoming tracks to bias the response towards what to expect next.
         previous_tracks = spot_profile.get_previous_tracks(count=random.randint(1, 5))

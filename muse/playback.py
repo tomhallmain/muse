@@ -15,6 +15,7 @@ from library_data.media_track import MediaTrack
 from muse.playback_config import PlaybackConfig
 from muse.run_context import RunContext
 from muse.schedules_manager import ScheduledShutdownException
+from tts.speech_gate import DROPPED_SPEECH_DEFER, SpeechGate, SpeechOrigin, dropped_speech_handling
 from utils.config import config
 from utils.globals import Globals, PlaylistSortType, TrackResult
 from utils.logging_setup import get_logger
@@ -66,7 +67,6 @@ class Playback:
         self.has_attempted_track_split = False
         self.count = 0
         self.muse_spot_profiles = []
-        self._stream_profile_building = False  # guard against concurrent rebuilds
         self.remaining_delay_seconds = Globals.DELAY_TIME_SECONDS
         # Last track result from next_track/upcoming_track, carries grouping info
         self._track_result: TrackResult = TrackResult()
@@ -271,23 +271,50 @@ class Playback:
     def release_sleep_hold(self) -> None:
         self._set_wake_level(WakeLevel.NONE)
 
+    def release_speech_gate(self) -> None:
+        """Let DJ speech play again and stop reporting refusals here. For when
+        the run loop exits, possibly with a track still open."""
+        SpeechGate.remove_drop_listener(self._on_speech_dropped)
+        SpeechGate.open_after_track()
+
+    def _on_speech_dropped(self, origin: SpeechOrigin) -> None:
+        if not config.muse_dropped_speech_toast:
+            return
+        toast = getattr(self.ui_callbacks, "toast", None)
+        if toast is not None:
+            toast(SpeechGate.toast_text(origin))
+
+    def _play_deferred_speech(self) -> None:
+        """Last thing in a break: speech refused during the previous track, if the
+        "defer" handling kept it."""
+        if not self.has_muse() or dropped_speech_handling() != DROPPED_SPEECH_DEFER:
+            return
+        try:
+            self.get_muse().voice.play_deferred_speech()
+        except Exception as e:
+            logger.warning(_("Could not play deferred DJ speech: {0}").format(e))
+
     def play_one_song(self) -> None:
         if self.get_track():
             self.register_new_song()
-            self.vlc_media_player.play()
-            self._update_sleep_hold()
-            time.sleep(0.5)
-            listened_seconds = 0.0
+            SpeechGate.close_for_track()
             try:
-                while self._should_continue_track_wait():
-                    time.sleep(0.5)
-                    self._update_sleep_hold()
-                    if self.vlc_media_player.is_playing():
-                        listened_seconds += 0.5
+                self.vlc_media_player.play()
+                self._update_sleep_hold()
+                time.sleep(0.5)
+                listened_seconds = 0.0
+                try:
+                    while self._should_continue_track_wait():
+                        time.sleep(0.5)
+                        self._update_sleep_hold()
+                        if self.vlc_media_player.is_playing():
+                            listened_seconds += 0.5
+                finally:
+                    self.release_sleep_hold()
+                self._record_play_if_heard(listened_seconds)
+                self.vlc_media_player.stop()
             finally:
-                self.release_sleep_hold()
-            self._record_play_if_heard(listened_seconds)
-            self.vlc_media_player.stop()
+                SpeechGate.open_after_track()
         else:
             raise Exception("No tracks in playlist")
 
@@ -350,6 +377,7 @@ class Playback:
 
     def run(self) -> None:
         assert self.vlc_media_player is not None
+        SpeechGate.add_drop_listener(self._on_speech_dropped)
         if self.has_muse():
             self.get_muse().check_schedules(self._get_upcoming_tracks_callback())
             if not self.has_played_first_track:
@@ -412,6 +440,10 @@ class Playback:
             self._run_context.is_paused = False
             self._run_context.skip_track = False
 
+            self._play_deferred_speech()
+            # Nothing the DJ queues on any thread can play from here until the
+            # track has stopped; any speech still playing finishes first.
+            SpeechGate.close_for_track()
             self.vlc_media_player.play()
             self._update_sleep_hold()
             # VLC's play() is asynchronous: the player transitions through
@@ -441,15 +473,10 @@ class Playback:
                 if self.has_muse() and seconds_remaining >= 0 and \
                         self.get_muse().ready_to_prepare(cumulative_sleep_seconds, seconds_remaining):
                     self.prepare_muse()
-                elif (self.has_muse() and seconds_remaining < 0
-                      and cumulative_sleep_seconds >= 120
-                      and not any(p.track == self.track for p in self.muse_spot_profiles)
-                      and not self._stream_profile_building):
-                    self._stream_profile_building = True
-                    Utils.start_thread(self._rebuild_stream_spot_profile, use_asyncio=False)
 
             self._record_play_if_heard(listened_seconds)
             self.vlc_media_player.stop()
+            SpeechGate.open_after_track()
             self.has_played_first_track = True
             if self.increment_count():
                 break
@@ -476,38 +503,6 @@ class Playback:
             self.muse_spot_profiles.remove(self.get_spot_profile(self.track))
         except Exception:
             pass
-        # For streams the inner wait-loop never triggers background prepare_muse
-        # (seconds_remaining is always negative).  Rebuild the profile immediately
-        # so ICY title-change commentary has a valid spot to use.
-
-    def _rebuild_stream_spot_profile(self) -> None:
-        """Background: create a fresh spot profile for the currently-playing stream.
-
-        Called after reset_muse so that ICY title-change callbacks can find a
-        valid profile.  The profile is appended only after prepare() finishes so
-        get_spot_profile() never receives a half-initialised object.
-        """
-        try:
-            muse = self.get_muse()
-            track = self.track
-            if track is None or self._track_result is None:
-                return
-            previous_track = self.previous_track if self.has_played_first_track else None
-            spot_profile = muse.get_spot_profile(
-                previous_track,
-                self._track_result._replace(track=track),
-                self.last_track_failed,
-                False,
-                self.get_grouping_type(),
-                get_upcoming_tracks_callback=self._get_upcoming_tracks_callback(),
-            )
-            spot_profile.immediate = True
-            muse.prepare(spot_profile)
-            self.muse_spot_profiles.append(spot_profile)
-        except Exception:
-            logger.warning(_("Failed to rebuild stream spot profile for ICY commentary"), exc_info=True)
-        finally:
-            self._stream_profile_building = False
 
     def prepare_muse(self, delayed_prep: bool = False) -> int:
         """Prepare the DJ for the next track."""
@@ -643,8 +638,8 @@ class Playback:
         """Called from the ICY thread when ``StreamTitle`` changes.
 
         Updates the track object's artist/title and refreshes the sidebar via
-        the Qt-signal-safe ``track_details_callback``.  If Muse is active,
-        spawns a thread to generate and speak a brief track-context comment.
+        the Qt-signal-safe ``track_details_callback``. The DJ does not comment:
+        the stream is still playing, and DJ speech never plays over a track.
         """
         track = self.track
         if track is None or not track.is_stream():
@@ -657,16 +652,6 @@ class Playback:
             self._icy_current_title = (artist, title, time.monotonic())
         if self.ui_callbacks is not None and self.ui_callbacks.track_details_callback is not None:
             self.ui_callbacks.track_details_callback(track)
-        if self.has_muse() and self.muse_spot_profiles:
-            try:
-                spot_profile = self.get_spot_profile()
-                muse = self.get_muse()
-                Utils.start_thread(
-                    lambda t=track, sp=spot_profile: muse.talk_about_icy_track(t, sp),
-                    use_asyncio=False,
-                )
-            except Exception:
-                logger.warning(_("Could not trigger Muse ICY commentary"), exc_info=True)
 
     # ── Song registration / VLC lifecycle ────────────────────────────────────
 

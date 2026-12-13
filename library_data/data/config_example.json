@@ -11,6 +11,8 @@
         "topic_discussion_chance_factor": 0.10,
         "min_seconds_between_spots": 500
     },
+    "muse_dropped_speech_toast": true,
+    "muse_dropped_speech_handling": "drop",
     "save_tts_output_topics": [
         "aphorism",
         "fable",

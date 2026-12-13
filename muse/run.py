@@ -123,6 +123,7 @@ class Run:
                 self.get_playback().run()
             finally:
                 self.get_playback().release_sleep_hold()
+                self.get_playback().release_speech_gate()
                 # Ahead of the handlers below, as shutdown_callback can end the process.
                 FFmpegHandler.cleanup_cache()
                 TempDir.cleanup()

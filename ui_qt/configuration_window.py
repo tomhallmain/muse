@@ -31,6 +31,7 @@ from muse.playlist import (
     DEFAULT_TRACK_EXCLUSIONS,
 )
 from muse.track_affinity import AFFINITY_OFF, AFFINITY_ON
+from tts.speech_gate import DROPPED_SPEECH_DEFER, DROPPED_SPEECH_DROP, DROPPED_SPEECH_KEEP_COPY
 from ui_qt.app_style import AppStyle
 from ui_qt.auth.password_utils import require_password
 from utils.app_info_cache import app_info_cache
@@ -235,6 +236,20 @@ class ConfigurationWindow(SmartWindow):
         refresh.setChecked(bool(config.get_config_value("dj_persona_refresh_context")))
         layout.addWidget(refresh, len(specs) + 1, 0, 1, 2)
         self.config_vars["dj_persona_refresh_context"] = (refresh, "checkbox")
+
+        # DJ speech that tried to play during a track is never played then.
+        self.add_config_checkbox(
+            group, layout, "muse_dropped_speech_toast",
+            _("Notify when DJ speech is dropped because a track is playing"), len(specs) + 2,
+        )
+        self.add_config_value_combo(
+            group, layout, "muse_dropped_speech_handling", _("Dropped DJ speech"), len(specs) + 3,
+            [
+                (DROPPED_SPEECH_DROP, _("Discard")),
+                (DROPPED_SPEECH_KEEP_COPY, _("Keep a copy for inspection")),
+                (DROPPED_SPEECH_DEFER, _("Keep a copy and play it at the next break")),
+            ],
+        )
         return group
 
     def _build_language_learning_group(self, parent):

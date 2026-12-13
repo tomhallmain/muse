@@ -273,7 +273,7 @@ class TTSWindow(SmartWindow):
             self.voice_stack.setCurrentIndex(_PAGE_PIPER)
 
     def _make_voice(self) -> Voice:
-        return Voice(voice_name=self._voice_name)
+        return Voice(voice_name=self._voice_name, track_gated=False)
 
     def _save_provider_and_voice(self):
         """Persist the current provider and voice selection to config.json."""

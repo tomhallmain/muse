@@ -15,6 +15,7 @@ tts_runner_imported = False
 try:
     logger.info("Importing tts_runner...")
     from tts.tts_runner import TextToSpeechRunner, TTSConfig
+    from tts.speech_gate import DROPPED_SPEECH_DEFER, SpeechGate, SpeechOrigin, dropped_speech_handling
     from tts.providers import TTSProviderType
     tts_runner_imported = True
 except Exception as e:
@@ -42,10 +43,14 @@ class Voice:
         voice_name: str = "Royston Min",
         language: str = "en",
         run_context=None,
+        track_gated: bool = True,
     ) -> None:
+        """*track_gated* False is for speech the user asked for directly, which may
+        play over a track; DJ speech never does."""
         self._voice_name = voice_name
         self._language = language
         self.run_context = run_context
+        self._track_gated = track_gated
         self._tts = None
         self.can_speak = False
 
@@ -85,6 +90,7 @@ class Voice:
             filepath="muse_voice",
             overwrite=overwrite,
             run_context=self.run_context,
+            track_gated=self._track_gated,
             **extra,
         )
 
@@ -101,6 +107,12 @@ class Voice:
         """
         if not self.can_speak or self._tts is None:
             logger.warning(_("Cannot speak."))
+            return
+        if self._track_gated and SpeechGate.is_track_playing():
+            SpeechGate.report_dropped(SpeechOrigin.capture(text))
+            if dropped_speech_handling() == DROPPED_SPEECH_DEFER:
+                # Queued for the next break between tracks, never played now.
+                return self.prepare_to_say(text, topic=topic, save_mp3=save_mp3, locale=locale)
             return
         logger.info("Saying: %s", text)
         temp_tts = TextToSpeechRunner(self._make_config(overwrite=True))
@@ -177,6 +189,17 @@ class Voice:
         if not self.can_speak or self._tts is None:
             return
         self._tts.speech_queue.cancel()
+
+    def play_deferred_speech(self) -> None:
+        """Play the speech kept by the "defer" handling of refused speech. Only
+        between tracks: playback is gated like any other DJ speech."""
+        if not self.can_speak or self._tts is None:
+            return
+        for filepath in SpeechGate.take_deferred():
+            self._tts.add_speech_file_to_queue(filepath)
+        if self._tts.speech_queue.has_pending():
+            logger.info(_("Playing DJ speech that was deferred while a track played."))
+            self._tts.await_pending_speech_jobs()
 
     def add_speech_file_to_queue(self, filepath: str):
         if not self.can_speak or self._tts is None:
