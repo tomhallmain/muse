@@ -14,7 +14,8 @@ from extensions.open_weather import OpenWeatherAPI
 from extensions.social_filter import SocialSourceUnusable
 from extensions.soup_utils import WebConnectionException
 from extensions.wiki_opensearch_api import WikiOpenSearchAPI
-from extensions.llm import LLM, LLMResponseException, LLMResult
+from extensions.llm import LLMResponseException
+from extensions.llm_adapter import LLM
 from library_data.blacklist import Blacklist, BlacklistException
 from library_data.media_track import MediaTrack
 from muse.dj_persona import DJPersona
@@ -53,6 +54,10 @@ class Muse:
     preparation_starts_minutes_from_end = float(config.muse_config[Globals.ConfigKeys.PREPARATION_STARTS_MINUTES_FROM_END])
     preparation_starts_after_seconds_sleep = int(config.muse_config[Globals.ConfigKeys.PREPARATION_STARTS_AFTER_SECONDS_SLEEP])
     _startup_topic_failures_logged = False
+    # Set once the DJ has said that the LLM gave no text; cleared by the next
+    # text it gives. A reached request limit raises on every topic without
+    # counting as a failure, so the failure count alone does not cover it.
+    _llm_absence_announced = False
     _dict_words: list = []
 
     def __init__(self, args, library_data, run_context, ui_callbacks=None):
@@ -246,13 +251,14 @@ class Muse:
     def _do_introduction(self, persona, get_upcoming_tracks_callback=None):
         """Generate and queue the DJ persona introduction speech."""
         try:
-            intro_prompt, init_result = self._get_introduction_prompt(persona, get_upcoming_tracks_callback)
+            persona_prompt, intro_prompt = self._get_introduction_prompts(persona, get_upcoming_tracks_callback)
             if intro_prompt:
-                context = None  # NOTE: not using context for now as it is being deprecated
-                intro_result = self.llm.ask(intro_prompt, context=context)
+                # Always sent: the persona is described nowhere else here.
+                intro_result = self.llm.ask(
+                    intro_prompt, system_prompt=persona_prompt, system_prompt_drop_rate=0)
                 if intro_result and intro_result.response:
                     self.prepare_to_say(intro_result.response, locale=persona.language_code)
-                    self.memory.get_persona_manager().update_context(intro_result)
+                    self.memory.get_persona_manager().record_speech()
                 else:
                     self.prepare_to_say(_("Hello, I'm {0}").format(persona.name), locale=persona.language_code)
                 persona.last_hello_time = time.time()
@@ -914,12 +920,11 @@ class Muse:
 
     def generate_text(self, prompt, json_key=None, include_time_context=True, interrupt_on_skip=True,
                       exempt_prompt_violations=True):
-        """Generate text using the current DJ persona's context."""
-        # Get the current persona's context and system prompt
-        context, system_prompt = self.memory.get_persona_manager().get_context_and_system_prompt()
+        """Generate text as the current DJ persona."""
+        system_prompt = self.memory.get_persona_manager().get_system_prompt()
         language_code = self.get_current_persona().language_code
         
-        # If we have no persona/context, use language-specific default prompt
+        # If we have no persona prompt, use language-specific default prompt
         if not system_prompt:
             logger.warning(_("No system prompt available, using default prompt"))
             language_code = Utils.get_default_user_language()
@@ -951,19 +956,17 @@ class Muse:
             if exempt_prompt_violations else []
         )
         
-        # Use the context and system prompt in the LLM call
-        # NOTE excluding context for now because it's being deprecated for some reason.
-        result = self.llm.ask(prompt, json_key=json_key, context=None, system_prompt=system_prompt, interrupt_on_skip=interrupt_on_skip)
+        result = self.llm.ask(prompt, json_key=json_key, system_prompt=system_prompt, interrupt_on_skip=interrupt_on_skip)
         text = result.response if result else ""
+        if result:
+            self._llm_absence_announced = False
+            self.memory.get_persona_manager().record_speech()
         if result and getattr(result, "truncated", False):
             logger.info(
                 "LLM response truncated early (%s); %d chars",
                 result.truncation_reason or "redundancy",
                 len(text),
             )
-
-        # Update context with the new context from the response
-        self.memory.get_persona_manager().update_context(result)
 
         generations = []
         all_violations = {}
@@ -978,8 +981,7 @@ class Muse:
             violations_summary = Blacklist.format_violations_summary(all_violations)
             logger.info("Hit blacklisted items:\n%s", violations_summary)
             logger.info("Text: " + text)
-            # NOTE excluding context for now because it's being deprecated for some reason.
-            result = self.llm.ask(prompt, json_key=json_key, context=None, system_prompt=system_prompt, interrupt_on_skip=interrupt_on_skip)
+            result = self.llm.ask(prompt, json_key=json_key, system_prompt=system_prompt, interrupt_on_skip=interrupt_on_skip)
             text = result.response if result else ""
             if text.strip() == "":
                 raise LLMResponseException("No response text was generated!")
@@ -1015,13 +1017,14 @@ class Muse:
             return False
         except LLMResponseException as e:
             logger.error(e)
-            if self.llm.get_failure_count() > 1:
+            if self._llm_absence_announced or self.llm.get_failure_count() > 1:
                 logger.info(
                     "Suppressing LLM failure fallback chatter for topic %s (failures=%s)",
                     topic,
                     self.llm.get_failure_count(),
                 )
             else:
+                self._llm_absence_announced = True
                 self.say_at_some_point(_("It seems our writer for {0} is unexpectedly away at the moment. Did we forget to pay his salary again?").format(topic),
                                        spot_profile, None)
             return False
@@ -1036,25 +1039,22 @@ class Muse:
             self.say_at_some_point(_("Something went wrong. We'll try to fix it soon."), spot_profile, None)
             return False
 
-    def _get_introduction_prompt(self, persona: Optional[DJPersona],
-                                 get_upcoming_tracks_callback: Optional[Callable[[int], List[MediaTrack]]] = None
-                                ) -> tuple[Optional[str], Optional[LLMResult]]:
-        """Determine what type of introduction to use based on timing of last interactions, initialize the persona, and return the prompt.
+    def _get_introduction_prompts(self, persona: Optional[DJPersona],
+                                  get_upcoming_tracks_callback: Optional[Callable[[int], List[MediaTrack]]] = None
+                                 ) -> tuple[Optional[str], Optional[str]]:
+        """Determine what type of introduction to use based on timing of last interactions, and return its prompts.
         
         Args:
             persona: The DJ persona to use for the introduction
             get_upcoming_tracks_callback: Optional callback to get upcoming tracks
             
         Returns:
-            tuple[Optional[str], Optional[LLMResult]]: A tuple containing:
-                - The formatted introduction prompt (or None if no introduction needed)
-                - The LLM result from persona initialization
+            tuple[Optional[str], Optional[str]]: The system prompt describing the persona
+                and the introduction prompt, or (None, None) if no introduction is needed
         """
         if not persona:
             return None, None
 
-        # NOTE the below needs to happen before "persona_init" prompt because
-        # `persona.update_context` will set the last signoff time
         intro_type = self._determine_intro_type(time.time(), persona)
         if intro_type == IntroType.NONE:
             return None, None
@@ -1083,14 +1083,6 @@ class Muse:
             language_name=language_name,
         )
         
-        # Make an initial call to seed the context, using the old context
-        result = self.llm.ask(persona_init_prompt, context=None)
-        if result:
-            self.memory.get_persona_manager().update_context(result)
-        else:
-            logger.warning(_("Result was None for {0} initial persona prompt, possibly due to user skip.").format(persona.name))
-            return None, None
-
         # Get starting tracks if callback is provided
         starting_tracks_str = ""
         if get_upcoming_tracks_callback:
@@ -1122,7 +1114,7 @@ class Muse:
             last_tuned_in_str = persona.get_last_tuned_in_str()
             format_args["last_tuned_in_str"] = last_tuned_in_str
         intro_prompt = intro_prompt.format(**format_args)
-        return intro_prompt, result
+        return persona_init_prompt, intro_prompt
 
     def _determine_intro_type(self, now_time: float, persona: DJPersona) -> IntroType:
         return determine_intro_type(now_time, persona)

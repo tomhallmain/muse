@@ -7,7 +7,6 @@ from typing import List, Dict, Optional, Tuple, Any
 from pathlib import Path
 import time
 
-from extensions.llm import LLMResult
 from utils.config import config
 from utils.logging_setup import get_logger
 from utils.utils import Utils
@@ -110,7 +109,6 @@ class DJPersona:
     tone: str
     characteristics: List[str]
     system_prompt: str
-    context: Optional[List[int]] = None
     language: str = "English"
     language_code: str = "en"
     last_hello_time: Optional[float] = None
@@ -127,8 +125,6 @@ class DJPersona:
     prompt_overrides: Dict[str, str] = field(default_factory=dict)
 
     def __post_init__(self):
-        if self.context is None:
-            self.context = []
         if self.characteristics is None:
             self.characteristics = []
         if not hasattr(self, "is_mock"):
@@ -169,6 +165,8 @@ class DJPersona:
         # Unpickling (MuseMemory persists the persona manager) skips __init__,
         # so a persona saved before a field existed would lack it entirely.
         self.__dict__.update(state)
+        # Pickles can hold a token list from an LLM API without that field here.
+        self.__dict__.pop("context", None)
         for f in fields(self):
             if f.name in self.__dict__:
                 continue
@@ -181,14 +179,6 @@ class DJPersona:
         if self.prompt_overrides is None:
             self.prompt_overrides = {}
 
-    def update_context(self, new_context: List[int]) -> None:
-        """Update the context with a new list of integers."""
-        old_context_len = len(self.context) if self.context else 0
-        self.context = new_context
-        # Update last signoff time whenever the persona speaks
-        self.set_last_signoff_time()
-        logger.info(f"Updated context for {self.name}: {old_context_len} -> {len(new_context)} tokens")
-
     def set_last_signoff_time(self) -> None:
         """Set the last signoff time to the current time."""
         old_time = self.last_signoff_time
@@ -197,11 +187,6 @@ class DJPersona:
             logger.info(f"Updated last signoff time for {self.name}: {time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(old_time))} -> {time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(self.last_signoff_time))}")
         else:
             logger.info(f"Set initial signoff time for {self.name}: {time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(self.last_signoff_time))}")
-
-    def get_context(self) -> List[int]:
-        """Get the current context."""
-        logger.info(f"Retrieved context for {self.name}: {len(self.context)} tokens")
-        return self.context
 
     def get_s(self) -> str:
         if self.s is None or self.s.upper() == "M":
@@ -268,19 +253,16 @@ class DJPersona:
         ``Topic.get_prompt_topic_value()``), or None if it has no override."""
         return self.prompt_overrides.get(prompt_topic_value) or None
 
-    def update_from_dict(self, new_data: 'DJPersona', refresh_context=False) -> None:
+    def update_from_dict(self, new_data: 'DJPersona') -> None:
         """Update the persona from a new DJPersona object."""
         for key, value in new_data.__dict__.items():
-            if key == "context" and not refresh_context:
-                # Context needs to be preserved
-                continue
             current_value = getattr(self, key)
             if current_value != value:
                 setattr(self, key, value)
 
     def to_dict(self) -> Dict[str, Any]:
         """Convert the persona to a dictionary for serialization."""
-        logger.info(f"Serializing {self.name} persona with {len(self.context)} tokens of context")
+        logger.info(f"Serializing {self.name} persona")
         return {
             "name": self.name,
             "voice_name": self.voice_name,
@@ -288,7 +270,6 @@ class DJPersona:
             "tone": self.tone,
             "characteristics": self.characteristics,
             "system_prompt": self.system_prompt,
-            "context": self.context,
             "language": self.language,
             "language_code": self.language_code,
             "last_hello_time": self.last_hello_time,
@@ -300,8 +281,7 @@ class DJPersona:
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> 'DJPersona':
         """Create a persona from a dictionary."""
-        context_len = len(data.get("context", []))
-        logger.info(f"Deserializing {data['name']} persona with {context_len} tokens of contex, last hello time {data.get('last_hello_time')}, last signoff time {data.get('last_signoff_time')}")
+        logger.info(f"Deserializing {data['name']} persona, last hello time {data.get('last_hello_time')}, last signoff time {data.get('last_signoff_time')}")
         
         return cls(
             name=data["name"],
@@ -310,7 +290,6 @@ class DJPersona:
             tone=data["tone"],
             characteristics=data["characteristics"],
             system_prompt=data["system_prompt"],
-            context=data.get("context"),
             language=data.get("language", "English"),
             language_code=data.get("language_code", "en"),
             last_hello_time=data.get("last_hello_time"),
@@ -355,8 +334,7 @@ class DJPersonaManager:
                 if persona_new.voice_name not in self.personas:
                     self.personas[persona_new.voice_name] = persona_new
                 else:
-                    self.personas[persona_new.voice_name].update_from_dict(
-                        persona_new, refresh_context=config.dj_persona_refresh_context)
+                    self.personas[persona_new.voice_name].update_from_dict(persona_new)
             # Remove mock personas
             for name, persona in self.personas.items():
                 if persona.is_mock:
@@ -457,30 +435,14 @@ class DJPersonaManager:
         """Get the current persona."""
         return self.current_persona
 
-    def update_context(self, llm_result: Optional[LLMResult]):
-        """Update the current persona's context with new context from LLM response."""
+    def record_speech(self) -> None:
+        """Record that the current persona has text to speak."""
         if self.current_persona:
-            if llm_result:
-                if llm_result.context_provided:
-                    # NOTE context may not have been provided to the LLM query
-                    # initialily, so if we updated using this context it would be
-                    # wiping the old context.
-                    self.current_persona.update_context(llm_result.context)
-                else:
-                    # Update last signoff time whenever the persona speaks
-                    self.current_persona.set_last_signoff_time()
+            self.current_persona.set_last_signoff_time()
 
-    def get_context_and_system_prompt(self) -> Tuple[List[int], str]:
-        """Get the current persona's context and system prompt."""
-        try:
-            return (
-                self.current_persona.get_context() if self.current_persona else [],
-                self.current_persona.system_prompt if self.current_persona else None
-                # Default system prompt is used if no persona is selected for some reason
-            ) 
-        except Exception as e:
-            logger.error(_("Error getting context and system prompt: {0}").format(e))
-            return ([], None)
+    def get_system_prompt(self) -> Optional[str]:
+        """The current persona's system prompt; None without a persona."""
+        return self.current_persona.system_prompt if self.current_persona else None
 
     def save_personas_to_config(self):
         """Save all personas to the configuration file."""

@@ -29,7 +29,7 @@ from utils.translations import I18N
 _ = I18N._
 
 if TYPE_CHECKING:
-    from extensions.llm import LLM
+    from extensions.llm_adapter import LLM
 
 logger = get_logger(__name__)
 

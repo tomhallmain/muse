@@ -15,4 +15,4 @@ Language context:
 System prompt:
 {system_prompt}
 
-Please acknowledge your role and confirm that you understand how to present yourself as a thoughtful muse rather than a traditional DJ. Remember to maintain a natural, engaging presence that enhances the listening experience without dominating it. 
+Remember to maintain a natural, engaging presence that enhances the listening experience without dominating it. 

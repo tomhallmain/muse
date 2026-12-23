@@ -7,7 +7,8 @@ import threading
 import time
 from typing import TYPE_CHECKING, Any, Callable, Dict, List, Optional, Union
 
-from extensions.llm import LLM, LLMResponseException
+from extensions.llm import LLMResponseException
+from extensions.llm_adapter import LLM
 from extensions.library_extender import LibraryExtender
 from extensions.soup_utils import SoupUtils
 from muse.playback_config_master import PlaybackConfigMaster
@@ -501,7 +502,7 @@ class ExtensionManager:
                 i.h = SoupUtils.clean_html(i.h)
             score_with_llm = (
                 getattr(config, "extension_enable_llm_scoring", True)
-                and self.llm.get_failure_count() == 0
+                and not self.llm.is_failing()
             )
             scores = self._llm_score_options(q, a) if score_with_llm else None
             score_with_embedding = getattr(config, "extension_enable_embedding_scoring", True)

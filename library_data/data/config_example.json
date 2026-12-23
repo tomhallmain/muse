@@ -124,7 +124,6 @@
             "prompt_overrides": {}
         }
     ],
-    "dj_persona_refresh_context": false,
     "text_cleaner_ruleset": [
         {
             "pattern": "° ?F",
@@ -380,10 +379,21 @@
     "piper_voices_dir": "",
     "piper_quality": "medium",
     "piper_auto_download": true,
-    "llm_model_name": "deepseek-r1:14b",
+    "llm_backend": "ollama",
+    "llm_base_url": "",
+    "llm_api_key": "",
+    "llm_model_name": "",
+    "llm_scoring_model": "",
+    "llm_timeout_seconds": 180,
+    "llm_scoring_timeout_seconds": 30,
+    "llm_max_concurrent_requests": 1,
+    "llm_context_length": 0,
+    "llm_keep_alive": "",
+    "llm_daily_request_limit": 0,
     "llm_use_streaming": false,
     "llm_stream_redundancy": false,
     "llm_thinking_budget_chars": 8000,
+    "llm_track_prompts_and_responses": false,
     "max_chunk_tokens": 200,
     "enable_library_extender": false,
     "auto_file_extensions": false,

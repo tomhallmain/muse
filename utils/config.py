@@ -43,7 +43,6 @@ class Config:
         self.background_color = "#2596BE"
         self.directories = []
         self.dj_personas = []
-        self.dj_persona_refresh_context = False
         self.muse_config = {
             Globals.ConfigKeys.ENABLE_PREPARATION: True,
             Globals.ConfigKeys.PREPARATION_STARTS_MINUTES_FROM_END: 2,
@@ -114,10 +113,35 @@ class Config:
         self.locale = I18N.locale or Utils.get_default_user_language() or "en"
         self.debug = False
 
-        self.llm_model_name = "deepseek-r1:14b"
+        # "ollama", "openai_compatible" (Basalt, llama.cpp, LM Studio, vLLM,
+        # hosted APIs) or "anthropic". An empty URL is the backend's default.
+        self.llm_backend = "ollama"
+        self.llm_base_url = ""
+        # Only a way in: utils/llm_secrets.py moves a key entered here into
+        # encrypted storage.
+        self.llm_api_key = ""
+        # Empty: the first model the server lists.
+        self.llm_model_name = ""
+        # For extension searches and scoring. Empty: llm_model_name.
+        self.llm_scoring_model = ""
+        # Upper bounds for a whole generation.
+        self.llm_timeout_seconds = 180.0
+        self.llm_scoring_timeout_seconds = 30.0
+        # Requests sent to the server at once; match the server's own limit.
+        self.llm_max_concurrent_requests = 1
+        # Ollama only: context size in tokens (0 = the model's default) and how
+        # long the model stays loaded ("" = the server's default, e.g. "10m", or
+        # seconds; -1 = always).
+        self.llm_context_length = 0
+        self.llm_keep_alive = ""
+        # Requests per day to a server on another machine; 0 = no limit.
+        self.llm_daily_request_limit = 0
         self.llm_use_streaming = False
         self.llm_stream_redundancy = False
+        # None: no limit.
         self.llm_thinking_budget_chars = None
+        # Writes prompts and responses to a JSON file in the cache dir.
+        self.llm_track_prompts_and_responses = False
 
         self.text_cleaner_ruleset = []
         # Named rule lists a TTS invocation can opt into (TTSConfig.text_profiles),
@@ -272,7 +296,12 @@ class Config:
             "bluesky_handle",
             "bluesky_app_password",
             "mastodon_instance",
+            "llm_backend",
+            "llm_base_url",
+            "llm_api_key",
             "llm_model_name",
+            "llm_scoring_model",
+            "llm_keep_alive",
             "tts_provider",
             "kokoro_model",
             "kokoro_voice",
@@ -307,6 +336,9 @@ class Config:
             "mastodon_max_age_hours",
             "social_min_surviving_items",
             "llm_thinking_budget_chars",
+            "llm_max_concurrent_requests",
+            "llm_context_length",
+            "llm_daily_request_limit",
         )
         self.set_values(list,
             "directories",
@@ -332,6 +364,8 @@ class Config:
             "search_semantic_relative_floor",
             "search_semantic_min_score",
             "social_max_rejection_ratio",
+            "llm_timeout_seconds",
+            "llm_scoring_timeout_seconds",
         )
         self.set_values(bool,
             "enable_dynamic_volume",
@@ -348,12 +382,12 @@ class Config:
             "extension_enable_embedding_scoring",
             "search_enable_embedding_ranking",
             "search_enable_semantic_recall",
-            "dj_persona_refresh_context",
             "muse_dropped_speech_toast",
             "auto_fix_vlc_plugin_cache",
             "piper_auto_download",
             "llm_use_streaming",
             "llm_stream_redundancy",
+            "llm_track_prompts_and_responses",
             "radio_watchlist_enabled",
             "debug",
             "show_videos_in_main_window",

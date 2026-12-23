@@ -15,4 +15,4 @@ Contexto de idioma:
 Indicación del sistema:
 {system_prompt}
 
-Por favor, reconoce tu papel y confirma que sabes cómo presentarte como una musa reflexiva más que como un DJ tradicional. Recuerde mantener una presencia natural y atractiva que mejore la experiencia auditiva sin dominarla. 
+Recuerde mantener una presencia natural y atractiva que mejore la experiencia auditiva sin dominarla. 

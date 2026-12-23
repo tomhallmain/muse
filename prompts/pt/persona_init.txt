@@ -15,4 +15,4 @@ Contexto linguístico:
 Prompt do sistema:
 {system_prompt}
 
-Por favor, reconheça o seu papel e confirme que compreende como se apresentar como uma musa atenciosa, em vez de um DJ tradicional. Lembre-se de manter uma presença natural e envolvente que melhore a experiência auditiva sem a dominar.
+Lembre-se de manter uma presença natural e envolvente que melhore a experiência auditiva sem a dominar.

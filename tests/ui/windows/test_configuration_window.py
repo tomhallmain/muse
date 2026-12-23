@@ -751,7 +751,6 @@ class TestFileOnlySettingsAreEditable:
             "radio_watchlist_enabled",
             "llm_thinking_budget_chars",
             "prompts_directory",
-            "dj_persona_refresh_context",
         ):
             assert key in win.config_vars, key
         for key in (

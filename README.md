@@ -47,7 +47,14 @@ Muse is a media player with an integrated voice synthesizer attached to an LLM. 
 - `auto_file_extensions` - Automatically move downloaded extension tracks into a genre/artist/album subdirectory structure under the first configured directory.
 - `auto_file_extensions_genres` - List of genre directory names to use as filing targets for auto-filed extensions. If empty, all Title-Case subdirectories of the root directory are treated as candidates.
 - `muse_language_learning_languages` - List of `{"language_code": ..., "level": ...}` you are currently learning; Muse will teach one at random each time the topic comes up (so you can learn several languages at once). The persona speaking picks only among the ones its `can_teach_languages` allows (see `dj_personas`). Replaces the older single `muse_language_learning_language`/`muse_language_learning_language_level` fields, which are still read once to migrate existing configs. Note that Coqui models don't support many languages.
-- `llm_model_name` - The name of the LLM to use, exactly the same as Ollama model name.
+- `llm_backend` - The kind of LLM server: `ollama` (default), `openai_compatible` (Basalt, llama.cpp, LM Studio, vLLM or a hosted API) or `anthropic`.
+- `llm_base_url` - The server's address. Empty uses the backend's default, for Ollama `http://127.0.0.1:11434`.
+- `llm_api_key` - Only hosted APIs need one. A key entered here is moved into encrypted storage the first time it is used. Prompts with track and persona details are sent to the server, and hosted APIs usually charge per request; `llm_daily_request_limit` caps the requests per day (0 = no limit).
+- `llm_model_name` - The name of the LLM to use, exactly as the server lists it. Empty uses the first model listed; hosted APIs need a name.
+- `llm_scoring_model` - Optional separate model for extension searches and scoring.
+- `llm_timeout_seconds`, `llm_scoring_timeout_seconds` - The longest a DJ text (default: 180) or a search or scoring request (default: 30) may take. Raise them for slower hardware.
+- `llm_max_concurrent_requests` - Requests sent to the server at once (default: 1).
+- `llm_context_length`, `llm_keep_alive` - Ollama only: context size in tokens (0 = the model's default) and how long the model stays loaded, e.g. `10m`.
 - `llm_stream_redundancy`, `llm_thinking_budget_chars` - Enable streaming redundancy elimination to detect and stop repetitive or stalled LLM output early. For thinking models (e.g. DeepSeek-R1, Qwen3), `llm_thinking_budget_chars` sets a character budget for the internal reasoning block before generation is cut off (default: 8000).
 - `text_cleaner_ruleset` - Add rules to this list to edit text before it is spoken by muse.
 - `tongue_twisters_dir` - If using the "tongue_twister" topic, set this to a directory containing audio files of tongue twisters (or any other set of audio files!) for muse to play intermittently.

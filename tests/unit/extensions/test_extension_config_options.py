@@ -190,7 +190,7 @@ class TestLlmScoringToggle:
     def test_skipped_when_disabled_even_with_healthy_llm(self, monkeypatch):
         monkeypatch.setattr(config, "extension_enable_llm_scoring", False, raising=False)
         llm = MagicMock()
-        llm.get_failure_count.return_value = 0
+        llm.is_failing.return_value = False
         manager = _manager(llm)
         called = []
         manager._llm_score_options = lambda q, a: called.append(q)
@@ -202,7 +202,7 @@ class TestLlmScoringToggle:
     def test_still_skipped_when_llm_is_failing(self, monkeypatch):
         monkeypatch.setattr(config, "extension_enable_llm_scoring", True, raising=False)
         llm = MagicMock()
-        llm.get_failure_count.return_value = 3
+        llm.is_failing.return_value = True
         manager = _manager(llm)
         called = []
         manager._llm_score_options = lambda q, a: called.append(q)
@@ -214,7 +214,7 @@ class TestLlmScoringToggle:
     def test_runs_when_enabled_and_llm_healthy(self, monkeypatch):
         monkeypatch.setattr(config, "extension_enable_llm_scoring", True, raising=False)
         llm = MagicMock()
-        llm.get_failure_count.return_value = 0
+        llm.is_failing.return_value = False
         manager = _manager(llm)
         called = []
         manager._llm_score_options = lambda q, a: called.append(q) or None
@@ -264,7 +264,7 @@ class TestEmbeddingScoringToggle:
         monkeypatch.setattr(config, "extension_enable_embedding_scoring", True, raising=False)
         monkeypatch.setattr(config, "extension_enable_llm_scoring", True, raising=False)
         llm = MagicMock()
-        llm.get_failure_count.return_value = 3
+        llm.is_failing.return_value = True
         manager = _manager(llm)
         manager._llm_score_options = lambda q, a: None
         called = []

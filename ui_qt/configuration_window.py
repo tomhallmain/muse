@@ -3,6 +3,8 @@ Configuration settings window (PySide6).
 Port of ui/configuration_window.py; logic preserved, UI uses Qt.
 """
 
+import threading
+
 from PySide6.QtWidgets import (
     QVBoxLayout,
     QHBoxLayout,
@@ -21,8 +23,16 @@ from PySide6.QtWidgets import (
     QScrollArea,
     QFileDialog,
 )
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QObject, Qt, Signal
 
+from extensions.llm import LLMClient, LLMResponseException, LLMSettings, usage
+from extensions.llm.settings import (
+    BACKEND_ANTHROPIC,
+    BACKEND_OLLAMA,
+    BACKEND_OPENAI_COMPATIBLE,
+    DEFAULT_BASE_URLS,
+    is_remote_url,
+)
 from lib.multi_display_qt import SmartWindow
 from muse.playlist import (
     GROUP_MAX_MINUTES_KEY,
@@ -38,9 +48,17 @@ from utils.app_info_cache import app_info_cache
 from utils.app_paths import IS_BUILD
 from utils.config import config
 from utils.globals import Globals, ProtectedActions, Topic
+from utils.llm_config import PURPOSE_MUSE, USER_AGENT, llm_settings_from_config
+from utils.llm_secrets import LLM_API_KEY_ID, get_llm_api_key, set_llm_api_key
 from utils.translations import I18N, SUPPORTED_LANGUAGE_CODES
 
 _ = I18N._
+
+
+class _ResultBridge(QObject):
+    """Carries a worker thread's result to the GUI thread."""
+
+    posted = Signal(object)
 
 
 class ConfigurationWindow(SmartWindow):
@@ -68,6 +86,8 @@ class ConfigurationWindow(SmartWindow):
         # (key, widget, "bool" | "int" | "float") for the nested muse_config dict
         self._muse_inputs = []
         self._tts_topic_checks = {}
+        # key -> (label, smallest allowed value) for the LLM number fields
+        self._llm_numbers = {}
 
         self.setStyleSheet(AppStyle.get_stylesheet())
         layout = QVBoxLayout(self)
@@ -77,18 +97,21 @@ class ConfigurationWindow(SmartWindow):
         self.general_tab = QWidget(self)
         self.audio_tab = QWidget(self)
         self.api_tab = QWidget(self)
+        self.llm_tab = QWidget(self)
         self.tts_tab = QWidget(self)
         self.playlist_options_tab = QWidget(self)
 
         self.notebook.addTab(self.general_tab, _("General"))
         self.notebook.addTab(self.audio_tab, _("Audio"))
         self.notebook.addTab(self.api_tab, _("API Keys"))
+        self.notebook.addTab(self.llm_tab, _("LLM"))
         self.notebook.addTab(self.tts_tab, _("TTS Settings"))
         self.notebook.addTab(self.playlist_options_tab, _("Playlist Options"))
 
         self.create_general_tab()
         self.create_audio_tab()
         self.create_api_tab()
+        self.create_llm_tab()
         self.create_tts_tab()
         self.create_playlist_options_tab()
 
@@ -232,18 +255,13 @@ class ConfigurationWindow(SmartWindow):
                 layout.addWidget(widget, row, 1)
             self._muse_inputs.append((key, widget, kind))
 
-        refresh = QCheckBox(_("Refresh persona context when the persona changes"), group)
-        refresh.setChecked(bool(config.get_config_value("dj_persona_refresh_context")))
-        layout.addWidget(refresh, len(specs) + 1, 0, 1, 2)
-        self.config_vars["dj_persona_refresh_context"] = (refresh, "checkbox")
-
         # DJ speech that tried to play during a track is never played then.
         self.add_config_checkbox(
             group, layout, "muse_dropped_speech_toast",
-            _("Notify when DJ speech is dropped because a track is playing"), len(specs) + 2,
+            _("Notify when DJ speech is dropped because a track is playing"), len(specs) + 1,
         )
         self.add_config_value_combo(
-            group, layout, "muse_dropped_speech_handling", _("Dropped DJ speech"), len(specs) + 3,
+            group, layout, "muse_dropped_speech_handling", _("Dropped DJ speech"), len(specs) + 2,
             [
                 (DROPPED_SPEECH_DROP, _("Discard")),
                 (DROPPED_SPEECH_KEEP_COPY, _("Keep a copy for inspection")),
@@ -520,6 +538,235 @@ class ConfigurationWindow(SmartWindow):
         outer.addStretch()
         scroll.setWidget(content)
 
+    # ── LLM tab ───────────────────────────────────────────────────────
+
+    def create_llm_tab(self):
+        scroll, content, outer = self._begin_scroll_tab(self.llm_tab)
+
+        server = QGroupBox(_("Server"), content)
+        layout = QGridLayout(server)
+        self.add_config_value_combo(server, layout, "llm_backend", _("Kind of Server"), 0, [
+            (BACKEND_OLLAMA, _("Ollama")),
+            (BACKEND_OPENAI_COMPATIBLE, _("OpenAI-compatible (Basalt, llama.cpp, LM Studio, vLLM, hosted APIs)")),
+            (BACKEND_ANTHROPIC, _("Anthropic")),
+        ])
+        self._llm_backend_combo = self.config_vars["llm_backend"][0]
+        self.add_config_entry(server, layout, "llm_base_url", _("Server URL (blank for the default)"), 1)
+        self._llm_url_entry = self.config_vars["llm_base_url"][0]
+        self._llm_backend_combo.currentIndexChanged.connect(lambda _index: self._update_llm_url_placeholder())
+        self._update_llm_url_placeholder()
+
+        # Not in config_vars: the key goes to encrypted storage, not the file.
+        layout.addWidget(QLabel(_("API Key (local servers need none)"), server), 2, 0)
+        self._llm_api_key_entry = QLineEdit(server)
+        self._llm_api_key_entry.setMinimumWidth(320)
+        self._llm_api_key_entry.setEchoMode(QLineEdit.EchoMode.Password)
+        self._llm_api_key_entry.setText(get_llm_api_key())
+        layout.addWidget(self._llm_api_key_entry, 2, 1, Qt.AlignmentFlag.AlignLeft)
+
+        self._llm_test_button = QPushButton(_("Test Connection"), server)
+        self._llm_test_button.clicked.connect(lambda: self._test_llm_connection())
+        layout.addWidget(self._llm_test_button, 3, 0, Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop)
+        self._llm_test_label = QLabel("", server)
+        self._llm_test_label.setWordWrap(True)
+        layout.addWidget(self._llm_test_label, 3, 1)
+        self._llm_test_bridge = _ResultBridge(self)
+        self._llm_test_bridge.posted.connect(self._show_llm_test_result)
+        outer.addWidget(server)
+
+        models = QGroupBox(_("Models"), content)
+        layout = QGridLayout(models)
+        self._add_llm_model_combo(
+            models, layout, "llm_model_name", _("Model (blank for the first the server lists)"), 0)
+        self._add_llm_model_combo(
+            models, layout, "llm_scoring_model",
+            _("Model for Searches and Scoring (blank for the same)"), 1)
+        outer.addWidget(models)
+
+        limits = QGroupBox(_("Limits"), content)
+        layout = QGridLayout(limits)
+        self._add_llm_number(limits, layout, "llm_timeout_seconds", _("DJ Text Timeout (seconds)"), 0, 1)
+        self._add_llm_number(
+            limits, layout, "llm_scoring_timeout_seconds", _("Search and Scoring Timeout (seconds)"), 1, 1)
+        self._add_llm_number(
+            limits, layout, "llm_daily_request_limit",
+            _("Requests per Day to Another Machine (0 for no limit)"), 2, 0)
+        layout.addWidget(QLabel(_("Requests to This Server"), limits), 3, 0)
+        self._llm_usage_label = QLabel(self._llm_usage_text(), limits)
+        layout.addWidget(self._llm_usage_label, 3, 1)
+        self._add_llm_number(
+            limits, layout, "llm_max_concurrent_requests", _("Requests Sent at Once"), 4, 1)
+        self._add_llm_number(
+            limits, layout, "llm_thinking_budget_chars",
+            _("Thinking Budget (characters, blank for no limit)"), 5, 0)
+        self.add_config_checkbox(
+            limits, layout, "llm_stream_redundancy",
+            _("Stop repetitive output and apply the thinking budget"), 6)
+        outer.addWidget(limits)
+
+        ollama = QGroupBox(_("Ollama Only"), content)
+        layout = QGridLayout(ollama)
+        self._add_llm_number(
+            ollama, layout, "llm_context_length", _("Context Size in Tokens (0 for the model's default)"), 0, 0)
+        self.add_config_entry(
+            ollama, layout, "llm_keep_alive", _("Keep Model Loaded (e.g. 10m, -1 for always)"), 1)
+        outer.addWidget(ollama)
+
+        self.add_config_checkbox_row(
+            content, outer, "llm_track_prompts_and_responses", _("Keep a file with prompts and responses"))
+
+        outer.addStretch()
+        scroll.setWidget(content)
+
+    def _add_llm_number(self, parent, layout, key, label_text, row, minimum):
+        self.add_config_entry(parent, layout, key, label_text, row)
+        self._llm_numbers[key] = (label_text, minimum)
+
+    def _add_llm_model_combo(self, parent, layout, key, label_text, row):
+        """An editable combo; the connection test fills in the server's models."""
+        layout.addWidget(QLabel(label_text, parent), row, 0, Qt.AlignmentFlag.AlignLeft)
+        combo = QComboBox(parent)
+        combo.setEditable(True)
+        combo.setInsertPolicy(QComboBox.InsertPolicy.NoInsert)
+        combo.setMinimumWidth(320)
+        combo.setEditText(self._config_field_text(key))
+        layout.addWidget(combo, row, 1, Qt.AlignmentFlag.AlignLeft)
+        self.config_vars[key] = (combo, "combo")
+
+    def _update_llm_url_placeholder(self):
+        self._llm_url_entry.setPlaceholderText(
+            DEFAULT_BASE_URLS.get(self._llm_backend_combo.currentData(), ""))
+
+    @staticmethod
+    def _llm_server_url(backend, base_url):
+        return ((base_url or "").strip() or DEFAULT_BASE_URLS.get(backend, "")).rstrip("/")
+
+    @staticmethod
+    def _llm_usage_text():
+        """Counts for the saved server, which the fields may differ from."""
+        try:
+            session, today = usage.counts(llm_settings_from_config(PURPOSE_MUSE))
+        except LLMResponseException:
+            return _("(unknown)")
+        return _("{0} this session, {1} today").format(session, today)
+
+    # Protected like saving: the test sends the stored API key to the URL
+    # in the field.
+    @require_password(ProtectedActions.EDIT_CONFIGURATION)
+    def _test_llm_connection(self):
+        """Check the server in the fields, saved or not, on a worker thread."""
+        try:
+            settings = LLMSettings(
+                backend=self._llm_backend_combo.currentData(),
+                base_url=self._llm_url_entry.text().strip() or None,
+                api_key=self._llm_api_key_entry.text().strip(),
+                state_key="config_test",
+                user_agent=USER_AGENT,
+            )
+        except ValueError as e:
+            self._llm_test_label.setText(_("Test failed: {0}").format(e))
+            return
+        url = settings.resolved_base_url
+        self._llm_test_button.setEnabled(False)
+        self._llm_test_label.setText(_("Testing {0} ...").format(url))
+        # The thread holds the bridge only: dropping the last reference to the
+        # window there would destroy a widget outside the GUI thread.
+        bridge = self._llm_test_bridge
+
+        def work():
+            result = {"url": url}
+            try:
+                client = LLMClient(settings)
+                result["health"] = client.health(use_cache=False)
+                if result["health"].reachable:
+                    try:
+                        result["models"] = client.list_models()
+                    except LLMResponseException as e:
+                        result["models_error"] = str(e)
+            except Exception as e:
+                result["error"] = str(e)
+            try:
+                bridge.posted.emit(result)
+            except RuntimeError:
+                pass  # The window was closed meanwhile.
+
+        threading.Thread(target=work, name="llm-config-test", daemon=True).start()
+
+    def _show_llm_test_result(self, result):
+        self._llm_test_button.setEnabled(True)
+        if "error" in result:
+            self._llm_test_label.setText(_("Test failed: {0}").format(result["error"]))
+            return
+        health = result["health"]
+        if not health.reachable:
+            self._llm_test_label.setText(_("Not reachable: {0}").format(health.detail))
+            return
+        lines = [_("Reachable")]
+        if "models" in result:
+            models = result["models"]
+            lines.append(_("Models: {0}").format(", ".join(models) if models else _("(none listed)")))
+            for key in ("llm_model_name", "llm_scoring_model"):
+                combo = self.config_vars[key][0]
+                current = combo.currentText()
+                combo.clear()
+                combo.addItems(models)
+                combo.setEditText(current)
+        elif is_remote_url(result["url"]):
+            lines.append(_("The server's models could not be listed; enter the model name. ({0})").format(
+                result["models_error"]))
+        else:
+            lines.append(_("Could not list models: {0}").format(result["models_error"]))
+        self._llm_test_label.setText("\n".join(lines))
+
+    def _check_llm_numbers(self):
+        """Raise ValueError naming the first LLM number field that is invalid."""
+        for key, (label, minimum) in self._llm_numbers.items():
+            text = self.config_vars[key][0].text().strip()
+            if key == "llm_thinking_budget_chars" and not text:
+                continue
+            number_type = float if key.endswith("_timeout_seconds") else int
+            try:
+                # The upper bound also rejects "inf" and "nan".
+                valid = minimum <= number_type(text) < 1_000_000_000
+            except ValueError:
+                valid = False
+            if not valid:
+                raise ValueError(_("{0}: enter a number of at least {1}.").format(label, minimum))
+
+    def _save_llm_api_key(self):
+        api_key = self._llm_api_key_entry.text().strip()
+        if api_key == get_llm_api_key():
+            return
+        if set_llm_api_key(api_key):
+            # A key left in the file would take precedence over the stored one.
+            config.set_config_value(LLM_API_KEY_ID, "")
+        else:
+            self.app_actions.alert(
+                _("API Key Not Saved"),
+                _("The API key could not be written to encrypted storage. See the log for details."),
+                kind="error", master=self,
+            )
+
+    def _warn_about_remote_llm(self, previous_url):
+        """After saving: say what a server on another machine receives, if it
+        is a new one, and ask for a model name if there is none."""
+        url = self._llm_server_url(config.llm_backend, config.llm_base_url)
+        if not is_remote_url(url):
+            return
+        messages = []
+        if url != previous_url:
+            messages.append(
+                _("The LLM server {0} is not on this computer. Prompts with track details and "
+                  "persona texts will be sent to it, and hosted APIs can charge for each request."
+                  ).format(url))
+        if not (config.llm_model_name or "").strip():
+            messages.append(
+                _("Enter a model name: hosted APIs do not always list their models, and the "
+                  "first one listed may be expensive."))
+        if messages:
+            self.app_actions.alert(
+                _("LLM Server on Another Machine"), "\n\n".join(messages), kind="warning", master=self)
+
     def create_tts_tab(self):
         scroll = QScrollArea(self.tts_tab)
         scroll.setWidgetResizable(True)
@@ -552,21 +799,7 @@ class ConfigurationWindow(SmartWindow):
         if not IS_BUILD:
             self.config_vars["tts_provider"] = (self._provider_combo, "combo")
 
-        self.add_config_entry(common_frame, common_layout, "llm_model_name", _("LLM Model Name"), 1)
-        self.add_config_checkbox(
-            common_frame, common_layout,
-            "llm_use_streaming", _("Stream LLM responses (Ollama NDJSON)"), 2,
-        )
-        self.add_config_checkbox(
-            common_frame, common_layout,
-            "llm_stream_redundancy",
-            _("Stop LLM on repetitive output (streaming redundancy)"), 3,
-        )
-        self.add_config_entry(common_frame, common_layout, "max_chunk_tokens", _("Max Chunk Tokens"), 4)
-        self.add_config_entry(
-            common_frame, common_layout, "llm_thinking_budget_chars",
-            _("LLM Thinking Budget (characters, blank for no limit)"), 5,
-        )
+        self.add_config_entry(common_frame, common_layout, "max_chunk_tokens", _("Max Chunk Tokens"), 1)
         main_layout.addWidget(common_frame)
         main_layout.addWidget(self._build_tts_topics_group(content))
 
@@ -1014,6 +1247,13 @@ class ConfigurationWindow(SmartWindow):
         layout.addWidget(checkbox, row, 0, 1, 2, Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
         self.config_vars[key] = (checkbox, "checkbox")
 
+    def add_config_checkbox_row(self, parent, layout, key, label_text):
+        """A checkbox in a layout without columns."""
+        checkbox = QCheckBox(label_text, parent)
+        checkbox.setChecked(bool(config.get_config_value(key)))
+        layout.addWidget(checkbox)
+        self.config_vars[key] = (checkbox, "checkbox")
+
     def confirm_close(self):
         if config.has_changes():
             res = self.app_actions.alert(
@@ -1046,6 +1286,8 @@ class ConfigurationWindow(SmartWindow):
     @require_password(ProtectedActions.EDIT_CONFIGURATION)
     def save_config(self):
         try:
+            self._check_llm_numbers()
+            previous_llm_url = self._llm_server_url(config.llm_backend, config.llm_base_url)
             for key, (widget, kind) in self.config_vars.items():
                 if kind == "checkbox":
                     config.set_config_value(key, widget.isChecked())
@@ -1108,6 +1350,8 @@ class ConfigurationWindow(SmartWindow):
             app_info_cache.set(GROUP_MAX_TRACKS_KEY, self._group_max_tracks_spin.value())
             app_info_cache.set(GROUP_MAX_MINUTES_KEY, self._group_max_minutes_spin.value())
 
+            self._save_llm_api_key()
+
             locale_changed = "locale" in config.changed_values
             debug_changed = "debug" in config.changed_values
             if config.save_config():
@@ -1125,6 +1369,8 @@ class ConfigurationWindow(SmartWindow):
                     if self.master is not None:
                         suffix = " (Debug)" if config.debug else ""
                         self.master.setWindowTitle(_(" Muse ") + suffix)
+                self._llm_usage_label.setText(self._llm_usage_text())
+                self._warn_about_remote_llm(previous_llm_url)
             else:
                 self.app_actions.alert(
                     _("Error"), _("Failed to save configuration"), kind="error", master=self
