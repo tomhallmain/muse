@@ -5,11 +5,11 @@ import re
 from typing import Optional
 
 from utils.globals import AppInfo, BlacklistItemType, BlacklistMode
-from utils.encryptor import symmetric_encrypt_data_to_file, symmetric_decrypt_data_from_file
-from utils.app_paths import resource_path
-from utils.logging_setup import get_logger
-from utils.translations import I18N
-from utils.utils import Utils
+from lib.encryptor import symmetric_encrypt_data_to_file, symmetric_decrypt_data_from_file
+from lib.app_paths import resource_path
+from lib.logging_setup import get_logger
+from lib.translations import I18N
+from lib.utils import Utils
 
 _ = I18N._
 

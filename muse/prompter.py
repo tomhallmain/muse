@@ -5,8 +5,8 @@ from typing import List, Optional
 from utils.app_info_cache import app_info_cache
 from utils.config import config
 from utils.globals import Topic
-from utils.translations import I18N
-from utils.logging_setup import get_logger
+from lib.translations import I18N
+from lib.logging_setup import get_logger
 
 _ = I18N._
 

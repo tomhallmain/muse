@@ -10,8 +10,8 @@ from urllib import request
 from urllib.error import URLError
 from urllib.parse import urlencode
 
-from utils.logging_setup import get_logger
-from utils.translations import I18N
+from lib.logging_setup import get_logger
+from lib.translations import I18N
 
 _ = I18N._
 

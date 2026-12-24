@@ -11,9 +11,9 @@ from typing import Dict, Optional, Tuple
 
 from extensions.llm import LLMClient, LLMSettings, LLMUnavailable, reset_shared_state
 from extensions.llm.settings import BACKEND_OLLAMA
-from utils.app_paths import cache_dir
+from lib.app_paths import cache_dir
 from utils.llm_secrets import get_llm_api_key
-from utils.translations import I18N
+from lib.translations import I18N
 
 _ = I18N._
 

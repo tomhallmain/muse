@@ -22,7 +22,7 @@ root_dir = os.path.dirname(script_dir)
 os.chdir(root_dir)
 
 from muse.schedules_manager import SchedulesManager
-from utils.cache_paths import resolve_cache_file
+from lib.cache_paths import resolve_cache_file
 
 
 def get_scheduled_voice() -> str:

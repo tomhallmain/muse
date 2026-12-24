@@ -4,8 +4,8 @@ from typing import Dict, List, Optional, TYPE_CHECKING
 
 from muse.sort_config import SortConfig
 from utils.globals import PlaylistSortType
-from utils.logging_setup import get_logger
-from utils.translations import I18N
+from lib.logging_setup import get_logger
+from lib.translations import I18N
 
 _ = I18N._
 
@@ -196,7 +196,7 @@ class PlaylistDescriptor:
 
     def _resolve_directories(self, library_data: 'LibraryData') -> List[str]:
         from library_data.library_data import LibraryData as LD
-        from utils.utils import Utils
+        from lib.utils import Utils
 
         # Validate each directory with retry logic before passing to
         # get_all_filepaths.  External / network drives on Windows may be
@@ -225,7 +225,7 @@ class PlaylistDescriptor:
         return filepaths
 
     def _resolve_explicit_tracks(self) -> List[str]:
-        from utils.utils import Utils
+        from lib.utils import Utils
 
         # Use retry-aware file checks so that tracks on external / network
         # drives that may be in a sleep state are not prematurely discarded.

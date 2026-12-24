@@ -46,13 +46,13 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from utils.logging_setup import get_logger
+from lib.logging_setup import get_logger
 
 logger = get_logger(__name__)
 
 from library_data.life_dates import LifeDates
 from utils.name_ops import NameOps
-from utils.utils import Utils
+from lib.utils import Utils
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SWAP_FILE = os.path.join(PROJECT_ROOT, "library_data", "data", "composers_swap.json")

@@ -10,7 +10,7 @@ from PySide6.QtTest import QTest
 
 from extensions.extension_manager import ExtensionManager
 from tests.utils.qt_test_helpers import process_events_for
-from utils.translations import I18N
+from lib.translations import I18N
 
 _ = I18N._
 

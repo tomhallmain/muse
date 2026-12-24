@@ -12,8 +12,8 @@ import threading
 from typing import Optional
 
 from utils.globals import AppInfo
-from utils.logging_setup import get_logger
-from utils.translations import I18N
+from lib.logging_setup import get_logger
+from lib.translations import I18N
 
 _ = I18N._
 
@@ -61,7 +61,7 @@ def forget_cached_api_key() -> None:
 
 
 def _read_store() -> str:
-    from utils.encryptor import retrieve_encrypted_password
+    from lib.encryptor import retrieve_encrypted_password
 
     return retrieve_encrypted_password(AppInfo.SERVICE_NAME, AppInfo.APP_IDENTIFIER, LLM_API_KEY_ID) or ""
 
@@ -69,7 +69,7 @@ def _read_store() -> str:
 def _write_store(value: str) -> bool:
     """Called with _lock held."""
     global _cached
-    from utils.encryptor import delete_stored_password, store_encrypted_password
+    from lib.encryptor import delete_stored_password, store_encrypted_password
 
     try:
         if value:

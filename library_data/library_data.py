@@ -23,12 +23,12 @@ from library_data.track_embedding_store import (
     get_store, reset_store, semantic_fields, semantic_recall_enabled, track_text,
 )
 from utils.app_info_cache import app_info_cache
-from utils.cache_paths import resolve_cache_file
+from lib.cache_paths import resolve_cache_file
 from utils.config import config
 from utils.globals import MediaFileType, PlaylistSortType
-from utils.logging_setup import get_logger
-from utils.utils import Utils
-from utils.translations import I18N
+from lib.logging_setup import get_logger
+from lib.utils import Utils
+from lib.translations import I18N
 
 _ = I18N._
 

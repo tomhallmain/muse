@@ -1,10 +1,10 @@
 import datetime
 import traceback
 
-from utils.app_paths import IS_BUILD
+from lib.app_paths import IS_BUILD
 from utils.config import config as app_config
-from utils.logging_setup import get_logger
-from utils.translations import I18N
+from lib.logging_setup import get_logger
+from lib.translations import I18N
 
 _ = I18N._
 

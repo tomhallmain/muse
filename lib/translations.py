@@ -1,9 +1,9 @@
 import gettext
 import os
 
-from utils.app_paths import resource_path
-from utils.logging_setup import get_logger
-from utils.utils import Utils
+from lib.app_paths import resource_path
+from lib.logging_setup import get_logger
+from lib.utils import Utils
 
 logger = get_logger(__name__)
 _locale = Utils.get_default_user_language()

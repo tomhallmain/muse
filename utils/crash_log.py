@@ -13,7 +13,7 @@ import faulthandler
 import os
 import time
 
-from utils.app_paths import logs_dir
+from lib.app_paths import logs_dir
 from utils.version import describe
 
 FAULT_LOG_NAME = "muse_faults.log"

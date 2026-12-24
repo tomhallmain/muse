@@ -13,7 +13,7 @@ from typing import Any, Dict, Iterable, List, Optional
 
 from utils.config import config
 from utils.db import get_connection
-from utils.logging_setup import get_logger
+from lib.logging_setup import get_logger
 from utils.name_ops import NameOps
 
 logger = get_logger(__name__)

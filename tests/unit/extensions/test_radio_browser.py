@@ -13,13 +13,13 @@ if str(_ROOT) not in sys.path:
 
 
 def _load_radio_browser():
-    """Load radio_browser via importlib, stubbing only utils.logging_setup."""
-    if "utils.logging_setup" not in sys.modules:
-        stub = types.ModuleType("utils.logging_setup")
+    """Load radio_browser via importlib, stubbing only lib.logging_setup."""
+    if "lib.logging_setup" not in sys.modules:
+        stub = types.ModuleType("lib.logging_setup")
         stub.get_logger = lambda name: MagicMock()
-        sys.modules["utils.logging_setup"] = stub
-    if "utils" not in sys.modules:
-        sys.modules["utils"] = types.ModuleType("utils")
+        sys.modules["lib.logging_setup"] = stub
+    if "lib" not in sys.modules:
+        sys.modules["lib"] = types.ModuleType("lib")
 
     # Ensure the extensions namespace exists as a plain namespace package so
     # importlib can register the module without needing the real __init__.py.

@@ -453,11 +453,10 @@ def _reset_key_material() -> None:
     a fresh cache directory, and a passphrase left behind from an earlier one
     reads as "keys existed here once".
     """
-    try:
-        from utils.encryptor import clear_key_store_cache
-        clear_key_store_cache()
-    except ImportError:
-        pass  # predates the consolidated key store
+    if not _bootstrap_mod.fake_keyring_installed():
+        return
+    from lib.encryptor import clear_key_store_cache
+    clear_key_store_cache()
     _bootstrap_mod.clear_fake_keyring()
 
 

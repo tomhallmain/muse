@@ -45,12 +45,12 @@ from tts.speech_gate import DROPPED_SPEECH_DEFER, DROPPED_SPEECH_DROP, DROPPED_S
 from ui_qt.app_style import AppStyle
 from ui_qt.auth.password_utils import require_password
 from utils.app_info_cache import app_info_cache
-from utils.app_paths import IS_BUILD
+from lib.app_paths import IS_BUILD
 from utils.config import config
 from utils.globals import Globals, ProtectedActions, Topic
 from utils.llm_config import PURPOSE_MUSE, USER_AGENT, llm_settings_from_config
 from utils.llm_secrets import LLM_API_KEY_ID, get_llm_api_key, set_llm_api_key
-from utils.translations import I18N, SUPPORTED_LANGUAGE_CODES
+from lib.translations import I18N, SUPPORTED_LANGUAGE_CODES
 
 _ = I18N._
 
@@ -1364,7 +1364,7 @@ class ConfigurationWindow(SmartWindow):
                 else:
                     self.app_actions.toast(_("Configuration saved successfully"))
                 if debug_changed:
-                    from utils.logging_setup import set_logger_level
+                    from lib.logging_setup import set_logger_level
                     set_logger_level(bool(config.debug))
                     if self.master is not None:
                         suffix = " (Debug)" if config.debug else ""

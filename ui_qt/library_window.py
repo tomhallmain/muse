@@ -24,9 +24,9 @@ from PySide6.QtCore import Qt, Signal
 from lib.multi_display_qt import SmartWindow
 from ui_qt.app_style import AppStyle
 from utils.globals import TrackAttribute
-from utils.logging_setup import get_logger
-from utils.translations import I18N
-from utils.utils import Utils
+from lib.logging_setup import get_logger
+from lib.translations import I18N
+from lib.utils import Utils
 
 _ = I18N._
 logger = get_logger(__name__)

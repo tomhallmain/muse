@@ -82,7 +82,7 @@ class TestTrackDetailsWindow:
         win = TrackDetailsWindow(qt_master, mock_app_actions, track)
         process_events_for(0.3)
 
-        from utils.translations import I18N
+        from lib.translations import I18N
         assert win._plays_label.text() == I18N._("Plays: {0} (last: {1})").format(2, "2026-09-29")
         win.close()
 
@@ -90,7 +90,7 @@ class TestTrackDetailsWindow:
         self, qapp, qt_master, mock_app_actions, audio_library_media_tracks
     ):
         from ui_qt.track_details_window import TrackDetailsWindow
-        from utils.translations import I18N
+        from lib.translations import I18N
 
         win = TrackDetailsWindow(qt_master, mock_app_actions, audio_library_media_tracks[0])
         process_events_for(0.3)

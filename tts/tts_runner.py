@@ -16,12 +16,12 @@ from tts.providers import BaseTTSProvider, TTSProviderType, get_provider
 from tts.chunker import Chunker, ChunkingOptions
 from tts.speech_gate import SpeechGate, SpeechOrigin
 from utils.config import config
-from utils.job_queue import JobQueue
-from utils.app_paths import resource_path, tts_output_dir
-from utils.logging_setup import get_logger
-from utils.utils import Utils
-from utils.vlc_plugin_cache import ensure_vlc_plugin_cache_if_stale
-from utils.translations import I18N
+from lib.job_queue import JobQueue
+from lib.app_paths import resource_path, tts_output_dir
+from lib.logging_setup import get_logger
+from lib.utils import Utils
+from lib.vlc_plugin_cache import ensure_vlc_plugin_cache_if_stale
+from lib.translations import I18N
 
 _ = I18N._
 

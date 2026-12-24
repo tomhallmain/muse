@@ -61,7 +61,7 @@ import requests
 import utils.media_file_tools as mf
 from extensions.extension_filer import find_artwork_sidecar, read_sidecar_artwork
 from library_data.media_track import MediaTrack
-from utils.translations import I18N
+from lib.translations import I18N
 
 _ = I18N._
 

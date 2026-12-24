@@ -28,10 +28,10 @@ from muse.track_affinity import current_favorites_profile
 from muse.voice import Voice
 from utils.config import config
 from utils.globals import Topic, IntroType, Globals, TrackAttribute
-from utils.app_paths import resource_path
-from utils.logging_setup import get_logger
-from utils.translations import I18N, SUPPORTED_LANGUAGE_CODES
-from utils.utils import Utils
+from lib.app_paths import resource_path
+from lib.logging_setup import get_logger
+from lib.translations import I18N, SUPPORTED_LANGUAGE_CODES
+from lib.utils import Utils
 
 _ = I18N._
 

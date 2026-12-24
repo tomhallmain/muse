@@ -1,4 +1,4 @@
-"""Tests for utils/app_paths.py: the per-user dirs, their overrides, and the
+"""Tests for lib/app_paths.py: the per-user dirs, their overrides, and the
 one-time move of legacy files out of the repo."""
 
 import logging
@@ -6,7 +6,7 @@ import os
 
 import pytest
 
-from utils import app_paths
+from lib import app_paths
 
 _OVERRIDES = ("MUSE_APP_DATA_DIR", "MUSE_CONFIGS_DIR", "MUSE_CACHE_DIR")
 

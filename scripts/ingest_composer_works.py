@@ -37,7 +37,7 @@ from extensions.wiki_souper import WikiCompilationData
 from library_data.composer import composers_data
 from library_data.work import Work
 from library_data.works_data import works_data
-from utils.logging_setup import get_logger
+from lib.logging_setup import get_logger
 
 logger = get_logger(__name__)
 

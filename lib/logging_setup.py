@@ -3,8 +3,8 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import List
 
-from utils.app_paths import logs_dir
-from utils.custom_formatter import CustomFormatter
+from lib.app_paths import logs_dir
+from lib.custom_formatter import CustomFormatter
 
 def _cleanup_old_logs(log_dir: Path, logger: logging.Logger) -> None:
     """

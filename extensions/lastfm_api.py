@@ -17,9 +17,9 @@ from typing import Any, Dict, Iterator, List, Optional, Sequence, Union
 import requests
 
 from utils.config import config
-from utils.app_paths import configs_dir
-from utils.logging_setup import get_logger
-from utils.translations import I18N
+from lib.app_paths import configs_dir
+from lib.logging_setup import get_logger
+from lib.translations import I18N
 
 _ = I18N._
 

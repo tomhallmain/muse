@@ -7,8 +7,8 @@ Per-user data sits in one app data dir, ``%APPDATA%\\muse`` on Windows and
 ``MUSE_CONFIGS_DIR`` and ``MUSE_CACHE_DIR`` relocate a single subdir. Bundled
 read-only files resolve through ``resource_path``. Files at legacy repo locations
 move in when each dir is first resolved, never overwriting, and not while any
-override is set. No ``utils`` imports at load time: the logger resolves its
-directory here, and every ``utils`` module may import this one.
+override is set. Imports nothing of ours at load time: the logger resolves its
+directory here, and every other module may import this one.
 """
 
 import fnmatch
@@ -53,7 +53,7 @@ _migrate_lock = threading.Lock()
 
 
 def _logger():
-    from utils.logging_setup import get_logger
+    from lib.logging_setup import get_logger
     return get_logger(__name__)
 
 

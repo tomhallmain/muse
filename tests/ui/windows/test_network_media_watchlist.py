@@ -65,7 +65,7 @@ class TestWatchlistDiscovery:
         self, qapp, qt_master, mock_app_actions, monkeypatch
     ):
         from muse.radio_watchlist import watchlist_service
-        from utils.translations import I18N
+        from lib.translations import I18N
 
         state = {"count": 2}
         monkeypatch.setattr(watchlist_service, "suppressed_count", lambda: state["count"])

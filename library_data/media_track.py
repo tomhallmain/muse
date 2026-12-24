@@ -14,11 +14,11 @@ from library_data.composer import composers_data
 from library_data.form import forms_data
 from library_data.instrument import instruments_data
 from utils.config import config
-from utils.ffmpeg_handler import FFmpegHandler
-from utils.logging_setup import get_logger
-from utils.temp_dir import TempDir
-from utils.translations import I18N
-from utils.utils import Utils
+from lib.ffmpeg_handler import FFmpegHandler
+from lib.logging_setup import get_logger
+from lib.temp_dir import TempDir
+from lib.translations import I18N
+from lib.utils import Utils
 
 _ = I18N._
 
@@ -449,7 +449,7 @@ class MediaTrack:
             track.basename = None
             track.ext = None
 
-        from utils.utils import Utils
+        from lib.utils import Utils
         track.searchable_title = Utils.ascii_normalize(track.title.lower()) if track.title else None
         track.searchable_artist = Utils.ascii_normalize(track.artist.lower()) if track.artist else None
         track.searchable_album = Utils.ascii_normalize(track.album.lower()) if track.album else None

@@ -26,6 +26,7 @@ assets/spinning_record_videos/
 muse_memory
 temp*
 !utils/temp_dir.py
+!lib/temp_dir.py
 tts_output/*
 tests/fixtures/audio_library/
 tests/fixtures/sample_*.mp3

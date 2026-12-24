@@ -43,8 +43,8 @@ OTHER_BLACKLIST_PASSPHRASE = b"muse_blacklist"
 
 def load_blacklist_items_from_enc(enc_path: str, passphrase: bytes) -> list[dict]:
     """Decrypt and postprocess an encoded blacklist file; return list of item dicts."""
-    from utils.encryptor import symmetric_decrypt_data_from_file
-    from utils.utils import Utils
+    from lib.encryptor import symmetric_decrypt_data_from_file
+    from lib.utils import Utils
 
     encoded_data = symmetric_decrypt_data_from_file(enc_path, passphrase)
     blacklist_json = Utils.postprocess_data_from_decryption(encoded_data)

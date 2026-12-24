@@ -15,11 +15,11 @@ from muse.run_config import RunConfig
 from muse.run_context import RunContext, UserAction
 from muse.schedules_manager import ScheduledShutdownException
 from utils.config import config
-from utils.ffmpeg_handler import FFmpegHandler
-from utils.logging_setup import get_logger
-from utils.temp_dir import TempDir
-from utils.translations import I18N
-from utils.utils import Utils
+from lib.ffmpeg_handler import FFmpegHandler
+from lib.logging_setup import get_logger
+from lib.temp_dir import TempDir
+from lib.translations import I18N
+from lib.utils import Utils
 
 if TYPE_CHECKING:
     from ui_qt.app_actions import AppActions

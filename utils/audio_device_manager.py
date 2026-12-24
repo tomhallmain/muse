@@ -27,9 +27,9 @@ from datetime import datetime, time as dt_time
 from typing import List, Dict, Optional, Tuple
 import threading
 
-from utils.logging_setup import get_logger
-from utils.utils import Utils
-from utils.translations import I18N
+from lib.logging_setup import get_logger
+from lib.utils import Utils
+from lib.translations import I18N
 
 logger = get_logger(__name__)
 _ = I18N._

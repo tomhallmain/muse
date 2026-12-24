@@ -3,8 +3,8 @@ import time
 
 from utils.globals import Globals, TrackResult
 from utils.config import config
-from utils.translations import I18N
-from utils.logging_setup import get_logger
+from lib.translations import I18N
+from lib.logging_setup import get_logger
 
 _ = I18N._
 logger = get_logger(__name__)

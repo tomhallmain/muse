@@ -12,7 +12,7 @@ from abc import ABC, abstractmethod
 from enum import Enum
 from typing import Any, Dict, List
 
-from utils.app_paths import IS_BUILD
+from lib.app_paths import IS_BUILD
 
 
 class TTSProviderType(str, Enum):

@@ -12,7 +12,7 @@ root_dir = os.path.dirname(script_dir)
 os.chdir(root_dir)
 
 from library_data.library_data import LibraryData
-from utils.logging_setup import get_logger
+from lib.logging_setup import get_logger
 
 logger = get_logger(__name__)
 

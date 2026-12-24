@@ -3,11 +3,11 @@ import os
 import sys
 import time
 
-from utils.app_paths import configs_dir, resource_path, user_library_data_dir
+from lib.app_paths import configs_dir, resource_path, user_library_data_dir
 from utils.globals import Globals, Topic
-from utils.translations import I18N
-from utils.utils import Utils
-from utils.logging_setup import get_logger
+from lib.translations import I18N
+from lib.utils import Utils
+from lib.logging_setup import get_logger
 
 # Get logger for this module
 logger = get_logger(__name__)

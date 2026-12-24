@@ -8,7 +8,7 @@ from muse.playlist_descriptor import PlaylistDescriptor
 from muse.sort_config import SortConfig
 from muse.track_affinity import reference_for, saturation_applies
 from utils.globals import PlaylistSortType, TrackResult
-from utils.logging_setup import get_logger
+from lib.logging_setup import get_logger
 
 logger = get_logger(__name__)
 

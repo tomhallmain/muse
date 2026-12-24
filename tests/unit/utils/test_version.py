@@ -6,7 +6,8 @@ import re
 
 import pytest
 
-from utils import app_paths, smoke_test, version
+from lib import app_paths
+from utils import smoke_test, version
 
 
 @pytest.fixture

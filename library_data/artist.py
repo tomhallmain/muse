@@ -4,8 +4,8 @@ import json
 import re
 
 from utils.db import get_connection, delim_to_list, list_to_delim
-from utils.logging_setup import get_logger
-from utils.translations import I18N
+from lib.logging_setup import get_logger
+from lib.translations import I18N
 
 logger = get_logger(__name__)
 _ = I18N._

@@ -23,8 +23,8 @@ from muse.playlist import Playlist
 from ui_qt.app_style import AppStyle
 from ui_qt.auth.password_utils import require_password
 from utils.globals import HistoryType, ProtectedActions
-from utils.logging_setup import get_logger
-from utils.translations import I18N
+from lib.logging_setup import get_logger
+from lib.translations import I18N
 
 _ = I18N._
 logger = get_logger(__name__)

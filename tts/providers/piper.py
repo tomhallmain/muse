@@ -41,9 +41,9 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 from tts.providers import BaseTTSProvider
-from utils.app_paths import configs_dir
-from utils.logging_setup import get_logger
-from utils.translations import I18N
+from lib.app_paths import configs_dir
+from lib.logging_setup import get_logger
+from lib.translations import I18N
 
 _ = I18N._
 

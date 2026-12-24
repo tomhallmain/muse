@@ -30,10 +30,10 @@ import threading
 import time
 from typing import Any, Dict, List, Optional, Set, Tuple
 
-from utils.cache_paths import resolve_cache_file
+from lib.cache_paths import resolve_cache_file
 from utils.config import config
-from utils.logging_setup import get_logger
-from utils.translations import I18N
+from lib.logging_setup import get_logger
+from lib.translations import I18N
 
 _ = I18N._
 
@@ -227,7 +227,7 @@ class TrackEmbeddingStore:
             if field in self._building or self._checked_track_count.get(field) == len(tracks):
                 return
             self._building.add(field)
-        from utils.utils import Utils
+        from lib.utils import Utils
 
         def build_thread():
             try:

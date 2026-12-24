@@ -146,7 +146,7 @@ class TestDurationLimits:
 class TestEmojiTitles:
     """Detection is Utils.contains_emoji, whose pattern covers only emoticons
     (U+1F600-U+1F64F) and dingbats -- the other pictograph blocks are commented
-    out in utils/utils.py. Test titles must use a character from those ranges."""
+    out in lib/utils.py. Test titles must use a character from those ranges."""
 
     EMOJI_TITLE = "Track \U0001F600"
 

@@ -7,9 +7,9 @@ import subprocess
 from typing import Optional, Tuple, Dict
 import unicodedata
 
-from utils.temp_dir import TempDir
-from utils.utils import Utils
-from utils.logging_setup import get_logger
+from lib.temp_dir import TempDir
+from lib.utils import Utils
+from lib.logging_setup import get_logger
 
 # Get logger for this module
 logger = get_logger(__name__)

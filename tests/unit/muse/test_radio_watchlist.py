@@ -23,7 +23,7 @@ def _stub(name, **attrs):
 
 def _load_watchlist():
     """Load muse.radio_watchlist with minimal stubs."""
-    for mod in ["utils.logging_setup", "utils.logging"]:
+    for mod in ["lib.logging_setup", "utils.logging"]:
         if mod not in sys.modules:
             stub = types.ModuleType(mod)
             stub.get_logger = lambda name: MagicMock()

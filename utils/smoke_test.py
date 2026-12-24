@@ -10,9 +10,9 @@ import json
 import os
 import traceback
 
-from utils.app_paths import resource_path
+from lib.app_paths import resource_path
 from utils.crash_log import enable_fault_log
-from utils.logging_setup import get_logger
+from lib.logging_setup import get_logger
 
 logger = get_logger("smoke_test")
 
@@ -29,7 +29,7 @@ _EXAMPLE_FILES = (
 def _check_build_info() -> str:
     """VERSION and build_info.json are bundled, and name the same version;
     returns the startup log line."""
-    from utils.app_paths import IS_BUILD
+    from lib.app_paths import IS_BUILD
     from utils.version import BUILD_INFO_FILE, app_version, build_info, describe
 
     version = app_version()
@@ -76,7 +76,7 @@ class SmokeTest:
     def check_files(self) -> None:
         """Bundled read-only files at the paths the app resolves them under; the fault log opens."""
         from utils.config import config
-        from utils.translations import I18N
+        from lib.translations import I18N
 
         self.check("config", os.path.isfile(config.config_path), config.config_path)
         self.check("locale", gettext.find("base", I18N.localedir, ["de"]) is not None, I18N.localedir)
@@ -95,9 +95,9 @@ class SmokeTest:
 
     def check_data(self) -> None:
         """Encrypted bundled data decrypts, and the library DB is created and seeded."""
-        from utils.encryptor import symmetric_decrypt_data_from_file
+        from lib.encryptor import symmetric_decrypt_data_from_file
         from utils.globals import AppInfo
-        from utils.utils import Utils
+        from lib.utils import Utils
 
         def default_blacklist():
             from library_data.blacklist import Blacklist
@@ -141,7 +141,7 @@ class SmokeTest:
 
         self.check_call("Coqui TTS", coqui)
 
-        from utils import encryptor
+        from lib import encryptor
 
         oqs_available = encryptor.KeyEncapsulation is not None
         if expect_oqs:
@@ -156,7 +156,7 @@ class SmokeTest:
         except Exception as e:
             self.report("libvlc", f"not usable ({type(e).__name__}: {e})")
 
-        from utils.utils import Utils
+        from lib.utils import Utils
 
         self.report("ffmpeg", "found" if Utils.executable_available("ffmpeg") else "not on PATH")
 

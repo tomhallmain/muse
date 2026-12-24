@@ -30,9 +30,9 @@ from extensions.llm import (
 )
 from extensions.llm.client import FAILURE_THRESHOLD
 from utils.llm_config import PURPOSE_MUSE, get_llm_client
-from utils.logging_setup import get_logger
-from utils.translations import I18N
-from utils.utils import Utils
+from lib.logging_setup import get_logger
+from lib.translations import I18N
+from lib.utils import Utils
 
 _ = I18N._
 

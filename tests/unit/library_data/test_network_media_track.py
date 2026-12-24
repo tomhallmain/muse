@@ -25,21 +25,9 @@ def _load_nmt():
     # Stub out heavy dependencies
     for mod in [
         "music_tag", "pymediainfo", "vlc", "ffmpeg",
-        "utils.ffmpeg_handler", "utils.utils", "utils.config",
-        "utils.app_info_cache",
     ]:
         if mod not in sys.modules:
             sys.modules[mod] = MagicMock()
-
-    if "utils" not in sys.modules:
-        _stub("utils")
-    if "utils.logging_setup" not in sys.modules:
-        ls = _stub("utils.logging_setup")
-        ls.get_logger = lambda name: MagicMock()
-    if "utils.translations" not in sys.modules:
-        t = _stub("utils.translations")
-        t.I18N = MagicMock()
-        t.I18N._ = lambda s: s
 
     # Stub library_data.media_track just enough
     if "library_data" not in sys.modules:

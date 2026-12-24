@@ -3,9 +3,9 @@ import os
 import re
 
 from utils.config import config
-from utils.app_paths import resource_path
-from utils.logging_setup import get_logger
-from utils.translations import I18N
+from lib.app_paths import resource_path
+from lib.logging_setup import get_logger
+from lib.translations import I18N
 
 _ = I18N._
 logger = get_logger(__name__)

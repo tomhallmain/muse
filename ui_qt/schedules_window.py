@@ -25,7 +25,7 @@ from tts.speakers import speakers
 from ui_qt.app_style import AppStyle
 from ui_qt.auth.password_utils import require_password
 from utils.globals import ProtectedActions
-from utils.translations import I18N
+from lib.translations import I18N
 
 _ = I18N._
 

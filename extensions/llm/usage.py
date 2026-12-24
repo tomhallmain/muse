@@ -17,8 +17,8 @@ from typing import Callable, Dict, Optional, Tuple
 
 from extensions.llm.errors import LLMUnavailable
 from extensions.llm.settings import LLMSettings, is_remote_url
-from utils.logging_setup import get_logger
-from utils.translations import _
+from lib.logging_setup import get_logger
+from lib.translations import _
 
 logger = get_logger("llm.usage")
 

@@ -49,7 +49,7 @@ class _FakeKeyring:
 def _install_fake_keyring() -> None:
     """Substitute the OS credential store before anything can reach it.
 
-    Everything that encrypts or decrypts goes through ``utils.encryptor``, which
+    Everything that encrypts or decrypts goes through ``lib.encryptor``, which
     talks to the real Credential Manager / Keychain / Secret Service. The cache
     itself is already redirected to a temp directory, but the *keys* for it were
     not: ``AppInfoCache`` decrypts in its constructor, which runs at import, so
@@ -66,13 +66,21 @@ def _install_fake_keyring() -> None:
     if root not in sys.path:
         sys.path.insert(0, root)
     try:
-        import utils.encryptor as encryptor_module
-    except ImportError:
-        # No keyring/cryptography here, so the encryptor cannot run at all and
-        # there is no real store for a test to reach.
+        import lib.encryptor as encryptor_module
+    except ModuleNotFoundError as e:
+        # Without keyring or cryptography the encryptor cannot run at all, so
+        # there is no real store for a test to reach. Any other missing module
+        # means the import above is wrong, and the tests would use the real store.
+        if (e.name or "").split(".")[0] not in ("keyring", "cryptography"):
+            raise
         return
     _fake_keyring = _FakeKeyring()
     encryptor_module.keyring = _fake_keyring
+
+
+def fake_keyring_installed() -> bool:
+    """False only where the encryptor's third-party dependencies are missing."""
+    return _fake_keyring is not None
 
 
 def clear_fake_keyring() -> None:
@@ -97,10 +105,9 @@ def _pin_key_backup_dir() -> None:
 
 def apply() -> None:
     global _applied
-    # The temp dirs come before the keyring substitution: installing it imports
-    # the ``utils`` package, whose config and app info cache singletons resolve
-    # their paths -- and would move legacy repo files into the real app data
-    # dir -- as they load.
+    # The temp dirs come before the first project import, which the keyring
+    # substitution makes: modules that resolve their paths as they load would
+    # move legacy repo files into the real app data dir.
     if not _applied:
         _redirect_user_data()
     _install_fake_keyring()

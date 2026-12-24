@@ -2,7 +2,7 @@ import sys
 
 from tts.tts_runner import Chunker, TextToSpeechRunner, TTSConfig
 
-from utils.logging_setup import get_logger
+from lib.logging_setup import get_logger
 
 logger = get_logger(__name__)
 

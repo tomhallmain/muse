@@ -3,7 +3,7 @@
 import pytest
 
 from tests.utils.qt_test_helpers import process_events_for
-from utils.translations import I18N
+from lib.translations import I18N
 
 _ = I18N._
 

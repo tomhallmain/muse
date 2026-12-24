@@ -1,8 +1,8 @@
-"""Tests for how utils/encryptor.py reports quantum keys without OQS."""
+"""Tests for how lib/encryptor.py reports quantum keys without OQS."""
 
 import pytest
 
-import utils.encryptor as enc
+import lib.encryptor as enc
 
 SERVICE = "TestService"
 APP = "test_app"

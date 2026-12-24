@@ -7,7 +7,7 @@ root_dir = os.path.dirname(script_dir)
 os.chdir(root_dir)
 
 from library_data.library_data import LibraryData
-from utils.utils import Utils
+from lib.utils import Utils
 
 def analyze_album_covers():
     """

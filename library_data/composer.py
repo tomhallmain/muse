@@ -9,9 +9,9 @@ from library_data.work import Work
 from library_data.works_data import works_data
 from utils.db import get_connection, delim_to_list, list_to_delim
 from utils.name_ops import NameOps
-from utils.app_paths import resource_path
-from utils.logging_setup import get_logger
-from utils.translations import I18N
+from lib.app_paths import resource_path
+from lib.logging_setup import get_logger
+from lib.translations import I18N
 
 logger = get_logger(__name__)
 

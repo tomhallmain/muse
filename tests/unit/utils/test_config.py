@@ -81,7 +81,7 @@ class TestLanguageLearningLanguagesMigration:
 @pytest.mark.unit
 class TestLocaleSetting:
     def test_saved_locale_is_installed(self, tmp_path):
-        from utils.translations import I18N
+        from lib.translations import I18N
         previous = I18N.locale
         I18N.install_locale("en", verbose=False)
         config_path = tmp_path / "config.json"
@@ -94,7 +94,7 @@ class TestLocaleSetting:
             I18N.install_locale(previous or "en", verbose=False)
 
     def test_missing_locale_keeps_the_installed_language(self, tmp_path):
-        from utils.translations import I18N
+        from lib.translations import I18N
         previous = I18N.locale
         I18N.install_locale("fr", verbose=False)
         config_path = tmp_path / "config.json"

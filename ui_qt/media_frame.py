@@ -24,8 +24,8 @@ from PySide6.QtGui import QImage, QPixmap, QImageReader, QPainter, QCursor
 from ui_qt.app_style import AppStyle
 from ui_qt.media_controls_overlay import MediaControlsOverlay
 from utils.config import config
-from utils.logging_setup import get_logger
-from utils.translations import I18N
+from lib.logging_setup import get_logger
+from lib.translations import I18N
 from utils.vlc_video_output import set_video_output_window
 
 _ = I18N._
@@ -40,7 +40,7 @@ except ImportError:
     _PIL_AVAILABLE = False
 
 try:
-    from utils.vlc_plugin_cache import ensure_vlc_plugin_cache_if_stale
+    from lib.vlc_plugin_cache import ensure_vlc_plugin_cache_if_stale
 
     ensure_vlc_plugin_cache_if_stale()
     import vlc

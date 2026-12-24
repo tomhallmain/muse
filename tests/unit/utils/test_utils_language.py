@@ -7,7 +7,7 @@ muse_language_learning_languages list (see utils.config.Config.__init__).
 """
 import pytest
 
-from utils.utils import Utils
+from lib.utils import Utils
 
 
 @pytest.mark.unit
@@ -49,13 +49,13 @@ class TestGetDefaultUserLanguage:
         monkeypatch.setenv("LC_MESSAGES", "POSIX")
         monkeypatch.delenv("LANG", raising=False)
         monkeypatch.setattr(Utils, "_macos_ui_language", staticmethod(lambda: None))
-        monkeypatch.setattr("utils.utils.sys.platform", "linux")
+        monkeypatch.setattr("lib.utils.sys.platform", "linux")
         assert Utils.get_default_user_language() == "en"
 
     def test_macos_without_lang_uses_apple_languages(self, monkeypatch):
         monkeypatch.delenv("LC_ALL", raising=False)
         monkeypatch.delenv("LC_MESSAGES", raising=False)
         monkeypatch.delenv("LANG", raising=False)
-        monkeypatch.setattr("utils.utils.sys.platform", "darwin")
+        monkeypatch.setattr("lib.utils.sys.platform", "darwin")
         monkeypatch.setattr(Utils, "_macos_ui_language", staticmethod(lambda: "de"))
         assert Utils.get_default_user_language() == "de"

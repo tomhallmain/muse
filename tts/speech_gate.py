@@ -6,10 +6,10 @@ import threading
 import traceback
 from typing import Callable, List, Optional
 
-from utils.app_paths import tts_output_dir
+from lib.app_paths import tts_output_dir
 from utils.config import config
-from utils.logging_setup import get_logger
-from utils.translations import I18N
+from lib.logging_setup import get_logger
+from lib.translations import I18N
 
 _ = I18N._
 
@@ -28,7 +28,7 @@ DROPPED_SPEECH_DIRNAME = "dropped_speech"
 
 _PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Frames from these are the speech machinery itself, not who asked to speak.
-_MACHINERY_DIRS = ("tts", "utils")
+_MACHINERY_DIRS = ("tts", "utils", "lib")
 _CALL_SITE_FRAMES = 4
 _TOAST_TEXT_CHARS = 80
 

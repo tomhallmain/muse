@@ -25,7 +25,7 @@ from lib.multi_display_qt import SmartWindow
 from extensions.open_weather import OpenWeatherAPI
 from ui_qt.app_style import AppStyle
 from utils.track_path_preview import DirAction, TrackActionKey
-from utils.translations import I18N
+from lib.translations import I18N
 
 _ = I18N._
 
@@ -321,7 +321,7 @@ class TrackDetailsWindow(SmartWindow):
         try:
             info = play_counts.get_play_info(track.filepath)
         except Exception as e:
-            from utils.logging_setup import get_logger
+            from lib.logging_setup import get_logger
             get_logger(__name__).warning("Could not read play count for %s: %s", track.filepath, e)
             self._plays_label.setVisible(False)
             return
@@ -634,7 +634,7 @@ class TrackDetailsWindow(SmartWindow):
                 from utils.filepath_update import propagate_file_rename
                 propagate_file_rename(old_path, new_path)
             except Exception as exc:
-                from utils.logging_setup import get_logger
+                from lib.logging_setup import get_logger
                 get_logger(__name__).warning("Cache propagation failed after move: %s", exc)
 
     def _refresh_path_ui(self) -> None:

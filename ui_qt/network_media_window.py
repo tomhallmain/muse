@@ -29,9 +29,9 @@ from muse.radio_watchlist import (
     MODE_MATCH, MODE_NOVEL, WatchEntry, load_entries, save_entries, watchlist_service,
 )
 from utils.app_info_cache import app_info_cache
-from utils.translations import I18N
-from utils.logging_setup import get_logger
-from utils.utils import Utils
+from lib.translations import I18N
+from lib.logging_setup import get_logger
+from lib.utils import Utils
 
 _ = I18N._
 logger = get_logger(__name__)

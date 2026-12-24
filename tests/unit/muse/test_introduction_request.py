@@ -11,7 +11,7 @@ from extensions.llm_adapter import LLMResult
 from muse.dj_persona import DJPersona
 from muse.muse import Muse
 from muse.prompter import Prompter
-from utils.translations import I18N
+from lib.translations import I18N
 
 _ = I18N._
 

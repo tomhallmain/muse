@@ -5,8 +5,8 @@ import requests
 
 from library_data.blacklist import Blacklist
 from utils.config import config
-from utils.utils import Utils
-from utils.logging_setup import get_logger
+from lib.utils import Utils
+from lib.logging_setup import get_logger
 
 logger = get_logger(__name__)
 

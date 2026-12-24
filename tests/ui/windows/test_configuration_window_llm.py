@@ -8,7 +8,7 @@ from PySide6.QtWidgets import QApplication, QLineEdit
 
 from extensions.llm import HealthStatus, LLMResponseException
 from utils.config import config
-from utils.translations import I18N
+from lib.translations import I18N
 
 _ = I18N._
 

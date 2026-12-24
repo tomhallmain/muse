@@ -4,7 +4,7 @@ import tempfile
 import time
 from datetime import datetime, timedelta
 
-from utils.logging_setup import get_logger
+from lib.logging_setup import get_logger
 
 # Get logger for this module
 logger = get_logger(__name__)

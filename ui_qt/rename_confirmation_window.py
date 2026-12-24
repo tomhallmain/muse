@@ -22,7 +22,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QPalette
 
 from ui_qt.app_style import AppStyle
-from utils.translations import I18N
+from lib.translations import I18N
 
 _ = I18N._
 

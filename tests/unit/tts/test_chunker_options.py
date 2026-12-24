@@ -10,7 +10,7 @@ sys.path.insert(0, str(project_root))
 
 from tts.chunker import BracketLinePolicy, Chunker, ChunkingOptions, SplitStrategy
 from tts.text_cleaner_ruleset import TextModifierRule
-from utils.app_paths import resource_path
+from lib.app_paths import resource_path
 
 
 def _example_profile(name):

@@ -211,7 +211,7 @@ class TestSearchResultDetailsButton:
         open_details_btn_list also holds the Search buttons of the recent-search
         rows, which are appended first, so indexing into it picks the wrong one.
         """
-        from utils.translations import I18N
+        from lib.translations import I18N
 
         return [b for b in win.open_details_btn_list if b.text() == I18N._("Details")]
 

@@ -20,7 +20,7 @@ from PySide6.QtWidgets import QApplication
 
 from muse.playlist import TRACK_EXCLUSIONS_KEY, DEFAULT_TRACK_EXCLUSIONS
 from tests.utils.qt_test_helpers import process_events_for
-from utils.translations import I18N
+from lib.translations import I18N
 
 _ = I18N._
 
@@ -711,7 +711,7 @@ class TestInterfaceLanguageSetting:
         _close_clean(win)
 
     def test_saving_switches_the_installed_language(self, qapp, qt_master, mock_app_actions, monkeypatch):
-        from utils.translations import I18N
+        from lib.translations import I18N
         cfg_mod = importlib.import_module("utils.config")
         previous = cfg_mod.config.locale
         target = "es" if previous != "es" else "fr"

@@ -2,7 +2,7 @@
 
 import os
 
-from utils.app_paths import cache_dir
+from lib.app_paths import cache_dir
 
 
 def resolve_cache_file(filename: str) -> str:

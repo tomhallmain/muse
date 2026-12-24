@@ -5,7 +5,7 @@ populates attributes directly from Radio Browser API data.
 """
 
 from library_data.media_track import MediaTrack
-from utils.translations import I18N
+from lib.translations import I18N
 
 _ = I18N._
 

@@ -18,8 +18,8 @@ from lib.multi_display_qt import SmartWindow
 from extensions.open_weather import OpenWeatherAPI
 from ui_qt.app_style import AppStyle
 from utils.config import config
-from utils.translations import I18N
-from utils.utils import Utils
+from lib.translations import I18N
+from lib.utils import Utils
 
 _ = I18N._
 

@@ -12,7 +12,7 @@ import threading
 import traceback
 from typing import Optional
 
-from utils.vlc_plugin_cache import ensure_vlc_plugin_cache_if_stale
+from lib.vlc_plugin_cache import ensure_vlc_plugin_cache_if_stale
 
 ensure_vlc_plugin_cache_if_stale()
 
@@ -54,22 +54,19 @@ from lib.debounce_qt import QtDebouncer
 from lib.qt_alert import qt_alert
 from lib.media_keys import MediaKeyHandler
 from utils.app_info_cache import app_info_cache
-from utils.app_paths import resource_path
+from lib.app_paths import resource_path
 from utils.crash_log import enable_fault_log
 from utils.unpack_cleanup import remove_stale_unpack_dirs
 from utils.version import describe as describe_version, source_drift
 from utils.spinning_record import SpinningRecordVideos
-from utils import (
-    config,
-    FFmpegHandler,
-    JobQueue,
-    RunnerAppConfig,
-    TempDir,
-    I18N,
-    Utils,
-    get_logger,
-    set_logger_level,
-)
+from utils.config import config
+from utils.runner_app_config import RunnerAppConfig
+from lib.ffmpeg_handler import FFmpegHandler
+from lib.job_queue import JobQueue
+from lib.logging_setup import get_logger, set_logger_level
+from lib.temp_dir import TempDir
+from lib.translations import I18N
+from lib.utils import Utils
 
 logger = get_logger(__name__)
 _ = I18N._
@@ -1432,7 +1429,7 @@ class MuseAppQt(FramelessWindowMixin, SmartMainWindow):
 
     def _maybe_prompt_vlc_cache_fix(self) -> None:
         """Windows: offer to run the elevated VLC plugin cache fixer when the cache is stale."""
-        from utils import vlc_plugin_cache as vpc
+        from lib import vlc_plugin_cache as vpc
 
         if not vpc.should_show_windows_stale_cache_dialog():
             return

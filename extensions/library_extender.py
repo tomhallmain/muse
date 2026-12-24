@@ -1,7 +1,8 @@
 from extensions import library_extender_q_dict
-from utils import app_info_cache, Utils
+from lib.utils import Utils
+from utils.app_info_cache import app_info_cache
 from utils.config import config
-from utils.logging_setup import get_logger
+from lib.logging_setup import get_logger
 
 logger = get_logger(__name__)
 

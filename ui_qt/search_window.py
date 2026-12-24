@@ -28,9 +28,9 @@ from ui_qt.auth.password_utils import require_password
 from utils.app_info_cache import app_info_cache
 from utils.config import config
 from utils.globals import PlaylistSortType, ProtectedActions
-from utils.translations import I18N
-from utils.logging_setup import get_logger
-from utils.utils import Utils
+from lib.translations import I18N
+from lib.logging_setup import get_logger
+from lib.utils import Utils
 
 _ = I18N._
 logger = get_logger(__name__)

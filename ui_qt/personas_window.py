@@ -29,9 +29,9 @@ from ui_qt.auth.password_utils import require_password
 from muse.dj_persona import DJPersona, DJPersonaManager
 from tts.speakers import speakers
 from utils.globals import ProtectedActions, PersonaSex, Topic
-from utils.logging_setup import get_logger
-from utils.translations import I18N, SUPPORTED_LANGUAGE_CODES
-from utils.utils import Utils
+from lib.logging_setup import get_logger
+from lib.translations import I18N, SUPPORTED_LANGUAGE_CODES
+from lib.utils import Utils
 
 _ = I18N._
 logger = get_logger(__name__)

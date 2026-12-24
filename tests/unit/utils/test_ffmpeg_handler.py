@@ -2,7 +2,7 @@
 
 from unittest.mock import MagicMock, patch
 
-from utils.ffmpeg_handler import FFmpegHandler
+from lib.ffmpeg_handler import FFmpegHandler
 
 
 def test_long_track_loudness_capped_at_20_minutes():
@@ -26,7 +26,7 @@ def test_long_track_loudness_capped_at_20_minutes():
     track.max_volume = -9999.0
     track.length = 4 * 3600.0  # 4-hour opera
 
-    with patch("utils.ffmpeg_handler.subprocess.Popen", return_value=mock_proc) as mock_popen, \
+    with patch("lib.ffmpeg_handler.subprocess.Popen", return_value=mock_proc) as mock_popen, \
          patch.object(FFmpegHandler, "sanitize_filename", side_effect=lambda p: p):
         track.get_volume()
 

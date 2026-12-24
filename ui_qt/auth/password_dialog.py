@@ -23,7 +23,7 @@ from ui_qt.app_style import AppStyle
 _CAPS_LOCK_MODIFIER = getattr(Qt.KeyboardModifier, "CapsLockModifier", None)
 from ui_qt.auth.password_core import PasswordManager
 from ui_qt.auth.password_session_manager import PasswordSessionManager
-from utils.translations import I18N
+from lib.translations import I18N
 
 _ = I18N._
 

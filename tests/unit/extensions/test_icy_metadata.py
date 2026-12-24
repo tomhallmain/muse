@@ -14,13 +14,13 @@ if str(_ROOT) not in sys.path:
 
 
 def _load_icy_metadata():
-    """Load icy_metadata via importlib, stubbing only utils.logging_setup."""
-    if "utils.logging_setup" not in sys.modules:
-        stub = types.ModuleType("utils.logging_setup")
+    """Load icy_metadata via importlib, stubbing only lib.logging_setup."""
+    if "lib.logging_setup" not in sys.modules:
+        stub = types.ModuleType("lib.logging_setup")
         stub.get_logger = lambda name: MagicMock()
-        sys.modules["utils.logging_setup"] = stub
-    if "utils" not in sys.modules:
-        sys.modules["utils"] = types.ModuleType("utils")
+        sys.modules["lib.logging_setup"] = stub
+    if "lib" not in sys.modules:
+        sys.modules["lib"] = types.ModuleType("lib")
 
     if "extensions" not in sys.modules:
         ns = types.ModuleType("extensions")

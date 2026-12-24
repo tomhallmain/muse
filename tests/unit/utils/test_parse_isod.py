@@ -11,7 +11,7 @@ extension_manager.py ExtensionManager._extend).
 """
 import pytest
 
-from utils.utils import Utils
+from lib.utils import Utils
 
 
 @pytest.mark.unit

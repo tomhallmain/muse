@@ -82,7 +82,7 @@ MIN_FREE_MEMORY_ENV = "BUILD_MIN_FREE_MEMORY_GB"
 # Versions the build log and build_info.json record.
 RECORDED_DISTRIBUTIONS = ("Nuitka", "PySide6", "torch", "transformers")
 
-# Shipped files, at the same relative paths utils.app_paths.resource_path()
+# Shipped files, at the same relative paths lib.app_paths.resource_path()
 # resolves them under.
 DATA_DIRS = ("locale", "prompts", os.path.join("lib", "sounds"))
 DATA_FILES = (
@@ -287,7 +287,7 @@ def _write_build_info(version: str, build_id: str, environment: dict, coqui_loca
 
 
 def _user_config_path() -> str:
-    """config.json as utils/app_paths.py locates it, resolved without importing the app."""
+    """config.json as lib/app_paths.py locates it, resolved without importing the app."""
     configs_dir = os.environ.get("MUSE_CONFIGS_DIR")
     if not configs_dir:
         app_data_dir = os.environ.get("MUSE_APP_DATA_DIR")
@@ -384,7 +384,7 @@ def _nuitka_args(exe_name: str, version: str, build_id: str, memory_wait_plugin=
     # pays the unpacking cost. The build id gives each build its own folder so
     # a rebuilt exe never reuses a previous build's files; old folders under
     # unpacked/ are safe to delete. It sits in the app data dir
-    # (utils/app_paths.py), spelled from {HOME} because Nuitka has no variable
+    # (lib/app_paths.py), spelled from {HOME} because Nuitka has no variable
     # for %APPDATA%; nothing the app writes goes under unpacked/.
     app_data_spec = "{HOME}/AppData/Roaming/muse" if sys.platform == "win32" else "{HOME}/.local/share/muse"
     args = [
@@ -464,7 +464,7 @@ def _oqs_args(python: str, with_oqs: bool) -> list:
             "compiler) or set OQS_INSTALL_PATH to an existing install, then rebuild."
         )
     # The layout liboqs-python searches under OQS_INSTALL_PATH, which
-    # utils/encryptor.py points at this folder in the build.
+    # lib/encryptor.py points at this folder in the build.
     lib_dir = "bin" if sys.platform == "win32" else "lib"
     logger.info(f"Bundling liboqs: {library}")
     return [

@@ -1,6 +1,6 @@
 """Client for local LLM servers (Basalt, Ollama, llama.cpp, LM Studio, vLLM).
 
-Imports from the host application only utils.logging_setup and utils.translations, and takes
+Imports from the host application only lib.logging_setup and lib.translations, and takes
 its configuration as LLMSettings, so it runs in the GUI and headless apps
 alike and can move into a package of its own.
 """

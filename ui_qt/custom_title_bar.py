@@ -18,7 +18,7 @@ from PySide6.QtWidgets import (
 from PySide6.QtCore import Qt, QPoint, Signal, QSize, QRect, QEvent, QObject
 from PySide6.QtGui import QMouseEvent, QCursor, QAction, QPixmap, QIcon
 
-from utils.translations import I18N
+from lib.translations import I18N
 
 _ = I18N._
 

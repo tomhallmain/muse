@@ -13,8 +13,8 @@ import traceback
 import unicodedata
 import subprocess
 
-from utils.app_paths import resource_path
-from utils.logging_setup import get_logger
+from lib.app_paths import resource_path
+from lib.logging_setup import get_logger
 
 # Get logger for this module
 logger = get_logger(__name__)
@@ -983,25 +983,6 @@ class Utils:
         # This is a placeholder and should be replaced with the actual implementation
         return True
 
-
-if __name__ == "__main__":
-    import pickle
-    from muse.playback_config import PlaybackConfig
-    if os.path.exists("test.pkl"):
-        with open("test.pkl", "rb") as f:
-            data = pickle.load(f)
-    else:
-        data = {}
-        cache = PlaybackConfig.DIRECTORIES_CACHE
-        for artist_dir, sound_files in cache.items():
-            artist_data = {}
-            file_basenames = []
-            for _file in sound_files:
-                file_basenames.append(os.path.basename(_file))
-            artist_data["file_basenames"] = file_basenames
-            data[os.path.basename(artist_dir)] = artist_data
-    pickle.dump(data, open("test.pkl", "wb"))
-    
 
 from enum import Enum
 

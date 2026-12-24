@@ -29,7 +29,7 @@ class TestAppShell:
         deterministic; everything up to that hand-off runs for real.
         """
         from app_qt import MuseAppQt
-        from utils.utils import Utils
+        from lib.utils import Utils
 
         monkeypatch.setattr(Utils, "start_thread", staticmethod(lambda *a, **kw: None))
 
@@ -64,7 +64,7 @@ class TestAppShell:
         the debouncer -> _run_impl -> get_args) before it lands on the
         RunConfig that PlaybackConfig actually reads."""
         from app_qt import MuseAppQt
-        from utils.utils import Utils
+        from lib.utils import Utils
 
         captured = {}
         monkeypatch.setattr(
@@ -94,7 +94,7 @@ class TestAppShell:
         import threading
 
         from app_qt import MuseAppQt
-        from utils.utils import Utils
+        from lib.utils import Utils
 
         captured = {}
         monkeypatch.setattr(
@@ -323,7 +323,7 @@ class TestAppShell:
         from muse.playback_session import PlaybackSession, PlaybackSessionStore
         from muse.playback_state import PlaybackStateManager
         from utils.globals import PlaybackMasterStrategy
-        from utils.utils import Utils
+        from lib.utils import Utils
 
         track = audio_library_media_tracks[0]
         PlaybackSessionStore.save(PlaybackSession(

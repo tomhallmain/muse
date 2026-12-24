@@ -64,7 +64,7 @@ from contextlib import contextmanager
 from enum import IntFlag
 from typing import Any, Dict, Iterator, Optional, Tuple
 
-from utils.logging_setup import get_logger
+from lib.logging_setup import get_logger
 
 logger = get_logger("sleep_prevention")
 

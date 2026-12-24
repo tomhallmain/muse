@@ -15,7 +15,7 @@ from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 import keyring
 
-from utils.app_paths import resource_path
+from lib.app_paths import resource_path
 
 # A build made with ``build_exe.py --with-oqs`` ships the liboqs shared library
 # under <resource root>/liboqs, in the bin/ or lib/ layout liboqs-python
@@ -81,7 +81,7 @@ def _host_util(method_name: str):
     method later, and so tests can substitute one.
     """
     try:
-        from utils.utils import Utils
+        from lib.utils import Utils
         return getattr(Utils, method_name)
     except (ImportError, AttributeError):
         return None

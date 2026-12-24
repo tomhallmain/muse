@@ -10,9 +10,9 @@ import base64
 import os
 from typing import Iterable, List, Optional, Tuple
 
-from utils.logging_setup import get_logger
+from lib.logging_setup import get_logger
 from utils.path_move import move_on_disk
-from utils.translations import I18N
+from lib.translations import I18N
 
 _ = I18N._
 

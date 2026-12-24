@@ -5,11 +5,11 @@ from typing import Optional, Dict
 
 from muse.dj_persona import DJPersonaManager
 from muse.muse_spot_profile import MuseSpotProfile
-from utils.cache_paths import resolve_cache_file
+from lib.cache_paths import resolve_cache_file
 from utils.globals import Topic
-from utils.logging_setup import get_logger
-from utils import Utils
-from utils.translations import I18N
+from lib.logging_setup import get_logger
+from lib.utils import Utils
+from lib.translations import I18N
 
 _ = I18N._
 
@@ -128,8 +128,6 @@ class MuseMemory:
         except Exception as e:
             logger.info(_("Error saving muse memory: {0}").format(e))
             self._debug_pickle_attributes()
-            from scripts.object_inspector import debug_pickle_issues
-            debug_pickle_issues(self)
 
     def get_persona_manager(self) -> Optional[DJPersonaManager]:
         return self.persona_manager

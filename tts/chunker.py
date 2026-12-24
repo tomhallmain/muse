@@ -5,9 +5,9 @@ from typing import Optional
 
 from tts.text_cleaner_ruleset import TextCleanerRuleset, primary_language
 from utils.config import config
-from utils.logging_setup import get_logger
-from utils.translations import I18N
-from utils.utils import Utils
+from lib.logging_setup import get_logger
+from lib.translations import I18N
+from lib.utils import Utils
 
 _ = I18N._
 logger = get_logger(__name__)

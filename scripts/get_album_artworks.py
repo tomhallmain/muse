@@ -8,7 +8,7 @@ os.chdir(root_dir)
 import hashlib
 
 from library_data.library_data import LibraryData
-from utils.utils import Utils
+from lib.utils import Utils
 
 def _calculate_hash(filepath):
     with open(filepath, 'rb') as f:

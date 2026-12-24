@@ -28,7 +28,7 @@ import threading
 from pathlib import Path
 from typing import List, Optional
 
-from utils.app_paths import configs_dir, resource_path, user_library_data_dir
+from lib.app_paths import configs_dir, resource_path, user_library_data_dir
 
 logger = logging.getLogger(__name__)
 

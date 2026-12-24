@@ -17,11 +17,11 @@ from muse.track_affinity import cosine_similarity, current_favorites_profile, em
 from utils.app_info_cache import app_info_cache
 from utils.config import config
 from utils.globals import TrackAttribute, ExtensionStrategy, MediaFileType
-from utils.job_queue import JobQueue
-from utils.logging_setup import get_logger
+from lib.job_queue import JobQueue
+from lib.logging_setup import get_logger
 from utils.name_ops import NameOps
-from utils.utils import Utils
-from utils.translations import I18N
+from lib.utils import Utils
+from lib.translations import I18N
 
 if TYPE_CHECKING:
     from library_data.composer import Composer

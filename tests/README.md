@@ -33,7 +33,7 @@ The root `tests/conftest.py` follows the same pattern as the Weidr project:
 **Note:** `utils/__init__.py` re-exports singletons with the same names as submodules (`app_info_cache`, `config`). That shadows the real modules on the `utils` package, so `import utils.app_info_cache as x` is the **instance**, not the module — and `x.AppInfoCache()` fails. The fixture uses `from utils.app_info_cache import AppInfoCache` and `importlib.import_module("utils.config")` instead.
 3. **Reset** — `reset_app_globals` clears playlist history, library pickle caches in memory, and playback config registries.
 
-Cache file overrides use `MUSE_CACHE_DIR` via `utils/cache_paths.py`. Config overrides use `MUSE_CONFIGS_DIR` via `Config.resolve_config_path()` in `utils/config.py` (same pattern as Weidr's `WEIDR_CONFIGS_DIR`).
+Cache file overrides use `MUSE_CACHE_DIR` via `lib/cache_paths.py`. Config overrides use `MUSE_CONFIGS_DIR` via `Config.resolve_config_path()` in `utils/config.py` (same pattern as Weidr's `WEIDR_CONFIGS_DIR`).
 
 ### What pytest touches
 

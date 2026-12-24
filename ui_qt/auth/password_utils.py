@@ -11,7 +11,7 @@ from ui_qt.auth.password_core import get_security_config, PasswordManager
 from ui_qt.auth.password_dialog import PasswordDialog
 from ui_qt.auth.password_session_manager import PasswordSessionManager
 from utils.globals import ProtectedActions
-from utils.translations import I18N
+from lib.translations import I18N
 
 _ = I18N._
 

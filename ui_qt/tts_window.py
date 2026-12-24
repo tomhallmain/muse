@@ -25,10 +25,10 @@ from lib.multi_display_qt import SmartWindow
 from muse.voice import Voice
 from tts.providers import TTSProviderType
 from ui_qt.app_style import AppStyle
-from utils.app_paths import IS_BUILD
+from lib.app_paths import IS_BUILD
 from utils.config import config
-from utils.translations import I18N
-from utils.utils import Utils
+from lib.translations import I18N
+from lib.utils import Utils
 
 _ = I18N._
 

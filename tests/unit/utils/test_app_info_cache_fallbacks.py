@@ -8,7 +8,7 @@ import os
 
 import pytest
 
-from utils.encryptor import OQSUnavailableError
+from lib.encryptor import OQSUnavailableError
 
 # importlib: utils/__init__.py binds the singleton instance under this name.
 cache_module = importlib.import_module("utils.app_info_cache")

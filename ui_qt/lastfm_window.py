@@ -29,8 +29,8 @@ from extensions.lastfm_api import LastFmAPIError, LastFmReadAPI, get_lastfm_cach
 from extensions.musicbrainz_api import MusicBrainzReadAPI, get_mb_cache
 from lib.multi_display_qt import SmartWindow
 from ui_qt.app_style import AppStyle
-from utils.translations import I18N
-from utils.utils import Utils
+from lib.translations import I18N
+from lib.utils import Utils
 
 _ = I18N._
 

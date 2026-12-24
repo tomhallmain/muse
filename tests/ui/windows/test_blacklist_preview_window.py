@@ -51,7 +51,7 @@ class TestBlacklistPreviewWindow:
     # ------------------------------------------------------------------
 
     def test_empty_input_shows_prompt(self, win):
-        from utils.translations import I18N
+        from lib.translations import I18N
         win.input_text.setPlainText("")
         win._run_test()
         assert win.result_text.toPlainText() == I18N._("Enter some text above, then click Test.")

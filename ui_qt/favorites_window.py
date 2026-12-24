@@ -26,8 +26,8 @@ from library_data.favorite import Favorite
 from ui_qt.app_style import AppStyle
 from ui_qt.auth.password_utils import require_password
 from utils.app_info_cache import app_info_cache
-from utils.logging_setup import get_logger
-from utils.translations import I18N
+from lib.logging_setup import get_logger
+from lib.translations import I18N
 from utils.globals import ProtectedActions, TrackAttribute
 
 _ = I18N._

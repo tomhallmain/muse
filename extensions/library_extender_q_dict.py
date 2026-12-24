@@ -10,12 +10,12 @@ import json
 import os
 from typing import Optional
 
-from utils.app_paths import cache_dir, resource_path
-from utils.encryptor import symmetric_decrypt_data_from_file, symmetric_encrypt_data_to_file
+from lib.app_paths import cache_dir, resource_path
+from lib.encryptor import symmetric_decrypt_data_from_file, symmetric_encrypt_data_to_file
 from utils.globals import AppInfo
-from utils.logging_setup import get_logger
-from utils.translations import I18N
-from utils.utils import Utils
+from lib.logging_setup import get_logger
+from lib.translations import I18N
+from lib.utils import Utils
 
 _ = I18N._
 

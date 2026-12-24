@@ -8,9 +8,9 @@ from pathlib import Path
 import time
 
 from utils.config import config
-from utils.logging_setup import get_logger
-from utils.utils import Utils
-from utils.translations import I18N, SUPPORTED_LANGUAGE_CODES
+from lib.logging_setup import get_logger
+from lib.utils import Utils
+from lib.translations import I18N, SUPPORTED_LANGUAGE_CODES
 
 logger = get_logger(__name__)
 

@@ -18,10 +18,10 @@ from random import choice
 from typing import Callable, List, Optional
 
 from utils.config import config
-from utils.ffmpeg_handler import FFmpegHandler
-from utils.app_paths import cache_dir
-from utils.logging_setup import get_logger
-from utils.utils import Utils
+from lib.ffmpeg_handler import FFmpegHandler
+from lib.app_paths import cache_dir
+from lib.logging_setup import get_logger
+from lib.utils import Utils
 
 logger = get_logger(__name__)
 

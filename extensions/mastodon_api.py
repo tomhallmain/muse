@@ -23,7 +23,7 @@ from extensions.social_filter import (
 )
 from extensions.soup_utils import WebConnectionException
 from utils.config import config
-from utils.logging_setup import get_logger
+from lib.logging_setup import get_logger
 
 logger = get_logger(__name__)
 
