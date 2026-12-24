@@ -31,7 +31,7 @@ import time
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 from lib.cache_paths import resolve_cache_file
-from utils.config import config
+from muse.utils.config import config
 from lib.logging_setup import get_logger
 from lib.translations import I18N
 

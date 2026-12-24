@@ -93,12 +93,12 @@ class TestPlaybackSessionStore:
         assert PlaybackSessionStore.load() is None
 
     def test_load_with_corrupt_data_returns_none(self):
-        from utils.app_info_cache import app_info_cache
+        from muse.utils.app_info_cache import app_info_cache
         app_info_cache.set(LAST_SESSION_KEY, "not-a-dict")
         assert PlaybackSessionStore.load() is None
 
     def test_load_returns_none_when_from_dict_raises(self):
-        from utils.app_info_cache import app_info_cache
+        from muse.utils.app_info_cache import app_info_cache
         from unittest.mock import patch
         app_info_cache.set(LAST_SESSION_KEY, {"resolved_tracks": []})
         with patch.object(PlaybackSession, "from_dict", side_effect=ValueError("bad")):

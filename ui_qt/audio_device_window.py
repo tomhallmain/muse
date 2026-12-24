@@ -19,7 +19,7 @@ from PySide6.QtCore import Qt
 from lib.multi_display_qt import SmartWindow
 from ui_qt.app_style import AppStyle
 from lib.translations import I18N
-from utils.audio_device_manager import (
+from muse.utils.audio_device_manager import (
     AudioDeviceManager,
     get_verbose_audio_logging,
     set_verbose_audio_logging,

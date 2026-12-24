@@ -11,7 +11,7 @@ import os
 from typing import Iterable, List, Optional, Tuple
 
 from lib.logging_setup import get_logger
-from utils.path_move import move_on_disk
+from lib.path_move import move_on_disk
 from lib.translations import I18N
 
 _ = I18N._
@@ -32,7 +32,7 @@ FRONT_COVER = 3  # picture type for the front cover in ID3 and FLAC
 def configured_directories() -> List[str]:
     """The library roots from the app config that exist on disk."""
     try:
-        from utils.config import config
+        from muse.utils.config import config
         return [d for d in (config.directories or []) if d and os.path.isdir(d)]
     except Exception as e:
         logger.warning(_("Could not read the configured directories: {0}").format(e))
@@ -67,7 +67,7 @@ def collect_files(directories: Iterable[str], extensions: Iterable[str],
 
 def media_files_in(directory: str) -> List[str]:
     """Names of the media files directly in *directory*, as the app recognises them."""
-    from utils.globals import MediaFileType
+    from muse.utils.globals import MediaFileType
     return sorted(f for f in os.listdir(directory)
                   if MediaFileType.is_media_filetype(f) and not f.startswith("._")
                   and os.path.isfile(os.path.join(directory, f)))

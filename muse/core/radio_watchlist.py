@@ -14,8 +14,8 @@ import time
 from dataclasses import dataclass, field
 from typing import Any, Dict, Optional
 
-from utils.app_info_cache import app_info_cache
-from utils.config import config
+from muse.utils.app_info_cache import app_info_cache
+from muse.utils.config import config
 from lib.logging_setup import get_logger
 from lib.translations import I18N
 

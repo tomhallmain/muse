@@ -7,7 +7,7 @@ from muse.core.dj_persona import DJPersonaManager
 from muse.core.muse_spot_profile import MuseSpotProfile
 from muse.core.pickle_compat import load_pickle
 from lib.cache_paths import resolve_cache_file
-from utils.globals import Topic
+from muse.utils.globals import Topic
 from lib.logging_setup import get_logger
 from lib.utils import Utils
 from lib.translations import I18N
@@ -332,7 +332,7 @@ class MuseMemory:
 
     def get_spot_profile(self, previous_track=None, track_result=None, last_track_failed=False, skip_track=False,
                          grouping_type=None, get_upcoming_tracks_callback=None, can_speak=True):
-        from utils.globals import TrackResult
+        from muse.utils.globals import TrackResult
         if track_result is None:
             track_result = TrackResult()
         spot_profile = MuseSpotProfile(previous_track, track_result, last_track_failed, skip_track, grouping_type,

@@ -6,7 +6,7 @@ a silent behaviour change rather than a failure.
 
 import pytest
 
-from utils.globals import Topic
+from muse.utils.globals import Topic
 
 
 @pytest.mark.unit

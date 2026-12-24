@@ -59,7 +59,7 @@ class TestIntroductionRequest:
         now = time.time()
         persona = _persona(last_hello_time=now - 5 * _HOUR, last_signoff_time=now - 3 * _HOUR)
         # Fixed, since the real choice also depends on the time of day.
-        from utils.globals import IntroType
+        from muse.utils.globals import IntroType
         muse._determine_intro_type = lambda _now, _persona: IntroType.REINTRO
         expected = persona.get_last_tuned_in_str()
 

@@ -97,7 +97,7 @@ class TestLibraryWindow:
     ):
         from library_data import play_counts
         from ui_qt.library_window import LibraryWindow
-        from utils.globals import TrackAttribute
+        from muse.utils.globals import TrackAttribute
 
         tracks = [t for t in fixture_library_data.get_all_tracks() if t.album]
         album = tracks[0].album

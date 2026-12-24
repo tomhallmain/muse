@@ -3,7 +3,7 @@ import pytest
 
 from muse.core.playback_config_master import PlaybackConfigMaster
 from muse.core.playlist import GROUP_MAX_MINUTES_KEY, GROUP_MAX_TRACKS_KEY
-from utils.globals import TrackResult
+from muse.utils.globals import TrackResult
 
 
 @pytest.mark.unit

@@ -33,7 +33,7 @@ from library_data.media_track import (
     _MAIN_ARTIST_FEATURING_RE,
     _MAIN_ARTIST_SEPARATOR_RE,
 )
-from utils.db import get_connection
+from muse.utils.db import get_connection
 
 ALBUMARTIST = "albumartist"
 FEATURING = "featuring"

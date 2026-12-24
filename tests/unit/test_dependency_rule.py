@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 
 _ROOT = Path(__file__).resolve().parents[2]
-_APPLICATION = {"app_qt", "library_data", "muse", "tts", "ui_qt", "utils"}
+_APPLICATION = {"app_qt", "library_data", "muse", "tts", "ui_qt"}
 _OURS = _APPLICATION | {"build_exe", "extensions", "lib", "run_tts", "scripts", "src", "tests"}
 _ALLOWED = {
     "lib": {"lib"},

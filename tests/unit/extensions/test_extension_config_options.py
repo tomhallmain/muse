@@ -10,7 +10,7 @@ from unittest.mock import MagicMock
 import pytest
 
 from muse.integrations.extension_manager import ExtensionManager
-from utils.config import config
+from muse.utils.config import config
 
 
 @pytest.fixture(autouse=True)

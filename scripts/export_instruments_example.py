@@ -7,7 +7,7 @@ example file count, exit with status 1 (avoids accidentally wiping the seed
 dataset).
 
 Note: instruments_example.json has historically been a flat JSON array of
-names (no transliterations/notes) -- utils/db.py's seeding still reads that
+names (no transliterations/notes) -- muse/utils/db.py's seeding still reads that
 format. Running this script switches it to the name-keyed object format
 Form/Genre/Artist already use, so future edits (transliterations/notes) made
 via the Instruments window are preserved on the next export. Both formats are

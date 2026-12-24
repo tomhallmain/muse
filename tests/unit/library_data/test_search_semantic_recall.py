@@ -16,7 +16,7 @@ import pytest
 
 from library_data import library_data as library_data_module
 from library_data.library_data import LibraryData, LibraryDataSearch
-from utils.config import config
+from muse.utils.config import config
 
 
 def _track(filepath, **overrides):

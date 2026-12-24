@@ -1,12 +1,12 @@
-"""Tests for the bookkeeping in utils/smoke_test.py (the checks themselves run
+"""Tests for the bookkeeping in muse/utils/smoke_test.py (the checks themselves run
 against a build, from build_exe.py)."""
 
 import logging
 
 import pytest
 
-from utils import smoke_test
-from utils.smoke_test import SmokeTest
+from muse.utils import smoke_test
+from muse.utils.smoke_test import SmokeTest
 
 
 @pytest.fixture

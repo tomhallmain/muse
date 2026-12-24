@@ -1,4 +1,4 @@
-from utils.globals import PlaylistSortType, PlaybackMasterStrategy # must import first
+from muse.utils.globals import PlaylistSortType, PlaybackMasterStrategy # must import first
 
 class RunConfig:
 

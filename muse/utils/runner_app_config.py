@@ -1,7 +1,7 @@
 from copy import deepcopy
 import json
 
-from utils.globals import Globals, PlaylistSortType, PlaybackMasterStrategy
+from muse.utils.globals import Globals, PlaylistSortType, PlaybackMasterStrategy
 
 class RunnerAppConfig:
     # Saved keys that load into an attribute of a different name: {saved key: attribute}.

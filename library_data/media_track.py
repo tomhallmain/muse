@@ -13,7 +13,7 @@ from pymediainfo import MediaInfo
 from library_data.composer import composers_data
 from library_data.form import forms_data
 from library_data.instrument import instruments_data
-from utils.config import config
+from muse.utils.config import config
 from lib.ffmpeg_handler import FFmpegHandler
 from lib.logging_setup import get_logger
 from lib.temp_dir import TempDir
@@ -1091,7 +1091,7 @@ class MediaTrack:
             return False, "New name is the same as the current filename."
 
         new_path = os.path.join(os.path.dirname(self.filepath), new_basename)
-        from utils.path_move import destination_occupied, move_on_disk
+        from lib.path_move import destination_occupied, move_on_disk
 
         if destination_occupied(self.filepath, new_path):
             return False, f'A file named "{new_basename}" already exists in this directory.'
@@ -1107,7 +1107,7 @@ class MediaTrack:
 
         # Propagate the path change to every filepath-keyed cache in the app.
         try:
-            from utils.filepath_update import propagate_file_rename
+            from muse.utils.filepath_update import propagate_file_rename
             propagate_file_rename(old_path, new_path)
         except Exception as exc:
             logger.warning(_("Cache propagation failed after file rename: {0}").format(exc))
@@ -1132,7 +1132,7 @@ class MediaTrack:
         parent_dir = os.path.dirname(old_dir)
         new_dir = os.path.join(parent_dir, new_folder_name)
 
-        from utils.path_move import destination_occupied, move_on_disk, paths_equivalent
+        from lib.path_move import destination_occupied, move_on_disk, paths_equivalent
 
         if paths_equivalent(old_dir, new_dir):
             return False, "New folder name is the same as the current name."
@@ -1150,7 +1150,7 @@ class MediaTrack:
 
         # Propagate the directory rename to every filepath-keyed cache.
         try:
-            from utils.filepath_update import propagate_directory_rename
+            from muse.utils.filepath_update import propagate_directory_rename
             propagate_directory_rename(old_dir, new_dir)
         except Exception as exc:
             logger.warning(_("Cache propagation failed after directory rename: {0}").format(exc))
@@ -1175,7 +1175,7 @@ class MediaTrack:
         parent_dir = os.path.dirname(old_dir)
         new_dir    = os.path.join(parent_dir, new_artist_name)
 
-        from utils.path_move import destination_occupied, move_on_disk, paths_equivalent
+        from lib.path_move import destination_occupied, move_on_disk, paths_equivalent
 
         if paths_equivalent(old_dir, new_dir):
             return False, "New artist folder name is the same as the current name."
@@ -1193,7 +1193,7 @@ class MediaTrack:
         )
 
         try:
-            from utils.filepath_update import propagate_directory_rename
+            from muse.utils.filepath_update import propagate_directory_rename
             propagate_directory_rename(old_dir, new_dir)
         except Exception as exc:
             logger.warning(_("Cache propagation failed after artist folder rename: {0}").format(exc))

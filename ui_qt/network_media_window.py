@@ -28,7 +28,7 @@ from ui_qt.app_style import AppStyle
 from muse.core.radio_watchlist import (
     MODE_MATCH, MODE_NOVEL, WatchEntry, load_entries, save_entries, watchlist_service,
 )
-from utils.app_info_cache import app_info_cache
+from muse.utils.app_info_cache import app_info_cache
 from lib.translations import I18N
 from lib.logging_setup import get_logger
 from lib.utils import Utils

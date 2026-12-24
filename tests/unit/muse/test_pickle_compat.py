@@ -9,6 +9,7 @@ import pytest
 import muse.core.muse_memory as mm
 from muse.core.dj_persona import DJPersona
 from muse.core.pickle_compat import _MOVED_MODULES, load_pickle
+from muse.utils.globals import PlaylistSortType
 
 _ROOT = Path(__file__).resolve().parents[3]
 
@@ -17,7 +18,7 @@ def _pickled_under_old_paths(obj) -> bytes:
     # Protocol 2 writes a class as "c<module>\n<name>\n", with no length to adjust.
     data = pickle.dumps(obj, protocol=2)
     assert b"cmuse.core." in data
-    return data.replace(b"cmuse.core.", b"cmuse.")
+    return data.replace(b"cmuse.utils.", b"cutils.").replace(b"cmuse.core.", b"cmuse.")
 
 
 @pytest.mark.unit
@@ -27,8 +28,12 @@ def test_target_module_exists(module):
 
 
 @pytest.mark.unit
-def test_class_is_found_under_its_old_path():
-    assert load_pickle(io.BytesIO(b"cmuse.dj_persona\nDJPersona\n.")) is DJPersona
+@pytest.mark.parametrize("stored, expected", [
+    (b"cmuse.dj_persona\nDJPersona\n.", DJPersona),
+    (b"cutils.globals\nPlaylistSortType\n.", PlaylistSortType),
+])
+def test_class_is_found_under_its_old_path(stored, expected):
+    assert load_pickle(io.BytesIO(stored)) is expected
 
 
 @pytest.mark.unit

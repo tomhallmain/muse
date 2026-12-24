@@ -17,7 +17,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from utils.globals import TrackResult
+from muse.utils.globals import TrackResult
 
 
 # ---------------------------------------------------------------------------
@@ -288,7 +288,7 @@ class TestSplitTrackIfNeeded:
 @pytest.mark.unit
 class TestGetGroupingType:
     def test_returns_sort_type_from_list(self, playback):
-        from utils.globals import PlaylistSortType
+        from muse.utils.globals import PlaylistSortType
         mock_config = MagicMock()
         mock_config.get_list.return_value.sort_type = PlaylistSortType.RANDOM
         playback._playback_config = mock_config

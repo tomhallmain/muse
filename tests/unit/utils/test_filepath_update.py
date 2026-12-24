@@ -1,5 +1,5 @@
 """
-Tests for utils/filepath_update.py.
+Tests for muse/utils/filepath_update.py.
 
 Covers the fixes for gaps #1, #2, and #3 from
 docs/track-metadata-path-rename-gaps.md, plus _remap_under cross-drive
@@ -47,19 +47,19 @@ def _all_paths(conn):
 
 class TestRemapUnder:
     def test_path_under_old_dir_is_rebased(self):
-        from utils.filepath_update import _remap_under
+        from muse.utils.filepath_update import _remap_under
 
         result = _remap_under(P_ARTIST, P_ARTIST2, "/music/Artist/Album/track.flac")
         assert result == os.path.normpath("/music/Artist2/Album/track.flac")
 
     def test_exact_old_dir_returns_new_dir(self):
-        from utils.filepath_update import _remap_under
+        from muse.utils.filepath_update import _remap_under
 
         result = _remap_under(P_ARTIST, P_ARTIST2, P_ARTIST)
         assert result == os.path.normpath(P_ARTIST2)
 
     def test_sibling_path_is_unchanged(self):
-        from utils.filepath_update import _remap_under
+        from muse.utils.filepath_update import _remap_under
 
         sibling = "/music/OtherArtist/track.flac"
         assert _remap_under(P_ARTIST, P_ARTIST2, sibling) == sibling
@@ -67,7 +67,7 @@ class TestRemapUnder:
     def test_cross_drive_fallback_rebases_path(self, monkeypatch):
         """When os.path.relpath raises ValueError (cross-drive), the normcase
         prefix fallback should still remap the path correctly."""
-        import utils.filepath_update as fu
+        import muse.utils.filepath_update as fu
 
         def relpath_raises(p, s):
             raise ValueError("different drives")
@@ -78,7 +78,7 @@ class TestRemapUnder:
         assert result == os.path.normpath("/music/Artist2/Album/track.flac")
 
     def test_cross_drive_fallback_leaves_unrelated_path_unchanged(self, monkeypatch):
-        import utils.filepath_update as fu
+        import muse.utils.filepath_update as fu
 
         def relpath_raises(p, s):
             raise ValueError("different drives")
@@ -99,7 +99,7 @@ class TestDbDirectory:
         conn.execute("INSERT INTO directories VALUES (?, ?, ?)", (P_ARTIST, "[]", 1.0))
         conn.commit()
 
-        from utils.filepath_update import _db_directory
+        from muse.utils.filepath_update import _db_directory
         _db_directory(P_ARTIST, P_ARTIST2)
 
         paths = _all_paths(conn)
@@ -112,7 +112,7 @@ class TestDbDirectory:
         conn.execute("INSERT INTO directories VALUES (?, ?, ?)", (P_ALBUM, "[]", 1.0))
         conn.commit()
 
-        from utils.filepath_update import _db_directory
+        from muse.utils.filepath_update import _db_directory
         _db_directory(P_ARTIST, P_ARTIST2)
 
         paths = _all_paths(conn)
@@ -127,7 +127,7 @@ class TestDbDirectory:
         )
         conn.commit()
 
-        from utils.filepath_update import _db_directory
+        from muse.utils.filepath_update import _db_directory
         _db_directory(P_ARTIST, P_ARTIST2)
 
         new_album = os.path.normpath("/music/Artist2/Album")
@@ -143,7 +143,7 @@ class TestDbDirectory:
         conn.execute("INSERT INTO directories VALUES (?, ?, ?)", (other, "[]", 1.0))
         conn.commit()
 
-        from utils.filepath_update import _db_directory
+        from muse.utils.filepath_update import _db_directory
         _db_directory(P_ARTIST, P_ARTIST2)
 
         assert other in _all_paths(conn)
@@ -153,7 +153,7 @@ class TestDbDirectory:
         conn.execute("INSERT INTO directories VALUES (?, ?, ?)", (P_ARTIST, "[]", 1.0))
         conn.commit()
 
-        from utils.filepath_update import _db_directory
+        from muse.utils.filepath_update import _db_directory
         _db_directory(P_ARTIST, P_ARTIST2)
 
         new_artist = os.path.normpath(P_ARTIST2)
@@ -167,7 +167,7 @@ class TestDbDirectory:
 
 class TestPatchDescriptorDict:
     def test_file_updates_matching_filepath(self):
-        from utils.filepath_update import _patch_descriptor_dict_file
+        from muse.utils.filepath_update import _patch_descriptor_dict_file
 
         data = {"track_filepaths": [P_TRACK, "/other/track.flac"]}
         changed = _patch_descriptor_dict_file(data, P_TRACK, P_TRACK_NEW)
@@ -175,7 +175,7 @@ class TestPatchDescriptorDict:
         assert data["track_filepaths"] == [P_TRACK_NEW, "/other/track.flac"]
 
     def test_file_no_match_leaves_data_unchanged(self):
-        from utils.filepath_update import _patch_descriptor_dict_file
+        from muse.utils.filepath_update import _patch_descriptor_dict_file
 
         data = {"track_filepaths": ["/other/track.flac"]}
         changed = _patch_descriptor_dict_file(data, P_TRACK, P_TRACK_NEW)
@@ -183,13 +183,13 @@ class TestPatchDescriptorDict:
         assert data["track_filepaths"] == ["/other/track.flac"]
 
     def test_file_missing_track_filepaths_key_returns_false(self):
-        from utils.filepath_update import _patch_descriptor_dict_file
+        from muse.utils.filepath_update import _patch_descriptor_dict_file
 
         data = {}
         assert not _patch_descriptor_dict_file(data, P_TRACK, P_TRACK_NEW)
 
     def test_dir_remaps_track_filepaths(self):
-        from utils.filepath_update import _patch_descriptor_dict_dir
+        from muse.utils.filepath_update import _patch_descriptor_dict_dir
 
         data = {"track_filepaths": [P_TRACK]}
         changed = _patch_descriptor_dict_dir(data, P_ARTIST, P_ARTIST2)
@@ -197,7 +197,7 @@ class TestPatchDescriptorDict:
         assert any("Artist2" in f for f in data["track_filepaths"])
 
     def test_dir_remaps_source_directories(self):
-        from utils.filepath_update import _patch_descriptor_dict_dir
+        from muse.utils.filepath_update import _patch_descriptor_dict_dir
 
         data = {"source_directories": [P_ARTIST]}
         changed = _patch_descriptor_dict_dir(data, P_ARTIST, P_ARTIST2)
@@ -205,7 +205,7 @@ class TestPatchDescriptorDict:
         assert any("Artist2" in d for d in data["source_directories"])
 
     def test_dir_no_match_returns_false(self):
-        from utils.filepath_update import _patch_descriptor_dict_dir
+        from muse.utils.filepath_update import _patch_descriptor_dict_dir
 
         data = {"track_filepaths": ["/other/Artist/track.flac"]}
         assert not _patch_descriptor_dict_dir(data, P_ARTIST, P_ARTIST2)
@@ -217,8 +217,8 @@ class TestPatchDescriptorDict:
 
 class TestPlaylistDescriptorsCache:
     def test_file_rename_updates_playlist_descriptor(self):
-        from utils.app_info_cache import app_info_cache
-        from utils.filepath_update import _playlist_descriptors_file
+        from muse.utils.app_info_cache import app_info_cache
+        from muse.utils.filepath_update import _playlist_descriptors_file
 
         desc = {"track_filepaths": [P_TRACK]}
         app_info_cache.set("playlist_descriptors", {"list_a": desc})
@@ -229,8 +229,8 @@ class TestPlaylistDescriptorsCache:
         assert raw["list_a"]["track_filepaths"] == [P_TRACK_NEW]
 
     def test_file_rename_updates_recent_descriptor(self):
-        from utils.app_info_cache import app_info_cache
-        from utils.filepath_update import _playlist_descriptors_file
+        from muse.utils.app_info_cache import app_info_cache
+        from muse.utils.filepath_update import _playlist_descriptors_file
 
         recent = [{"track_filepaths": [P_TRACK]}]
         app_info_cache.set("recent_playlist_descriptors", recent)
@@ -241,8 +241,8 @@ class TestPlaylistDescriptorsCache:
         assert stored[0]["track_filepaths"] == [P_TRACK_NEW]
 
     def test_directory_rename_updates_track_filepaths(self):
-        from utils.app_info_cache import app_info_cache
-        from utils.filepath_update import _playlist_descriptors_directory
+        from muse.utils.app_info_cache import app_info_cache
+        from muse.utils.filepath_update import _playlist_descriptors_directory
 
         desc = {"track_filepaths": [P_TRACK]}
         app_info_cache.set("playlist_descriptors", {"list_a": desc})
@@ -253,8 +253,8 @@ class TestPlaylistDescriptorsCache:
         assert any("Artist2" in f for f in raw["list_a"]["track_filepaths"])
 
     def test_directory_rename_updates_source_directories(self):
-        from utils.app_info_cache import app_info_cache
-        from utils.filepath_update import _playlist_descriptors_directory
+        from muse.utils.app_info_cache import app_info_cache
+        from muse.utils.filepath_update import _playlist_descriptors_directory
 
         desc = {"source_directories": [P_ARTIST]}
         app_info_cache.set("playlist_descriptors", {"list_a": desc})
@@ -265,8 +265,8 @@ class TestPlaylistDescriptorsCache:
         assert any("Artist2" in d for d in raw["list_a"]["source_directories"])
 
     def test_no_match_does_not_mutate_descriptor(self):
-        from utils.app_info_cache import app_info_cache
-        from utils.filepath_update import _playlist_descriptors_file
+        from muse.utils.app_info_cache import app_info_cache
+        from muse.utils.filepath_update import _playlist_descriptors_file
 
         desc = {"track_filepaths": ["/some/other/track.flac"]}
         app_info_cache.set("playlist_descriptors", {"list_a": desc})
@@ -290,8 +290,8 @@ class TestSessionDescriptor:
         }
 
     def test_file_rename_patches_session_descriptor(self):
-        from utils.app_info_cache import app_info_cache
-        from utils.filepath_update import _session_file
+        from muse.utils.app_info_cache import app_info_cache
+        from muse.utils.filepath_update import _session_file
 
         session = self._make_session({"track_filepaths": [P_TRACK]})
         app_info_cache.set("last_playback_session", session)
@@ -302,8 +302,8 @@ class TestSessionDescriptor:
         assert stored["descriptor"]["track_filepaths"] == [P_TRACK_NEW]
 
     def test_directory_rename_patches_session_descriptor(self):
-        from utils.app_info_cache import app_info_cache
-        from utils.filepath_update import _session_directory
+        from muse.utils.app_info_cache import app_info_cache
+        from muse.utils.filepath_update import _session_directory
 
         session = self._make_session({"track_filepaths": [P_TRACK]})
         app_info_cache.set("last_playback_session", session)
@@ -314,8 +314,8 @@ class TestSessionDescriptor:
         assert any("Artist2" in f for f in stored["descriptor"]["track_filepaths"])
 
     def test_no_descriptor_key_does_not_raise(self):
-        from utils.app_info_cache import app_info_cache
-        from utils.filepath_update import _session_file
+        from muse.utils.app_info_cache import app_info_cache
+        from muse.utils.filepath_update import _session_file
 
         session = {"current_track_filepath": P_TRACK, "resolved_tracks": []}
         app_info_cache.set("last_playback_session", session)
@@ -336,7 +336,7 @@ class TestDbDirJsonFile:
         )
         conn.commit()
 
-        from utils.filepath_update import _db_dir_json_file
+        from muse.utils.filepath_update import _db_dir_json_file
         _db_dir_json_file(P_TRACK, P_TRACK_NEW)
 
         files = _dir_files(conn, P_ALBUM)
@@ -352,7 +352,7 @@ class TestDbDirJsonFile:
         conn.execute("INSERT INTO directories VALUES (?, ?, ?)", (P_ALBUM2, "[]", 1.0))
         conn.commit()
 
-        from utils.filepath_update import _db_dir_json_file
+        from muse.utils.filepath_update import _db_dir_json_file
         _db_dir_json_file(P_TRACK, P_TRACK_XDIR)
 
         files = _dir_files(conn, P_ALBUM)
@@ -371,7 +371,7 @@ class TestDbDirJsonFile:
         )
         conn.commit()
 
-        from utils.filepath_update import _db_dir_json_file
+        from muse.utils.filepath_update import _db_dir_json_file
         _db_dir_json_file(P_TRACK, P_TRACK_XDIR)
 
         files = _dir_files(conn, P_ALBUM2)
@@ -387,7 +387,7 @@ class TestDbDirJsonFile:
         conn.commit()
         # P_ALBUM2 has no directories row yet
 
-        from utils.filepath_update import _db_dir_json_file
+        from muse.utils.filepath_update import _db_dir_json_file
         _db_dir_json_file(P_TRACK, P_TRACK_XDIR)
 
         files = _dir_files(conn, P_ALBUM2)
@@ -406,7 +406,7 @@ class TestDbDirJsonFile:
         )
         conn.commit()
 
-        from utils.filepath_update import _db_dir_json_file
+        from muse.utils.filepath_update import _db_dir_json_file
         _db_dir_json_file(P_TRACK, P_TRACK_XDIR)
 
         files = _dir_files(conn, P_ALBUM2)
@@ -420,7 +420,7 @@ class TestDbDirJsonFile:
 class TestLibFileCross:
     def test_same_dir_rename_updates_cache_entry(self):
         from library_data.library_data import LibraryData
-        from utils.filepath_update import _lib_file
+        from muse.utils.filepath_update import _lib_file
 
         LibraryData.DIRECTORIES_CACHE[P_ALBUM] = [P_TRACK]
 
@@ -432,7 +432,7 @@ class TestLibFileCross:
 
     def test_cross_dir_removes_from_source_cache(self):
         from library_data.library_data import LibraryData
-        from utils.filepath_update import _lib_file
+        from muse.utils.filepath_update import _lib_file
 
         LibraryData.DIRECTORIES_CACHE[P_ALBUM] = [P_TRACK]
         LibraryData.DIRECTORIES_CACHE[P_ALBUM2] = []
@@ -443,7 +443,7 @@ class TestLibFileCross:
 
     def test_cross_dir_appends_to_existing_dest_cache(self):
         from library_data.library_data import LibraryData
-        from utils.filepath_update import _lib_file
+        from muse.utils.filepath_update import _lib_file
 
         other = "/music/Artist/Album2/other.flac"
         LibraryData.DIRECTORIES_CACHE[P_ALBUM] = [P_TRACK]
@@ -457,7 +457,7 @@ class TestLibFileCross:
 
     def test_cross_dir_creates_dest_cache_entry_when_absent(self):
         from library_data.library_data import LibraryData
-        from utils.filepath_update import _lib_file
+        from muse.utils.filepath_update import _lib_file
 
         LibraryData.DIRECTORIES_CACHE[P_ALBUM] = [P_TRACK]
         # P_ALBUM2 deliberately absent
@@ -481,7 +481,7 @@ class TestDbFileDelete:
         )
         conn.commit()
 
-        from utils.filepath_update import _db_file_delete
+        from muse.utils.filepath_update import _db_file_delete
         _db_file_delete(P_TRACK)
 
         row = conn.execute(
@@ -490,7 +490,7 @@ class TestDbFileDelete:
         assert row is None
 
     def test_no_row_does_not_raise(self, isolated_db):
-        from utils.filepath_update import _db_file_delete
+        from muse.utils.filepath_update import _db_file_delete
         _db_file_delete("/nonexistent/track.flac")  # must not raise
 
 
@@ -504,7 +504,7 @@ class TestDbDirJsonFileDelete:
         )
         conn.commit()
 
-        from utils.filepath_update import _db_dir_json_file_delete
+        from muse.utils.filepath_update import _db_dir_json_file_delete
         _db_dir_json_file_delete(P_TRACK)
 
         files = _dir_files(conn, P_ALBUM)
@@ -512,7 +512,7 @@ class TestDbDirJsonFileDelete:
         assert other in files
 
     def test_no_directory_row_does_not_raise(self, isolated_db):
-        from utils.filepath_update import _db_dir_json_file_delete
+        from muse.utils.filepath_update import _db_dir_json_file_delete
         _db_dir_json_file_delete(P_TRACK)  # no row in DB — must not raise
 
 
@@ -520,7 +520,7 @@ class TestLibFileDelete:
     def test_removes_from_media_track_cache(self):
         from types import SimpleNamespace
         from library_data.library_data import LibraryData
-        from utils.filepath_update import _lib_file_delete
+        from muse.utils.filepath_update import _lib_file_delete
 
         track = SimpleNamespace(filepath=P_TRACK)
         LibraryData.MEDIA_TRACK_CACHE[P_TRACK] = track
@@ -532,7 +532,7 @@ class TestLibFileDelete:
     def test_removes_from_all_tracks(self):
         from types import SimpleNamespace
         from library_data.library_data import LibraryData
-        from utils.filepath_update import _lib_file_delete
+        from muse.utils.filepath_update import _lib_file_delete
 
         track = SimpleNamespace(filepath=P_TRACK)
         LibraryData.all_tracks = [track]
@@ -543,7 +543,7 @@ class TestLibFileDelete:
 
     def test_removes_from_directories_cache(self):
         from library_data.library_data import LibraryData
-        from utils.filepath_update import _lib_file_delete
+        from muse.utils.filepath_update import _lib_file_delete
 
         other = "/music/Artist/Album/other.flac"
         LibraryData.DIRECTORIES_CACHE[P_ALBUM] = [P_TRACK, other]
@@ -555,7 +555,7 @@ class TestLibFileDelete:
 
     def test_absent_path_is_noop(self):
         from library_data.library_data import LibraryData
-        from utils.filepath_update import _lib_file_delete
+        from muse.utils.filepath_update import _lib_file_delete
 
         LibraryData.DIRECTORIES_CACHE[P_ALBUM] = ["/other/track.flac"]
 
@@ -567,7 +567,7 @@ class TestLibFileDelete:
 class TestPlaylistFileDelete:
     def test_removes_from_recently_played_filepaths(self):
         from muse.core.playlist import Playlist
-        from utils.filepath_update import _playlist_file_delete
+        from muse.utils.filepath_update import _playlist_file_delete
 
         Playlist.recently_played_filepaths = [P_TRACK, P_TRACK_NEW]
 
@@ -578,9 +578,9 @@ class TestPlaylistFileDelete:
 
     def test_persists_removal_to_app_info_cache(self):
         from muse.core.playlist import Playlist
-        from utils.app_info_cache import app_info_cache
-        from utils.globals import HistoryType
-        from utils.filepath_update import _playlist_file_delete
+        from muse.utils.app_info_cache import app_info_cache
+        from muse.utils.globals import HistoryType
+        from muse.utils.filepath_update import _playlist_file_delete
 
         key = HistoryType.TRACKS.value
         app_info_cache.set(key, [P_TRACK, P_TRACK_NEW])
@@ -601,8 +601,8 @@ class TestSessionFileDelete:
         }
 
     def test_clears_current_track_filepath_when_matched(self):
-        from utils.app_info_cache import app_info_cache
-        from utils.filepath_update import _session_file_delete
+        from muse.utils.app_info_cache import app_info_cache
+        from muse.utils.filepath_update import _session_file_delete
 
         app_info_cache.set("last_playback_session", self._make_session())
 
@@ -612,8 +612,8 @@ class TestSessionFileDelete:
         assert stored["current_track_filepath"] == ""
 
     def test_leaves_current_track_filepath_when_different(self):
-        from utils.app_info_cache import app_info_cache
-        from utils.filepath_update import _session_file_delete
+        from muse.utils.app_info_cache import app_info_cache
+        from muse.utils.filepath_update import _session_file_delete
 
         other = "/music/other.flac"
         app_info_cache.set("last_playback_session", self._make_session(current=other))
@@ -624,8 +624,8 @@ class TestSessionFileDelete:
         assert stored["current_track_filepath"] == other
 
     def test_removes_from_resolved_tracks(self):
-        from utils.app_info_cache import app_info_cache
-        from utils.filepath_update import _session_file_delete
+        from muse.utils.app_info_cache import app_info_cache
+        from muse.utils.filepath_update import _session_file_delete
 
         session = self._make_session(resolved=[P_TRACK, P_TRACK_NEW])
         app_info_cache.set("last_playback_session", session)
@@ -637,8 +637,8 @@ class TestSessionFileDelete:
         assert P_TRACK_NEW in stored["resolved_tracks"]
 
     def test_removes_from_descriptor_track_filepaths(self):
-        from utils.app_info_cache import app_info_cache
-        from utils.filepath_update import _session_file_delete
+        from muse.utils.app_info_cache import app_info_cache
+        from muse.utils.filepath_update import _session_file_delete
 
         desc = {"track_filepaths": [P_TRACK, P_TRACK_NEW]}
         app_info_cache.set("last_playback_session", self._make_session(desc=desc))
@@ -650,14 +650,14 @@ class TestSessionFileDelete:
         assert P_TRACK_NEW in stored["descriptor"]["track_filepaths"]
 
     def test_no_session_does_not_raise(self):
-        from utils.filepath_update import _session_file_delete
+        from muse.utils.filepath_update import _session_file_delete
         _session_file_delete(P_TRACK)  # no session set — must not raise
 
 
 class TestFavoritesFileDelete:
     def test_removes_matching_favorite(self):
-        from utils.app_info_cache import app_info_cache
-        from utils.filepath_update import _favorites_file_delete
+        from muse.utils.app_info_cache import app_info_cache
+        from muse.utils.filepath_update import _favorites_file_delete
 
         favs = [{"filepath": P_TRACK, "title": "My Track"}, {"filepath": P_TRACK_NEW}]
         app_info_cache.set("favorites", favs)
@@ -669,8 +669,8 @@ class TestFavoritesFileDelete:
         assert any(f.get("filepath") == P_TRACK_NEW for f in stored)
 
     def test_no_match_leaves_favorites_unchanged(self):
-        from utils.app_info_cache import app_info_cache
-        from utils.filepath_update import _favorites_file_delete
+        from muse.utils.app_info_cache import app_info_cache
+        from muse.utils.filepath_update import _favorites_file_delete
 
         favs = [{"filepath": P_TRACK_NEW}]
         app_info_cache.set("favorites", favs)
@@ -683,8 +683,8 @@ class TestFavoritesFileDelete:
 
 class TestPlaylistDescriptorsFileDelete:
     def test_removes_from_playlist_descriptor(self):
-        from utils.app_info_cache import app_info_cache
-        from utils.filepath_update import _playlist_descriptors_file_delete
+        from muse.utils.app_info_cache import app_info_cache
+        from muse.utils.filepath_update import _playlist_descriptors_file_delete
 
         desc = {"track_filepaths": [P_TRACK, P_TRACK_NEW]}
         app_info_cache.set("playlist_descriptors", {"list_a": desc})
@@ -696,8 +696,8 @@ class TestPlaylistDescriptorsFileDelete:
         assert P_TRACK_NEW in raw["list_a"]["track_filepaths"]
 
     def test_removes_from_recent_descriptor(self):
-        from utils.app_info_cache import app_info_cache
-        from utils.filepath_update import _playlist_descriptors_file_delete
+        from muse.utils.app_info_cache import app_info_cache
+        from muse.utils.filepath_update import _playlist_descriptors_file_delete
 
         recent = [{"track_filepaths": [P_TRACK, P_TRACK_NEW]}]
         app_info_cache.set("recent_playlist_descriptors", recent)
@@ -709,8 +709,8 @@ class TestPlaylistDescriptorsFileDelete:
         assert P_TRACK_NEW in stored[0]["track_filepaths"]
 
     def test_no_match_does_not_mutate(self):
-        from utils.app_info_cache import app_info_cache
-        from utils.filepath_update import _playlist_descriptors_file_delete
+        from muse.utils.app_info_cache import app_info_cache
+        from muse.utils.filepath_update import _playlist_descriptors_file_delete
 
         desc = {"track_filepaths": [P_TRACK_NEW]}
         app_info_cache.set("playlist_descriptors", {"list_a": desc})
@@ -727,20 +727,20 @@ class TestPlaylistDescriptorsFileDelete:
 
 class TestPathIsUnder:
     def test_directory_itself_counts_as_under(self):
-        from utils.path_move import path_is_under
+        from lib.path_move import path_is_under
         assert path_is_under(P_ALBUM, P_ALBUM)
 
     def test_descendant_is_under(self):
-        from utils.path_move import path_is_under
+        from lib.path_move import path_is_under
         assert path_is_under(P_ALBUM, P_TRACK)
 
     def test_sibling_is_not_under(self):
-        from utils.path_move import path_is_under
+        from lib.path_move import path_is_under
         assert not path_is_under(P_ALBUM, P_TRACK_XDIR)
 
     def test_prefix_sharing_sibling_is_not_under(self):
         """"/music/Artist/Album2" must not be treated as inside "/music/Artist/Album"."""
-        from utils.path_move import path_is_under
+        from lib.path_move import path_is_under
         assert not path_is_under(P_ALBUM, P_ALBUM2)
 
 
@@ -753,7 +753,7 @@ class TestDbDirectoryDelete:
                      (P_TRACK_XDIR, P_ALBUM2, "t2", "a", "al", 1.0))
         conn.commit()
 
-        from utils.filepath_update import _db_directory_delete
+        from muse.utils.filepath_update import _db_directory_delete
         _db_directory_delete(P_ALBUM)
 
         remaining = {r["filepath"] for r in conn.execute("SELECT filepath FROM media_tracks")}
@@ -765,7 +765,7 @@ class TestDbDirectoryDelete:
         conn.execute("INSERT INTO directories VALUES (?, ?, ?)", (P_ALBUM2, "[]", 1.0))
         conn.commit()
 
-        from utils.filepath_update import _db_dir_rows_delete
+        from muse.utils.filepath_update import _db_dir_rows_delete
         _db_dir_rows_delete(P_ALBUM)
 
         assert _all_paths(conn) == {P_ALBUM2}
@@ -779,7 +779,7 @@ class TestDbDirectoryDelete:
         )
         conn.commit()
 
-        from utils.filepath_update import _db_dir_rows_delete
+        from muse.utils.filepath_update import _db_dir_rows_delete
         _db_dir_rows_delete(P_ALBUM)
 
         assert _dir_files(conn, P_ARTIST) == [P_TRACK_XDIR]
@@ -788,7 +788,7 @@ class TestDbDirectoryDelete:
 class TestLibDirectoryDelete:
     def test_purges_tracks_and_directory_caches(self):
         from library_data.library_data import LibraryData
-        from utils.filepath_update import _lib_directory_delete
+        from muse.utils.filepath_update import _lib_directory_delete
 
         class _T:
             def __init__(self, filepath):
@@ -813,8 +813,8 @@ class TestLibDirectoryDelete:
 
 class TestSessionDirectoryDelete:
     def test_clears_current_track_and_prunes_resolved(self):
-        from utils.app_info_cache import app_info_cache
-        from utils.filepath_update import _session_directory_delete
+        from muse.utils.app_info_cache import app_info_cache
+        from muse.utils.filepath_update import _session_directory_delete
 
         app_info_cache.set("last_playback_session", {
             "current_track_filepath": P_TRACK,
@@ -834,8 +834,8 @@ class TestSessionDirectoryDelete:
 
 class TestFavoritesDirectoryDelete:
     def test_removes_favorites_under_directory(self):
-        from utils.app_info_cache import app_info_cache
-        from utils.filepath_update import _favorites_directory_delete
+        from muse.utils.app_info_cache import app_info_cache
+        from muse.utils.filepath_update import _favorites_directory_delete
 
         app_info_cache.set("favorites", [{"filepath": P_TRACK}, {"filepath": P_TRACK_XDIR}])
 
@@ -846,8 +846,8 @@ class TestFavoritesDirectoryDelete:
 
 class TestPlaylistDescriptorsDirectoryDelete:
     def test_prunes_track_filepaths_and_source_directories(self):
-        from utils.app_info_cache import app_info_cache
-        from utils.filepath_update import _playlist_descriptors_directory_delete
+        from muse.utils.app_info_cache import app_info_cache
+        from muse.utils.filepath_update import _playlist_descriptors_directory_delete
 
         app_info_cache.set("playlist_descriptors", {"list_a": {
             "track_filepaths": [P_TRACK, P_TRACK_XDIR],

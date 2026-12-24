@@ -2,7 +2,7 @@ import datetime
 import traceback
 
 from lib.app_paths import IS_BUILD
-from utils.config import config as app_config
+from muse.utils.config import config as app_config
 from lib.logging_setup import get_logger
 from lib.translations import I18N
 

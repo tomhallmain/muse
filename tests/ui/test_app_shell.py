@@ -152,7 +152,7 @@ class TestAppShell:
         from app_qt import MuseAppQt
         from muse.core.playback import Playback
         from ui_qt.playlist_window import MasterPlaylistWindow
-        from utils.globals import PlaybackMasterStrategy
+        from muse.utils.globals import PlaybackMasterStrategy
 
         mock_vlc_inst = MagicMock()
         mock_vlc_inst.media_player_new.return_value = MagicMock()
@@ -302,7 +302,7 @@ class TestAppShell:
         cache_dir = os.environ.get("MUSE_CACHE_DIR", "")
         assert cache_dir
         assert cache_dir in str(
-            __import__("utils.app_info_cache", fromlist=["app_info_cache"]).app_info_cache._cache_loc
+            __import__("muse.utils.app_info_cache", fromlist=["app_info_cache"]).app_info_cache._cache_loc
         )
 
         window.close()
@@ -322,7 +322,7 @@ class TestAppShell:
         from app_qt import MuseAppQt
         from muse.core.playback_session import PlaybackSession, PlaybackSessionStore
         from muse.core.playback_state import PlaybackStateManager
-        from utils.globals import PlaybackMasterStrategy
+        from muse.utils.globals import PlaybackMasterStrategy
         from lib.utils import Utils
 
         track = audio_library_media_tracks[0]

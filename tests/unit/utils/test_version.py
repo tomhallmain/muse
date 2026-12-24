@@ -1,4 +1,4 @@
-"""Tests for utils/version.py and the smoke test's build info check. Build
+"""Tests for muse/utils/version.py and the smoke test's build info check. Build
 info is read from a file in tmp_path."""
 
 import json
@@ -7,7 +7,7 @@ import re
 import pytest
 
 from lib import app_paths
-from utils import smoke_test, version
+from muse.utils import smoke_test, version
 
 
 @pytest.fixture

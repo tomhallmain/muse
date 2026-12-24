@@ -26,7 +26,7 @@ from muse.core.voice import Voice
 from tts.providers import TTSProviderType
 from ui_qt.app_style import AppStyle
 from lib.app_paths import IS_BUILD
-from utils.config import config
+from muse.utils.config import config
 from lib.translations import I18N
 from lib.utils import Utils
 

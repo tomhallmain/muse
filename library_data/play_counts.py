@@ -11,10 +11,10 @@ import datetime
 from dataclasses import dataclass
 from typing import Any, Dict, Iterable, List, Optional
 
-from utils.config import config
-from utils.db import get_connection
+from muse.utils.config import config
+from muse.utils.db import get_connection
 from lib.logging_setup import get_logger
-from utils.name_ops import NameOps
+from muse.utils.name_ops import NameOps
 
 logger = get_logger(__name__)
 
@@ -153,7 +153,7 @@ def get_play_counts() -> Dict[str, int]:
     return {row["key"]: row["play_count"] for row in rows}
 
 
-# ── Path changes (called from utils/filepath_update.py) ────────────────────────
+# ── Path changes (called from muse/utils/filepath_update.py) ────────────────────────
 
 def file_keys() -> List[str]:
     rows = get_connection().execute("SELECT key FROM track_plays WHERE kind = ?", (FILE,)).fetchall()

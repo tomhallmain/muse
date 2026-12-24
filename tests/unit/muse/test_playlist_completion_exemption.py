@@ -19,7 +19,7 @@ from muse.core.track_affinity import (
     tracks_to_spend,
 )
 from tests.conftest import MockMediaTrack
-from utils.globals import PlaylistSortType
+from muse.utils.globals import PlaylistSortType
 
 
 def _track(index, album="An Album", composer="A Composer", seconds=300.0):

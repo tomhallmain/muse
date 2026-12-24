@@ -8,7 +8,7 @@ os.chdir(root_dir)
 from muse.core.muse import Muse, MuseSpotProfile
 from muse.core.run import Run
 from muse.core.run_config import RunConfig
-from utils.config import config
+from muse.utils.config import config
 
 if __name__ == "__main__":
     config.directories = ["C:\\Users\\tehal\\audio\\Classical"]

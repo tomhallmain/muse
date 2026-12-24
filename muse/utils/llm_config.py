@@ -12,7 +12,7 @@ from typing import Dict, Optional, Tuple
 from extensions.llm import LLMClient, LLMSettings, LLMUnavailable, reset_shared_state
 from extensions.llm.settings import BACKEND_OLLAMA
 from lib.app_paths import cache_dir
-from utils.llm_secrets import get_llm_api_key
+from muse.utils.llm_secrets import get_llm_api_key
 from lib.translations import I18N
 
 _ = I18N._
@@ -38,7 +38,7 @@ def llm_settings_from_config(purpose: str, config_obj=None) -> LLMSettings:
     if purpose not in PURPOSES:
         raise ValueError(f"Unknown LLM purpose: {purpose!r}")
     if config_obj is None:
-        from utils.config import config as config_obj
+        from muse.utils.config import config as config_obj
     c = config_obj
     model = getattr(c, "llm_model_name", "") or ""
     if purpose == PURPOSE_MUSE:

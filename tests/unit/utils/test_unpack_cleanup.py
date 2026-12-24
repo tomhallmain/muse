@@ -1,4 +1,4 @@
-"""Tests for utils/unpack_cleanup.py, run as if this were a build unpacked
+"""Tests for muse/utils/unpack_cleanup.py, run as if this were a build unpacked
 under tmp_path. The process list is stubbed; every file operation stays in
 tmp_path."""
 
@@ -6,7 +6,7 @@ import os
 
 import pytest
 
-from utils import unpack_cleanup
+from muse.utils import unpack_cleanup
 
 CURRENT = "muse-20261009-120000"
 

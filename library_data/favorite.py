@@ -2,7 +2,7 @@ from dataclasses import dataclass
 import time
 
 from library_data.library_data import LibraryDataSearch
-from utils.globals import TrackAttribute, PlaylistSortType
+from muse.utils.globals import TrackAttribute, PlaylistSortType
 
 
 @dataclass

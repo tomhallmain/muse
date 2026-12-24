@@ -21,8 +21,8 @@ from muse.core.playback import Playback
 from muse.core.prompter import Prompter
 from muse.core.track_affinity import current_favorites_profile
 from muse.core.voice import Voice
-from utils.config import config
-from utils.globals import Topic, IntroType, Globals, TrackAttribute
+from muse.utils.config import config
+from muse.utils.globals import Topic, IntroType, Globals, TrackAttribute
 from lib.app_paths import resource_path
 from lib.logging_setup import get_logger
 from lib.translations import I18N, SUPPORTED_LANGUAGE_CODES

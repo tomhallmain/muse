@@ -4,7 +4,7 @@ import pytest
 
 import muse.integrations.extension_manager as extension_manager_mod
 from muse.integrations.extension_manager import ExtensionManager
-from utils.globals import TrackAttribute
+from muse.utils.globals import TrackAttribute
 
 
 class SimpleNamespaceLike:

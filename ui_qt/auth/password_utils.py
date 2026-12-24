@@ -10,7 +10,7 @@ from lib.qt_alert import qt_alert
 from ui_qt.auth.password_core import get_security_config, PasswordManager
 from ui_qt.auth.password_dialog import PasswordDialog
 from ui_qt.auth.password_session_manager import PasswordSessionManager
-from utils.globals import ProtectedActions
+from muse.utils.globals import ProtectedActions
 from lib.translations import I18N
 
 _ = I18N._

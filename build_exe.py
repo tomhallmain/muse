@@ -71,7 +71,7 @@ ICON_ICO = os.path.join(BUILD_DIR, "muse_icon.ico")
 EXE_BASE_NAME = "Muse"
 ENTRY = "app_qt.py"
 VERSION_FILE = "VERSION"
-VERSION_MODULE = os.path.join("utils", "version.py")
+VERSION_MODULE = os.path.join("muse", "utils", "version.py")
 BUILD_INFO_PATH = os.path.join(BUILD_DIR, "build_info.json")
 LOCK_PATH = os.path.join(BUILD_DIR, "build-requirements.lock.txt")
 LOG_DIR = os.path.join(REPO_ROOT, "build", "logs")
@@ -203,7 +203,7 @@ def _ensure_build_venv(extra_packages=(), requirements=None) -> str:
 
 
 def _version_module() -> dict:
-    """utils/version.py's globals, loaded without importing the app."""
+    """muse/utils/version.py's globals, loaded without importing the app."""
     return runpy.run_path(os.path.join(REPO_ROOT, VERSION_MODULE))
 
 
@@ -261,7 +261,7 @@ def _git_commit(checkout: str) -> str:
 
 def _write_build_info(version: str, build_id: str, environment: dict, coqui_location: str,
                       with_oqs: bool) -> None:
-    """build_info.json, bundled at the resource root (utils/version.py reads it)."""
+    """build_info.json, bundled at the resource root (muse/utils/version.py reads it)."""
     info = {
         "version": version,
         "build_id": build_id,

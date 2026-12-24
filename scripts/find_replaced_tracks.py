@@ -46,7 +46,7 @@ import unicodedata
 from collections import defaultdict
 from typing import Dict, List, Optional, Tuple
 
-import utils.media_file_tools as mf
+import muse.utils.media_file_tools as mf
 
 # Conversion can shift the length by a frame or so.
 DURATION_TOLERANCE_SECONDS = 2.0

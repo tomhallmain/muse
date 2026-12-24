@@ -29,7 +29,7 @@ from extensions.llm import (
     get_json_value,
 )
 from extensions.llm.client import FAILURE_THRESHOLD
-from utils.llm_config import PURPOSE_MUSE, get_llm_client
+from muse.utils.llm_config import PURPOSE_MUSE, get_llm_client
 from lib.logging_setup import get_logger
 from lib.translations import I18N
 from lib.utils import Utils
@@ -69,7 +69,7 @@ def speakable_text(text: str) -> str:
 
 
 class LLM:
-    """LLM access for one purpose (see utils.llm_config.PURPOSES).
+    """LLM access for one purpose (see muse.utils.llm_config.PURPOSES).
 
     The client is looked up for each request, so changed settings apply to
     the next one.

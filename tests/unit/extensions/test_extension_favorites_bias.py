@@ -4,7 +4,7 @@ import pytest
 
 from muse.integrations.extension_manager import ExtensionManager
 from muse.core.track_affinity import AttributeFavorites
-from utils.globals import TrackAttribute
+from muse.utils.globals import TrackAttribute
 
 
 def _manager():

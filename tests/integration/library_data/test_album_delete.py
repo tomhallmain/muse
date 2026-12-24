@@ -13,7 +13,7 @@ import pytest
 
 from muse.core.playback_session import LAST_SESSION_KEY
 from muse.core.playlist_descriptor import PLAYLIST_DESCRIPTORS_CACHE_KEY
-from utils.db import get_connection
+from muse.utils.db import get_connection
 
 FAVORITES_KEY = "favorites"
 

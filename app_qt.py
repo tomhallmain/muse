@@ -13,7 +13,7 @@ import traceback
 from typing import Optional
 
 from lib.vlc_plugin_cache import ensure_vlc_plugin_cache_if_stale
-from utils.config import config
+from muse.utils.config import config
 
 ensure_vlc_plugin_cache_if_stale(config.auto_fix_vlc_plugin_cache)
 
@@ -41,7 +41,7 @@ from PySide6.QtGui import QIcon, QShortcut, QKeySequence, QKeyEvent
 from ui_qt.custom_title_bar import FramelessWindowMixin, WindowResizeHandler
 from lib.multi_display_qt import SmartMainWindow
 
-from utils.globals import Globals, PlaylistSortType, PlaybackMasterStrategy, ProtectedActions
+from muse.utils.globals import Globals, PlaylistSortType, PlaybackMasterStrategy, ProtectedActions
 from muse.core.playback_state import PlaybackStateManager
 from library_data.library_data import LibraryData
 from ui_qt.app_actions import AppActions
@@ -50,17 +50,17 @@ from ui_qt.app_style import AppStyle
 from ui_qt.media_frame import MediaFrame
 from muse.core.run import Run
 from muse.core.run_config import RunConfig
-from utils.persistent_data_manager import PersistentDataManager
+from muse.utils.persistent_data_manager import PersistentDataManager
 from lib.debounce_qt import QtDebouncer
 from lib.qt_alert import qt_alert
 from lib.media_keys import MediaKeyHandler
-from utils.app_info_cache import app_info_cache
+from muse.utils.app_info_cache import app_info_cache
 from lib.app_paths import resource_path
-from utils.crash_log import enable_fault_log
-from utils.unpack_cleanup import remove_stale_unpack_dirs
-from utils.version import describe as describe_version, source_drift
-from utils.spinning_record import SpinningRecordVideos
-from utils.runner_app_config import RunnerAppConfig
+from muse.utils.crash_log import enable_fault_log
+from muse.utils.unpack_cleanup import remove_stale_unpack_dirs
+from muse.utils.version import describe as describe_version, source_drift
+from muse.utils.spinning_record import SpinningRecordVideos
+from muse.utils.runner_app_config import RunnerAppConfig
 from lib.ffmpeg_handler import FFmpegHandler
 from lib.job_queue import JobQueue
 from lib.logging_setup import get_logger, set_logger_level
@@ -232,7 +232,7 @@ class MuseAppQt(FramelessWindowMixin, SmartMainWindow):
         import platform
         if platform.system() == "Windows":
             try:
-                from utils.admin_utils import is_admin
+                from muse.utils.admin_utils import is_admin
                 if not is_admin():
                     logger.debug("Application started without administrator privileges - audio device switching will be limited")
             except ImportError:
@@ -670,7 +670,7 @@ class MuseAppQt(FramelessWindowMixin, SmartMainWindow):
         from muse.core.playback_config_master import PlaybackConfigMaster
         from muse.core.playlist_descriptor import PlaylistDescriptor
         from muse.core.playback_session import PlaybackSessionStore
-        from utils.globals import PlaylistSortType
+        from muse.utils.globals import PlaylistSortType
 
         session = PlaybackSessionStore.load()
         if not session or not session.resolved_tracks:
@@ -978,7 +978,7 @@ class MuseAppQt(FramelessWindowMixin, SmartMainWindow):
         args, args_copy = self.get_args(track=track, search_query=search_query)
         self.update_playback_info(args.directories)
         try:
-            from utils.audio_device_manager import AudioDeviceManager
+            from muse.utils.audio_device_manager import AudioDeviceManager
             AudioDeviceManager().check_and_apply_settings(app_actions=self.app_actions)
         except (ImportError, Exception) as e:
             if isinstance(e, ImportError):
@@ -1143,7 +1143,7 @@ class MuseAppQt(FramelessWindowMixin, SmartMainWindow):
         Returns True on success, False if the file could not be removed.
         """
         import os as _os
-        from utils.filepath_update import propagate_file_delete
+        from muse.utils.filepath_update import propagate_file_delete
 
         def is_doomed(path: str) -> bool:
             return _os.path.normpath(path) == _os.path.normpath(filepath)
@@ -1169,8 +1169,8 @@ class MuseAppQt(FramelessWindowMixin, SmartMainWindow):
         with it.  Returns True on success, False if the folder could not be removed.
         """
         import shutil
-        from utils.filepath_update import propagate_directory_delete
-        from utils.path_move import path_is_under
+        from muse.utils.filepath_update import propagate_directory_delete
+        from lib.path_move import path_is_under
 
         # A track sitting directly in a library root would make that root the
         # "album folder"; deleting it would take the whole library with it.
@@ -1848,7 +1848,7 @@ def _report_source_drift(window):
 def _smoke_test(expect_oqs: bool = False) -> int:
     """Check that a build can start, without opening a window. Returns an exit code."""
     from PySide6.QtGui import QImageReader
-    from utils.smoke_test import SmokeTest
+    from muse.utils.smoke_test import SmokeTest
 
     smoke = SmokeTest()
     smoke.run_all(expect_oqs=expect_oqs)

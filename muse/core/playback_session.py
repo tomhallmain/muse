@@ -53,12 +53,12 @@ class PlaybackSessionStore:
 
     @staticmethod
     def save(session: PlaybackSession) -> None:
-        from utils.app_info_cache import app_info_cache
+        from muse.utils.app_info_cache import app_info_cache
         app_info_cache.set(LAST_SESSION_KEY, session.to_dict())
 
     @staticmethod
     def load() -> Optional[PlaybackSession]:
-        from utils.app_info_cache import app_info_cache
+        from muse.utils.app_info_cache import app_info_cache
         data = app_info_cache.get(LAST_SESSION_KEY)
         if not data or not isinstance(data, dict):
             return None
@@ -70,7 +70,7 @@ class PlaybackSessionStore:
     @staticmethod
     def push_recent_descriptor(descriptor_dict: dict) -> None:
         """Prepend to the recent-descriptors list, deduplicating by name."""
-        from utils.app_info_cache import app_info_cache
+        from muse.utils.app_info_cache import app_info_cache
         recents: list = app_info_cache.get(RECENT_DESCRIPTORS_KEY, []) or []
         name = descriptor_dict.get("name", "")
         recents = [d for d in recents if d.get("name") != name]
@@ -79,5 +79,5 @@ class PlaybackSessionStore:
 
     @staticmethod
     def load_recent_descriptors() -> List[dict]:
-        from utils.app_info_cache import app_info_cache
+        from muse.utils.app_info_cache import app_info_cache
         return app_info_cache.get(RECENT_DESCRIPTORS_KEY, []) or []

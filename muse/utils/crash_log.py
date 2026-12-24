@@ -14,7 +14,7 @@ import os
 import time
 
 from lib.app_paths import logs_dir
-from utils.version import describe
+from muse.utils.version import describe
 
 FAULT_LOG_NAME = "muse_faults.log"
 # Start the file afresh at the next start once it grows past this.

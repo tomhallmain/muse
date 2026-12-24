@@ -1,13 +1,13 @@
-"""Tests for utils/llm_secrets.py, with a dict in place of the encrypted
+"""Tests for muse/utils/llm_secrets.py, with a dict in place of the encrypted
 store."""
 
 from types import SimpleNamespace
 
 import pytest
 
-from utils import llm_secrets
-from utils.config import config
-from utils.llm_secrets import get_llm_api_key, set_llm_api_key
+from muse.utils import llm_secrets
+from muse.utils.config import config
+from muse.utils.llm_secrets import get_llm_api_key, set_llm_api_key
 
 
 @pytest.fixture(autouse=True)

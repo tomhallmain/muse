@@ -17,7 +17,7 @@ import subprocess
 from random import choice
 from typing import Callable, List, Optional
 
-from utils.config import config
+from muse.utils.config import config
 from lib.ffmpeg_handler import FFmpegHandler
 from lib.app_paths import cache_dir
 from lib.logging_setup import get_logger

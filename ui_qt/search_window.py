@@ -25,9 +25,9 @@ from library_data.library_data import LibraryDataSearch
 from muse.core.playlist import get_exclusion_match
 from ui_qt.app_style import AppStyle
 from ui_qt.auth.password_utils import require_password
-from utils.app_info_cache import app_info_cache
-from utils.config import config
-from utils.globals import PlaylistSortType, ProtectedActions
+from muse.utils.app_info_cache import app_info_cache
+from muse.utils.config import config
+from muse.utils.globals import PlaylistSortType, ProtectedActions
 from lib.translations import I18N
 from lib.logging_setup import get_logger
 from lib.utils import Utils
@@ -855,7 +855,7 @@ class SearchWindow(SmartWindow):
         """Save the current search fields as a search-based PlaylistDescriptor."""
         from datetime import datetime
         from muse.core.playlist_descriptor import PlaylistDescriptor, PlaylistDescriptorStore
-        from utils.app_info_cache import app_info_cache
+        from muse.utils.app_info_cache import app_info_cache
 
         query = self._build_query_dict()
 
@@ -887,7 +887,7 @@ class SearchWindow(SmartWindow):
     def _add_track_to_playlist(self, track):
         """Add a single track to an existing track-based PlaylistDescriptor."""
         from muse.core.playlist_descriptor import PlaylistDescriptor, PlaylistDescriptorStore
-        from utils.app_info_cache import app_info_cache
+        from muse.utils.app_info_cache import app_info_cache
 
         all_playlists = PlaylistDescriptorStore.load_all(cache=app_info_cache)
         candidates = {

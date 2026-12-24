@@ -7,6 +7,30 @@ files already on disk unreadable without a translation.
 import pickle
 
 _MOVED_MODULES = {
+    f"utils.{name}": f"muse.utils.{name}"
+    for name in (
+        "admin_utils",
+        "app_info_cache",
+        "audio_device_manager",
+        "config",
+        "crash_log",
+        "db",
+        "filepath_update",
+        "globals",
+        "llm_config",
+        "llm_secrets",
+        "media_file_tools",
+        "name_ops",
+        "persistent_data_manager",
+        "runner_app_config",
+        "smoke_test",
+        "spinning_record",
+        "track_path_preview",
+        "unpack_cleanup",
+        "version",
+    )
+}
+_MOVED_MODULES |= {
     f"muse.{name}": f"muse.core.{name}"
     for name in (
         "content_sources",

@@ -4,7 +4,7 @@ import sys
 import time
 
 from lib.app_paths import configs_dir, resource_path, user_library_data_dir
-from utils.globals import Globals, Topic
+from muse.utils.globals import Globals, Topic
 from lib.translations import I18N
 from lib.utils import Utils
 from lib.logging_setup import get_logger
@@ -117,7 +117,7 @@ class Config:
         # hosted APIs) or "anthropic". An empty URL is the backend's default.
         self.llm_backend = "ollama"
         self.llm_base_url = ""
-        # Only a way in: utils/llm_secrets.py moves a key entered here into
+        # Only a way in: muse/utils/llm_secrets.py moves a key entered here into
         # encrypted storage.
         self.llm_api_key = ""
         # Empty: the first model the server lists.

@@ -15,7 +15,7 @@ from extensions.reddit_api import RedditItem
 from extensions.social_filter import SocialSourceUnusable
 from library_data.blacklist import Blacklist
 from muse.core.content_sources import reddit_api
-from utils.config import config
+from muse.utils.config import config
 
 # Pinned rather than read from config so the user's own allowlist does not
 # decide whether this passes. Both are large, heavily moderated and long-lived.

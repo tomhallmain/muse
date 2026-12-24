@@ -2,7 +2,7 @@ import pytest
 from muse.core.playlist import Playlist
 from muse.core.sort_config import SortConfig
 from tests.conftest import MockDataCallbacks, MockMediaTrack
-from utils.globals import PlaylistSortType
+from muse.utils.globals import PlaylistSortType
 
 @pytest.mark.unit
 class TestPlaylistSorting:

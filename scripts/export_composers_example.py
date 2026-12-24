@@ -6,7 +6,7 @@ This script writes a seed copy with EXCLUDED_SEED_KEYS stripped: fields that
 are meaningful for the live DB (e.g. date_added, when a composer was actually
 added to this install) but meaningless -- or actively misleading -- when
 baked into a seed/example file distributed with the repo. Composer.from_json()
-and utils/db.py's seeding already tolerate these keys being absent.
+and muse/utils/db.py's seeding already tolerate these keys being absent.
 
 Safety: if the DB composer count is significantly lower than the existing
 example file count, exit with status 1 (avoids accidentally wiping the seed

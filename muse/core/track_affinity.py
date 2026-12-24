@@ -29,7 +29,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Set, Tuple
 
-from utils.globals import TrackAttribute
+from muse.utils.globals import TrackAttribute
 from lib.logging_setup import get_logger
 from lib.translations import I18N
 
@@ -140,7 +140,7 @@ _REFERENCE_DESCRIPTION_ORDER = ("composer", "artist", "form", "instrument",
 
 
 def affinity_preference() -> str:
-    from utils.config import config
+    from muse.utils.config import config
     value = getattr(config, "affinity_preference", None)
     if isinstance(value, str):
         value = value.strip().lower()
@@ -655,7 +655,7 @@ class AttributeFavorites:
 def current_favorites_profile(top_n: int = 5) -> Dict[str, AttributeFavorites]:
     """The stored favorites as a profile. Empty if they are unreadable."""
     try:
-        from utils.app_info_cache import app_info_cache
+        from muse.utils.app_info_cache import app_info_cache
         return favorites_profile(app_info_cache.get("favorites", []), top_n=top_n)
     except Exception as e:
         logger.warning(_("Could not read favorites: {0}").format(e))

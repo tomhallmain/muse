@@ -12,7 +12,7 @@ import pytest
 
 from lib.multi_display_qt import SmartMainWindow
 from lib.position_data_qt import PositionData
-from utils.app_info_cache import app_info_cache
+from muse.utils.app_info_cache import app_info_cache
 
 
 @pytest.fixture

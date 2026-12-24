@@ -1,11 +1,11 @@
-"""Tests for utils/llm_config.py, with a stand-in config object."""
+"""Tests for muse/utils/llm_config.py, with a stand-in config object."""
 
 from types import SimpleNamespace
 
 import pytest
 
 from extensions.llm import LLMUnavailable
-from utils.llm_config import (
+from muse.utils.llm_config import (
     PURPOSE_EXTENSION_MANAGER,
     PURPOSE_MUSE,
     PURPOSE_TRACK_AFFINITY,

@@ -9,7 +9,7 @@ import importlib.util
 import pytest
 
 import ui_qt.auth.password_utils as patched_module
-from utils.globals import ProtectedActions
+from muse.utils.globals import ProtectedActions
 
 
 @pytest.fixture

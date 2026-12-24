@@ -24,8 +24,8 @@ from PySide6.QtCore import Qt
 from lib.multi_display_qt import SmartWindow
 from extensions.open_weather import OpenWeatherAPI
 from ui_qt.app_style import AppStyle
-from utils.config import config
-from utils.track_path_preview import DirAction, TrackActionKey
+from muse.utils.config import config
+from muse.utils.track_path_preview import DirAction, TrackActionKey
 from lib.translations import I18N
 
 _ = I18N._
@@ -447,7 +447,7 @@ class TrackDetailsWindow(SmartWindow):
             return
 
         from library_data.media_track import MediaTrack
-        from utils.track_path_preview import compute_proposed_filepath
+        from muse.utils.track_path_preview import compute_proposed_filepath
 
         metadata, _ = self._collect_metadata()
         current_stem = os.path.splitext(track.basename or "")[0]
@@ -608,7 +608,7 @@ class TrackDetailsWindow(SmartWindow):
                     )
                     return
 
-            from utils.path_move import destination_occupied, move_on_disk
+            from lib.path_move import destination_occupied, move_on_disk
 
             new_path = os.path.join(target, track.basename)
             if destination_occupied(track.filepath, new_path):
@@ -632,7 +632,7 @@ class TrackDetailsWindow(SmartWindow):
 
             track.filepath = new_path
             try:
-                from utils.filepath_update import propagate_file_rename
+                from muse.utils.filepath_update import propagate_file_rename
                 propagate_file_rename(old_path, new_path)
             except Exception as exc:
                 from lib.logging_setup import get_logger

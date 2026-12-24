@@ -62,7 +62,7 @@ _ARTIST_SPLIT = re.compile(r"\s*(?:,|;|/|&|\+|\bfeat\b\.?|\bft\b\.?)\s*", re.IGN
 
 
 def _fold(text: Optional[str]) -> str:
-    from utils.name_ops import NameOps
+    from muse.utils.name_ops import NameOps
     return NameOps.fold(text)
 
 
@@ -260,7 +260,7 @@ class NoveltyEvaluator:
 
     @staticmethod
     def _config():
-        from utils.config import config
+        from muse.utils.config import config
         return config
 
     def _weights(self, entry: Any, classical: bool) -> Dict[str, float]:
@@ -587,7 +587,7 @@ def build_evaluator() -> NoveltyEvaluator:
     from library_data import play_counts
     from library_data.composer import composers_data
     from library_data.library_data import LibraryData
-    from utils.app_info_cache import app_info_cache
+    from muse.utils.app_info_cache import app_info_cache
 
     from muse.core.track_affinity import affinity_enabled, cosine_similarity, embed_texts
 

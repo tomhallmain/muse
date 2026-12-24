@@ -2,7 +2,7 @@
 Test environment bootstrap (cache/config paths, offscreen Qt, keyring).
 
 Called at import time from ``tests/conftest.py`` and ``tests/unit/conftest.py``
-so env vars exist before ``utils`` / ``muse`` singletons load. Safe to call
+so env vars exist before ``muse`` singletons load. Safe to call
 multiple times; only the first call creates temp dirs.
 
 Also substitutes the OS credential store, which has to happen at import for the
@@ -17,6 +17,8 @@ import shutil
 import sys
 import tempfile
 from pathlib import Path
+
+_USER_DATA_VARS = ("MUSE_APP_DATA_DIR", "MUSE_CACHE_DIR", "MUSE_CONFIGS_DIR")
 
 _applied = False
 _cleanup_tmp: str | None = None
@@ -121,16 +123,43 @@ def apply() -> None:
     # move legacy repo files into the real app data dir.
     if not _applied:
         _redirect_user_data()
+        for var in _USER_DATA_VARS:
+            _require_temporary(var, os.environ[var])
     _install_fake_keyring()
     _pin_key_backup_dir()
     _pin_sleep_prevention_dir()
+    _load_singletons()
     _applied = True
+
+
+def _require_temporary(what: str, path: str) -> None:
+    """Stop the run unless *path* is below the system's temp folder."""
+    def resolved(p):
+        return os.path.normcase(os.path.realpath(p))
+
+    if not resolved(path).startswith(os.path.join(resolved(tempfile.gettempdir()), "")):
+        raise RuntimeError(
+            f"{what} is {path!r}, outside the temp folder: the tests could change real user data."
+        )
+
+
+def _load_singletons() -> None:
+    """Create the cache and the config while the locations are known to be right.
+
+    Left to the first test module that needs them, their log messages would
+    depend on the collection order and could bypass pytest's capture.
+    """
+    from muse.utils.app_info_cache import app_info_cache
+    from muse.utils.config import Config
+
+    _require_temporary("The app info cache", app_info_cache._cache_loc)
+    _require_temporary("The configs folder", Config.CONFIGS_DIR_LOC)
 
 
 def _redirect_user_data() -> None:
     """Point every per-user location at one temp dir; a value the caller set wins."""
     global _cleanup_tmp
-    if all(os.environ.get(v) for v in ("MUSE_APP_DATA_DIR", "MUSE_CACHE_DIR", "MUSE_CONFIGS_DIR")):
+    if all(os.environ.get(v) for v in _USER_DATA_VARS):
         return
     _cleanup_tmp = tempfile.mkdtemp(prefix="muse_tests_")
     atexit.register(shutil.rmtree, _cleanup_tmp, True)

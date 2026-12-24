@@ -51,7 +51,7 @@ class TestArtistsWindow:
     ):
         from library_data.artist import artists_data
         from ui_qt.artists_window import ArtistsWindow
-        from utils.app_info_cache import app_info_cache
+        from muse.utils.app_info_cache import app_info_cache
 
         search = ArtistsDataSearch(artist="allman")
         artists_data.do_search(search)

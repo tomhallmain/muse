@@ -11,7 +11,7 @@ import os
 import traceback
 
 from lib.app_paths import resource_path
-from utils.crash_log import enable_fault_log
+from muse.utils.crash_log import enable_fault_log
 from lib.logging_setup import get_logger
 
 logger = get_logger("smoke_test")
@@ -30,7 +30,7 @@ def _check_build_info() -> str:
     """VERSION and build_info.json are bundled, and name the same version;
     returns the startup log line."""
     from lib.app_paths import IS_BUILD
-    from utils.version import BUILD_INFO_FILE, app_version, build_info, describe
+    from muse.utils.version import BUILD_INFO_FILE, app_version, build_info, describe
 
     version = app_version()
     info = build_info()
@@ -75,7 +75,7 @@ class SmokeTest:
 
     def check_files(self) -> None:
         """Bundled read-only files at the paths the app resolves them under; the fault log opens."""
-        from utils.config import config
+        from muse.utils.config import config
         from lib.translations import I18N
 
         self.check("config", os.path.isfile(config.config_path), config.config_path)
@@ -109,7 +109,7 @@ class SmokeTest:
             return f"{len(json.loads(Utils.postprocess_data_from_decryption(encoded)))} items"
 
         def library_db():
-            from utils.db import DB_PATH, get_connection
+            from muse.utils.db import DB_PATH, get_connection
 
             count = get_connection().execute("SELECT COUNT(*) FROM composers").fetchone()[0]
             if count == 0:

@@ -15,7 +15,7 @@ from tts.output_cleanup import cleanup_default_output_directory, is_orphaned_out
 from tts.providers import BaseTTSProvider, TTSProviderType, get_provider
 from tts.chunker import Chunker, ChunkingOptions
 from tts.speech_gate import SpeechGate, SpeechOrigin
-from utils.config import config
+from muse.utils.config import config
 from lib.job_queue import JobQueue
 from lib.app_paths import resource_path, tts_output_dir
 from lib.logging_setup import get_logger

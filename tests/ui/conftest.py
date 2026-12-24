@@ -55,17 +55,7 @@ def bypass_multi_display_positioning(monkeypatch):
 @pytest.fixture(autouse=True)
 def isolated_metadata_files(tmp_path, monkeypatch):
     """Writable copies of example metadata JSON; reload data singletons."""
-    import importlib
-
-    import utils
-    from utils.config import Config
-
-    config_module = importlib.import_module("utils.config")
-    config_instance = (
-        utils.config
-        if isinstance(utils.config, Config)
-        else config_module.config
-    )
+    from muse.utils.config import config as config_instance
 
     paths = copy_example_metadata_to(tmp_path / "metadata")
     apply_metadata_paths_to_config(config_instance, paths)

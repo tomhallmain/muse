@@ -5,7 +5,7 @@ import types
 import pytest
 
 from library_data.media_track import MediaTrack
-from utils.config import config
+from muse.utils.config import config
 
 
 @pytest.mark.parametrize("album,expected", [

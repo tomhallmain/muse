@@ -13,7 +13,7 @@ import threading
 import pytest
 from unittest.mock import MagicMock
 
-from utils.globals import TrackResult
+from muse.utils.globals import TrackResult
 
 
 @pytest.fixture(autouse=True)

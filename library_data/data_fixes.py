@@ -14,7 +14,7 @@ import os
 import sqlite3
 from typing import Callable, List, Tuple
 
-from utils.db import get_connection
+from muse.utils.db import get_connection
 from lib.logging_setup import get_logger
 from lib.translations import I18N
 

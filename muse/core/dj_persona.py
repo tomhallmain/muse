@@ -7,7 +7,7 @@ from typing import List, Dict, Optional, Tuple, Any
 from pathlib import Path
 import time
 
-from utils.config import config
+from muse.utils.config import config
 from lib.logging_setup import get_logger
 from lib.utils import Utils
 from lib.translations import I18N, SUPPORTED_LANGUAGE_CODES
@@ -117,7 +117,7 @@ class DJPersona:
     is_mock: bool = False
     # Language codes this persona is allowed to run the language-learning topic
     # for, or ["*"] (default) meaning any language the listener is currently
-    # learning (utils.config.config.muse_language_learning_languages). Personas
+    # learning (muse.utils.config.config.muse_language_learning_languages). Personas
     # with more than one entry rotate between them (see teachable_language_codes).
     can_teach_languages: List[str] = field(default_factory=lambda: ["*"])
     # Per-topic prompt text overriding the shared prompts/<lang>/<topic>.txt file

@@ -24,7 +24,7 @@ from muse.core.schedules_manager import schedules_manager
 from tts.speakers import speakers
 from ui_qt.app_style import AppStyle
 from ui_qt.auth.password_utils import require_password
-from utils.globals import ProtectedActions
+from muse.utils.globals import ProtectedActions
 from lib.translations import I18N
 
 _ = I18N._

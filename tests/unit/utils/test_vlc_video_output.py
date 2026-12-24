@@ -1,11 +1,11 @@
-"""Tests for utils.vlc_video_output.set_video_output_window."""
+"""Tests for lib.vlc_video_output.set_video_output_window."""
 
 from unittest.mock import MagicMock
 
 import pytest
 
-from utils import vlc_video_output
-from utils.vlc_video_output import set_video_output_window
+from lib import vlc_video_output
+from lib.vlc_video_output import set_video_output_window
 
 
 @pytest.mark.parametrize("system, call", [

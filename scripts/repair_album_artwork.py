@@ -58,7 +58,7 @@ from typing import Dict, List, Optional, Tuple
 
 import requests
 
-import utils.media_file_tools as mf
+import muse.utils.media_file_tools as mf
 from muse.integrations.extension_filer import find_artwork_sidecar, read_sidecar_artwork
 from library_data.media_track import MediaTrack
 from lib.translations import I18N
@@ -108,7 +108,7 @@ def index_by_video_id(root: str, recurse: bool = False) -> Dict[str, List[str]]:
     Only the loose files directly in root are indexed unless recurse is set: each
     subdirectory is an album in its own right.
     """
-    from utils.globals import MediaFileType
+    from muse.utils.globals import MediaFileType
     index: Dict[str, List[str]] = {}
     walker = os.walk(root) if recurse else [(root, [], mf.media_files_in(root))]
     for dirpath, _dirnames, filenames in walker:

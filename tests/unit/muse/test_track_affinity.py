@@ -226,7 +226,7 @@ class TestFavoritesProfile:
 @pytest.fixture
 def config(isolated_singletons):
     """The isolated config singleton, so setting a preference here is per-test."""
-    from utils.config import config as isolated_instance
+    from muse.utils.config import config as isolated_instance
 
     return isolated_instance
 

@@ -152,7 +152,7 @@ class MusicBrainzCache:
     # ------------------------------------------------------------------
 
     def get(self, recording_mbid: str) -> Optional[Dict[str, Any]]:
-        from utils.db import get_connection, delim_to_list
+        from muse.utils.db import get_connection, delim_to_list
         row = get_connection().execute(
             "SELECT mb_title, mb_artist, mb_genres, composer, lyricist, "
             "arranger, orchestrator, writer FROM mb_recordings WHERE mbid=?",
@@ -167,7 +167,7 @@ class MusicBrainzCache:
 
     def set(self, recording_mbid: str, record: Dict[str, Any]) -> None:
         import time
-        from utils.db import get_connection, list_to_delim
+        from muse.utils.db import get_connection, list_to_delim
         get_connection().execute(
             """INSERT OR REPLACE INTO mb_recordings
                (mbid, mb_title, mb_artist, mb_genres, composer,
@@ -188,7 +188,7 @@ class MusicBrainzCache:
         )
 
     def __contains__(self, recording_mbid: str) -> bool:
-        from utils.db import get_connection
+        from muse.utils.db import get_connection
         row = get_connection().execute(
             "SELECT 1 FROM mb_recordings WHERE mbid=? LIMIT 1",
             (recording_mbid,),
@@ -197,13 +197,13 @@ class MusicBrainzCache:
 
     def save(self) -> None:
         """Commit any pending batch writes to the database."""
-        from utils.db import get_connection
+        from muse.utils.db import get_connection
         get_connection().commit()
         logger.debug("MusicBrainz cache committed")
 
     @property
     def size(self) -> int:
-        from utils.db import get_connection
+        from muse.utils.db import get_connection
         return get_connection().execute(
             "SELECT COUNT(*) FROM mb_recordings"
         ).fetchone()[0]
@@ -226,7 +226,7 @@ class MusicBrainzCache:
         status_code: Optional[int] = None,
     ) -> None:
         import time as _time
-        from utils.db import get_connection
+        from muse.utils.db import get_connection
         get_connection().execute(
             "INSERT OR REPLACE INTO mb_failed_lookups "
             "(mbid, endpoint, status_code, failed_at) VALUES (?, ?, ?, ?)",
@@ -234,14 +234,14 @@ class MusicBrainzCache:
         )
 
     def has_failed(self, mbid: str) -> bool:
-        from utils.db import get_connection
+        from muse.utils.db import get_connection
         return get_connection().execute(
             "SELECT 1 FROM mb_failed_lookups WHERE mbid=? LIMIT 1",
             (mbid,),
         ).fetchone() is not None
 
     def get_failed(self, mbid: str) -> Optional[Dict[str, Any]]:
-        from utils.db import get_connection
+        from muse.utils.db import get_connection
         row = get_connection().execute(
             "SELECT endpoint, status_code, failed_at FROM mb_failed_lookups WHERE mbid=?",
             (mbid,),
@@ -250,7 +250,7 @@ class MusicBrainzCache:
 
     @property
     def failed_count(self) -> int:
-        from utils.db import get_connection
+        from muse.utils.db import get_connection
         return get_connection().execute(
             "SELECT COUNT(*) FROM mb_failed_lookups"
         ).fetchone()[0]

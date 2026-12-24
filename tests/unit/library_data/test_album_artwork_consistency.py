@@ -12,7 +12,7 @@ import pytest
 
 from library_data.library_data import LibraryData
 from library_data.media_track import MediaTrack
-from utils.config import config
+from muse.utils.config import config
 
 # 4x the bytes of LARGE, so a track scored with it always wins
 HUGE = b"x" * 20000

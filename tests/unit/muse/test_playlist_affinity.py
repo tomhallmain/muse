@@ -14,7 +14,7 @@ from muse.core.track_affinity import (
     AffinityReference,
 )
 from tests.conftest import MockMediaTrack
-from utils.globals import PlaylistSortType
+from muse.utils.globals import PlaylistSortType
 
 
 def _track(index, composer):

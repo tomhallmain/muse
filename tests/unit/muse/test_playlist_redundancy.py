@@ -14,7 +14,7 @@ Two areas covered:
 import pytest
 
 from muse.core.playlist import Playlist, _build_inclusion_chance, GROUP_REDUNDANCY_SCORE_KEY
-from utils.globals import PlaylistSortType
+from muse.utils.globals import PlaylistSortType
 
 
 # ---------------------------------------------------------------------------
@@ -162,7 +162,7 @@ class TestBuildInclusionChance:
         get_main_artist makes the favorite boost a silent no-op for that sort
         type rather than an error."""
         from muse.core.playlist import _TRACK_ATTR_TO_ENUM, _TRACK_ATTR_TO_FAV_FIELD
-        from utils.globals import PlaylistSortType, TrackAttribute
+        from muse.utils.globals import PlaylistSortType, TrackAttribute
 
         getter = PlaylistSortType.MAIN_ARTIST_SHUFFLE.getter_name_mapping()
         assert _TRACK_ATTR_TO_ENUM[getter] == TrackAttribute.ARTIST

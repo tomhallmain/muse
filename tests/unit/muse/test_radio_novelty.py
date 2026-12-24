@@ -77,7 +77,7 @@ def _entry(classical="no", **novelty):
 
 @pytest.fixture
 def cfg(monkeypatch):
-    config = importlib.import_module("utils.config").config
+    config = importlib.import_module("muse.utils.config").config
     for key, value in {
         "radio_novelty_warmup_minutes": 60,
         "radio_novelty_suggestion_cooldown_minutes": 0,

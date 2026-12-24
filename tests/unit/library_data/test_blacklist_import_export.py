@@ -5,7 +5,7 @@ import json
 import pytest
 
 from library_data.blacklist import Blacklist, BlacklistItem
-from utils.globals import BlacklistItemType
+from muse.utils.globals import BlacklistItemType
 
 
 @pytest.fixture(autouse=True)

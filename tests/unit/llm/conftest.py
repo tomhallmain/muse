@@ -1,6 +1,6 @@
 import pytest
 
-from utils.llm_config import clear_llm_clients
+from muse.utils.llm_config import clear_llm_clients
 
 
 @pytest.fixture(autouse=True)

@@ -10,7 +10,7 @@ Dependencies:
     - comtypes: For COM interface handling
 
 Usage:
-    from utils.audio_device_manager import AudioDeviceManager
+    from muse.utils.audio_device_manager import AudioDeviceManager
     
     manager = AudioDeviceManager()
     devices = manager.list_devices()
@@ -1639,7 +1639,7 @@ class AudioDeviceManager:
             True if we've already warned in this period today, False otherwise
         """
         try:
-            from utils.app_info_cache import app_info_cache
+            from muse.utils.app_info_cache import app_info_cache
             
             # Get effective date (previous day if before 6 AM)
             effective_date = self._get_effective_date()
@@ -1668,7 +1668,7 @@ class AudioDeviceManager:
             time_period: 'day' or 'night'
         """
         try:
-            from utils.app_info_cache import app_info_cache
+            from muse.utils.app_info_cache import app_info_cache
             
             # Get effective date (previous day if before 6 AM)
             effective_date = self._get_effective_date()
@@ -1712,7 +1712,7 @@ class AudioDeviceManager:
     def store_settings():
         """Store audio device settings to persistent cache."""
         try:
-            from utils.app_info_cache import app_info_cache
+            from muse.utils.app_info_cache import app_info_cache
             
             settings = {
                 'day_device': AudioDeviceManager._cached_day_device,
@@ -1734,7 +1734,7 @@ class AudioDeviceManager:
     def load_settings():
         """Load audio device settings from persistent cache."""
         try:
-            from utils.app_info_cache import app_info_cache
+            from muse.utils.app_info_cache import app_info_cache
             
             settings = app_info_cache.get('audio_device_settings', {})
             

@@ -16,7 +16,7 @@ from typing import Any, Dict, Iterator, List, Optional, Sequence, Union
 
 import requests
 
-from utils.config import config
+from muse.utils.config import config
 from lib.app_paths import configs_dir
 from lib.logging_setup import get_logger
 from lib.translations import I18N
@@ -546,7 +546,7 @@ class LastFmLibraryCache:
 
     def get_scope(self, username: str, scope: str) -> Optional[List[Dict[str, Any]]]:
         """Return cached items for *username* / *scope*, or None if never fetched."""
-        from utils.db import get_connection
+        from muse.utils.db import get_connection
         conn = get_connection()
         sentinel = conn.execute(
             "SELECT 1 FROM lfm_scopes WHERE username=? AND scope=?",
@@ -563,7 +563,7 @@ class LastFmLibraryCache:
         return [{f: row[f] for f in fields} for row in rows]
 
     def set_scope(self, username: str, scope: str, items: List[Dict[str, Any]]) -> None:
-        from utils.db import get_connection
+        from muse.utils.db import get_connection
         conn = get_connection()
         key = username.lower()
         now = time.time()
@@ -597,7 +597,7 @@ class LastFmLibraryCache:
         conn.commit()
 
     def fetched_at(self, username: str, scope: str) -> Optional[float]:
-        from utils.db import get_connection
+        from muse.utils.db import get_connection
         row = get_connection().execute(
             "SELECT fetched_at FROM lfm_scopes WHERE username=? AND scope=?",
             (username.lower(), scope),

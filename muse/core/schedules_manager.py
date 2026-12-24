@@ -2,7 +2,7 @@
 import datetime
 
 from muse.core.schedule import Schedule
-from utils.app_info_cache import app_info_cache
+from muse.utils.app_info_cache import app_info_cache
 from lib.logging_setup import get_logger
 from lib.translations import I18N
 

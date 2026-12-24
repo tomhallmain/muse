@@ -1,5 +1,5 @@
 """
-Tests for utils/path_move.py (gap #8 — Windows/cross-volume edge cases).
+Tests for lib/path_move.py (gap #8 — Windows/cross-volume edge cases).
 
 All tests run on the host OS.  Platform-specific behaviour (case-insensitive
 comparison on Windows) is skipped unless running on Windows.
@@ -9,7 +9,7 @@ import os
 
 import pytest
 
-from utils.path_move import destination_occupied, move_on_disk, paths_equivalent
+from lib.path_move import destination_occupied, move_on_disk, paths_equivalent
 
 
 class TestDestinationOccupied:
@@ -59,7 +59,7 @@ class TestMoveOnDisk:
         assert not src.exists()
 
     def test_same_volume_dispatches_to_os_rename(self, tmp_path, monkeypatch):
-        import utils.path_move as pm
+        import lib.path_move as pm
 
         src = tmp_path / "src.mp3"
         src.write_bytes(b"audio")
@@ -74,7 +74,7 @@ class TestMoveOnDisk:
         assert calls[0] == (str(src), str(dst))
 
     def test_cross_volume_dispatches_to_shutil_move(self, tmp_path, monkeypatch):
-        import utils.path_move as pm
+        import lib.path_move as pm
 
         src = tmp_path / "src.mp3"
         src.write_bytes(b"audio")

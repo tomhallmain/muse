@@ -1,8 +1,8 @@
 import random
 import time
 
-from utils.globals import Globals, TrackResult
-from utils.config import config
+from muse.utils.globals import Globals, TrackResult
+from muse.utils.config import config
 from lib.translations import I18N
 from lib.logging_setup import get_logger
 

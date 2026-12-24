@@ -51,7 +51,7 @@ from lib.logging_setup import get_logger
 logger = get_logger(__name__)
 
 from library_data.life_dates import LifeDates
-from utils.name_ops import NameOps
+from muse.utils.name_ops import NameOps
 from lib.utils import Utils
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -217,7 +217,7 @@ class ComposersManager:
 
         shared_ids = ComposersManager.get_shared_indexes(composers_dict)
         if len(shared_ids) > 0:
-            # A duplicate id makes seeding drop a record: utils/db.py seeds with
+            # A duplicate id makes seeding drop a record: muse/utils/db.py seeds with
             # INSERT OR IGNORE and the composers table has id as its primary key.
             print(f"\nDuplicate ids found ({len(shared_ids)}) -- these records are "
                   f"silently dropped when seeding a fresh database:")
@@ -961,7 +961,7 @@ def merge_file_into_db(source, dry_run=False):
     reverted to the file's values.
     """
     from library_data.composer import Composer, ComposersData
-    from utils.db import DELIM, get_connection
+    from muse.utils.db import DELIM, get_connection
 
     if not os.path.isfile(source):
         print(f"error: source not found: {source}", file=sys.stderr)

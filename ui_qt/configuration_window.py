@@ -44,12 +44,12 @@ from muse.core.track_affinity import AFFINITY_OFF, AFFINITY_ON
 from tts.speech_gate import DROPPED_SPEECH_DEFER, DROPPED_SPEECH_DROP, DROPPED_SPEECH_KEEP_COPY
 from ui_qt.app_style import AppStyle
 from ui_qt.auth.password_utils import require_password
-from utils.app_info_cache import app_info_cache
+from muse.utils.app_info_cache import app_info_cache
 from lib.app_paths import IS_BUILD
-from utils.config import config
-from utils.globals import Globals, ProtectedActions, Topic
-from utils.llm_config import PURPOSE_MUSE, USER_AGENT, llm_settings_from_config
-from utils.llm_secrets import LLM_API_KEY_ID, get_llm_api_key, set_llm_api_key
+from muse.utils.config import config
+from muse.utils.globals import Globals, ProtectedActions, Topic
+from muse.utils.llm_config import PURPOSE_MUSE, USER_AGENT, llm_settings_from_config
+from muse.utils.llm_secrets import LLM_API_KEY_ID, get_llm_api_key, set_llm_api_key
 from lib.translations import I18N, SUPPORTED_LANGUAGE_CODES
 
 _ = I18N._

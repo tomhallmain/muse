@@ -4,7 +4,7 @@ import pytest
 
 from muse.core.muse import Muse
 from muse.core.track_affinity import AttributeFavorites
-from utils.globals import TrackAttribute
+from muse.utils.globals import TrackAttribute
 from lib.translations import I18N
 
 _ = I18N._

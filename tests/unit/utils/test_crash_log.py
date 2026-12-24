@@ -1,11 +1,11 @@
-"""Tests for utils/crash_log.py. faulthandler itself is replaced, so pytest's
+"""Tests for muse/utils/crash_log.py. faulthandler itself is replaced, so pytest's
 own fault handler stays in place."""
 
 import os
 
 import pytest
 
-from utils import crash_log
+from muse.utils import crash_log
 
 
 @pytest.fixture

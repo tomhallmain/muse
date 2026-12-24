@@ -21,7 +21,7 @@ from muse.integrations.extension_filer import (
     delete_extension_file,
     file_extension,
 )
-from utils.globals import TrackAttribute
+from muse.utils.globals import TrackAttribute
 
 
 # ---------------------------------------------------------------------------

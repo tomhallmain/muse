@@ -29,12 +29,12 @@ CREATE TABLE IF NOT EXISTS media_tracks (
 
 @pytest.fixture
 def isolated_db(monkeypatch):
-    """Redirect utils.db.get_connection to a fresh in-memory SQLite DB.
+    """Redirect muse.utils.db.get_connection to a fresh in-memory SQLite DB.
 
     Prevents tests from touching the real muse_library.db on disk.
     The existing cache/config isolation from the root conftest is unchanged.
     """
-    import utils.db as db_mod
+    import muse.utils.db as db_mod
 
     conn = sqlite3.connect(":memory:")
     conn.row_factory = sqlite3.Row

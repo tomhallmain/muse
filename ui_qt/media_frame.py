@@ -23,10 +23,10 @@ from PySide6.QtGui import QImage, QPixmap, QImageReader, QPainter, QCursor
 
 from ui_qt.app_style import AppStyle
 from ui_qt.media_controls_overlay import MediaControlsOverlay
-from utils.config import config
+from muse.utils.config import config
 from lib.logging_setup import get_logger
 from lib.translations import I18N
-from utils.vlc_video_output import set_video_output_window
+from lib.vlc_video_output import set_video_output_window
 
 _ = I18N._
 

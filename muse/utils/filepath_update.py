@@ -1,7 +1,7 @@
 """
 Propagate a file or directory rename to every filepath-keyed cache in the app.
 
-After a successful on-disk rename/move (``utils.path_move.move_on_disk``), call:
+After a successful on-disk rename/move (``lib.path_move.move_on_disk``), call:
     propagate_file_rename(old_path, new_path)
     propagate_directory_rename(old_dir, new_dir)
 
@@ -65,7 +65,7 @@ def _remap_under(old_dir: str, new_dir: str, path: str) -> str:
     (artist rename where the track is at Artist/Album/track.flac).
     Returns *path* unchanged when it is not under *old_dir*.
     """
-    from utils.path_move import normcase_path
+    from lib.path_move import normcase_path
 
     old_n = _norm(old_dir)
     new_n = _norm(new_dir)
@@ -89,7 +89,7 @@ def _remap_under(old_dir: str, new_dir: str, path: str) -> str:
 
 
 def _is_under(dir_path: str, path: str) -> bool:
-    from utils.path_move import path_is_under
+    from lib.path_move import path_is_under
 
     return path_is_under(dir_path, path)
 
@@ -198,7 +198,7 @@ def _plays_directory_delete(dir_path: str) -> None:
 # ---------------------------------------------------------------------------
 
 def _db_file(old_path: str, new_path: str) -> None:
-    from utils.db import get_connection
+    from muse.utils.db import get_connection
     conn = get_connection()
     conn.execute(
         "UPDATE media_tracks SET filepath=? WHERE filepath=?",
@@ -245,7 +245,7 @@ def _db_dir_append_file(conn, dir_path: str, file_path: str) -> bool:
 
 def _db_dir_json_file(old_path: str, new_path: str) -> None:
     """Update ``directories.files`` for a single-file rename or cross-dir move."""
-    from utils.db import get_connection
+    from muse.utils.db import get_connection
 
     old_dir = os.path.dirname(old_path)
     cross = _is_cross_directory_move(old_path, new_path)
@@ -284,7 +284,7 @@ def _db_directory(old_dir: str, new_dir: str) -> None:
     """Rename a directory in the DB: bulk-update all track paths and re-key
     every ``directories`` row at or under *old_dir* (mirrors ``_lib_directory``).
     """
-    from utils.db import get_connection
+    from muse.utils.db import get_connection
     # Use forward-slash normalised prefix for the SQL replace() call so it
     # works reliably on Windows where paths may mix separators.
     old_prefix_fwd = old_dir.replace("\\", "/") + "/"
@@ -408,7 +408,7 @@ def _lib_directory(old_dir: str, new_dir: str) -> None:
 
 def _playlist_file(old_path: str, new_path: str) -> None:
     from muse.core.playlist import Playlist
-    from utils.globals import HistoryType
+    from muse.utils.globals import HistoryType
     key = HistoryType.TRACKS.value
 
     # Update the live in-memory list
@@ -417,7 +417,7 @@ def _playlist_file(old_path: str, new_path: str) -> None:
         for f in Playlist.recently_played_filepaths
     ]
     # Persist the change so it survives restart
-    from utils.app_info_cache import app_info_cache
+    from muse.utils.app_info_cache import app_info_cache
     cached = app_info_cache.get(key, [])
     updated = [new_path if _norm(f) == _norm(old_path) else f for f in cached]
     if updated != cached:
@@ -427,14 +427,14 @@ def _playlist_file(old_path: str, new_path: str) -> None:
 
 def _playlist_directory(old_dir: str, new_dir: str) -> None:
     from muse.core.playlist import Playlist
-    from utils.globals import HistoryType
+    from muse.utils.globals import HistoryType
     key = HistoryType.TRACKS.value
 
     Playlist.recently_played_filepaths = [
         _remap_under(old_dir, new_dir, f) for f in Playlist.recently_played_filepaths
     ]
 
-    from utils.app_info_cache import app_info_cache
+    from muse.utils.app_info_cache import app_info_cache
     cached = app_info_cache.get(key, [])
     updated = [_remap_under(old_dir, new_dir, f) for f in cached]
     if updated != cached:
@@ -448,7 +448,7 @@ def _playlist_directory(old_dir: str, new_dir: str) -> None:
 
 def _session_file(old_path: str, new_path: str) -> None:
     from muse.core.playback_session import LAST_SESSION_KEY
-    from utils.app_info_cache import app_info_cache
+    from muse.utils.app_info_cache import app_info_cache
 
     session = app_info_cache.get(LAST_SESSION_KEY)
     if not isinstance(session, dict):
@@ -476,7 +476,7 @@ def _session_file(old_path: str, new_path: str) -> None:
 
 def _session_directory(old_dir: str, new_dir: str) -> None:
     from muse.core.playback_session import LAST_SESSION_KEY
-    from utils.app_info_cache import app_info_cache
+    from muse.utils.app_info_cache import app_info_cache
 
     session = app_info_cache.get(LAST_SESSION_KEY)
     if not isinstance(session, dict):
@@ -557,7 +557,7 @@ def _patch_descriptor_list_dir(descriptors: list, old_dir: str, new_dir: str) ->
 def _playlist_descriptors_file(old_path: str, new_path: str) -> None:
     from muse.core.playlist_descriptor import PLAYLIST_DESCRIPTORS_CACHE_KEY
     from muse.core.playback_session import RECENT_DESCRIPTORS_KEY
-    from utils.app_info_cache import app_info_cache
+    from muse.utils.app_info_cache import app_info_cache
 
     raw = app_info_cache.get(PLAYLIST_DESCRIPTORS_CACHE_KEY, {})
     if isinstance(raw, dict):
@@ -575,7 +575,7 @@ def _playlist_descriptors_file(old_path: str, new_path: str) -> None:
 def _playlist_descriptors_directory(old_dir: str, new_dir: str) -> None:
     from muse.core.playlist_descriptor import PLAYLIST_DESCRIPTORS_CACHE_KEY
     from muse.core.playback_session import RECENT_DESCRIPTORS_KEY
-    from utils.app_info_cache import app_info_cache
+    from muse.utils.app_info_cache import app_info_cache
 
     raw = app_info_cache.get(PLAYLIST_DESCRIPTORS_CACHE_KEY, {})
     if isinstance(raw, dict):
@@ -595,7 +595,7 @@ def _playlist_descriptors_directory(old_dir: str, new_dir: str) -> None:
 # ---------------------------------------------------------------------------
 
 def _favorites_file(old_path: str, new_path: str) -> None:
-    from utils.app_info_cache import app_info_cache
+    from muse.utils.app_info_cache import app_info_cache
     favs = app_info_cache.get("favorites", [])
     if not isinstance(favs, list):
         return
@@ -610,7 +610,7 @@ def _favorites_file(old_path: str, new_path: str) -> None:
 
 
 def _favorites_directory(old_dir: str, new_dir: str) -> None:
-    from utils.app_info_cache import app_info_cache
+    from muse.utils.app_info_cache import app_info_cache
     favs = app_info_cache.get("favorites", [])
     if not isinstance(favs, list):
         return
@@ -633,14 +633,14 @@ def _favorites_directory(old_dir: str, new_dir: str) -> None:
 # ---------------------------------------------------------------------------
 
 def _db_file_delete(filepath: str) -> None:
-    from utils.db import get_connection
+    from muse.utils.db import get_connection
     conn = get_connection()
     conn.execute("DELETE FROM media_tracks WHERE filepath=?", (filepath,))
     conn.commit()
 
 
 def _db_dir_json_file_delete(filepath: str) -> None:
-    from utils.db import get_connection
+    from muse.utils.db import get_connection
     old_dir = os.path.dirname(filepath)
     conn = get_connection()
     row = conn.execute(
@@ -679,8 +679,8 @@ def _lib_file_delete(filepath: str) -> None:
 
 def _playlist_file_delete(filepath: str) -> None:
     from muse.core.playlist import Playlist
-    from utils.globals import HistoryType
-    from utils.app_info_cache import app_info_cache
+    from muse.utils.globals import HistoryType
+    from muse.utils.app_info_cache import app_info_cache
     key = HistoryType.TRACKS.value
 
     Playlist.recently_played_filepaths = [
@@ -695,7 +695,7 @@ def _playlist_file_delete(filepath: str) -> None:
 
 def _session_file_delete(filepath: str) -> None:
     from muse.core.playback_session import LAST_SESSION_KEY
-    from utils.app_info_cache import app_info_cache
+    from muse.utils.app_info_cache import app_info_cache
 
     session = app_info_cache.get(LAST_SESSION_KEY)
     if not isinstance(session, dict):
@@ -727,7 +727,7 @@ def _session_file_delete(filepath: str) -> None:
 
 
 def _favorites_file_delete(filepath: str) -> None:
-    from utils.app_info_cache import app_info_cache
+    from muse.utils.app_info_cache import app_info_cache
     favs = app_info_cache.get("favorites", [])
     if not isinstance(favs, list):
         return
@@ -743,7 +743,7 @@ def _favorites_file_delete(filepath: str) -> None:
 def _playlist_descriptors_file_delete(filepath: str) -> None:
     from muse.core.playlist_descriptor import PLAYLIST_DESCRIPTORS_CACHE_KEY
     from muse.core.playback_session import RECENT_DESCRIPTORS_KEY
-    from utils.app_info_cache import app_info_cache
+    from muse.utils.app_info_cache import app_info_cache
 
     def _remove_from_desc(data: dict) -> bool:
         fps = data.get("track_filepaths")
@@ -775,7 +775,7 @@ def _playlist_descriptors_file_delete(filepath: str) -> None:
 # ---------------------------------------------------------------------------
 
 def _db_directory_delete(dir_path: str) -> None:
-    from utils.db import get_connection
+    from muse.utils.db import get_connection
     conn = get_connection()
     rows = conn.execute("SELECT filepath FROM media_tracks").fetchall()
     doomed = [row["filepath"] for row in rows if _is_under(dir_path, row["filepath"])]
@@ -788,7 +788,7 @@ def _db_directory_delete(dir_path: str) -> None:
 
 def _db_dir_rows_delete(dir_path: str) -> None:
     """Drop directories rows for the subtree, and prune its files from the parent row."""
-    from utils.db import get_connection
+    from muse.utils.db import get_connection
     conn = get_connection()
     rows = conn.execute("SELECT path, files FROM directories").fetchall()
     changed = False
@@ -835,8 +835,8 @@ def _lib_directory_delete(dir_path: str) -> None:
 
 def _playlist_directory_delete(dir_path: str) -> None:
     from muse.core.playlist import Playlist
-    from utils.globals import HistoryType
-    from utils.app_info_cache import app_info_cache
+    from muse.utils.globals import HistoryType
+    from muse.utils.app_info_cache import app_info_cache
     key = HistoryType.TRACKS.value
 
     Playlist.recently_played_filepaths = [
@@ -851,7 +851,7 @@ def _playlist_directory_delete(dir_path: str) -> None:
 
 def _session_directory_delete(dir_path: str) -> None:
     from muse.core.playback_session import LAST_SESSION_KEY
-    from utils.app_info_cache import app_info_cache
+    from muse.utils.app_info_cache import app_info_cache
 
     session = app_info_cache.get(LAST_SESSION_KEY)
     if not isinstance(session, dict):
@@ -880,7 +880,7 @@ def _session_directory_delete(dir_path: str) -> None:
 
 
 def _favorites_directory_delete(dir_path: str) -> None:
-    from utils.app_info_cache import app_info_cache
+    from muse.utils.app_info_cache import app_info_cache
     favs = app_info_cache.get("favorites", [])
     if not isinstance(favs, list):
         return
@@ -911,7 +911,7 @@ def _prune_descriptor_directory(data: dict, dir_path: str) -> bool:
 def _playlist_descriptors_directory_delete(dir_path: str) -> None:
     from muse.core.playlist_descriptor import PLAYLIST_DESCRIPTORS_CACHE_KEY
     from muse.core.playback_session import RECENT_DESCRIPTORS_KEY
-    from utils.app_info_cache import app_info_cache
+    from muse.utils.app_info_cache import app_info_cache
 
     raw = app_info_cache.get(PLAYLIST_DESCRIPTORS_CACHE_KEY, {})
     if isinstance(raw, dict):

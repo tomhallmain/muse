@@ -21,7 +21,7 @@ np = pytest.importorskip("numpy")
 
 from library_data import track_embedding_store
 from library_data.track_embedding_store import STORE_FILENAME, TrackEmbeddingStore
-from utils.config import config
+from muse.utils.config import config
 
 MODEL_NAME = "test-model"
 

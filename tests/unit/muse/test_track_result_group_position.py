@@ -6,7 +6,7 @@ including mid-group advances where old_grouping/new_grouping are both None.
 import pytest
 from muse.core.playlist import Playlist
 from tests.conftest import MockMediaTrack, MockDataCallbacks
-from utils.globals import PlaylistSortType
+from muse.utils.globals import PlaylistSortType
 
 
 def _make_tracks(*specs):

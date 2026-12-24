@@ -4,7 +4,7 @@ import os
 
 import pytest
 
-from utils.spinning_record import SpinningRecordVideos
+from muse.utils.spinning_record import SpinningRecordVideos
 
 
 @pytest.fixture
@@ -161,7 +161,7 @@ def test_cached_clip_is_used(cache_dir, no_encoding):
 
 def test_disabled_config_never_encodes(cache_dir, monkeypatch):
     """The opt-out must stop generation, not just hide the result."""
-    from utils.config import config
+    from muse.utils.config import config
 
     encoded = []
     monkeypatch.setattr(config, "spinning_record_videos", False, raising=False)
@@ -192,7 +192,7 @@ def test_fill_defaults_to_black_when_no_colour_was_sampled():
 
 
 def test_background_colour_comes_from_the_sampled_pixel(monkeypatch):
-    import utils.spinning_record as spinning_record_mod
+    import muse.utils.spinning_record as spinning_record_mod
 
     class _Finished:
         returncode = 0
@@ -204,7 +204,7 @@ def test_background_colour_comes_from_the_sampled_pixel(monkeypatch):
 
 
 def test_background_colour_falls_back_when_sampling_fails(monkeypatch):
-    import utils.spinning_record as spinning_record_mod
+    import muse.utils.spinning_record as spinning_record_mod
 
     class _Finished:
         returncode = 1

@@ -1,8 +1,8 @@
-"""Tests for utils/runner_app_config.py."""
+"""Tests for muse/utils/runner_app_config.py."""
 
 import pytest
 
-from utils.runner_app_config import RunnerAppConfig
+from muse.utils.runner_app_config import RunnerAppConfig
 
 
 @pytest.mark.unit

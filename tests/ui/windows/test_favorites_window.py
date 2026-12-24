@@ -3,7 +3,7 @@
 import pytest
 
 from library_data.favorite import Favorite
-from utils.globals import TrackAttribute
+from muse.utils.globals import TrackAttribute
 from tests.utils.qt_test_helpers import process_events_for
 
 
@@ -28,7 +28,7 @@ class TestFavoritesWindow:
         isolated_singletons,
     ):
         from ui_qt.favorites_window import FavoritesWindow
-        from utils.app_info_cache import app_info_cache
+        from muse.utils.app_info_cache import app_info_cache
 
         track = audio_library_media_tracks[0]
         fav = Favorite.from_track(track)

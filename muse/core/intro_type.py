@@ -3,7 +3,7 @@
 import datetime
 from typing import Any
 
-from utils.globals import IntroType
+from muse.utils.globals import IntroType
 from lib.logging_setup import get_logger
 
 logger = get_logger(__name__)

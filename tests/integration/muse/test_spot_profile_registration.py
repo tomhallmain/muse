@@ -13,7 +13,7 @@ MuseMemory.get_spot_profile() calls -- the same path used at runtime.
 import time
 import pytest
 
-from utils.globals import TrackResult
+from muse.utils.globals import TrackResult
 
 
 @pytest.fixture(autouse=True)

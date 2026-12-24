@@ -14,12 +14,12 @@ from extensions.soup_utils import SoupUtils
 from muse.core.playback_config_master import PlaybackConfigMaster
 from muse.core.prompter import Prompter
 from muse.core.track_affinity import cosine_similarity, current_favorites_profile, embed_texts
-from utils.app_info_cache import app_info_cache
-from utils.config import config
-from utils.globals import TrackAttribute, ExtensionStrategy, MediaFileType
+from muse.utils.app_info_cache import app_info_cache
+from muse.utils.config import config
+from muse.utils.globals import TrackAttribute, ExtensionStrategy, MediaFileType
 from lib.job_queue import JobQueue
 from lib.logging_setup import get_logger
-from utils.name_ops import NameOps
+from muse.utils.name_ops import NameOps
 from lib.utils import Utils
 from lib.translations import I18N
 
@@ -229,7 +229,7 @@ class ExtensionManager:
         return True
 
     def __init__(self, ui_callbacks: Optional[Any], data_callbacks: Optional[Any]) -> None:
-        from utils.config import config
+        from muse.utils.config import config
         self.llm = LLM.from_config(config, state_key="extension_manager")
         self.prompter = Prompter()
         wait_min, wait_max = config.get_int_range("extension_cycle_wait_minutes", 60, 90)

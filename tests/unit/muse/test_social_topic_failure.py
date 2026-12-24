@@ -13,7 +13,7 @@ from extensions.llm import LLMUnavailable
 from extensions.social_filter import SocialSourceUnusable
 from extensions.soup_utils import WebConnectionException
 from muse.core.muse import Muse
-from utils.globals import Topic
+from muse.utils.globals import Topic
 
 
 def _muse():

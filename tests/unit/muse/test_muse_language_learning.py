@@ -19,7 +19,7 @@ import pytest
 from muse.core.dj_persona import DJPersona
 from muse.core.muse_spot_profile import MuseSpotProfile
 from muse.core.run_context import RunContext
-from utils.globals import Topic, TrackResult
+from muse.utils.globals import Topic, TrackResult
 
 
 def _add_test_persona(persona_manager, voice_name="test_teacher_voice", **overrides):
@@ -61,7 +61,7 @@ def spot_profile_no_track():
 
 @pytest.fixture
 def cfg():
-    return importlib.import_module("utils.config").config
+    return importlib.import_module("muse.utils.config").config
 
 
 @pytest.mark.unit

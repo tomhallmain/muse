@@ -52,7 +52,7 @@ class TestSearchWindow:
         self, qapp, qt_master, mock_app_actions, fixture_library_data, isolated_singletons
     ):
         from ui_qt.search_window import SearchWindow
-        from utils.app_info_cache import app_info_cache
+        from muse.utils.app_info_cache import app_info_cache
 
         search = LibraryDataSearch(composer="mozart", max_results=30)
         fixture_library_data.do_search(search)
@@ -86,7 +86,7 @@ class TestSearchWindow:
         (see set_start_track's "Playlist start track not in playlist!")."""
         from ui_qt.search_window import SearchWindow
         from muse.core.playlist import TRACK_EXCLUSIONS_KEY
-        from utils.app_info_cache import app_info_cache
+        from muse.utils.app_info_cache import app_info_cache
 
         app_info_cache.set(TRACK_EXCLUSIONS_KEY, ["Beethoven"])
         win = SearchWindow(qt_master, mock_app_actions, fixture_library_data)
@@ -110,7 +110,7 @@ class TestSearchWindow:
     ):
         from ui_qt.search_window import SearchWindow
         from muse.core.playlist import TRACK_EXCLUSIONS_KEY
-        from utils.app_info_cache import app_info_cache
+        from muse.utils.app_info_cache import app_info_cache
 
         app_info_cache.set(TRACK_EXCLUSIONS_KEY, ["Beethoven"])
         win = SearchWindow(qt_master, mock_app_actions, fixture_library_data)

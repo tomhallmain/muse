@@ -3,7 +3,7 @@
 from types import SimpleNamespace
 
 from library_data.library_data import LibraryDataSearch
-from utils.globals import PlaylistSortType
+from muse.utils.globals import PlaylistSortType
 
 
 def _stub_track(catalogue="beethoven sonatas"):

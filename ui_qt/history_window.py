@@ -22,7 +22,7 @@ from lib.multi_display_qt import SmartWindow
 from muse.core.playlist import Playlist
 from ui_qt.app_style import AppStyle
 from ui_qt.auth.password_utils import require_password
-from utils.globals import HistoryType, ProtectedActions
+from muse.utils.globals import HistoryType, ProtectedActions
 from lib.logging_setup import get_logger
 from lib.translations import I18N
 

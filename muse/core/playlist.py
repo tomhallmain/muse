@@ -18,9 +18,9 @@ from muse.core.track_affinity import (
     saturation_reference,
     tracks_to_spend,
 )
-from utils.app_info_cache import app_info_cache
-from utils.config import config
-from utils.globals import PlaylistSortType, HistoryType, TrackAttribute, TrackResult
+from muse.utils.app_info_cache import app_info_cache
+from muse.utils.config import config
+from muse.utils.globals import PlaylistSortType, HistoryType, TrackAttribute, TrackResult
 from lib.logging_setup import get_logger
 from lib.translations import I18N
 

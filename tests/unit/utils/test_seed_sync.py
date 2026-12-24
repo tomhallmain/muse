@@ -1,10 +1,10 @@
-"""Tests for example-file changes reaching an already seeded database (utils.db._sync_seed)."""
+"""Tests for example-file changes reaching an already seeded database (muse.utils.db._sync_seed)."""
 
 import json
 
 import pytest
 
-import utils.db as db
+import muse.utils.db as db
 
 BACH = "Johann Sebastian Bach"
 

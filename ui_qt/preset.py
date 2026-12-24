@@ -1,5 +1,5 @@
 
-from utils.globals import PlaylistSortType
+from muse.utils.globals import PlaylistSortType
 
 class Preset:
     def __init__(self, name, playlist_sort_types, searches) -> None:

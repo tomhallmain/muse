@@ -23,18 +23,18 @@ def _stub(name, **attrs):
 
 def _load_watchlist():
     """Load muse.core.radio_watchlist with minimal stubs."""
-    for mod in ["lib.logging_setup", "utils.logging"]:
+    for mod in ["lib.logging_setup"]:
         if mod not in sys.modules:
             stub = types.ModuleType(mod)
             stub.get_logger = lambda name: MagicMock()
             sys.modules[mod] = stub
 
-    if "utils" not in sys.modules:
-        _stub("utils")
+    if "muse" not in sys.modules:
+        _stub("muse")
 
     # Stub app_info_cache
-    if "utils.app_info_cache" not in sys.modules:
-        cache_stub = _stub("utils.app_info_cache")
+    if "muse.utils.app_info_cache" not in sys.modules:
+        cache_stub = _stub("muse.utils.app_info_cache")
         _store = {}
         cache = MagicMock()
         cache.get = lambda k, d=None: _store.get(k, d)
@@ -42,16 +42,13 @@ def _load_watchlist():
         cache_stub.app_info_cache = cache
 
     # Stub config with watchlist-specific defaults
-    if "utils.config" not in sys.modules:
-        config_stub = _stub("utils.config")
+    if "muse.utils.config" not in sys.modules:
+        config_stub = _stub("muse.utils.config")
         cfg = MagicMock()
         cfg.radio_watchlist_enabled = True
         cfg.radio_watchlist_cooldown_minutes = 30
         cfg.radio_watchlist_max_stations = 10
         config_stub.config = cfg
-
-    if "muse" not in sys.modules:
-        _stub("muse")
 
     spec = importlib.util.spec_from_file_location(
         "muse.core.radio_watchlist", _ROOT / "muse" / "core" / "radio_watchlist.py"

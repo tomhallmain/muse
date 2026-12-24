@@ -30,8 +30,8 @@ from lib.multi_display_qt import SmartWindow
 from library_data.blacklist import BlacklistItem, Blacklist
 from ui_qt.app_style import AppStyle
 from ui_qt.auth.password_utils import require_password
-from utils.globals import ProtectedActions, BlacklistMode, BlacklistItemType
-from utils.app_info_cache import app_info_cache
+from muse.utils.globals import ProtectedActions, BlacklistMode, BlacklistItemType
+from muse.utils.app_info_cache import app_info_cache
 from lib.translations import I18N
 
 _ = I18N._

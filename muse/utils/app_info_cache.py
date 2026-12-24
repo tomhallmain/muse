@@ -9,7 +9,7 @@ from lib.app_paths import cache_dir
 from lib.encryptor import encrypt_data_to_file, decrypt_data_from_file, stored_keys_need_unavailable_oqs
 from lib.app_info import AppInfo
 from lib.logging_setup import get_logger
-from utils.runner_app_config import RunnerAppConfig
+from muse.utils.runner_app_config import RunnerAppConfig
 
 logger = get_logger(__name__)
 

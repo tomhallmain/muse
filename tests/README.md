@@ -30,10 +30,10 @@ The root `tests/conftest.py` follows the same pattern as the Weidr project:
 1. **Module load** — Sets `MUSE_CACHE_DIR` and `MUSE_CONFIGS_DIR` to a temp directory *before* any app singleton import, so `app_info_cache`, `config`, and `muse_memory` never read production files during collection.
 2. **Per test** — `isolated_singletons` rebuilds those singletons under `tmp_path` and patches module-level imports so stale singleton references stay in sync.
 
-**Note:** `utils/__init__.py` re-exports singletons with the same names as submodules (`app_info_cache`, `config`). That shadows the real modules on the `utils` package, so `import utils.app_info_cache as x` is the **instance**, not the module — and `x.AppInfoCache()` fails. The fixture uses `from utils.app_info_cache import AppInfoCache` and `importlib.import_module("utils.config")` instead.
+**Locations:** The bootstrap creates `config` and `app_info_cache` itself and stops the run if a `MUSE_*` location is outside the system temp folder.
 3. **Reset** — `reset_app_globals` clears playlist history, library pickle caches in memory, and playback config registries.
 
-Cache file overrides use `MUSE_CACHE_DIR` via `lib/cache_paths.py`. Config overrides use `MUSE_CONFIGS_DIR` via `Config.resolve_config_path()` in `utils/config.py` (same pattern as Weidr's `WEIDR_CONFIGS_DIR`).
+Cache file overrides use `MUSE_CACHE_DIR` via `lib/cache_paths.py`. Config overrides use `MUSE_CONFIGS_DIR` via `Config.resolve_config_path()` in `muse/utils/config.py` (same pattern as Weidr's `WEIDR_CONFIGS_DIR`).
 
 ### What pytest touches
 

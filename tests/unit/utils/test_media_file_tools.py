@@ -1,4 +1,4 @@
-"""Tests for utils/media_file_tools.py.
+"""Tests for muse/utils/media_file_tools.py.
 
 Everything runs on files under tmp_path or on stand-in tag objects; no test reads
 the configured library directories.
@@ -9,7 +9,7 @@ import os
 
 import pytest
 
-import utils.media_file_tools as mf
+import muse.utils.media_file_tools as mf
 
 
 class _Picture:
@@ -117,6 +117,6 @@ class TestPictureFrom:
 
 @pytest.mark.unit
 def test_configured_directories_keeps_only_existing_ones(tmp_path, monkeypatch):
-    config = importlib.import_module("utils.config").config
+    config = importlib.import_module("muse.utils.config").config
     monkeypatch.setattr(config, "directories", [str(tmp_path), str(tmp_path / "missing"), ""])
     assert mf.configured_directories() == [str(tmp_path)]

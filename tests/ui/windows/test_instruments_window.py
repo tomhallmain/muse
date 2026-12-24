@@ -51,7 +51,7 @@ class TestInstrumentsWindow:
     ):
         from library_data.instrument import instruments_data
         from ui_qt.instruments_window import InstrumentsWindow
-        from utils.app_info_cache import app_info_cache
+        from muse.utils.app_info_cache import app_info_cache
 
         search = InstrumentsDataSearch(instrument="accordion")
         instruments_data.do_search(search)

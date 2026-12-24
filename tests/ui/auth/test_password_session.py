@@ -2,7 +2,7 @@
 
 import pytest
 
-from utils.globals import ProtectedActions
+from muse.utils.globals import ProtectedActions
 
 
 @pytest.mark.ui

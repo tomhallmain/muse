@@ -51,7 +51,7 @@ class TestGenresWindow:
     ):
         from library_data.genre import genre_data
         from ui_qt.genres_window import GenresWindow
-        from utils.app_info_cache import app_info_cache
+        from muse.utils.app_info_cache import app_info_cache
 
         search = GenresDataSearch(genre="baroque")
         genre_data.do_search(search)

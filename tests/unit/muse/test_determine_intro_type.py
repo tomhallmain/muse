@@ -7,7 +7,7 @@ from types import SimpleNamespace
 import pytest
 
 from muse.core.intro_type import determine_intro_type
-from utils.globals import IntroType
+from muse.utils.globals import IntroType
 
 
 def mktime(dt: datetime.datetime) -> float:

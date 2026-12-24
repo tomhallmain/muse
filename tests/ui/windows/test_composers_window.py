@@ -38,7 +38,7 @@ class TestComposersWindow:
         self, qapp, qt_master, mock_app_actions, isolated_singletons
     ):
         from ui_qt.composers_window import ComposersWindow
-        from utils.app_info_cache import app_info_cache
+        from muse.utils.app_info_cache import app_info_cache
 
         from library_data.composer import composers_data
 

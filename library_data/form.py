@@ -1,7 +1,7 @@
 import json
 import re
 
-from utils.db import get_connection, delim_to_list, list_to_delim
+from muse.utils.db import get_connection, delim_to_list, list_to_delim
 from lib.logging_setup import get_logger
 from lib.translations import I18N
 

@@ -28,7 +28,7 @@ from ui_qt.app_style import AppStyle
 from ui_qt.auth.password_utils import require_password
 from muse.core.dj_persona import DJPersona, DJPersonaManager
 from tts.speakers import speakers
-from utils.globals import ProtectedActions, PersonaSex, Topic
+from muse.utils.globals import ProtectedActions, PersonaSex, Topic
 from lib.logging_setup import get_logger
 from lib.translations import I18N, SUPPORTED_LANGUAGE_CODES
 from lib.utils import Utils

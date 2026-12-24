@@ -8,7 +8,7 @@ Covers:
 import pytest
 from unittest.mock import MagicMock
 
-from utils.globals import TrackResult
+from muse.utils.globals import TrackResult
 
 
 # ---------------------------------------------------------------------------
@@ -81,7 +81,7 @@ class TestPlaylistTrackExclusions:
 
     def test_empty_exclusion_list_passes_all_tracks(self, mock_data_callbacks):
         from muse.core.playlist import Playlist, TRACK_EXCLUSIONS_KEY
-        from utils.app_info_cache import app_info_cache
+        from muse.utils.app_info_cache import app_info_cache
         app_info_cache.set(TRACK_EXCLUSIONS_KEY, [])
         tracks = ["/tts/TTS_hello.mp3", "/music/track.flac"]
         playlist = Playlist(tracks, data_callbacks=mock_data_callbacks)
@@ -90,7 +90,7 @@ class TestPlaylistTrackExclusions:
 
     def test_custom_exclusions_from_cache(self, mock_data_callbacks):
         from muse.core.playlist import Playlist, TRACK_EXCLUSIONS_KEY
-        from utils.app_info_cache import app_info_cache
+        from muse.utils.app_info_cache import app_info_cache
         app_info_cache.set(TRACK_EXCLUSIONS_KEY, ["JINGLE"])
         tracks = ["/ads/JINGLE_intro.mp3", "/tts/TTS_track.mp3", "/music/good.flac"]
         playlist = Playlist(tracks, data_callbacks=mock_data_callbacks)
@@ -122,7 +122,7 @@ class TestGetExclusionMatch:
 
     def test_uses_custom_exclusions_from_cache(self):
         from muse.core.playlist import get_exclusion_match, TRACK_EXCLUSIONS_KEY
-        from utils.app_info_cache import app_info_cache
+        from muse.utils.app_info_cache import app_info_cache
         app_info_cache.set(TRACK_EXCLUSIONS_KEY, ["JINGLE"])
         assert get_exclusion_match("/ads/JINGLE_intro.mp3") == "JINGLE"
         # TTS is not in the custom list, so it's no longer excluded.

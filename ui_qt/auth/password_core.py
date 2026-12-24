@@ -5,8 +5,8 @@ It has no dependencies on other password modules to avoid circular imports.
 """
 
 from lib.app_info import AppInfo
-from utils.globals import ProtectedActions
-from utils.app_info_cache import app_info_cache
+from muse.utils.globals import ProtectedActions
+from muse.utils.app_info_cache import app_info_cache
 from lib.encryptor import (
     delete_stored_password,
     retrieve_encrypted_password,

@@ -24,8 +24,8 @@ from tests.utils.project_setup import load_library_data
 from muse.core.playback_config import PlaybackConfig
 from muse.core.playback_config_master import PlaybackConfigMaster
 from muse.core.sort_config import SortConfig
-from utils.config import config
-from utils.globals import PlaylistSortType
+from muse.utils.config import config
+from muse.utils.globals import PlaylistSortType
 
 
 def _normalize_album(album: str) -> str:

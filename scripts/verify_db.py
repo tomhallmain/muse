@@ -8,7 +8,7 @@ import os
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from utils.db import get_connection, list_to_delim, delim_to_list
+from muse.utils.db import get_connection, list_to_delim, delim_to_list
 
 print("Opening DB connection (this seeds on first run)...")
 conn = get_connection()

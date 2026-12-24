@@ -11,7 +11,7 @@ _ = I18N._
 @pytest.fixture
 def extension_config_window(qt_master, mock_app_actions, monkeypatch):
     from ui_qt.extensions_window import ExtensionConfigWindow
-    from utils.config import config
+    from muse.utils.config import config
 
     saved = []
     monkeypatch.setattr(config, "save_config", lambda: saved.append(True) or True)

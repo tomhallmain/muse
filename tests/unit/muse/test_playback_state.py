@@ -27,7 +27,7 @@ class TestPlaybackStateManager:
         assert PlaybackStateManager.get_override_sort_config() == sc
 
     def test_load_override_sort_config_from_cache(self):
-        from utils.app_info_cache import app_info_cache
+        from muse.utils.app_info_cache import app_info_cache
         sc = SortConfig(skip_random_start=True)
         app_info_cache.set(PlaybackStateManager._SORT_CONFIG_CACHE_KEY, sc.to_dict())
         PlaybackStateManager._override_sort_config = None
@@ -35,7 +35,7 @@ class TestPlaybackStateManager:
         assert PlaybackStateManager.get_override_sort_config() == sc
 
     def test_load_override_sort_config_ignores_all_defaults(self):
-        from utils.app_info_cache import app_info_cache
+        from muse.utils.app_info_cache import app_info_cache
         app_info_cache.set(PlaybackStateManager._SORT_CONFIG_CACHE_KEY, SortConfig().to_dict())
         PlaybackStateManager._override_sort_config = None
         PlaybackStateManager.load_override_sort_config()

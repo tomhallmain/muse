@@ -36,7 +36,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import sqlite3
 
 from library_data.composer import ComposersData, composers_data
-from utils.db import get_connection
+from muse.utils.db import get_connection
 
 HOWS = (ComposersData.TAG_DIRECT, ComposersData.TAG_INVERTED, ComposersData.TAG_LIST,
         ComposersData.TAG_AMBIGUOUS, ComposersData.TAG_PLACEHOLDER, ComposersData.TAG_UNMATCHED)

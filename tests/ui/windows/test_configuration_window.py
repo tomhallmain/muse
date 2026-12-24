@@ -59,7 +59,7 @@ def _switch_to_general(win):
 def _close_clean(win):
     """Close the window without triggering the unsaved-changes dialog."""
     import importlib
-    cfg_mod = importlib.import_module("utils.config")
+    cfg_mod = importlib.import_module("muse.utils.config")
     cfg_mod.config.clear_changes()
     win.close()
     QApplication.processEvents()
@@ -78,7 +78,7 @@ class TestPlaylistOptionsTabLoading:
         _close_clean(win)
 
     def test_default_exclusions_loaded_on_open(self, qapp, qt_master, mock_app_actions):
-        from utils.app_info_cache import app_info_cache
+        from muse.utils.app_info_cache import app_info_cache
         app_info_cache.set(TRACK_EXCLUSIONS_KEY, list(DEFAULT_TRACK_EXCLUSIONS))
         win = _open_window(qt_master, mock_app_actions)
         _switch_to_playlist_options(win)
@@ -96,7 +96,7 @@ class TestPlaylistOptionsTabLoading:
         _close_clean(win)
 
     def test_custom_exclusions_loaded_on_open(self, qapp, qt_master, mock_app_actions):
-        from utils.app_info_cache import app_info_cache
+        from muse.utils.app_info_cache import app_info_cache
         app_info_cache.set(TRACK_EXCLUSIONS_KEY, ["JINGLE", "ADVERT"])
         win = _open_window(qt_master, mock_app_actions)
         _switch_to_playlist_options(win)
@@ -106,7 +106,7 @@ class TestPlaylistOptionsTabLoading:
         _close_clean(win)
 
     def test_empty_cache_shows_empty_list(self, qapp, qt_master, mock_app_actions):
-        from utils.app_info_cache import app_info_cache
+        from muse.utils.app_info_cache import app_info_cache
         app_info_cache.set(TRACK_EXCLUSIONS_KEY, [])
         win = _open_window(qt_master, mock_app_actions)
         _switch_to_playlist_options(win)
@@ -121,7 +121,7 @@ class TestPlaylistOptionsTabLoading:
 @pytest.mark.ui
 class TestPlaylistOptionsTabAdd:
     def test_add_via_button(self, qapp, qt_master, mock_app_actions):
-        from utils.app_info_cache import app_info_cache
+        from muse.utils.app_info_cache import app_info_cache
         app_info_cache.set(TRACK_EXCLUSIONS_KEY, [])
         win = _open_window(qt_master, mock_app_actions)
         _switch_to_playlist_options(win)
@@ -136,7 +136,7 @@ class TestPlaylistOptionsTabAdd:
         _close_clean(win)
 
     def test_add_via_return_key(self, qapp, qt_master, mock_app_actions):
-        from utils.app_info_cache import app_info_cache
+        from muse.utils.app_info_cache import app_info_cache
         app_info_cache.set(TRACK_EXCLUSIONS_KEY, [])
         win = _open_window(qt_master, mock_app_actions)
         _switch_to_playlist_options(win)
@@ -151,7 +151,7 @@ class TestPlaylistOptionsTabAdd:
         _close_clean(win)
 
     def test_entry_cleared_after_add(self, qapp, qt_master, mock_app_actions):
-        from utils.app_info_cache import app_info_cache
+        from muse.utils.app_info_cache import app_info_cache
         app_info_cache.set(TRACK_EXCLUSIONS_KEY, [])
         win = _open_window(qt_master, mock_app_actions)
         _switch_to_playlist_options(win)
@@ -163,7 +163,7 @@ class TestPlaylistOptionsTabAdd:
         _close_clean(win)
 
     def test_duplicate_not_added(self, qapp, qt_master, mock_app_actions):
-        from utils.app_info_cache import app_info_cache
+        from muse.utils.app_info_cache import app_info_cache
         app_info_cache.set(TRACK_EXCLUSIONS_KEY, ["TTS"])
         win = _open_window(qt_master, mock_app_actions)
         _switch_to_playlist_options(win)
@@ -175,7 +175,7 @@ class TestPlaylistOptionsTabAdd:
         _close_clean(win)
 
     def test_empty_string_not_added(self, qapp, qt_master, mock_app_actions):
-        from utils.app_info_cache import app_info_cache
+        from muse.utils.app_info_cache import app_info_cache
         app_info_cache.set(TRACK_EXCLUSIONS_KEY, [])
         win = _open_window(qt_master, mock_app_actions)
         _switch_to_playlist_options(win)
@@ -194,7 +194,7 @@ class TestPlaylistOptionsTabAdd:
 @pytest.mark.ui
 class TestPlaylistOptionsTabRemove:
     def test_remove_selected_entry(self, qapp, qt_master, mock_app_actions):
-        from utils.app_info_cache import app_info_cache
+        from muse.utils.app_info_cache import app_info_cache
         app_info_cache.set(TRACK_EXCLUSIONS_KEY, ["TTS", "JINGLE"])
         win = _open_window(qt_master, mock_app_actions)
         _switch_to_playlist_options(win)
@@ -210,7 +210,7 @@ class TestPlaylistOptionsTabRemove:
         _close_clean(win)
 
     def test_remove_with_nothing_selected_is_safe(self, qapp, qt_master, mock_app_actions):
-        from utils.app_info_cache import app_info_cache
+        from muse.utils.app_info_cache import app_info_cache
         app_info_cache.set(TRACK_EXCLUSIONS_KEY, ["TTS"])
         win = _open_window(qt_master, mock_app_actions)
         _switch_to_playlist_options(win)
@@ -229,8 +229,8 @@ class TestPlaylistOptionsTabRemove:
 @pytest.mark.ui
 class TestPlaylistOptionsTabSave:
     def test_save_persists_exclusions_to_cache(self, qapp, qt_master, mock_app_actions, monkeypatch):
-        from utils.app_info_cache import app_info_cache
-        cfg_mod = importlib.import_module("utils.config")
+        from muse.utils.app_info_cache import app_info_cache
+        cfg_mod = importlib.import_module("muse.utils.config")
         monkeypatch.setattr(cfg_mod.config, "save_config", lambda: True)
 
         app_info_cache.set(TRACK_EXCLUSIONS_KEY, [])
@@ -251,8 +251,8 @@ class TestPlaylistOptionsTabSave:
         _close_clean(win)
 
     def test_save_with_empty_list_clears_cache(self, qapp, qt_master, mock_app_actions, monkeypatch):
-        from utils.app_info_cache import app_info_cache
-        cfg_mod = importlib.import_module("utils.config")
+        from muse.utils.app_info_cache import app_info_cache
+        cfg_mod = importlib.import_module("muse.utils.config")
         monkeypatch.setattr(cfg_mod.config, "save_config", lambda: True)
 
         app_info_cache.set(TRACK_EXCLUSIONS_KEY, ["TTS"])
@@ -271,8 +271,8 @@ class TestPlaylistOptionsTabSave:
 
     def test_save_preserves_existing_entries_unchanged(self, qapp, qt_master, mock_app_actions, monkeypatch):
         """Saving without modifying the list must round-trip the existing entries."""
-        from utils.app_info_cache import app_info_cache
-        cfg_mod = importlib.import_module("utils.config")
+        from muse.utils.app_info_cache import app_info_cache
+        cfg_mod = importlib.import_module("muse.utils.config")
         monkeypatch.setattr(cfg_mod.config, "save_config", lambda: True)
 
         app_info_cache.set(TRACK_EXCLUSIONS_KEY, ["TTS"])
@@ -297,7 +297,7 @@ class TestGeneralTabLanguageLearningLoading:
         _close_clean(win)
 
     def test_existing_languages_loaded_on_open(self, qapp, qt_master, mock_app_actions, monkeypatch):
-        cfg_mod = importlib.import_module("utils.config")
+        cfg_mod = importlib.import_module("muse.utils.config")
         monkeypatch.setattr(cfg_mod.config, "muse_language_learning_languages", [
             {"language_code": "de", "level": "intermediate"},
             {"language_code": "fr", "level": "beginner"},
@@ -310,7 +310,7 @@ class TestGeneralTabLanguageLearningLoading:
         _close_clean(win)
 
     def test_empty_list_shows_empty(self, qapp, qt_master, mock_app_actions, monkeypatch):
-        cfg_mod = importlib.import_module("utils.config")
+        cfg_mod = importlib.import_module("muse.utils.config")
         monkeypatch.setattr(cfg_mod.config, "muse_language_learning_languages", [])
         win = _open_window(qt_master, mock_app_actions)
         _switch_to_general(win)
@@ -325,7 +325,7 @@ class TestGeneralTabLanguageLearningLoading:
 @pytest.mark.ui
 class TestGeneralTabLanguageLearningAdd:
     def test_add_via_button(self, qapp, qt_master, mock_app_actions, monkeypatch):
-        cfg_mod = importlib.import_module("utils.config")
+        cfg_mod = importlib.import_module("muse.utils.config")
         monkeypatch.setattr(cfg_mod.config, "muse_language_learning_languages", [])
         win = _open_window(qt_master, mock_app_actions)
         _switch_to_general(win)
@@ -342,7 +342,7 @@ class TestGeneralTabLanguageLearningAdd:
         _close_clean(win)
 
     def test_default_level_when_blank(self, qapp, qt_master, mock_app_actions, monkeypatch):
-        cfg_mod = importlib.import_module("utils.config")
+        cfg_mod = importlib.import_module("muse.utils.config")
         monkeypatch.setattr(cfg_mod.config, "muse_language_learning_languages", [])
         win = _open_window(qt_master, mock_app_actions)
         _switch_to_general(win)
@@ -358,7 +358,7 @@ class TestGeneralTabLanguageLearningAdd:
         _close_clean(win)
 
     def test_duplicate_code_not_added(self, qapp, qt_master, mock_app_actions, monkeypatch):
-        cfg_mod = importlib.import_module("utils.config")
+        cfg_mod = importlib.import_module("muse.utils.config")
         monkeypatch.setattr(cfg_mod.config, "muse_language_learning_languages", [
             {"language_code": "de", "level": "intermediate"},
         ])
@@ -381,7 +381,7 @@ class TestGeneralTabLanguageLearningAdd:
 @pytest.mark.ui
 class TestGeneralTabLanguageLearningRemove:
     def test_remove_selected_entry(self, qapp, qt_master, mock_app_actions, monkeypatch):
-        cfg_mod = importlib.import_module("utils.config")
+        cfg_mod = importlib.import_module("muse.utils.config")
         monkeypatch.setattr(cfg_mod.config, "muse_language_learning_languages", [
             {"language_code": "de", "level": "intermediate"},
             {"language_code": "fr", "level": "beginner"},
@@ -400,7 +400,7 @@ class TestGeneralTabLanguageLearningRemove:
         _close_clean(win)
 
     def test_remove_with_nothing_selected_is_safe(self, qapp, qt_master, mock_app_actions, monkeypatch):
-        cfg_mod = importlib.import_module("utils.config")
+        cfg_mod = importlib.import_module("muse.utils.config")
         monkeypatch.setattr(cfg_mod.config, "muse_language_learning_languages", [
             {"language_code": "de", "level": "intermediate"},
         ])
@@ -421,7 +421,7 @@ class TestGeneralTabLanguageLearningRemove:
 @pytest.mark.ui
 class TestGeneralTabLanguageLearningSave:
     def test_save_persists_languages_to_config(self, qapp, qt_master, mock_app_actions, monkeypatch):
-        cfg_mod = importlib.import_module("utils.config")
+        cfg_mod = importlib.import_module("muse.utils.config")
         monkeypatch.setattr(cfg_mod.config, "muse_language_learning_languages", [])
         monkeypatch.setattr(cfg_mod.config, "save_config", lambda: True)
         win = _open_window(qt_master, mock_app_actions)
@@ -441,7 +441,7 @@ class TestGeneralTabLanguageLearningSave:
         _close_clean(win)
 
     def test_save_with_empty_list_disables_feature(self, qapp, qt_master, mock_app_actions, monkeypatch):
-        cfg_mod = importlib.import_module("utils.config")
+        cfg_mod = importlib.import_module("muse.utils.config")
         monkeypatch.setattr(cfg_mod.config, "muse_language_learning_languages", [
             {"language_code": "de", "level": "intermediate"},
         ])
@@ -525,7 +525,7 @@ class TestMainArtistPreferenceSetting:
     KEY = "main_artist_prefers_last_segment"
 
     def test_checkbox_is_registered_and_reflects_config(self, qapp, qt_master, mock_app_actions):
-        cfg_mod = importlib.import_module("utils.config")
+        cfg_mod = importlib.import_module("muse.utils.config")
         cfg_mod.config.set_config_value(self.KEY, False)
 
         win = _open_window(qt_master, mock_app_actions)
@@ -536,7 +536,7 @@ class TestMainArtistPreferenceSetting:
         assert widget.isChecked() is False
 
     def test_toggling_the_checkbox_saves_the_preference(self, qapp, qt_master, mock_app_actions, monkeypatch):
-        cfg_mod = importlib.import_module("utils.config")
+        cfg_mod = importlib.import_module("muse.utils.config")
         monkeypatch.setattr(cfg_mod.config, "save_config", lambda: True)
         cfg_mod.config.set_config_value(self.KEY, False)
 
@@ -559,7 +559,7 @@ class TestAutoFixAlbumArtworkSetting:
     KEY = "auto_fix_album_artwork"
 
     def test_checkbox_is_registered_and_reflects_config(self, qapp, qt_master, mock_app_actions):
-        cfg_mod = importlib.import_module("utils.config")
+        cfg_mod = importlib.import_module("muse.utils.config")
         cfg_mod.config.set_config_value(self.KEY, False)
 
         win = _open_window(qt_master, mock_app_actions)
@@ -571,11 +571,11 @@ class TestAutoFixAlbumArtworkSetting:
 
     def test_defaults_to_off(self, qapp, qt_master, mock_app_actions):
         """This one writes to files in the library, so it must be opt-in."""
-        cfg_mod = importlib.import_module("utils.config")
+        cfg_mod = importlib.import_module("muse.utils.config")
         assert cfg_mod.Config().auto_fix_album_artwork is False
 
     def test_toggling_the_checkbox_saves_the_preference(self, qapp, qt_master, mock_app_actions, monkeypatch):
-        cfg_mod = importlib.import_module("utils.config")
+        cfg_mod = importlib.import_module("muse.utils.config")
         monkeypatch.setattr(cfg_mod.config, "save_config", lambda: True)
         cfg_mod.config.set_config_value(self.KEY, False)
 
@@ -594,7 +594,7 @@ class TestSearchEmbeddingRankingSetting:
     KEY = "search_enable_embedding_ranking"
 
     def test_checkbox_is_registered_and_reflects_config(self, qapp, qt_master, mock_app_actions):
-        cfg_mod = importlib.import_module("utils.config")
+        cfg_mod = importlib.import_module("muse.utils.config")
         cfg_mod.config.set_config_value(self.KEY, True)
 
         win = _open_window(qt_master, mock_app_actions)
@@ -606,11 +606,11 @@ class TestSearchEmbeddingRankingSetting:
         _close_clean(win)
 
     def test_defaults_to_on(self, qapp, qt_master, mock_app_actions):
-        cfg_mod = importlib.import_module("utils.config")
+        cfg_mod = importlib.import_module("muse.utils.config")
         assert cfg_mod.Config().search_enable_embedding_ranking is True
 
     def test_unchecking_saves_the_preference(self, qapp, qt_master, mock_app_actions, monkeypatch):
-        cfg_mod = importlib.import_module("utils.config")
+        cfg_mod = importlib.import_module("muse.utils.config")
         monkeypatch.setattr(cfg_mod.config, "save_config", lambda: True)
         cfg_mod.config.set_config_value(self.KEY, True)
 
@@ -630,7 +630,7 @@ class TestAffinityPreferenceSetting:
 
     def test_combo_is_registered_and_reflects_config(self, qapp, qt_master, mock_app_actions):
         from muse.core.track_affinity import AFFINITY_OFF
-        cfg_mod = importlib.import_module("utils.config")
+        cfg_mod = importlib.import_module("muse.utils.config")
         cfg_mod.config.set_config_value(self.KEY, AFFINITY_OFF)
 
         win = _open_window(qt_master, mock_app_actions)
@@ -643,13 +643,13 @@ class TestAffinityPreferenceSetting:
     def test_defaults_to_an_active_preference(self, qapp, qt_master, mock_app_actions):
         """The ordering should work without being configured first."""
         from muse.core.track_affinity import AFFINITY_OFF
-        cfg_mod = importlib.import_module("utils.config")
+        cfg_mod = importlib.import_module("muse.utils.config")
         assert cfg_mod.Config().affinity_preference != AFFINITY_OFF
 
     def test_a_replaced_state_falls_back_to_the_default(self, qapp, qt_master, mock_app_actions):
         """"similar" and "varied" were the states this setting used to have, so a
         config written before the change must not land on nothing."""
-        cfg_mod = importlib.import_module("utils.config")
+        cfg_mod = importlib.import_module("muse.utils.config")
         cfg_mod.config.set_config_value(self.KEY, "varied")
 
         win = _open_window(qt_master, mock_app_actions)
@@ -669,7 +669,7 @@ class TestAffinityPreferenceSetting:
 
     def test_selecting_a_preference_saves_its_value(self, qapp, qt_master, mock_app_actions, monkeypatch):
         from muse.core.track_affinity import AFFINITY_OFF, AFFINITY_ON
-        cfg_mod = importlib.import_module("utils.config")
+        cfg_mod = importlib.import_module("muse.utils.config")
         monkeypatch.setattr(cfg_mod.config, "save_config", lambda: True)
         cfg_mod.config.set_config_value(self.KEY, AFFINITY_ON)
 
@@ -684,7 +684,7 @@ class TestAffinityPreferenceSetting:
 
     def test_an_unrecognised_stored_value_falls_back_to_the_first_option(
             self, qapp, qt_master, mock_app_actions):
-        cfg_mod = importlib.import_module("utils.config")
+        cfg_mod = importlib.import_module("muse.utils.config")
         cfg_mod.config.set_config_value(self.KEY, "nonsense")
 
         win = _open_window(qt_master, mock_app_actions)
@@ -706,13 +706,13 @@ class TestInterfaceLanguageSetting:
         assert kind == "combo_value"
         codes = [widget.itemData(i) for i in range(widget.count())]
         assert {"en", "de", "es", "fr", "it", "pt", "ru"} <= set(codes)
-        assert widget.currentData() == importlib.import_module("utils.config").config.locale
+        assert widget.currentData() == importlib.import_module("muse.utils.config").config.locale
         assert widget.currentText() != widget.currentData()
         _close_clean(win)
 
     def test_saving_switches_the_installed_language(self, qapp, qt_master, mock_app_actions, monkeypatch):
         from lib.translations import I18N
-        cfg_mod = importlib.import_module("utils.config")
+        cfg_mod = importlib.import_module("muse.utils.config")
         previous = cfg_mod.config.locale
         target = "es" if previous != "es" else "fr"
         installed = []
@@ -769,7 +769,7 @@ class TestFileOnlySettingsAreEditable:
         _close_clean(win)
 
     def test_adding_a_library_directory_is_saved(self, qapp, qt_master, mock_app_actions, monkeypatch):
-        cfg_mod = importlib.import_module("utils.config")
+        cfg_mod = importlib.import_module("muse.utils.config")
         previous = list(cfg_mod.config.directories or [])
         monkeypatch.setattr(cfg_mod.config, "save_config", lambda: True)
 
@@ -786,7 +786,7 @@ class TestFileOnlySettingsAreEditable:
         _close_clean(win)
 
     def test_invalid_coqui_path_is_shown(self, qapp, qt_master, mock_app_actions):
-        cfg_mod = importlib.import_module("utils.config")
+        cfg_mod = importlib.import_module("muse.utils.config")
         previous_attr = cfg_mod.config.coqui_tts_location
         previous_raw = cfg_mod.config.dict.get("coqui_tts_location")
         cfg_mod.config.coqui_tts_location = ""

@@ -22,10 +22,10 @@ from library_data.media_track import MediaTrack
 from library_data.track_embedding_store import (
     get_store, reset_store, semantic_fields, semantic_recall_enabled, track_text,
 )
-from utils.app_info_cache import app_info_cache
+from muse.utils.app_info_cache import app_info_cache
 from lib.cache_paths import resolve_cache_file
-from utils.config import config
-from utils.globals import MediaFileType, PlaylistSortType
+from muse.utils.config import config
+from muse.utils.globals import MediaFileType, PlaylistSortType
 from lib.logging_setup import get_logger
 from lib.utils import Utils
 from lib.translations import I18N
@@ -566,7 +566,7 @@ class LibraryData:
 
     @staticmethod
     def store_caches():
-        from utils.db import get_connection
+        from muse.utils.db import get_connection
         conn = get_connection()
         now = time.time()
 
@@ -620,7 +620,7 @@ class LibraryData:
         
         # Try loading from DB first
         try:
-            from utils.db import get_connection
+            from muse.utils.db import get_connection
             rows = get_connection().execute(
                 "SELECT path, files FROM directories"
             ).fetchall()
@@ -693,7 +693,7 @@ class LibraryData:
         missing = [v for v in wanted if v not in cached]
         if missing:
             try:
-                from utils.db import get_connection
+                from muse.utils.db import get_connection
                 # Chunked: SQLite caps host parameters per statement, and an
                 # overlap set can be larger than that cap on a big playlist.
                 for start in range(0, len(missing), 500):
@@ -718,7 +718,7 @@ class LibraryData:
     def load_media_track_cache():
         # Try loading from DB first
         try:
-            from utils.db import get_connection
+            from muse.utils.db import get_connection
             rows = get_connection().execute("SELECT * FROM media_tracks").fetchall()
             if rows:
                 LibraryData.MEDIA_TRACK_CACHE = {

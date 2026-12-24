@@ -39,9 +39,9 @@ from muse.core.playback_state import PlaybackStateManager
 from muse.core.sort_config import SortConfig
 from ui_qt.app_style import AppStyle
 from ui_qt.sort_config_window import SortConfigWindow
-from utils.app_info_cache import app_info_cache
-from utils.config import config
-from utils.globals import PlaylistSortType, PlaybackMasterStrategy
+from muse.utils.app_info_cache import app_info_cache
+from muse.utils.config import config
+from muse.utils.globals import PlaylistSortType, PlaybackMasterStrategy
 from lib.logging_setup import get_logger
 from lib.translations import I18N
 

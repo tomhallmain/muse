@@ -25,7 +25,7 @@ if _project_root not in sys.path:
     sys.path.insert(0, _project_root)
 
 # ---------------------------------------------------------------------------
-# Bootstrap temp cache/config before any utils/muse singleton import
+# Bootstrap temp cache/config before any application singleton import
 # ---------------------------------------------------------------------------
 _bootstrap_spec = importlib.util.spec_from_file_location(
     "muse_tests_bootstrap_env",
@@ -37,7 +37,7 @@ _bootstrap_mod.apply()
 
 _config_example_src = os.path.join(_project_root, "library_data", "data", "config_example.json")
 
-from utils.globals import HistoryType, PlaylistSortType
+from muse.utils.globals import HistoryType, PlaylistSortType
 
 
 @dataclass
@@ -178,7 +178,7 @@ def _get_db_template_conn():
 
     import sqlite3
 
-    from utils.db import (
+    from muse.utils.db import (
         _create_schema,
         _seed_artists,
         _seed_composers,
@@ -212,7 +212,7 @@ def _make_isolated_db_conn():
     import sqlite3
 
     # Worker threads (the library window's loader, the radio poll threads) share
-    # this connection, as they share the real one opened in utils/db.py.
+    # this connection, as they share the real one opened in muse/utils/db.py.
     conn = sqlite3.connect(":memory:", check_same_thread=False)
     _get_db_template_conn().backup(conn)
     conn.row_factory = sqlite3.Row
@@ -223,14 +223,14 @@ def _make_isolated_db_conn():
 def _patch_db_connection_singleton(monkeypatch, conn) -> None:
     """Redirect get_connection() to *conn* for all known call sites.
 
-    Patches the utils.db module (for callers that import inside functions)
+    Patches the muse.utils.db module (for callers that import inside functions)
     and the library_data modules that bind ``get_connection`` at module
-    load time via a top-level ``from utils.db import get_connection``.
+    load time via a top-level ``from muse.utils.db import get_connection``.
     When ``reload_metadata_singletons`` later creates fresh ArtistsData() /
     ComposersData() / FormsData() / GenresData() / InstrumentsData() instances
     those constructors will use the isolated connection.
     """
-    import utils.db as db_mod
+    import muse.utils.db as db_mod
 
     monkeypatch.setattr(db_mod, "get_connection", lambda: conn)
     monkeypatch.setattr(db_mod, "_connection", conn)
@@ -256,7 +256,7 @@ def _patch_db_connection_singleton(monkeypatch, conn) -> None:
 def repoint_singleton_bindings(monkeypatch, attr_name, old_obj, new_obj) -> None:
     """Repoint every module-level binding of *old_obj* to *new_obj*.
 
-    A module doing ``from utils.config import config`` at import time holds its
+    A module doing ``from muse.utils.config import config`` at import time holds its
     own reference to the singleton, so patching the source module alone leaves
     that binding stale and the module keeps reading the un-isolated instance --
     which is never reset between tests, so its values leak into whatever runs
@@ -288,7 +288,7 @@ def repoint_singleton_bindings(monkeypatch, attr_name, old_obj, new_obj) -> None
 def _patch_muse_memory_singleton(monkeypatch, memory_instance) -> None:
     import muse.core.muse as muse_mod
     import muse.core.muse_memory as muse_memory_mod
-    import utils.persistent_data_manager as pdm
+    import muse.utils.persistent_data_manager as pdm
 
     monkeypatch.setattr(muse_memory_mod, "muse_memory", memory_instance)
     monkeypatch.setattr(muse_mod, "muse_memory", memory_instance)
@@ -333,15 +333,12 @@ def isolated_singletons(tmp_path, monkeypatch):
     isolated_db_conn = _make_isolated_db_conn()
     _patch_db_connection_singleton(monkeypatch, isolated_db_conn)
 
-    # importlib rather than `import utils.app_info_cache as x`: utils/__init__.py
-    # binds the *instance* onto the package under that same name, so the plain
-    # import statement hands back the singleton instead of the module.
-    cache_module = importlib.import_module("utils.app_info_cache")
+    cache_module = importlib.import_module("muse.utils.app_info_cache")
     old_cache = cache_module.app_info_cache
     new_cache = cache_module.AppInfoCache()
     repoint_singleton_bindings(monkeypatch, "app_info_cache", old_cache, new_cache)
 
-    config_module = importlib.import_module("utils.config")
+    config_module = importlib.import_module("muse.utils.config")
     old_config = config_module.config
     config_instance = config_module.Config()
     repoint_singleton_bindings(monkeypatch, "config", old_config, config_instance)
@@ -439,7 +436,7 @@ def app_info_cache(isolated_singletons):
     states the dependency instead of relying on the sweep, and it stays correct
     for the cases the sweep documents as out of reach.
     """
-    from utils.app_info_cache import app_info_cache as isolated_instance
+    from muse.utils.app_info_cache import app_info_cache as isolated_instance
 
     return isolated_instance
 

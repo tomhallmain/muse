@@ -3,7 +3,7 @@
 get_language_code_for_name is the reverse of the existing get_english_language_name
 (code -> English display name); it exists to migrate the legacy single
 muse_language_learning_language name field into a language code for the new
-muse_language_learning_languages list (see utils.config.Config.__init__).
+muse_language_learning_languages list (see muse.utils.config.Config.__init__).
 """
 import pytest
 

@@ -28,8 +28,8 @@ from muse.integrations.extension_manager import ExtensionManager
 from library_data.library_data import LibraryDataSearch
 from ui_qt.app_style import AppStyle
 from ui_qt.auth.password_utils import require_password
-from utils.config import config
-from utils.globals import ExtensionStrategy, ProtectedActions
+from muse.utils.config import config
+from muse.utils.globals import ExtensionStrategy, ProtectedActions
 from lib.logging_setup import get_logger
 from lib.translations import I18N
 

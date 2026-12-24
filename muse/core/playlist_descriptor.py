@@ -3,7 +3,7 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Optional, TYPE_CHECKING
 
 from muse.core.sort_config import SortConfig
-from utils.globals import PlaylistSortType
+from muse.utils.globals import PlaylistSortType
 from lib.logging_setup import get_logger
 from lib.translations import I18N
 
@@ -326,14 +326,14 @@ class PlaylistDescriptorStore:
     Thin, stateless wrapper around ``app_info_cache``. Every method accepts
     an optional *cache* parameter so callers can pass a specific
     ``app_info_cache`` instance. When *cache* is ``None``, the module-level
-    singleton from ``utils.app_info_cache`` is used by default.
+    singleton from ``muse.utils.app_info_cache`` is used by default.
     """
 
     @staticmethod
     def _get_cache(cache=None):
         if cache is not None:
             return cache
-        from utils.app_info_cache import app_info_cache
+        from muse.utils.app_info_cache import app_info_cache
         return app_info_cache
 
     @staticmethod

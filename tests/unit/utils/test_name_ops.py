@@ -2,7 +2,7 @@
 
 import pytest
 
-from utils.name_ops import NameOps
+from muse.utils.name_ops import NameOps
 
 
 @pytest.mark.unit

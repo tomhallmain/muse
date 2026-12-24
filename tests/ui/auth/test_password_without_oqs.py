@@ -12,7 +12,7 @@ import pytest
 
 import ui_qt.auth.password_utils as patched_module
 from ui_qt.auth.password_core import PasswordManager
-from utils.globals import ProtectedActions
+from muse.utils.globals import ProtectedActions
 
 
 class _Config:

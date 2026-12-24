@@ -27,7 +27,7 @@ from muse.core.playback_config import PlaybackConfig
 from muse.core.playback_config_master import PlaybackConfigMaster
 from muse.core.playlist_descriptor import PlaylistDescriptor
 from muse.core.sort_config import SortConfig
-from utils.globals import PlaylistSortType
+from muse.utils.globals import PlaylistSortType
 
 DELAY = 5  # seconds between playlist actions
 

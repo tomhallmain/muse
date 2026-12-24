@@ -31,15 +31,9 @@ def make_qt_master(qapp: QApplication) -> QWidget:
 
 
 def _get_config_instance():
-    import importlib
+    from muse.utils.config import config
 
-    import utils
-    from utils.config import Config
-
-    config_module = importlib.import_module("utils.config")
-    if isinstance(utils.config, Config):
-        return utils.config
-    return config_module.config
+    return config
 
 
 def seed_library_data_from_tracks(tracks, audio_library_dir) -> "LibraryData":

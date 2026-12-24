@@ -15,7 +15,7 @@ from ui_qt.composers_window import ComposersWindow
 from ui_qt.favorites_window import FavoritesWindow
 from ui_qt.forms_window import FormsWindow
 from ui_qt.search_window import SearchWindow
-from utils.audio_device_manager import AudioDeviceManager
+from muse.utils.audio_device_manager import AudioDeviceManager
 
 
 class PersistentDataManager:

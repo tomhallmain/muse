@@ -12,7 +12,7 @@ import time
 import pytest
 from unittest.mock import patch
 
-from utils.globals import TrackResult
+from muse.utils.globals import TrackResult
 
 
 @pytest.fixture(autouse=True)

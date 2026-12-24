@@ -30,7 +30,7 @@ if PROJECT_ROOT not in sys.path:
 
 from library_data.blacklist import Blacklist
 from ui_qt.blacklist_window import BlacklistWindow
-from utils.app_info_cache import app_info_cache
+from muse.utils.app_info_cache import app_info_cache
 
 
 def item_key(item):

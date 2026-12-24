@@ -4,7 +4,7 @@ import time
 import traceback
 
 from lib.vlc_plugin_cache import ensure_vlc_plugin_cache_if_stale
-from utils.config import config
+from muse.utils.config import config
 
 ensure_vlc_plugin_cache_if_stale(config.auto_fix_vlc_plugin_cache)
 import vlc
@@ -17,12 +17,12 @@ from muse.core.playback_config import PlaybackConfig
 from muse.core.run_context import RunContext
 from muse.core.schedules_manager import ScheduledShutdownException
 from tts.speech_gate import DROPPED_SPEECH_DEFER, SpeechGate, SpeechOrigin, dropped_speech_handling
-from utils.globals import Globals, PlaylistSortType, TrackResult
+from muse.utils.globals import Globals, PlaylistSortType, TrackResult
 from lib.logging_setup import get_logger
-from utils.spinning_record import SpinningRecordVideos
+from muse.utils.spinning_record import SpinningRecordVideos
 from lib.utils import Utils
 from lib.translations import I18N
-from utils.vlc_video_output import set_video_output_window
+from lib.vlc_video_output import set_video_output_window
 
 if TYPE_CHECKING:
     from muse.core.muse import Muse

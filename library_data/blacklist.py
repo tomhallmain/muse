@@ -5,7 +5,7 @@ import re
 from typing import Optional
 
 from lib.app_info import AppInfo
-from utils.globals import BlacklistItemType, BlacklistMode
+from muse.utils.globals import BlacklistItemType, BlacklistMode
 from lib.encryptor import symmetric_encrypt_data_to_file, symmetric_decrypt_data_from_file
 from lib.app_paths import resource_path
 from lib.logging_setup import get_logger

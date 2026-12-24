@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-import utils.db as db
+import muse.utils.db as db
 from library_data import data_fixes
 from library_data.composer import ComposersData
 

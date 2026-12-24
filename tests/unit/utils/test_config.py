@@ -1,4 +1,4 @@
-"""Unit tests for utils.config.Config.
+"""Unit tests for muse.utils.config.Config.
 
 Covers the muse_language_learning_languages migration: a config.json written
 before the multi-language feature existed only has the legacy singular
@@ -13,7 +13,7 @@ import sys
 
 import pytest
 
-from utils.config import Config
+from muse.utils.config import Config
 
 
 @pytest.mark.unit

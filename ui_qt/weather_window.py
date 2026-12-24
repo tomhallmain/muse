@@ -17,7 +17,7 @@ from PySide6.QtCore import Qt, Signal
 from lib.multi_display_qt import SmartWindow
 from extensions.open_weather import OpenWeatherAPI
 from ui_qt.app_style import AppStyle
-from utils.config import config
+from muse.utils.config import config
 from lib.translations import I18N
 from lib.utils import Utils
 

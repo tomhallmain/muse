@@ -7,7 +7,7 @@ from types import SimpleNamespace
 import pytest
 
 from library_data import play_counts
-from utils import filepath_update
+from muse.utils import filepath_update
 
 T1 = datetime.datetime(2026, 1, 1, 12, 0)
 T2 = datetime.datetime(2026, 2, 1, 12, 0)
@@ -133,7 +133,7 @@ class TestRekeyAndDelete:
 
 @pytest.mark.unit
 class TestPropagation:
-    """Through utils.filepath_update, using OS-native paths as playback records them."""
+    """Through muse.utils.filepath_update, using OS-native paths as playback records them."""
 
     def test_file_rename(self, tmp_path):
         old, new = str(tmp_path / "a.mp3"), str(tmp_path / "b.mp3")

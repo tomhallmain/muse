@@ -26,7 +26,7 @@ from lib.translations import I18N
 
 _ = I18N._
 
-from utils.track_path_preview import (
+from muse.utils.track_path_preview import (
     DirAction,
     TrackActionKey,
     compute_proposed_filepath,

@@ -24,7 +24,7 @@ from lib.multi_display_qt import SmartWindow, display_manager
 from ui_qt.app_style import AppStyle
 from ui_qt.auth.password_core import PasswordManager, get_security_config
 from ui_qt.auth.password_utils import require_password
-from utils.globals import ProtectedActions
+from muse.utils.globals import ProtectedActions
 from lib.translations import I18N
 
 _ = I18N._
@@ -548,7 +548,7 @@ class PasswordAdminWindow(SmartWindow):
     @require_password(ProtectedActions.ACCESS_ADMIN)
     def export_cache_as_json(self):
         """Export the app_info_cache as a JSON file (not encoded)."""
-        from utils.app_info_cache import app_info_cache
+        from muse.utils.app_info_cache import app_info_cache
 
         try:
             json_path = app_info_cache.export_as_json()

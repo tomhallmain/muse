@@ -3,7 +3,7 @@ import time
 import traceback
 from typing import TYPE_CHECKING, Optional, Any
 
-from utils.globals import PlaybackMasterStrategy
+from muse.utils.globals import PlaybackMasterStrategy
 
 from library_data.library_data import LibraryData
 from muse.core.muse import Muse
@@ -14,7 +14,7 @@ from muse.core.playback_state import PlaybackStateManager
 from muse.core.run_config import RunConfig
 from muse.core.run_context import RunContext, UserAction
 from muse.core.schedules_manager import ScheduledShutdownException
-from utils.config import config
+from muse.utils.config import config
 from lib.ffmpeg_handler import FFmpegHandler
 from lib.logging_setup import get_logger
 from lib.temp_dir import TempDir

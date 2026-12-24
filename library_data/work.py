@@ -1,7 +1,7 @@
 import re
 from typing import Optional, Set, Tuple
 
-from utils.name_ops import NameOps
+from muse.utils.name_ops import NameOps
 
 # A catalogue reference anywhere in free text: "BWV 1007", "Op. 24 No. 3",
 # "K. 525", "KV 525", "Hob. XVI:52", "D. 960", "RV 269", "HWV 56", "WoO 59",

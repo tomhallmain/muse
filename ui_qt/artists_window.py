@@ -19,8 +19,8 @@ from lib.multi_display_qt import SmartWindow
 from library_data.artist import Artist, ArtistsDataSearch, artists_data
 from ui_qt.app_style import AppStyle
 from ui_qt.auth.password_utils import require_password
-from utils.app_info_cache import app_info_cache
-from utils.globals import ProtectedActions
+from muse.utils.app_info_cache import app_info_cache
+from muse.utils.globals import ProtectedActions
 from lib.logging_setup import get_logger
 from lib.translations import I18N
 

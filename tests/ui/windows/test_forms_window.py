@@ -51,7 +51,7 @@ class TestFormsWindow:
     ):
         from library_data.form import forms_data
         from ui_qt.forms_window import FormsWindow
-        from utils.app_info_cache import app_info_cache
+        from muse.utils.app_info_cache import app_info_cache
 
         search = FormsDataSearch(form="sonata")
         forms_data.do_search(search)

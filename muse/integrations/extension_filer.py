@@ -21,8 +21,8 @@ from __future__ import annotations
 import os
 from typing import TYPE_CHECKING, Any, Optional
 
-from utils.config import config
-from utils.globals import TrackAttribute
+from muse.utils.config import config
+from muse.utils.globals import TrackAttribute
 from lib.logging_setup import get_logger
 from lib.translations import I18N
 

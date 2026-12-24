@@ -2,9 +2,9 @@ import datetime
 import os
 from typing import List, Optional
 
-from utils.app_info_cache import app_info_cache
-from utils.config import config
-from utils.globals import Topic
+from muse.utils.app_info_cache import app_info_cache
+from muse.utils.config import config
+from muse.utils.globals import Topic
 from lib.translations import I18N
 from lib.logging_setup import get_logger
 

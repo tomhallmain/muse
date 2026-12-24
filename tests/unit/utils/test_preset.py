@@ -3,7 +3,7 @@
 import pytest
 
 from ui_qt.preset import Preset
-from utils.globals import PlaylistSortType
+from muse.utils.globals import PlaylistSortType
 
 
 def make_preset(**kwargs):

@@ -1,5 +1,5 @@
 """Unit tests for InstrumentsData save/delete against the DB, and for the
-transliterations/notes column migration in utils/db.py.
+transliterations/notes column migration in muse/utils/db.py.
 """
 
 import sqlite3
@@ -49,7 +49,7 @@ class TestInstrumentsDataPersistence:
 @pytest.mark.unit
 class TestInstrumentsColumnMigration:
     def test_migrate_adds_missing_columns_to_old_table(self):
-        from utils.db import _migrate_instruments_columns
+        from muse.utils.db import _migrate_instruments_columns
 
         conn = sqlite3.connect(":memory:")
         conn.row_factory = sqlite3.Row
@@ -70,7 +70,7 @@ class TestInstrumentsColumnMigration:
         conn.close()
 
     def test_migrate_is_a_no_op_on_already_migrated_table(self):
-        from utils.db import _migrate_instruments_columns
+        from muse.utils.db import _migrate_instruments_columns
 
         conn = sqlite3.connect(":memory:")
         conn.row_factory = sqlite3.Row
