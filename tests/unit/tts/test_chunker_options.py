@@ -8,8 +8,8 @@ import pytest
 project_root = Path(__file__).parent.parent.parent.parent
 sys.path.insert(0, str(project_root))
 
-from tts.chunker import BracketLinePolicy, Chunker, ChunkingOptions, SplitStrategy
-from tts.text_cleaner_ruleset import TextModifierRule
+from muse.tts.chunker import BracketLinePolicy, Chunker, ChunkingOptions, SplitStrategy
+from muse.tts.text_cleaner_ruleset import TextModifierRule
 from lib.app_paths import resource_path
 
 
@@ -161,7 +161,7 @@ class TestInvocation:
     @pytest.fixture
     def tts_runner(self):
         pytest.importorskip("vlc")
-        import tts.tts_runner as tts_runner
+        import muse.tts.tts_runner as tts_runner
         return tts_runner
 
     def test_locale_defaults_to_config_language(self, tts_runner, monkeypatch):

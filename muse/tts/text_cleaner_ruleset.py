@@ -520,7 +520,7 @@ class TextCleanerRuleset:
         if hasattr(config, 'number_words') and config.number_words:
             self._load_number_words_from_config(config.number_words)
         
-        # Load English detection words from dictionary_en.txt in the tts directory
+        # Load English detection words from tts/dictionary_en.txt
         self.english_detection_words = set()
         dictionary_path = resource_path('tts', 'dictionary_en.txt')
         try:

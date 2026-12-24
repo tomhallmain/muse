@@ -26,6 +26,10 @@ _MOVES = (
         "instrument", "library_data", "library_data_callbacks", "life_dates", "media_track",
         "network_media_track", "play_counts", "track_embedding_store", "work", "works_data",
     )),
+    ("tts", "muse.tts", (
+        "chunker", "output_cleanup", "providers", "speakers", "speech_gate",
+        "text_cleaner_ruleset", "tts_runner",
+    )),
 )
 _MOVED_MODULES = {
     f"{old}.{name}": f"{new}.{name}" for old, new, names in _MOVES for name in names

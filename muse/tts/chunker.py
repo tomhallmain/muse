@@ -3,7 +3,7 @@ from enum import Enum
 import re
 from typing import Optional
 
-from tts.text_cleaner_ruleset import TextCleanerRuleset, primary_language
+from muse.tts.text_cleaner_ruleset import TextCleanerRuleset, primary_language
 from muse.utils.config import config
 from lib.logging_setup import get_logger
 from lib.translations import I18N

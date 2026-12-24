@@ -23,7 +23,7 @@ from PySide6.QtCore import Qt, Signal
 
 from lib.multi_display_qt import SmartWindow
 from muse.core.voice import Voice
-from tts.providers import TTSProviderType
+from muse.tts.providers import TTSProviderType
 from muse.ui.app_style import AppStyle
 from lib.app_paths import IS_BUILD
 from muse.utils.config import config
@@ -212,7 +212,7 @@ class TTSWindow(SmartWindow):
     def _default_voice_for(self, provider: TTSProviderType) -> str:
         """Return a sensible default voice name for a given provider."""
         if provider == TTSProviderType.COQUI:
-            from tts.speakers import speakers as _S
+            from muse.tts.speakers import speakers as _S
             return getattr(config, "coqui_tts_model", [None, "Royston Min"])[1] or (
                 _S[0] if _S else "Royston Min"
             )
@@ -234,7 +234,7 @@ class TTSWindow(SmartWindow):
 
         if p == TTSProviderType.COQUI:
             self.voice_label.setText(_("Speaker:"))
-            from tts.speakers import speakers as _S
+            from muse.tts.speakers import speakers as _S
             self.voice_combo.blockSignals(True)
             self.voice_combo.clear()
             self.voice_combo.addItems(_S)
@@ -246,7 +246,7 @@ class TTSWindow(SmartWindow):
 
         elif p == TTSProviderType.KOKORO:
             self.voice_label.setText(_("Voice:"))
-            from tts.providers.kokoro import KOKORO_VOICES
+            from muse.tts.providers.kokoro import KOKORO_VOICES
             self.voice_combo.blockSignals(True)
             self.voice_combo.clear()
             self.voice_combo.addItems(KOKORO_VOICES)

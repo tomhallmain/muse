@@ -1,4 +1,4 @@
-"""Tests for tts/providers/numba_fallback.py, the plain-Python stand-ins a
+"""Tests for muse/tts/providers/numba_fallback.py, the plain-Python stand-ins a
 compiled build uses for numba's stencil, vectorize and guvectorize.
 
 Real numba compiles in a checkout, so the stand-ins are compared against it
@@ -14,7 +14,7 @@ import sys
 import numpy as np
 import pytest
 
-from tts.providers import numba_fallback
+from muse.tts.providers import numba_fallback
 
 
 def _neighbour_sum(a):
@@ -192,7 +192,7 @@ import sys
 import numpy as np
 
 if sys.argv[1] == "fallback":
-    # Loaded by path: importing the tts package would load the app's config
+    # Loaded by path: importing the muse.tts package would load the app's config
     # and caches, outside the test process's isolation.
     import importlib.util
     spec = importlib.util.spec_from_file_location("numba_fallback", sys.argv[2])

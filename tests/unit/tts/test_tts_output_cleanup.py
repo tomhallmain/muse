@@ -4,7 +4,7 @@ from pathlib import Path
 project_root = Path(__file__).parent.parent.parent.parent
 sys.path.insert(0, str(project_root))
 
-from tts.output_cleanup import (
+from muse.tts.output_cleanup import (
     cleanup_orphaned_output_files,
     is_orphaned_output_wav,
     is_removable_output_file,

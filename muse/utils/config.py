@@ -53,7 +53,7 @@ class Config:
             Globals.ConfigKeys.MIN_SECONDS_BETWEEN_SPOTS: 500,
         }
         # DJ speech refused by the speech gate because a track was playing: show a
-        # toast, and "drop", "keep_copy" or "defer" it (see tts/speech_gate.py).
+        # toast, and "drop", "keep_copy" or "defer" it (see muse/tts/speech_gate.py).
         self.muse_dropped_speech_toast = True
         self.muse_dropped_speech_handling = "drop"
         self.save_tts_output_topics = [Topic.LANGUAGE_LEARNING.value, Topic.POEM.value, Topic.RANDOM_WIKI_ARTICLE.value, Topic.APHORISM.value]

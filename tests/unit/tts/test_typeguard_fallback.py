@@ -1,9 +1,9 @@
-"""Tests for tts/providers/typeguard_fallback.py, the pass-through
+"""Tests for muse/tts/providers/typeguard_fallback.py, the pass-through
 ``typechecked`` a compiled build uses."""
 
 import pytest
 
-from tts.providers import typeguard_fallback
+from muse.tts.providers import typeguard_fallback
 
 
 def _function(x: int) -> int:

@@ -133,7 +133,7 @@ class SmokeTest:
         )
 
         def coqui():
-            from tts.providers.coqui import CoquiTTSProvider
+            from muse.tts.providers.coqui import CoquiTTSProvider
 
             CoquiTTSProvider.prepare_import()
             # The model class Muse loads (XTTS v2), without its weights.

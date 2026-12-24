@@ -36,7 +36,7 @@ kokoro-onnx
 # MaskGCT / Amphion: zero-shot voice cloning (non-commercial research license).
 # tts_provider = "maskgct" in config.json
 # Disabled: "amphion" is not on PyPI, and the Amphion repo has no setup.py or
-# pyproject.toml, so it cannot be pip-installed either. See tts/providers/maskgct.py.
+# pyproject.toml, so it cannot be pip-installed either. See muse/tts/providers/maskgct.py.
 # amphion
 
 # Piper: fast CPU-only TTS with 35+ language voices (Apache 2.0 / MIT).

@@ -12,8 +12,8 @@ import os
 import sys
 from typing import Any, Dict, List, Optional
 
-from tts.providers import BaseTTSProvider
-from tts.speakers import speakers as COQUI_SPEAKERS
+from muse.tts.providers import BaseTTSProvider
+from muse.tts.speakers import speakers as COQUI_SPEAKERS
 from lib.app_paths import IS_BUILD
 from muse.utils.config import config
 from lib.logging_setup import get_logger
@@ -58,7 +58,7 @@ class CoquiTTSProvider(BaseTTSProvider):
         ``typechecked``; a checkout imports TTS from the Coqui checkout named
         in the config."""
         if IS_BUILD:
-            from tts.providers import numba_fallback, typeguard_fallback
+            from muse.tts.providers import numba_fallback, typeguard_fallback
             numba_fallback.install()
             typeguard_fallback.install()
             return

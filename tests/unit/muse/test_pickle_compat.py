@@ -25,7 +25,8 @@ def _pickled_under_old_paths(obj) -> bytes:
 @pytest.mark.unit
 @pytest.mark.parametrize("module", sorted(_MOVED_MODULES.values()))
 def test_target_module_exists(module):
-    assert (_ROOT / f"{module.replace('.', '/')}.py").is_file()
+    path = _ROOT / module.replace(".", "/")
+    assert path.with_suffix(".py").is_file() or (path / "__init__.py").is_file()
 
 
 @pytest.mark.unit

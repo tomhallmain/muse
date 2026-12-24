@@ -1,7 +1,10 @@
+import os
 import sys
 import threading
 import time
+import traceback
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import MagicMock
 
 import pytest
@@ -9,16 +12,17 @@ import pytest
 project_root = Path(__file__).parent.parent.parent.parent
 sys.path.insert(0, str(project_root))
 
-from tts.providers import TTSProviderType
-from tts import speech_gate as speech_gate_module
-from tts.speech_gate import (
+from lib.app_paths import resource_path
+from muse.tts.providers import TTSProviderType
+from muse.tts import speech_gate as speech_gate_module, tts_runner
+from muse.tts.speech_gate import (
     DROPPED_SPEECH_DEFER,
     DROPPED_SPEECH_DROP,
     DROPPED_SPEECH_KEEP_COPY,
     SpeechGate,
     SpeechOrigin,
 )
-from tts.tts_runner import TTSConfig, TextToSpeechRunner
+from muse.tts.tts_runner import TTSConfig, TextToSpeechRunner
 
 
 def _reset_gate():
@@ -74,7 +78,7 @@ class TestSpeechGate:
 def _runner(monkeypatch, track_gated):
     provider = MagicMock()
     provider.is_available.return_value = True
-    monkeypatch.setattr("tts.tts_runner.get_provider", lambda config: provider)
+    monkeypatch.setattr("muse.tts.tts_runner.get_provider", lambda config: provider)
     runner = TextToSpeechRunner(TTSConfig(
         model=None, provider=TTSProviderType.COQUI, auto_play=False, track_gated=track_gated))
     played = []
@@ -124,6 +128,25 @@ class TestSpeechOrigin:
         assert origin.text == "hello"
         assert origin.thread_name == threading.current_thread().name
         assert "test_speech_gate.py" in origin.call_site
+
+    def test_the_call_site_skips_the_speech_machinery(self, monkeypatch):
+        def frame(*parts):
+            return traceback.FrameSummary(resource_path(*parts), 1, "f")
+
+        # The last two frames are capture() and _call_site() themselves.
+        stack = [
+            frame("app_qt.py"),
+            frame("muse", "core", "muse.py"),
+            frame("lib", "utils.py"),
+            traceback.FrameSummary(tts_runner.__file__, 1, "f"),
+        ] + [frame("app_qt.py")] * 2
+        monkeypatch.setattr(
+            speech_gate_module, "traceback", SimpleNamespace(extract_stack=lambda: stack)
+        )
+
+        origin = SpeechOrigin.capture("hello")
+
+        assert origin.call_site == f"app_qt.py:1 f > {os.path.join('muse', 'core', 'muse.py')}:1 f"
 
 
 class TestReportDropped:

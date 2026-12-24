@@ -41,7 +41,7 @@ from muse.core.playlist import (
     DEFAULT_TRACK_EXCLUSIONS,
 )
 from muse.core.track_affinity import AFFINITY_OFF, AFFINITY_ON
-from tts.speech_gate import DROPPED_SPEECH_DEFER, DROPPED_SPEECH_DROP, DROPPED_SPEECH_KEEP_COPY
+from muse.tts.speech_gate import DROPPED_SPEECH_DEFER, DROPPED_SPEECH_DROP, DROPPED_SPEECH_KEEP_COPY
 from muse.ui.app_style import AppStyle
 from muse.ui.auth.password_utils import require_password
 from muse.utils.app_info_cache import app_info_cache
@@ -825,7 +825,7 @@ class ConfigurationWindow(SmartWindow):
         )
         self._kokoro_voice_combo = QComboBox(self._kokoro_section)
         try:
-            from tts.providers.kokoro import KOKORO_VOICES
+            from muse.tts.providers.kokoro import KOKORO_VOICES
             self._kokoro_voice_combo.addItems(KOKORO_VOICES)
         except Exception:
             self._kokoro_voice_combo.addItem("af_heart")

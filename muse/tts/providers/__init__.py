@@ -75,7 +75,7 @@ def get_provider(tts_config: Any) -> BaseTTSProvider:
     """Factory: return the correct BaseTTSProvider for *tts_config*.
 
     *tts_config* is a TTSConfig instance.  Uses Any to avoid a circular import
-    (TTSConfig lives in tts.tts_runner which imports from this package).
+    (TTSConfig lives in muse.tts.tts_runner which imports from this package).
     Provider-specific settings (voice, model paths) are read from
     muse.utils.config.config so TTSConfig itself stays minimal.
     """
@@ -91,21 +91,21 @@ def get_provider(tts_config: Any) -> BaseTTSProvider:
     per_voice = getattr(tts_config, "voice", None) or None
 
     if provider_type == TTSProviderType.COQUI:
-        from tts.providers.coqui import CoquiTTSProvider
+        from muse.tts.providers.coqui import CoquiTTSProvider
         model = tts_config.model
         if per_voice and model and per_voice != model[1]:
             model = (model[0], per_voice, model[2])
         return CoquiTTSProvider(model=model)
 
     if provider_type == TTSProviderType.KOKORO:
-        from tts.providers.kokoro import KokoroTTSProvider
+        from muse.tts.providers.kokoro import KokoroTTSProvider
         return KokoroTTSProvider(
             voice=per_voice or getattr(app_config, "kokoro_voice", "af_heart"),
             model=getattr(app_config, "kokoro_model", "kokoro-v1.0"),
         )
 
     if provider_type == TTSProviderType.F5TTS:
-        from tts.providers.f5tts import F5TTSProvider
+        from muse.tts.providers.f5tts import F5TTSProvider
         return F5TTSProvider(
             reference_audio=per_voice or getattr(app_config, "f5tts_reference_audio", None),
             reference_text=getattr(app_config, "f5tts_reference_text", ""),
@@ -113,14 +113,14 @@ def get_provider(tts_config: Any) -> BaseTTSProvider:
         )
 
     if provider_type == TTSProviderType.MASKGCT:
-        from tts.providers.maskgct import MaskGCTProvider
+        from muse.tts.providers.maskgct import MaskGCTProvider
         return MaskGCTProvider(
             reference_audio=per_voice or getattr(app_config, "maskgct_reference_audio", None),
             language=getattr(app_config, "maskgct_language", "en"),
         )
 
     if provider_type == TTSProviderType.PIPER:
-        from tts.providers.piper import PiperTTSProvider
+        from muse.tts.providers.piper import PiperTTSProvider
         return PiperTTSProvider(
             model_path=per_voice or getattr(app_config, "piper_model_path", None),
             language=getattr(tts_config, "language", "en"),
@@ -130,7 +130,7 @@ def get_provider(tts_config: Any) -> BaseTTSProvider:
         )
 
     if provider_type == TTSProviderType.ZONOS:
-        from tts.providers.zonos import ZonosTTSProvider
+        from muse.tts.providers.zonos import ZonosTTSProvider
         return ZonosTTSProvider(
             reference_audio=per_voice or getattr(app_config, "zonos_reference_audio", None),
             model=getattr(app_config, "zonos_model", "Zyphra/Zonos-v0.1-transformer"),

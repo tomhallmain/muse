@@ -40,7 +40,7 @@ import wave
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-from tts.providers import BaseTTSProvider
+from muse.tts.providers import BaseTTSProvider
 from lib.app_paths import configs_dir
 from lib.logging_setup import get_logger
 from lib.translations import I18N

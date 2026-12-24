@@ -27,7 +27,7 @@ from lib.multi_display_qt import SmartWindow
 from muse.ui.app_style import AppStyle
 from muse.ui.auth.password_utils import require_password
 from muse.core.dj_persona import DJPersona, DJPersonaManager
-from tts.speakers import speakers
+from muse.tts.speakers import speakers
 from muse.utils.globals import ProtectedActions, PersonaSex, Topic
 from lib.logging_setup import get_logger
 from lib.translations import I18N, SUPPORTED_LANGUAGE_CODES

@@ -71,13 +71,13 @@ def _lang_compat(language_code: str, provider_value: str) -> Tuple[bool, str]:
 def _voice_compat(voice_name: str, provider_value: str) -> Tuple[bool, str]:
     """Return (valid, reason_str) for the given voice_name/provider pair."""
     if provider_value == "coqui":
-        from tts.speakers import speakers as _COQUI
+        from muse.tts.speakers import speakers as _COQUI
         if voice_name in _COQUI:
             return True, ""
         return False, f'"{voice_name}" is not a known Coqui speaker name.'
 
     if provider_value == "kokoro":
-        from tts.providers.kokoro import KOKORO_VOICES
+        from muse.tts.providers.kokoro import KOKORO_VOICES
         if voice_name in KOKORO_VOICES:
             return True, ""
         return False, f'"{voice_name}" is not a known Kokoro voice ID.'

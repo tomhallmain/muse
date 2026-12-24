@@ -11,10 +11,10 @@ import uuid
 
 import music_tag
 
-from tts.output_cleanup import cleanup_default_output_directory, is_orphaned_output_wav
-from tts.providers import BaseTTSProvider, TTSProviderType, get_provider
-from tts.chunker import Chunker, ChunkingOptions
-from tts.speech_gate import SpeechGate, SpeechOrigin
+from muse.tts.output_cleanup import cleanup_default_output_directory, is_orphaned_output_wav
+from muse.tts.providers import BaseTTSProvider, TTSProviderType, get_provider
+from muse.tts.chunker import Chunker, ChunkingOptions
+from muse.tts.speech_gate import SpeechGate, SpeechOrigin
 from muse.utils.config import config
 from lib.job_queue import JobQueue
 from lib.app_paths import resource_path, tts_output_dir
@@ -607,7 +607,7 @@ def main(model, text):
             break
 
 if __name__ == "__main__":
-    from tts.speakers import speakers
+    from muse.tts.speakers import speakers
     speaker = list(filter(lambda x: x if x.startswith(sys.argv[2]) else None, speakers))[0] if len(sys.argv)>2 else "Royston Min"
     de_model = ("tts_models/de/thorsten/tacotron2-DDC", None, None)
     multi_model = ("tts_models/multilingual/multi-dataset/xtts_v2", speaker, "en")

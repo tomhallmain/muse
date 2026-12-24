@@ -1,6 +1,6 @@
 import sys
 
-from tts.tts_runner import Chunker, TextToSpeechRunner, TTSConfig
+from muse.tts.tts_runner import Chunker, TextToSpeechRunner, TTSConfig
 
 from lib.logging_setup import get_logger
 

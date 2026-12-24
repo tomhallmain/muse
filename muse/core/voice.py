@@ -14,9 +14,9 @@ tts_runner_imported = False
 
 try:
     logger.info("Importing tts_runner...")
-    from tts.tts_runner import TextToSpeechRunner, TTSConfig
-    from tts.speech_gate import DROPPED_SPEECH_DEFER, SpeechGate, SpeechOrigin, dropped_speech_handling
-    from tts.providers import TTSProviderType
+    from muse.tts.tts_runner import TextToSpeechRunner, TTSConfig
+    from muse.tts.speech_gate import DROPPED_SPEECH_DEFER, SpeechGate, SpeechOrigin, dropped_speech_handling
+    from muse.tts.providers import TTSProviderType
     tts_runner_imported = True
 except Exception as e:
     logger.error(e)

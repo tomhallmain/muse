@@ -16,7 +16,7 @@ from muse.library_data.media_track import MediaTrack
 from muse.core.playback_config import PlaybackConfig
 from muse.core.run_context import RunContext
 from muse.core.schedules_manager import ScheduledShutdownException
-from tts.speech_gate import DROPPED_SPEECH_DEFER, SpeechGate, SpeechOrigin, dropped_speech_handling
+from muse.tts.speech_gate import DROPPED_SPEECH_DEFER, SpeechGate, SpeechOrigin, dropped_speech_handling
 from muse.utils.globals import Globals, PlaylistSortType, TrackResult
 from lib.logging_setup import get_logger
 from muse.utils.spinning_record import SpinningRecordVideos

@@ -21,7 +21,7 @@ from PySide6.QtCore import Qt
 from lib.multi_display_qt import SmartWindow
 from muse.core.schedule import Schedule
 from muse.core.schedules_manager import schedules_manager
-from tts.speakers import speakers
+from muse.tts.speakers import speakers
 from muse.ui.app_style import AppStyle
 from muse.ui.auth.password_utils import require_password
 from muse.utils.globals import ProtectedActions

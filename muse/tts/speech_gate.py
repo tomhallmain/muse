@@ -6,7 +6,7 @@ import threading
 import traceback
 from typing import Callable, List, Optional
 
-from lib.app_paths import tts_output_dir
+from lib.app_paths import RESOURCE_ROOT, tts_output_dir
 from muse.utils.config import config
 from lib.logging_setup import get_logger
 from lib.translations import I18N
@@ -26,9 +26,12 @@ DROPPED_SPEECH_HANDLING_OPTIONS = (DROPPED_SPEECH_DROP, DROPPED_SPEECH_KEEP_COPY
 
 DROPPED_SPEECH_DIRNAME = "dropped_speech"
 
-_PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_PROJECT_ROOT = RESOURCE_ROOT
 # Frames from these are the speech machinery itself, not who asked to speak.
-_MACHINERY_DIRS = ("tts", "lib")
+_MACHINERY_DIRS = (
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), ""),
+    os.path.join(_PROJECT_ROOT, "lib", ""),
+)
 _CALL_SITE_FRAMES = 4
 _TOAST_TEXT_CHARS = 80
 
@@ -60,9 +63,9 @@ class SpeechOrigin:
             path = os.path.abspath(frame.filename)
             if not path.startswith(_PROJECT_ROOT) or "site-packages" in path:
                 continue
-            relative = os.path.relpath(path, _PROJECT_ROOT)
-            if relative.split(os.sep)[0] in _MACHINERY_DIRS:
+            if path.startswith(_MACHINERY_DIRS):
                 continue
+            relative = os.path.relpath(path, _PROJECT_ROOT)
             frames.append(f"{relative}:{frame.lineno} {frame.name}")
         return " > ".join(frames[-_CALL_SITE_FRAMES:]) or "?"
 
