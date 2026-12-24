@@ -1,4 +1,4 @@
-"""Tests for ui_qt/weather_window.py.
+"""Tests for muse/ui/weather_window.py.
 
 Isolation:
 - `Utils.start_thread` is patched to a no-op for every test so the background
@@ -18,12 +18,12 @@ from tests.utils.qt_test_helpers import process_events_for
 @pytest.fixture(autouse=True)
 def suppress_weather_thread(monkeypatch):
     """Prevent the background weather-fetch thread from starting in any test."""
-    monkeypatch.setattr("ui_qt.weather_window.Utils.start_thread", lambda *a, **k: None)
+    monkeypatch.setattr("muse.ui.weather_window.Utils.start_thread", lambda *a, **k: None)
 
 
 @pytest.fixture
 def win(qapp, qt_master, mock_app_actions):
-    from ui_qt.weather_window import WeatherWindow
+    from muse.ui.weather_window import WeatherWindow
     w = WeatherWindow(qt_master, mock_app_actions)
     process_events_for(0.2)
     yield w
@@ -41,7 +41,7 @@ class TestWeatherWindow:
         assert win.isVisible()
 
     def test_registered_as_top_level(self, win):
-        from ui_qt.weather_window import WeatherWindow
+        from muse.ui.weather_window import WeatherWindow
         assert WeatherWindow.top_level is win
 
     def test_city_edit_prepopulated_from_config(self, win):
@@ -92,7 +92,7 @@ class TestWeatherWindow:
 
     def test_get_weather_data_falls_back_to_class_city_when_edit_empty(self, win):
         from unittest.mock import MagicMock
-        from ui_qt.weather_window import WeatherWindow
+        from muse.ui.weather_window import WeatherWindow
 
         WeatherWindow.CITY = "Tokyo"
         win.city_edit.setText("")
@@ -108,7 +108,7 @@ class TestWeatherWindow:
     # ------------------------------------------------------------------
 
     def test_close_clears_top_level(self, qapp, qt_master, mock_app_actions):
-        from ui_qt.weather_window import WeatherWindow
+        from muse.ui.weather_window import WeatherWindow
         w = WeatherWindow(qt_master, mock_app_actions)
         process_events_for(0.1)
         w.close()

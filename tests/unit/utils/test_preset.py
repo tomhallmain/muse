@@ -1,8 +1,8 @@
-"""Unit tests for ui_qt/preset.py."""
+"""Unit tests for muse/ui/preset.py."""
 
 import pytest
 
-from ui_qt.preset import Preset
+from muse.ui.preset import Preset
 from muse.utils.globals import PlaylistSortType
 
 

@@ -11,7 +11,7 @@ from tests.utils.qt_test_helpers import process_events_for
 
 
 def make_mock_app_actions() -> "AppActions":
-    from ui_qt.app_actions import AppActions
+    from muse.ui.app_actions import AppActions
 
     def _noop(*_a, **_k):
         return None

@@ -6,8 +6,8 @@ PySide6 UI tests. See [UI test plan](../docs/UI_TEST_PLAN.md) for phasing.
 
 | Path | Maps to | Status |
 |------|---------|--------|
-| `windows/` | `ui_qt/*_window.py`, `media_frame.py` | Baseline tests in place |
-| `auth/` | `ui_qt/auth/*` | Planned |
+| `windows/` | `muse/ui/*_window.py`, `media_frame.py` | Baseline tests in place |
+| `auth/` | `muse/ui/auth/*` | Planned |
 | (root) | `app_qt.MuseAppQt`, `app_actions.py` | Planned: `test_app_shell.py` |
 
 ## Running
@@ -31,4 +31,4 @@ pytest -m "not ui"
 
 **Window placement:** `bypass_multi_display_positioning` avoids `QWidget.screen()` during `SmartWindow` construction (see `tests/utils/qt_display_test_bypass.py`).
 
-**Note:** Test imports use the application package `ui_qt` (e.g. `from ui_qt.search_window import SearchWindow`). That is unrelated to this directory name `tests/ui`.
+**Note:** Test imports use the application package `muse.ui` (e.g. `from muse.ui.search_window import SearchWindow`).

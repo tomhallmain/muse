@@ -11,7 +11,7 @@ from tests.utils.qt_test_helpers import process_events_for
 @pytest.mark.ui
 class TestGenresWindow:
     def test_opens(self, qapp, qt_master, mock_app_actions):
-        from ui_qt.genres_window import GenresWindow
+        from muse.ui.genres_window import GenresWindow
 
         win = GenresWindow(qt_master, mock_app_actions)
         process_events_for(0.3)
@@ -20,7 +20,7 @@ class TestGenresWindow:
 
     def test_search_baroque_in_seeded_genres(self, qapp, qt_master, mock_app_actions):
         from muse.library_data.genre import genre_data
-        from ui_qt.genres_window import GenresWindow
+        from muse.ui.genres_window import GenresWindow
 
         search = GenresDataSearch(genre="baroque")
         genre_data.do_search(search)
@@ -36,7 +36,7 @@ class TestGenresWindow:
         win.close()
 
     def test_list_all_genres(self, qapp, qt_master, mock_app_actions):
-        from ui_qt.genres_window import GenresWindow
+        from muse.ui.genres_window import GenresWindow
 
         win = GenresWindow(qt_master, mock_app_actions)
         process_events_for(0.3)
@@ -50,7 +50,7 @@ class TestGenresWindow:
         self, qapp, qt_master, mock_app_actions, isolated_singletons
     ):
         from muse.library_data.genre import genre_data
-        from ui_qt.genres_window import GenresWindow
+        from muse.ui.genres_window import GenresWindow
         from muse.utils.app_info_cache import app_info_cache
 
         search = GenresDataSearch(genre="baroque")
@@ -73,7 +73,7 @@ class TestGenresWindow:
         wiring through the real window lifecycle rather than calling the two
         staticmethods directly.
         """
-        from ui_qt.genres_window import GenresWindow
+        from muse.ui.genres_window import GenresWindow
 
         GenresWindow.recent_searches = []
 

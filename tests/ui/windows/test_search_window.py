@@ -12,7 +12,7 @@ from tests.utils.ui_window_helpers import run_search_sync
 @pytest.mark.ui
 class TestSearchWindow:
     def test_opens_with_fixture_library(self, qapp, qt_master, mock_app_actions, fixture_library_data):
-        from ui_qt.search_window import SearchWindow
+        from muse.ui.search_window import SearchWindow
 
         win = SearchWindow(qt_master, mock_app_actions, fixture_library_data)
         process_events_for(0.3)
@@ -24,7 +24,7 @@ class TestSearchWindow:
     def test_composer_search_finds_beethoven_tracks(
         self, qapp, qt_master, mock_app_actions, fixture_library_data
     ):
-        from ui_qt.search_window import SearchWindow
+        from muse.ui.search_window import SearchWindow
 
         win = SearchWindow(qt_master, mock_app_actions, fixture_library_data)
         win.composer_entry.setText("beethoven")
@@ -38,7 +38,7 @@ class TestSearchWindow:
     def test_album_search_via_search_button(
         self, qapp, qt_master, mock_app_actions, fixture_library_data
     ):
-        from ui_qt.search_window import SearchWindow
+        from muse.ui.search_window import SearchWindow
 
         win = SearchWindow(qt_master, mock_app_actions, fixture_library_data)
         win.album_entry.setText("Symphony")
@@ -51,7 +51,7 @@ class TestSearchWindow:
     def test_recent_search_stored_in_app_info_cache(
         self, qapp, qt_master, mock_app_actions, fixture_library_data, isolated_singletons
     ):
-        from ui_qt.search_window import SearchWindow
+        from muse.ui.search_window import SearchWindow
         from muse.utils.app_info_cache import app_info_cache
 
         search = LibraryDataSearch(composer="mozart", max_results=30)
@@ -69,7 +69,7 @@ class TestSearchWindow:
     def test_title_search_finds_symphony_tracks(
         self, qapp, qt_master, mock_app_actions, fixture_library_data
     ):
-        from ui_qt.search_window import SearchWindow
+        from muse.ui.search_window import SearchWindow
 
         win = SearchWindow(qt_master, mock_app_actions, fixture_library_data)
         win.library_data_search = LibraryDataSearch(title="symphony", max_results=50)
@@ -84,7 +84,7 @@ class TestSearchWindow:
         """A result matching playlist_track_exclusions must not be startable from
         search -- Playlist would silently drop it as a start track and crash
         (see set_start_track's "Playlist start track not in playlist!")."""
-        from ui_qt.search_window import SearchWindow
+        from muse.ui.search_window import SearchWindow
         from muse.core.playlist import TRACK_EXCLUSIONS_KEY
         from muse.utils.app_info_cache import app_info_cache
 
@@ -108,7 +108,7 @@ class TestSearchWindow:
     def test_non_excluded_result_play_button_stays_enabled(
         self, qapp, qt_master, mock_app_actions, fixture_library_data
     ):
-        from ui_qt.search_window import SearchWindow
+        from muse.ui.search_window import SearchWindow
         from muse.core.playlist import TRACK_EXCLUSIONS_KEY
         from muse.utils.app_info_cache import app_info_cache
 
@@ -128,7 +128,7 @@ class TestSearchWindow:
     def test_build_query_dict_omits_empty_fields(
         self, qapp, qt_master, mock_app_actions, fixture_library_data
     ):
-        from ui_qt.search_window import SearchWindow
+        from muse.ui.search_window import SearchWindow
 
         win = SearchWindow(qt_master, mock_app_actions, fixture_library_data)
         win.composer_entry.setText("  Mozart  ")
@@ -142,7 +142,7 @@ class TestSearchWindow:
     ):
         """Default behaviour: the search-window play falls back to the whole
         library with no query carried along, exactly as before smart sort."""
-        from ui_qt.search_window import SearchWindow
+        from muse.ui.search_window import SearchWindow
 
         calls = []
         mock_app_actions._actions["start_play_callback"] = lambda **kwargs: calls.append(kwargs)
@@ -164,7 +164,7 @@ class TestSearchWindow:
     def test_smart_sort_checked_carries_the_query_through(
         self, qapp, qt_master, mock_app_actions, fixture_library_data
     ):
-        from ui_qt.search_window import SearchWindow
+        from muse.ui.search_window import SearchWindow
 
         calls = []
         mock_app_actions._actions["start_play_callback"] = lambda **kwargs: calls.append(kwargs)
@@ -192,7 +192,7 @@ class TestSearchResultDetailsButton:
     """
 
     def _open_with_results(self, qt_master, mock_app_actions, fixture_library_data):
-        from ui_qt.search_window import SearchWindow
+        from muse.ui.search_window import SearchWindow
 
         win = SearchWindow(qt_master, mock_app_actions, fixture_library_data)
         # Drain the __init__-scheduled QTimer.singleShot(0, show_recent_searches)

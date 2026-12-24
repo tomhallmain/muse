@@ -22,7 +22,7 @@ from lib.translations import I18N
 from lib.utils import Utils
 
 if TYPE_CHECKING:
-    from ui_qt.app_actions import AppActions
+    from muse.ui.app_actions import AppActions
 
 _ = I18N._
 logger = get_logger(__name__)

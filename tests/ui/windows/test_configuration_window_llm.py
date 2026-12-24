@@ -12,7 +12,7 @@ from lib.translations import I18N
 
 _ = I18N._
 
-_MODULE = "ui_qt.configuration_window"
+_MODULE = "muse.ui.configuration_window"
 _REMOTE = "https://api.example.com/v1"
 
 
@@ -27,7 +27,7 @@ def stored_keys(monkeypatch):
 
 @pytest.fixture
 def win(qapp, qt_master, mock_app_actions, monkeypatch, stored_keys):
-    from ui_qt.configuration_window import ConfigurationWindow
+    from muse.ui.configuration_window import ConfigurationWindow
 
     monkeypatch.setattr(config, "dict", dict(config.dict))
     for key, value in {

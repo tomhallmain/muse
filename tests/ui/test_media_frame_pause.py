@@ -12,7 +12,7 @@ from unittest.mock import MagicMock
 
 @pytest.fixture
 def frame(qapp, monkeypatch):
-    import ui_qt.media_frame as media_frame_mod
+    import muse.ui.media_frame as media_frame_mod
 
     # A real player is never needed here, and the frame builds none when VLC is
     # absent, so force the branch and stand in for the player either way.
@@ -26,7 +26,7 @@ def frame(qapp, monkeypatch):
 
 
 def _showing_video(frame):
-    import ui_qt.media_frame as media_frame_mod
+    import muse.ui.media_frame as media_frame_mod
     frame._video_ui = media_frame_mod.VideoUI("record.mp4")
     return frame.vlc_media_player.set_pause
 

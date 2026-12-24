@@ -1,7 +1,7 @@
 """
 Persistent data manager for the PySide6 (Qt) UI context.
 
-Load/store populates ui_qt window class-level data (e.g. SearchWindow.recent_searches)
+Load/store populates muse.ui window class-level data (e.g. SearchWindow.recent_searches)
 so that the Qt app sees recent searches, favorites, etc.
 """
 
@@ -11,10 +11,10 @@ from muse.core.muse_memory import muse_memory
 from muse.core.playback_state import PlaybackStateManager
 from muse.core.playlist import Playlist
 from muse.core.schedules_manager import SchedulesManager
-from ui_qt.composers_window import ComposersWindow
-from ui_qt.favorites_window import FavoritesWindow
-from ui_qt.forms_window import FormsWindow
-from ui_qt.search_window import SearchWindow
+from muse.ui.composers_window import ComposersWindow
+from muse.ui.favorites_window import FavoritesWindow
+from muse.ui.forms_window import FormsWindow
+from muse.ui.search_window import SearchWindow
 from muse.utils.audio_device_manager import AudioDeviceManager
 
 

@@ -1,4 +1,4 @@
-"""Tests for ui_qt/blacklist_preview_window.py.
+"""Tests for muse/ui/blacklist_preview_window.py.
 
 Isolation:
 - `Blacklist.find_blacklisted_items` is monkeypatched per-test so no real
@@ -18,7 +18,7 @@ from tests.utils.qt_test_helpers import process_events_for
 class TestBlacklistPreviewWindow:
     @pytest.fixture
     def win(self, qapp, qt_master, mock_app_actions):
-        from ui_qt.blacklist_preview_window import BlacklistPreviewWindow
+        from muse.ui.blacklist_preview_window import BlacklistPreviewWindow
         w = BlacklistPreviewWindow(qt_master, mock_app_actions)
         process_events_for(0.2)
         yield w
@@ -33,11 +33,11 @@ class TestBlacklistPreviewWindow:
         assert win.isVisible()
 
     def test_registered_as_top_level(self, win):
-        from ui_qt.blacklist_preview_window import BlacklistPreviewWindow
+        from muse.ui.blacklist_preview_window import BlacklistPreviewWindow
         assert BlacklistPreviewWindow.top_level is win
 
     def test_second_open_closes_first(self, qapp, qt_master, mock_app_actions):
-        from ui_qt.blacklist_preview_window import BlacklistPreviewWindow
+        from muse.ui.blacklist_preview_window import BlacklistPreviewWindow
         first = BlacklistPreviewWindow(qt_master, mock_app_actions)
         process_events_for(0.1)
         second = BlacklistPreviewWindow(qt_master, mock_app_actions)
@@ -62,7 +62,7 @@ class TestBlacklistPreviewWindow:
 
     def test_no_match_shows_no_match_message(self, win, monkeypatch):
         monkeypatch.setattr(
-            "ui_qt.blacklist_preview_window.Blacklist.find_blacklisted_items",
+            "muse.ui.blacklist_preview_window.Blacklist.find_blacklisted_items",
             lambda text: {},
         )
         win.input_text.setPlainText("clean text")
@@ -79,7 +79,7 @@ class TestBlacklistPreviewWindow:
 
     def test_matched_items_show_count_and_rule(self, win, monkeypatch):
         monkeypatch.setattr(
-            "ui_qt.blacklist_preview_window.Blacklist.find_blacklisted_items",
+            "muse.ui.blacklist_preview_window.Blacklist.find_blacklisted_items",
             lambda text: {"badword": "profanity", "slur": "hate-speech"},
         )
         win.input_text.setPlainText("badword slur")
@@ -91,7 +91,7 @@ class TestBlacklistPreviewWindow:
 
     def test_matched_items_sorted_by_rule_then_tag(self, win, monkeypatch):
         monkeypatch.setattr(
-            "ui_qt.blacklist_preview_window.Blacklist.find_blacklisted_items",
+            "muse.ui.blacklist_preview_window.Blacklist.find_blacklisted_items",
             lambda text: {"beta": "rule_b", "alpha": "rule_a"},
         )
         win.input_text.setPlainText("alpha beta")
@@ -104,7 +104,7 @@ class TestBlacklistPreviewWindow:
     # ------------------------------------------------------------------
 
     def test_close_clears_top_level(self, qapp, qt_master, mock_app_actions):
-        from ui_qt.blacklist_preview_window import BlacklistPreviewWindow
+        from muse.ui.blacklist_preview_window import BlacklistPreviewWindow
         w = BlacklistPreviewWindow(qt_master, mock_app_actions)
         process_events_for(0.1)
         w.close()

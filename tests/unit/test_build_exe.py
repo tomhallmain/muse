@@ -1,11 +1,13 @@
 """Tests for the helpers in build_exe.py, imported without running a build."""
 
+import fnmatch
 import json
 import os
 
 import pytest
 
 import build_exe
+from lib import app_paths
 
 @pytest.fixture
 def no_overrides(monkeypatch):
@@ -20,6 +22,20 @@ def _coqui_checkout(path):
     (path / "TTS").mkdir(parents=True)
     (path / "TTS" / "__init__.py").write_text("", encoding="utf-8")
     return path
+
+
+@pytest.mark.unit
+def test_every_shipped_library_data_file_is_bundled():
+    """data_fixes.py, for one, treats a missing file as an empty list, so a build
+    without it would run and stay silent."""
+    folder = os.path.join("library_data", "data")
+    shipped = {
+        os.path.join(folder, name)
+        for name in os.listdir(app_paths.resource_path(folder))
+        if any(fnmatch.fnmatch(name, pattern) for pattern in app_paths._SHIPPED_LIBRARY_DATA)
+    }
+    assert os.path.join(folder, "data_fixes.json") in shipped
+    assert shipped - set(build_exe.DATA_FILES) == set()
 
 
 @pytest.mark.unit

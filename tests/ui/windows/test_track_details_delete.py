@@ -50,7 +50,7 @@ def _button_labelled(window, label):
 
 @pytest.fixture
 def details_window(qt_master, mock_app_actions, audio_library_media_tracks):
-    from ui_qt.track_details_window import TrackDetailsWindow
+    from muse.ui.track_details_window import TrackDetailsWindow
 
     track = audio_library_media_tracks[0]
     win = TrackDetailsWindow(qt_master, mock_app_actions, track)

@@ -13,7 +13,7 @@ class TestTrackDetailsWindow:
     def test_displays_fixture_track_metadata(
         self, qapp, qt_master, mock_app_actions, audio_library_media_tracks
     ):
-        from ui_qt.track_details_window import TrackDetailsWindow
+        from muse.ui.track_details_window import TrackDetailsWindow
 
         track = audio_library_media_tracks[0]
         win = TrackDetailsWindow(qt_master, mock_app_actions, track)
@@ -35,7 +35,7 @@ class TestTrackDetailsWindow:
     ):
         """The field shows the resolved composer name, which can differ from the file's
         tag; saving another field must not overwrite the tag with it."""
-        from ui_qt.track_details_window import TrackDetailsWindow
+        from muse.ui.track_details_window import TrackDetailsWindow
 
         win = TrackDetailsWindow(qt_master, mock_app_actions, audio_library_media_tracks[0])
         process_events_for(0.3)
@@ -52,7 +52,7 @@ class TestTrackDetailsWindow:
     ):
         import muse.library_data.library_data as library_data_module
         from muse.library_data.media_track import MediaTrack
-        from ui_qt.track_details_window import TrackDetailsWindow
+        from muse.ui.track_details_window import TrackDetailsWindow
 
         monkeypatch.setattr(library_data_module, "reset_store", lambda: None)
         track = audio_library_media_tracks[0]
@@ -74,7 +74,7 @@ class TestTrackDetailsWindow:
         import datetime
 
         from muse.library_data import play_counts
-        from ui_qt.track_details_window import TrackDetailsWindow
+        from muse.ui.track_details_window import TrackDetailsWindow
 
         track = audio_library_media_tracks[0]
         play_counts.record_play(track, when=datetime.datetime(2026, 9, 28, 10, 0))
@@ -89,7 +89,7 @@ class TestTrackDetailsWindow:
     def test_plays_line_shows_zero_for_an_unplayed_track(
         self, qapp, qt_master, mock_app_actions, audio_library_media_tracks
     ):
-        from ui_qt.track_details_window import TrackDetailsWindow
+        from muse.ui.track_details_window import TrackDetailsWindow
         from lib.translations import I18N
 
         win = TrackDetailsWindow(qt_master, mock_app_actions, audio_library_media_tracks[0])

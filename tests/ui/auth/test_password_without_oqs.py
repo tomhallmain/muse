@@ -10,8 +10,8 @@ import importlib.util
 
 import pytest
 
-import ui_qt.auth.password_utils as patched_module
-from ui_qt.auth.password_core import PasswordManager
+import muse.ui.auth.password_utils as patched_module
+from muse.ui.auth.password_core import PasswordManager
 from muse.utils.globals import ProtectedActions
 
 
@@ -49,7 +49,7 @@ def _use_config(monkeypatch, module, protected):
 @pytest.mark.unit
 class TestPasswordWithoutOqs:
     def test_counts_as_configured(self, monkeypatch):
-        import ui_qt.auth.password_core as patched_core
+        import muse.ui.auth.password_core as patched_core
 
         spec = importlib.util.spec_from_file_location("password_core_without_oqs", patched_core.__file__)
         core = importlib.util.module_from_spec(spec)

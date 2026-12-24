@@ -10,7 +10,7 @@ from tests.utils.qt_test_helpers import process_events_for
 @pytest.mark.ui
 class TestFavoritesWindow:
     def test_opens_empty(self, qapp, qt_master, mock_app_actions, fixture_library_data):
-        from ui_qt.favorites_window import FavoritesWindow
+        from muse.ui.favorites_window import FavoritesWindow
 
         FavoritesWindow.recent_favorites = []
         win = FavoritesWindow(qt_master, mock_app_actions, fixture_library_data)
@@ -27,7 +27,7 @@ class TestFavoritesWindow:
         audio_library_media_tracks,
         isolated_singletons,
     ):
-        from ui_qt.favorites_window import FavoritesWindow
+        from muse.ui.favorites_window import FavoritesWindow
         from muse.utils.app_info_cache import app_info_cache
 
         track = audio_library_media_tracks[0]
@@ -50,7 +50,7 @@ class TestFavoritesWindow:
     def test_search_filters_loaded_favorites(
         self, qapp, qt_master, mock_app_actions, fixture_library_data, audio_library_media_tracks
     ):
-        from ui_qt.favorites_window import FavoritesWindow
+        from muse.ui.favorites_window import FavoritesWindow
 
         track = audio_library_media_tracks[0]
         FavoritesWindow.recent_favorites = [Favorite.from_track(track)]

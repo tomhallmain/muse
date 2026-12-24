@@ -11,7 +11,7 @@ from tests.utils.qt_test_helpers import process_events_for
 @pytest.mark.ui
 class TestFormsWindow:
     def test_opens(self, qapp, qt_master, mock_app_actions):
-        from ui_qt.forms_window import FormsWindow
+        from muse.ui.forms_window import FormsWindow
 
         win = FormsWindow(qt_master, mock_app_actions)
         process_events_for(0.3)
@@ -20,7 +20,7 @@ class TestFormsWindow:
 
     def test_search_sonata_in_seeded_forms(self, qapp, qt_master, mock_app_actions):
         from muse.library_data.form import forms_data
-        from ui_qt.forms_window import FormsWindow
+        from muse.ui.forms_window import FormsWindow
 
         search = FormsDataSearch(form="sonata")
         forms_data.do_search(search)
@@ -36,7 +36,7 @@ class TestFormsWindow:
         win.close()
 
     def test_list_all_forms(self, qapp, qt_master, mock_app_actions):
-        from ui_qt.forms_window import FormsWindow
+        from muse.ui.forms_window import FormsWindow
 
         win = FormsWindow(qt_master, mock_app_actions)
         process_events_for(0.3)
@@ -50,7 +50,7 @@ class TestFormsWindow:
         self, qapp, qt_master, mock_app_actions, isolated_singletons
     ):
         from muse.library_data.form import forms_data
-        from ui_qt.forms_window import FormsWindow
+        from muse.ui.forms_window import FormsWindow
         from muse.utils.app_info_cache import app_info_cache
 
         search = FormsDataSearch(form="sonata")

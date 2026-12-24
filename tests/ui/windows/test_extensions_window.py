@@ -1,4 +1,4 @@
-"""Tests for ui_qt/extensions_window.py (ExtensionsWindow / RejectedExtensionsWindow).
+"""Tests for muse/ui/extensions_window.py (ExtensionsWindow / RejectedExtensionsWindow).
 
 ExtensionManager's rejection state is class-level, so it's reset per test
 below. Its app_info_cache is isolated via tests/conftest.py.
@@ -62,7 +62,7 @@ def _seed_extension(id_="ext-1", title="Extension Title", filename="", nested_id
 @pytest.mark.ui
 class TestExtensionsWindow:
     def test_opens(self, qapp, qt_master, mock_app_actions, fixture_library_data):
-        from ui_qt.extensions_window import ExtensionsWindow
+        from muse.ui.extensions_window import ExtensionsWindow
 
         win = ExtensionsWindow(qt_master, mock_app_actions, fixture_library_data)
         process_events_for(0.2)
@@ -72,7 +72,7 @@ class TestExtensionsWindow:
     def test_rejected_count_label_reflects_seeded_rejections(
         self, qapp, qt_master, mock_app_actions, fixture_library_data
     ):
-        from ui_qt.extensions_window import ExtensionsWindow
+        from muse.ui.extensions_window import ExtensionsWindow
 
         _seed_rejection()
         win = ExtensionsWindow(qt_master, mock_app_actions, fixture_library_data)
@@ -83,7 +83,7 @@ class TestExtensionsWindow:
     def test_view_rejected_button_opens_rejected_window(
         self, qapp, qt_master, mock_app_actions, fixture_library_data
     ):
-        from ui_qt.extensions_window import ExtensionsWindow
+        from muse.ui.extensions_window import ExtensionsWindow
 
         win = ExtensionsWindow(qt_master, mock_app_actions, fixture_library_data)
         process_events_for(0.2)
@@ -102,7 +102,7 @@ class TestExtensionsWindow:
     def test_delete_extension_also_rejects_it(
         self, qapp, qt_master, mock_app_actions, fixture_library_data
     ):
-        from ui_qt.extensions_window import ExtensionsWindow
+        from muse.ui.extensions_window import ExtensionsWindow
 
         _seed_extension(id_="ext-to-delete")
         win = ExtensionsWindow(qt_master, mock_app_actions, fixture_library_data)
@@ -120,7 +120,7 @@ class TestExtensionsWindow:
     def test_delete_rejects_a_legacy_nested_id_extension(
         self, qapp, qt_master, mock_app_actions, fixture_library_data
     ):
-        from ui_qt.extensions_window import ExtensionsWindow
+        from muse.ui.extensions_window import ExtensionsWindow
 
         _seed_extension(id_="ext-legacy", nested_id=True)
         win = ExtensionsWindow(qt_master, mock_app_actions, fixture_library_data)
@@ -136,7 +136,7 @@ class TestExtensionsWindow:
     def test_declining_delete_confirmation_keeps_extension_unrejected(
         self, qapp, qt_master, mock_app_actions, fixture_library_data
     ):
-        from ui_qt.extensions_window import ExtensionsWindow
+        from muse.ui.extensions_window import ExtensionsWindow
 
         _seed_extension(id_="ext-to-keep")
         win = ExtensionsWindow(qt_master, mock_app_actions, fixture_library_data)
@@ -155,7 +155,7 @@ class TestExtensionsWindow:
 @pytest.mark.ui
 class TestRejectedExtensionsWindow:
     def test_empty_state(self, qapp, qt_master, mock_app_actions):
-        from ui_qt.extensions_window import RejectedExtensionsWindow
+        from muse.ui.extensions_window import RejectedExtensionsWindow
 
         win = RejectedExtensionsWindow(qt_master, mock_app_actions)
         process_events_for(0.2)
@@ -165,7 +165,7 @@ class TestRejectedExtensionsWindow:
         win.close()
 
     def test_seeded_rejection_is_listed(self, qapp, qt_master, mock_app_actions):
-        from ui_qt.extensions_window import RejectedExtensionsWindow
+        from muse.ui.extensions_window import RejectedExtensionsWindow
 
         _seed_rejection(title="My Rejected Track")
         win = RejectedExtensionsWindow(qt_master, mock_app_actions)
@@ -181,7 +181,7 @@ class TestRejectedExtensionsWindow:
     def test_delete_removes_rejection_and_updates_list(
         self, qapp, qt_master, mock_app_actions
     ):
-        from ui_qt.extensions_window import RejectedExtensionsWindow
+        from muse.ui.extensions_window import RejectedExtensionsWindow
 
         _seed_rejection(id_="rej-to-delete")
         win = RejectedExtensionsWindow(qt_master, mock_app_actions)
@@ -199,7 +199,7 @@ class TestRejectedExtensionsWindow:
     def test_declining_confirmation_keeps_rejection(
         self, qapp, qt_master, mock_app_actions
     ):
-        from ui_qt.extensions_window import RejectedExtensionsWindow
+        from muse.ui.extensions_window import RejectedExtensionsWindow
 
         _seed_rejection(id_="rej-keep")
         win = RejectedExtensionsWindow(qt_master, mock_app_actions)

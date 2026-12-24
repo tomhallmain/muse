@@ -11,7 +11,7 @@ from tests.utils.qt_test_helpers import process_events_for
 @pytest.mark.ui
 class TestComposersWindow:
     def test_opens(self, qapp, qt_master, mock_app_actions):
-        from ui_qt.composers_window import ComposersWindow
+        from muse.ui.composers_window import ComposersWindow
 
         win = ComposersWindow(qt_master, mock_app_actions)
         process_events_for(0.3)
@@ -20,7 +20,7 @@ class TestComposersWindow:
 
     def test_search_beethoven_in_example_metadata(self, qapp, qt_master, mock_app_actions):
         from muse.library_data.composer import composers_data
-        from ui_qt.composers_window import ComposersWindow
+        from muse.ui.composers_window import ComposersWindow
 
         search = ComposersDataSearch(composer="beethoven")
         composers_data.do_search(search)
@@ -37,7 +37,7 @@ class TestComposersWindow:
     def test_recent_composer_searches_stored_in_app_info_cache(
         self, qapp, qt_master, mock_app_actions, isolated_singletons
     ):
-        from ui_qt.composers_window import ComposersWindow
+        from muse.ui.composers_window import ComposersWindow
         from muse.utils.app_info_cache import app_info_cache
 
         from muse.library_data.composer import composers_data
@@ -56,7 +56,7 @@ class TestComposersWindow:
 
     def test_genre_search_in_example_metadata(self, qapp, qt_master, mock_app_actions):
         from muse.library_data.composer import composers_data
-        from ui_qt.composers_window import ComposersWindow
+        from muse.ui.composers_window import ComposersWindow
 
         search = ComposersDataSearch(genre="classical")
         composers_data.do_search(search)

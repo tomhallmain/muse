@@ -8,7 +8,7 @@ from muse.utils.globals import ProtectedActions
 @pytest.mark.ui
 class TestPasswordSession:
     def test_session_record_and_validity(self, isolated_singletons):
-        from ui_qt.auth.password_session_manager import PasswordSessionManager
+        from muse.ui.auth.password_session_manager import PasswordSessionManager
 
         action = ProtectedActions.RUN_SEARCH
         PasswordSessionManager.clear_session(action)

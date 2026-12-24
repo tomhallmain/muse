@@ -93,6 +93,7 @@ DATA_FILES = (
     os.path.join("library_data", "data", "config_example.json"),
     os.path.join("library_data", "data", "artists_example.json"),
     os.path.join("library_data", "data", "composers_example.json"),
+    os.path.join("library_data", "data", "data_fixes.json"),
     os.path.join("library_data", "data", "forms_example.json"),
     os.path.join("library_data", "data", "genres_example.json"),
     os.path.join("library_data", "data", "instruments_example.json"),

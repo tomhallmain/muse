@@ -13,7 +13,7 @@ from tests.utils.ui_window_helpers import build_fixture_playback_master
 @pytest.mark.ui
 class TestPlaylistWindow:
     def test_opens_with_fixture_library(self, qapp, qt_master, mock_app_actions, fixture_library_data):
-        from ui_qt.playlist_window import MasterPlaylistWindow
+        from muse.ui.playlist_window import MasterPlaylistWindow
 
         win = MasterPlaylistWindow(qt_master, mock_app_actions, fixture_library_data)
         process_events_for(0.3)
@@ -30,7 +30,7 @@ class TestPlaylistWindow:
         audio_library_callbacks,
     ):
         """Backend queue order should be expressible in preview rows (no VLC playback)."""
-        from ui_qt.playlist_window import MasterPlaylistWindow
+        from muse.ui.playlist_window import MasterPlaylistWindow
 
         tracks = audio_library_callbacks.get_all_tracks()[:12]
         filepaths = [t.filepath for t in tracks]
@@ -54,7 +54,7 @@ class TestPlaylistWindow:
         win.close()
 
     def test_read_preview_items_helper_with_empty_list(self, qapp, qt_master, mock_app_actions, fixture_library_data):
-        from ui_qt.playlist_window import MasterPlaylistWindow
+        from muse.ui.playlist_window import MasterPlaylistWindow
 
         win = MasterPlaylistWindow(qt_master, mock_app_actions, fixture_library_data)
         items = read_preview_items(win)
@@ -64,7 +64,7 @@ class TestPlaylistWindow:
     def test_live_preview_shows_queue_and_highlight(
         self, qapp, qt_master, mock_app_actions, fixture_library_data, audio_library_callbacks
     ):
-        from ui_qt.playlist_window import MasterPlaylistWindow
+        from muse.ui.playlist_window import MasterPlaylistWindow
 
         master, pc = build_fixture_playback_master(audio_library_callbacks, advance=1)
         win = MasterPlaylistWindow(qt_master, mock_app_actions, fixture_library_data)
@@ -89,7 +89,7 @@ class TestPlaylistWindow:
     def test_live_preview_highlight_advances_with_next_track(
         self, qapp, qt_master, mock_app_actions, fixture_library_data, audio_library_callbacks
     ):
-        from ui_qt.playlist_window import MasterPlaylistWindow
+        from muse.ui.playlist_window import MasterPlaylistWindow
 
         master, _pc = build_fixture_playback_master(audio_library_callbacks, advance=2)
         win = MasterPlaylistWindow(qt_master, mock_app_actions, fixture_library_data)

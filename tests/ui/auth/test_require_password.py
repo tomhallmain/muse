@@ -1,4 +1,4 @@
-"""Tests for ui_qt/auth/password_utils.require_password.
+"""Tests for muse/ui/auth/password_utils.require_password.
 
 The root conftest replaces ``require_password`` with a no-op for every test,
 so the real decorator is taken from a fresh copy of the module.
@@ -8,7 +8,7 @@ import importlib.util
 
 import pytest
 
-import ui_qt.auth.password_utils as patched_module
+import muse.ui.auth.password_utils as patched_module
 from muse.utils.globals import ProtectedActions
 
 

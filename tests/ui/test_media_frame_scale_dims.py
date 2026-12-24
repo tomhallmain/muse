@@ -1,12 +1,12 @@
 """
-Unit tests for ui_qt/media_frame.py's scale_dims().
+Unit tests for muse/ui/media_frame.py's scale_dims().
 
 The app builds its MediaFrame with fill_canvas=True, so _show_image_in_view
 takes the maximize path for every image it displays.
 """
 import pytest
 
-from ui_qt.media_frame import scale_dims
+from muse.ui.media_frame import scale_dims
 
 
 @pytest.mark.ui

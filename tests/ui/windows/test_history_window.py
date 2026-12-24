@@ -9,7 +9,7 @@ from tests.utils.qt_test_helpers import process_events_for
 @pytest.mark.ui
 class TestHistoryWindow:
     def test_opens(self, qapp, qt_master, mock_app_actions, fixture_library_data):
-        from ui_qt.history_window import HistoryWindow
+        from muse.ui.history_window import HistoryWindow
 
         win = HistoryWindow(qt_master, mock_app_actions, fixture_library_data)
         process_events_for(0.3)
@@ -19,7 +19,7 @@ class TestHistoryWindow:
     def test_search_finds_recent_filepath_entry(
         self, qapp, qt_master, mock_app_actions, fixture_library_data, audio_library_media_tracks
     ):
-        from ui_qt.history_window import HistoryWindow
+        from muse.ui.history_window import HistoryWindow
 
         track = audio_library_media_tracks[0]
         Playlist.recently_played_filepaths = [track.filepath]

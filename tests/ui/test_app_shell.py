@@ -151,7 +151,7 @@ class TestAppShell:
         import muse.core.playback as playback_mod
         from app_qt import MuseAppQt
         from muse.core.playback import Playback
-        from ui_qt.playlist_window import MasterPlaylistWindow
+        from muse.ui.playlist_window import MasterPlaylistWindow
         from muse.utils.globals import PlaybackMasterStrategy
 
         mock_vlc_inst = MagicMock()

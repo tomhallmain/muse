@@ -94,7 +94,7 @@ def open_search_and_query(window, field: str, query: str,
 
     Returns ``(search_window, results_list)``.
     """
-    from ui_qt.search_window import SearchWindow
+    from muse.ui.search_window import SearchWindow
 
     print(f"\n=== Opening search window ===")
     window.open_search_window()
@@ -221,7 +221,7 @@ def wait_for_track_change(played_count_before: int,
 
 def open_playlist_window(window):
     """Open (or re-focus) the MasterPlaylistWindow and return it."""
-    from ui_qt.playlist_window import MasterPlaylistWindow
+    from muse.ui.playlist_window import MasterPlaylistWindow
 
     print(f"\n=== Opening playlist window ===")
     window.open_playlist_window()

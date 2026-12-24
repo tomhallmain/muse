@@ -29,7 +29,7 @@ if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
 from muse.library_data.blacklist import Blacklist
-from ui_qt.blacklist_window import BlacklistWindow
+from muse.ui.blacklist_window import BlacklistWindow
 from muse.utils.app_info_cache import app_info_cache
 
 

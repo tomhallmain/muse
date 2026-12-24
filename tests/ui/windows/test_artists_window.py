@@ -11,7 +11,7 @@ from tests.utils.qt_test_helpers import process_events_for
 @pytest.mark.ui
 class TestArtistsWindow:
     def test_opens(self, qapp, qt_master, mock_app_actions):
-        from ui_qt.artists_window import ArtistsWindow
+        from muse.ui.artists_window import ArtistsWindow
 
         win = ArtistsWindow(qt_master, mock_app_actions)
         process_events_for(0.3)
@@ -20,7 +20,7 @@ class TestArtistsWindow:
 
     def test_search_allman_in_seeded_artists(self, qapp, qt_master, mock_app_actions):
         from muse.library_data.artist import artists_data
-        from ui_qt.artists_window import ArtistsWindow
+        from muse.ui.artists_window import ArtistsWindow
 
         search = ArtistsDataSearch(artist="allman")
         artists_data.do_search(search)
@@ -36,7 +36,7 @@ class TestArtistsWindow:
         win.close()
 
     def test_list_all_artists(self, qapp, qt_master, mock_app_actions):
-        from ui_qt.artists_window import ArtistsWindow
+        from muse.ui.artists_window import ArtistsWindow
 
         win = ArtistsWindow(qt_master, mock_app_actions)
         process_events_for(0.3)
@@ -50,7 +50,7 @@ class TestArtistsWindow:
         self, qapp, qt_master, mock_app_actions, isolated_singletons
     ):
         from muse.library_data.artist import artists_data
-        from ui_qt.artists_window import ArtistsWindow
+        from muse.ui.artists_window import ArtistsWindow
         from muse.utils.app_info_cache import app_info_cache
 
         search = ArtistsDataSearch(artist="allman")
@@ -72,7 +72,7 @@ class TestArtistsWindow:
         GenresWindow. Forms/Composers define both methods but never call
         either, so recent searches there don't survive a restart.
         """
-        from ui_qt.artists_window import ArtistsWindow
+        from muse.ui.artists_window import ArtistsWindow
 
         ArtistsWindow.recent_searches = []
 

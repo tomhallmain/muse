@@ -73,19 +73,19 @@ def fixture_library_data(audio_library_media_tracks, audio_library_dir):
 
 def _reset_window_state():
     """Reset all known window class-level singletons and recent-item lists."""
-    from ui_qt.blacklist_preview_window import BlacklistPreviewWindow
-    from ui_qt.composers_window import ComposersWindow
-    from ui_qt.configuration_window import ConfigurationWindow
-    from ui_qt.favorites_window import FavoritesWindow
-    from ui_qt.artists_window import ArtistsWindow
-    from ui_qt.forms_window import FormsWindow
-    from ui_qt.genres_window import GenresWindow
-    from ui_qt.history_window import HistoryWindow
-    from ui_qt.instruments_window import InstrumentsWindow
-    from ui_qt.library_window import LibraryWindow
-    from ui_qt.playlist_window import MasterPlaylistWindow
-    from ui_qt.search_window import SearchWindow
-    from ui_qt.weather_window import WeatherWindow
+    from muse.ui.blacklist_preview_window import BlacklistPreviewWindow
+    from muse.ui.composers_window import ComposersWindow
+    from muse.ui.configuration_window import ConfigurationWindow
+    from muse.ui.favorites_window import FavoritesWindow
+    from muse.ui.artists_window import ArtistsWindow
+    from muse.ui.forms_window import FormsWindow
+    from muse.ui.genres_window import GenresWindow
+    from muse.ui.history_window import HistoryWindow
+    from muse.ui.instruments_window import InstrumentsWindow
+    from muse.ui.library_window import LibraryWindow
+    from muse.ui.playlist_window import MasterPlaylistWindow
+    from muse.ui.search_window import SearchWindow
+    from muse.ui.weather_window import WeatherWindow
 
     SearchWindow.recent_searches = []
     SearchWindow.top_level = None

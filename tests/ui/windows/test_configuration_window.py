@@ -30,7 +30,7 @@ _ = I18N._
 # ---------------------------------------------------------------------------
 
 def _open_window(qt_master, mock_app_actions):
-    from ui_qt.configuration_window import ConfigurationWindow
+    from muse.ui.configuration_window import ConfigurationWindow
     win = ConfigurationWindow(qt_master, mock_app_actions)
     process_events_for(0.1)
     return win

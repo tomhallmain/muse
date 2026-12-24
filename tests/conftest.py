@@ -367,7 +367,7 @@ def isolated_singletons(tmp_path, monkeypatch):
         _fresh_forms = _form_mod.FormsData()
         monkeypatch.setattr(_form_mod, "forms_data", _fresh_forms)
         try:
-            import ui_qt.forms_window as _forms_window_mod
+            import muse.ui.forms_window as _forms_window_mod
             if hasattr(_forms_window_mod, "forms_data"):
                 monkeypatch.setattr(_forms_window_mod, "forms_data", _fresh_forms)
         except Exception:
@@ -380,7 +380,7 @@ def isolated_singletons(tmp_path, monkeypatch):
         _fresh_genres = _genre_mod.GenresData()
         monkeypatch.setattr(_genre_mod, "genre_data", _fresh_genres)
         try:
-            import ui_qt.genres_window as _genres_window_mod
+            import muse.ui.genres_window as _genres_window_mod
             if hasattr(_genres_window_mod, "genre_data"):
                 monkeypatch.setattr(_genres_window_mod, "genre_data", _fresh_genres)
         except Exception:
@@ -393,7 +393,7 @@ def isolated_singletons(tmp_path, monkeypatch):
         _fresh_artists = _artist_mod.ArtistsData()
         monkeypatch.setattr(_artist_mod, "artists_data", _fresh_artists)
         try:
-            import ui_qt.artists_window as _artists_window_mod
+            import muse.ui.artists_window as _artists_window_mod
             if hasattr(_artists_window_mod, "artists_data"):
                 monkeypatch.setattr(_artists_window_mod, "artists_data", _fresh_artists)
         except Exception:
@@ -406,7 +406,7 @@ def isolated_singletons(tmp_path, monkeypatch):
         _fresh_instruments = _instrument_mod.InstrumentsData()
         monkeypatch.setattr(_instrument_mod, "instruments_data", _fresh_instruments)
         try:
-            import ui_qt.instruments_window as _instruments_window_mod
+            import muse.ui.instruments_window as _instruments_window_mod
             if hasattr(_instruments_window_mod, "instruments_data"):
                 monkeypatch.setattr(_instruments_window_mod, "instruments_data", _fresh_instruments)
         except Exception:

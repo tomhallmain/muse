@@ -11,7 +11,7 @@ from tests.utils.qt_test_helpers import process_events_for
 @pytest.mark.ui
 class TestInstrumentsWindow:
     def test_opens(self, qapp, qt_master, mock_app_actions):
-        from ui_qt.instruments_window import InstrumentsWindow
+        from muse.ui.instruments_window import InstrumentsWindow
 
         win = InstrumentsWindow(qt_master, mock_app_actions)
         process_events_for(0.3)
@@ -20,7 +20,7 @@ class TestInstrumentsWindow:
 
     def test_search_accordion_in_seeded_instruments(self, qapp, qt_master, mock_app_actions):
         from muse.library_data.instrument import instruments_data
-        from ui_qt.instruments_window import InstrumentsWindow
+        from muse.ui.instruments_window import InstrumentsWindow
 
         search = InstrumentsDataSearch(instrument="accordion")
         instruments_data.do_search(search)
@@ -36,7 +36,7 @@ class TestInstrumentsWindow:
         win.close()
 
     def test_list_all_instruments(self, qapp, qt_master, mock_app_actions):
-        from ui_qt.instruments_window import InstrumentsWindow
+        from muse.ui.instruments_window import InstrumentsWindow
 
         win = InstrumentsWindow(qt_master, mock_app_actions)
         process_events_for(0.3)
@@ -50,7 +50,7 @@ class TestInstrumentsWindow:
         self, qapp, qt_master, mock_app_actions, isolated_singletons
     ):
         from muse.library_data.instrument import instruments_data
-        from ui_qt.instruments_window import InstrumentsWindow
+        from muse.ui.instruments_window import InstrumentsWindow
         from muse.utils.app_info_cache import app_info_cache
 
         search = InstrumentsDataSearch(instrument="accordion")
@@ -72,7 +72,7 @@ class TestInstrumentsWindow:
         GenresWindow/ArtistsWindow. Forms/Composers define both methods but
         never call either, so recent searches there don't survive a restart.
         """
-        from ui_qt.instruments_window import InstrumentsWindow
+        from muse.ui.instruments_window import InstrumentsWindow
 
         InstrumentsWindow.recent_searches = []
 

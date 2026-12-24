@@ -33,7 +33,7 @@ class TestLibraryWindow:
     def test_statistics_match_fixture_track_count(
         self, qapp, qt_master, mock_app_actions, fixture_library_data, audio_library_media_tracks
     ):
-        from ui_qt.library_window import LibraryWindow
+        from muse.ui.library_window import LibraryWindow
 
         win = LibraryWindow(qt_master, mock_app_actions, fixture_library_data)
         _wait_until_loaded(win)
@@ -48,8 +48,8 @@ class TestLibraryWindow:
     def test_window_shows_before_the_data_and_fills_in_after(
         self, qapp, qt_master, mock_app_actions, fixture_library_data, monkeypatch
     ):
-        import ui_qt.library_window as library_window_module
-        from ui_qt.library_window import LibraryWindow
+        import muse.ui.library_window as library_window_module
+        from muse.ui.library_window import LibraryWindow
 
         started = []
         monkeypatch.setattr(library_window_module.Utils, "start_thread",
@@ -73,8 +73,8 @@ class TestLibraryWindow:
     def test_a_superseded_load_is_ignored(
         self, qapp, qt_master, mock_app_actions, fixture_library_data, monkeypatch
     ):
-        import ui_qt.library_window as library_window_module
-        from ui_qt.library_window import LibraryWindow
+        import muse.ui.library_window as library_window_module
+        from muse.ui.library_window import LibraryWindow
 
         started = []
         monkeypatch.setattr(library_window_module.Utils, "start_thread",
@@ -96,7 +96,7 @@ class TestLibraryWindow:
         self, qapp, qt_master, mock_app_actions, fixture_library_data, audio_library_media_tracks
     ):
         from muse.library_data import play_counts
-        from ui_qt.library_window import LibraryWindow
+        from muse.ui.library_window import LibraryWindow
         from muse.utils.globals import TrackAttribute
 
         tracks = [t for t in fixture_library_data.get_all_tracks() if t.album]

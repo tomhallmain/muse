@@ -1,6 +1,6 @@
 """
 Muse application UI using PySide6 (Qt for Python).
-Full UI is ported to ui_qt; this is the main window and entry point.
+Full UI is ported to muse.ui; this is the main window and entry point.
 """
 from copy import deepcopy
 import logging
@@ -38,16 +38,16 @@ from PySide6.QtWidgets import (
 from PySide6.QtCore import Qt, QTimer, Signal, QtMsgType, qInstallMessageHandler
 from PySide6.QtGui import QIcon, QShortcut, QKeySequence, QKeyEvent
 
-from ui_qt.custom_title_bar import FramelessWindowMixin, WindowResizeHandler
+from muse.ui.custom_title_bar import FramelessWindowMixin, WindowResizeHandler
 from lib.multi_display_qt import SmartMainWindow
 
 from muse.utils.globals import Globals, PlaylistSortType, PlaybackMasterStrategy, ProtectedActions
 from muse.core.playback_state import PlaybackStateManager
 from muse.library_data.library_data import LibraryData
-from ui_qt.app_actions import AppActions
-from ui_qt.auth.password_utils import require_password
-from ui_qt.app_style import AppStyle
-from ui_qt.media_frame import MediaFrame
+from muse.ui.app_actions import AppActions
+from muse.ui.auth.password_utils import require_password
+from muse.ui.app_style import AppStyle
+from muse.ui.media_frame import MediaFrame
 from muse.core.run import Run
 from muse.core.run_config import RunConfig
 from muse.utils.persistent_data_manager import PersistentDataManager
@@ -226,7 +226,7 @@ class MuseAppQt(FramelessWindowMixin, SmartMainWindow):
         self._setup_media_keys()
         self._setup_shortcuts()
 
-        from ui_qt.blacklist_window import BlacklistWindow
+        from muse.ui.blacklist_window import BlacklistWindow
         BlacklistWindow.set_blacklist()
 
         import platform
@@ -589,7 +589,7 @@ class MuseAppQt(FramelessWindowMixin, SmartMainWindow):
 
     def _save_app_state(self):
         """Save application state (config, history, etc.) - called during close."""
-        from ui_qt.blacklist_window import BlacklistWindow
+        from muse.ui.blacklist_window import BlacklistWindow
         BlacklistWindow.store_blacklist()
         
         # Stop media key handler if it was started
@@ -814,7 +814,7 @@ class MuseAppQt(FramelessWindowMixin, SmartMainWindow):
         favorited = self.favorite_check.isChecked()
         current_track = self.get_current_track()
         if current_track is not None:
-            from ui_qt.favorites_window import FavoritesWindow
+            from muse.ui.favorites_window import FavoritesWindow
             FavoritesWindow.set_favorite(current_track, favorited)
 
     def set_muse(self, _state=None):
@@ -830,7 +830,7 @@ class MuseAppQt(FramelessWindowMixin, SmartMainWindow):
         self.runner_app_config.use_system_lang_for_all_topics = self.use_system_language_check.isChecked()
 
     def _open_sort_config_override(self):
-        from ui_qt.sort_config_window import SortConfigWindow
+        from muse.ui.sort_config_window import SortConfigWindow
         dlg = SortConfigWindow(
             self,
             sort_config=PlaybackStateManager.get_override_sort_config(),
@@ -1272,7 +1272,7 @@ class MuseAppQt(FramelessWindowMixin, SmartMainWindow):
         self.label_composer_text.setText(composer_text)
         self.label_year_text.setText(year_text)
         self.update_playback_info()
-        from ui_qt.playlist_window import MasterPlaylistWindow
+        from muse.ui.playlist_window import MasterPlaylistWindow
         if MasterPlaylistWindow.top_level is not None:
             MasterPlaylistWindow.top_level.on_track_change(audio_track)
         QApplication.processEvents()
@@ -1557,7 +1557,7 @@ class MuseAppQt(FramelessWindowMixin, SmartMainWindow):
         self._sig_favorite_status.emit(track)
 
     def _do_update_favorite_status(self, track):
-        from ui_qt.favorites_window import FavoritesWindow
+        from muse.ui.favorites_window import FavoritesWindow
         is_favorited = FavoritesWindow.is_track_favorited(track)
         if self.favorite_check.isChecked() != is_favorited:
             self.favorite_check.setChecked(is_favorited)
@@ -1574,7 +1574,7 @@ class MuseAppQt(FramelessWindowMixin, SmartMainWindow):
         return None
 
     def _find_track(self, search_query):
-        from ui_qt.search_window import SearchWindow
+        from muse.ui.search_window import SearchWindow
         return SearchWindow.find_track(self.library_data, search_query)
 
     def search_and_play(self, search_query):
@@ -1588,7 +1588,7 @@ class MuseAppQt(FramelessWindowMixin, SmartMainWindow):
 
     def add_favorite(self, favorite):
         try:
-            from ui_qt.favorites_window import FavoritesWindow
+            from muse.ui.favorites_window import FavoritesWindow
             return FavoritesWindow.add_favorite(favorite, is_new=True, app_actions=self.app_actions, from_favorite_window=False)
         except Exception as e:
             self.alert(_("Error"), str(e), kind="error")
@@ -1649,11 +1649,11 @@ class MuseAppQt(FramelessWindowMixin, SmartMainWindow):
         self._sig_toast.emit(message)
 
     def _do_show_radio_suggestion(self, suggestion):
-        from ui_qt.radio_suggestion_window import RadioSuggestionWindow
+        from muse.ui.radio_suggestion_window import RadioSuggestionWindow
         RadioSuggestionWindow.show_suggestion(self, self.app_actions, suggestion)
 
     def _do_radio_title_changed(self, station_uuid):
-        from ui_qt.radio_suggestion_window import RadioSuggestionWindow
+        from muse.ui.radio_suggestion_window import RadioSuggestionWindow
         RadioSuggestionWindow.station_title_changed(station_uuid)
 
     def _do_toast(self, message):
@@ -1668,7 +1668,7 @@ class MuseAppQt(FramelessWindowMixin, SmartMainWindow):
     def construct_preset(self, name):
         args, _ = self.get_args()
         self.runner_app_config.set_from_run_config(args)
-        from ui_qt.preset import Preset
+        from muse.ui.preset import Preset
         return Preset.from_runner_app_config(name, self.runner_app_config)
 
     def start_run_from_preset(self, preset, manual=True):
@@ -1683,91 +1683,91 @@ class MuseAppQt(FramelessWindowMixin, SmartMainWindow):
 
     @require_password(ProtectedActions.VIEW_LIBRARY)
     def open_library_window(self):
-        from ui_qt.library_window import LibraryWindow
+        from muse.ui.library_window import LibraryWindow
         LibraryWindow(self, self.app_actions, self.library_data)
 
     @require_password(ProtectedActions.EDIT_LIBRARY_VOCABULARY)
     def open_composers_window(self):
-        from ui_qt.composers_window import ComposersWindow
+        from muse.ui.composers_window import ComposersWindow
         ComposersWindow(self, self.app_actions)
 
     @require_password(ProtectedActions.EDIT_LIBRARY_VOCABULARY)
     def open_forms_window(self):
-        from ui_qt.forms_window import FormsWindow
+        from muse.ui.forms_window import FormsWindow
         FormsWindow(self, self.app_actions)
 
     @require_password(ProtectedActions.EDIT_LIBRARY_VOCABULARY)
     def open_genres_window(self):
-        from ui_qt.genres_window import GenresWindow
+        from muse.ui.genres_window import GenresWindow
         GenresWindow(self, self.app_actions)
 
     @require_password(ProtectedActions.EDIT_LIBRARY_VOCABULARY)
     def open_artists_window(self):
-        from ui_qt.artists_window import ArtistsWindow
+        from muse.ui.artists_window import ArtistsWindow
         ArtistsWindow(self, self.app_actions)
 
     @require_password(ProtectedActions.EDIT_LIBRARY_VOCABULARY)
     def open_instruments_window(self):
-        from ui_qt.instruments_window import InstrumentsWindow
+        from muse.ui.instruments_window import InstrumentsWindow
         InstrumentsWindow(self, self.app_actions)
 
     @require_password(ProtectedActions.EDIT_PERSONAS)
     def open_personas_window(self):
-        from ui_qt.personas_window import PersonasWindow
+        from muse.ui.personas_window import PersonasWindow
         PersonasWindow(self, self.app_actions)
 
     @require_password(ProtectedActions.EDIT_SCHEDULES)
     def open_schedules_window(self):
-        from ui_qt.schedules_window import SchedulesWindow
+        from muse.ui.schedules_window import SchedulesWindow
         SchedulesWindow(self, self.app_actions)
 
     @require_password(ProtectedActions.RUN_SEARCH)
     def open_search_window(self):
-        from ui_qt.search_window import SearchWindow
+        from muse.ui.search_window import SearchWindow
         SearchWindow(self, self.app_actions, self.library_data)
 
     def open_track_details_window(self, track):
         try:
-            from ui_qt.track_details_window import TrackDetailsWindow
+            from muse.ui.track_details_window import TrackDetailsWindow
             TrackDetailsWindow(self, self.app_actions, track)
         except Exception as e:
             self.alert(_("Error"), str(e), kind="error")
 
     @require_password(ProtectedActions.EDIT_EXTENSIONS)
     def open_extensions_window(self):
-        from ui_qt.extensions_window import ExtensionsWindow
+        from muse.ui.extensions_window import ExtensionsWindow
         ExtensionsWindow(self, self.app_actions, self.library_data)
 
     @require_password(ProtectedActions.EDIT_BLACKLIST)
     def open_blacklist_window(self):
-        from ui_qt.blacklist_window import BlacklistWindow
+        from muse.ui.blacklist_window import BlacklistWindow
         BlacklistWindow(self, self.app_actions)
 
     @require_password(ProtectedActions.EDIT_PLAYLISTS)
     def open_playlist_window(self):
-        from ui_qt.playlist_window import MasterPlaylistWindow
+        from muse.ui.playlist_window import MasterPlaylistWindow
         MasterPlaylistWindow(self, self.app_actions, self.library_data)
 
     @require_password(ProtectedActions.EDIT_FAVORITES)
     def open_favorites_window(self):
-        from ui_qt.favorites_window import FavoritesWindow
+        from muse.ui.favorites_window import FavoritesWindow
         FavoritesWindow(self, self.app_actions, self.library_data)
 
     @require_password(ProtectedActions.VIEW_HISTORY)
     def open_history_window(self):
-        from ui_qt.history_window import HistoryWindow
+        from muse.ui.history_window import HistoryWindow
         HistoryWindow(self, self.app_actions, self.library_data)
 
     def open_weather_window(self):
-        from ui_qt.weather_window import WeatherWindow
+        from muse.ui.weather_window import WeatherWindow
         WeatherWindow(self, self.app_actions)
 
     def open_lastfm_window(self):
-        from ui_qt.lastfm_window import LastFmLibraryWindow
+        from muse.ui.lastfm_window import LastFmLibraryWindow
         LastFmLibraryWindow(self, self.app_actions)
 
     def open_network_media_window(self):
-        from ui_qt.network_media_window import NetworkMediaWindow
+        from muse.ui.network_media_window import NetworkMediaWindow
         if NetworkMediaWindow.top_level is not None:
             NetworkMediaWindow.top_level.raise_()
             NetworkMediaWindow.top_level.activateWindow()
@@ -1775,30 +1775,30 @@ class MuseAppQt(FramelessWindowMixin, SmartMainWindow):
         NetworkMediaWindow(self, self.app_actions)
 
     def open_tts_window(self):
-        from ui_qt.tts_window import TTSWindow
+        from muse.ui.tts_window import TTSWindow
         TTSWindow(self, self.app_actions)
 
     def open_timer_window(self):
-        from ui_qt.timer_window import TimerWindow
+        from muse.ui.timer_window import TimerWindow
         TimerWindow(self, self.app_actions)
 
     @require_password(ProtectedActions.EDIT_CONFIGURATION)
     def open_audio_device_window(self):
         try:
-            from ui_qt.audio_device_window import AudioDeviceWindow
+            from muse.ui.audio_device_window import AudioDeviceWindow
             AudioDeviceWindow(self, self.app_actions)
         except Exception as e:
             self.alert(_("Error"), str(e), kind="error")
 
     @require_password(ProtectedActions.EDIT_CONFIGURATION)
     def open_configuration_window(self):
-        from ui_qt.configuration_window import ConfigurationWindow
+        from muse.ui.configuration_window import ConfigurationWindow
         ConfigurationWindow(self, self.app_actions)
 
     @require_password(ProtectedActions.ACCESS_ADMIN)
     def open_password_admin_window(self):
         try:
-            from ui_qt.auth.password_admin_window import PasswordAdminWindow
+            from muse.ui.auth.password_admin_window import PasswordAdminWindow
             PasswordAdminWindow(self, self.app_actions)
         except Exception as e:
             self.handle_error(str(e), title=_("Password Admin Window Error"))

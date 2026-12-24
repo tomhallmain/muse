@@ -21,8 +21,8 @@ class TestSearchAndPreviewFlow:
         fixture_library_data,
         audio_library_callbacks,
     ):
-        from ui_qt.playlist_window import MasterPlaylistWindow
-        from ui_qt.search_window import SearchWindow
+        from muse.ui.playlist_window import MasterPlaylistWindow
+        from muse.ui.search_window import SearchWindow
 
         search_win = SearchWindow(qt_master, mock_app_actions, fixture_library_data)
         search_win.composer_entry.setText("beethoven")

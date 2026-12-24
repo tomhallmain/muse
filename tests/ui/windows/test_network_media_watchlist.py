@@ -17,7 +17,7 @@ def empty_watchlist():
 
 
 def _window(qt_master, mock_app_actions):
-    from ui_qt.network_media_window import NetworkMediaWindow
+    from muse.ui.network_media_window import NetworkMediaWindow
     window = NetworkMediaWindow(qt_master, mock_app_actions)
     process_events_for(0.2)
     window._tabs.setCurrentIndex(2)
