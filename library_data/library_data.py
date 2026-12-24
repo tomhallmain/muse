@@ -11,7 +11,7 @@ import threading
 import time
 import traceback
 
-from extensions.extension_manager import ExtensionManager
+from muse.integrations.extension_manager import ExtensionManager
 from library_data.artist import artists_data
 from library_data.composer import composers_data
 from library_data.form import forms_data

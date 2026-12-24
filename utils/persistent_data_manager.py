@@ -5,7 +5,7 @@ Load/store populates ui_qt window class-level data (e.g. SearchWindow.recent_sea
 so that the Qt app sees recent searches, favorites, etc.
 """
 
-from extensions.extension_manager import ExtensionManager
+from muse.integrations.extension_manager import ExtensionManager
 from library_data.library_data import LibraryData
 from muse.muse_memory import muse_memory
 from muse.playback_state import PlaybackStateManager

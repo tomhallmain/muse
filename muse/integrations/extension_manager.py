@@ -8,8 +8,8 @@ import time
 from typing import TYPE_CHECKING, Any, Callable, Dict, List, Optional, Union
 
 from extensions.llm import LLMResponseException
-from extensions.llm_adapter import LLM
-from extensions.library_extender import LibraryExtender
+from muse.integrations.llm_adapter import LLM
+from muse.integrations.library_extender import LibraryExtender
 from extensions.soup_utils import SoupUtils
 from muse.playback_config_master import PlaybackConfigMaster
 from muse.prompter import Prompter
@@ -82,7 +82,7 @@ class ExtensionManager:
 
     @staticmethod
     def _repair_corrupted_rejected_ids() -> bool:
-        from extensions.library_extender import q23
+        from muse.integrations.library_extender import q23
         repaired = False
         for r in ExtensionManager.rejected_extensions:
             id_val = r.get("id")
@@ -127,7 +127,7 @@ class ExtensionManager:
         id_val = record.get("id")
         if isinstance(id_val, str) and id_val.strip():
             return id_val.strip()
-        from extensions.library_extender import q20, q23
+        from muse.integrations.library_extender import q20, q23
         nested = record.get(q20)
         if isinstance(nested, dict):
             value = nested.get(q23)
@@ -730,7 +730,7 @@ class ExtensionManager:
             f, b = self._a(b, b1)
 
             if config.embed_extension_artwork and f:
-                from extensions.extension_filer import embed_artwork_from_sidecar
+                from muse.integrations.extension_filer import embed_artwork_from_sidecar
                 embed_artwork_from_sidecar(f)
 
             # Extract entity display name and aliases for rename and auto-filing
@@ -762,7 +762,7 @@ class ExtensionManager:
             elif not f:
                 logger.warning("Auto-filing skipped: no dled file path was produced")
             else:
-                from extensions.extension_filer import file_extension
+                from muse.integrations.extension_filer import file_extension
                 filed = file_extension(f, attr, _name, entity, b.n, llm=self.llm)
                 if filed:
                     f = filed
@@ -876,7 +876,7 @@ class ExtensionManager:
         about it or a whole-record upload carrying the same name; `b.h`, `b.d`
         and the runtime can.
         """
-        from extensions.library_extender import q21, q32, q40
+        from muse.integrations.library_extender import q21, q32, q40
         _l = [f"{i}:", f"title: {b.n}"]
         if b.h:
             _l.append(f"{q40}: {b.h}")

@@ -21,7 +21,7 @@ import json
 import shutil
 from typing import Optional
 
-from extensions import library_extender_q_dict as q_dict_store
+from muse.integrations import library_extender_q_dict as q_dict_store
 
 
 def describe_changes(before: Optional[dict], after: dict) -> str:

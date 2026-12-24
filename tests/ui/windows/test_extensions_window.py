@@ -8,7 +8,7 @@ import pytest
 from PySide6.QtCore import Qt
 from PySide6.QtTest import QTest
 
-from extensions.extension_manager import ExtensionManager
+from muse.integrations.extension_manager import ExtensionManager
 from tests.utils.qt_test_helpers import process_events_for
 from lib.translations import I18N
 
@@ -43,7 +43,7 @@ def _seed_extension(id_="ext-1", title="Extension Title", filename="", nested_id
     # _append writes the ID as a plain string; only records predating that
     # carry the raw candidate payload's nested id object.
     if nested_id:
-        from extensions.library_extender import q20, q23, q27, q28
+        from muse.integrations.library_extender import q20, q23, q27, q28
         id_field = {q20: {q27: q28, q23: id_}}
     else:
         id_field = {"id": id_}

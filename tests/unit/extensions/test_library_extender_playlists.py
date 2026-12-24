@@ -1,6 +1,6 @@
 import pytest
 
-from extensions.library_extender import (
+from muse.integrations.library_extender import (
     fpl, q4, q8, q13, q14, q16, q18, q19, q21, q23, q29, q36, q37,
 )
 

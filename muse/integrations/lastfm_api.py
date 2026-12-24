@@ -631,7 +631,7 @@ if __name__ == "__main__":
     import sys
 
     if len(sys.argv) < 2:
-        print("Usage: python -m extensions.lastfm_api <lastfm_username>")
+        print("Usage: python -m muse.integrations.lastfm_api <lastfm_username>")
         sys.exit(1)
 
     client = LastFmReadAPI()

@@ -24,7 +24,7 @@ from PySide6.QtWidgets import (
 from PySide6.QtCore import Qt
 
 from lib.multi_display_qt import SmartWindow
-from extensions.extension_manager import ExtensionManager
+from muse.integrations.extension_manager import ExtensionManager
 from library_data.library_data import LibraryDataSearch
 from ui_qt.app_style import AppStyle
 from ui_qt.auth.password_utils import require_password
@@ -372,7 +372,7 @@ class ExtensionsWindow(SmartWindow):
         if res:
             filepath = extension.get("filename")
             if filepath:
-                from extensions.extension_filer import delete_extension_file
+                from muse.integrations.extension_filer import delete_extension_file
                 delete_extension_file(filepath)
             if extension in ExtensionManager.extensions:
                 ExtensionManager.extensions.remove(extension)

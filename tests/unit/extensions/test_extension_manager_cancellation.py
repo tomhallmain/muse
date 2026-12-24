@@ -14,7 +14,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from extensions.extension_manager import ExtensionManager
+from muse.integrations.extension_manager import ExtensionManager
 
 
 @pytest.fixture(autouse=True)
@@ -141,7 +141,7 @@ class TestJobChainCancellation:
         manager = _manager()
         spawned = []
         monkeypatch.setattr(
-            "extensions.extension_manager.Utils.start_thread",
+            "muse.integrations.extension_manager.Utils.start_thread",
             lambda *args, **kwargs: spawned.append(args))
         monkeypatch.setattr(
             ExtensionManager.EXTENSION_QUEUE, "take", lambda: ["value", None, False])
@@ -162,7 +162,7 @@ class TestResetAndRestart:
         exits instead of carrying on beside the newly started thread.
         """
         monkeypatch.setattr(
-            "extensions.extension_manager.Utils.start_thread",
+            "muse.integrations.extension_manager.Utils.start_thread",
             lambda *args, **kwargs: MagicMock(is_alive=lambda: False))
         ExtensionManager.extension_thread = None
         ExtensionManager.DELAYED_THREADS = []
@@ -179,7 +179,7 @@ class TestResetAndRestart:
 
     def test_stop_without_restart_leaves_the_event_set(self, monkeypatch):
         monkeypatch.setattr(
-            "extensions.extension_manager.Utils.start_thread",
+            "muse.integrations.extension_manager.Utils.start_thread",
             lambda *args, **kwargs: MagicMock(is_alive=lambda: False))
         ExtensionManager.extension_thread = None
         ExtensionManager.DELAYED_THREADS = []

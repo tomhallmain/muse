@@ -1,5 +1,5 @@
 """
-Tests for extensions/extension_filer.py.
+Tests for muse/integrations/extension_filer.py.
 
 Filesystem operations use tmp_path.  Config is patched via monkeypatch on the
 module-level reference so the real config singleton is never touched.
@@ -11,8 +11,8 @@ from unittest.mock import MagicMock
 
 import pytest
 
-import extensions.extension_filer as filer
-from extensions.extension_filer import (
+import muse.integrations.extension_filer as filer
+from muse.integrations.extension_filer import (
     _discover_genre_dirs,
     _genre_from_filesystem,
     _infer_genre_dir,

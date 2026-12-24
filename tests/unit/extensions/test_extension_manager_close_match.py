@@ -1,5 +1,5 @@
 """Tests for ExtensionManager's post-download output resolution fallback
-(extensions/extension_manager.py: check_dir_for_close_match, _exists_with_retry).
+(muse/integrations/extension_manager.py: check_dir_for_close_match, _exists_with_retry).
 
 Regression coverage for a stray, never-embedded thumbnail jpg with a
 near-identical filename to the just downloaded audio file being matched by
@@ -10,8 +10,8 @@ import os
 
 import pytest
 
-import extensions.extension_manager as extension_manager_mod
-from extensions.extension_manager import ExtensionManager
+import muse.integrations.extension_manager as extension_manager_mod
+from muse.integrations.extension_manager import ExtensionManager
 
 # The jpg carries a fullwidth colon the audio file does not, the one-character
 # difference that made the two names near-identical.

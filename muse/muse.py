@@ -9,7 +9,7 @@ from extensions.social_filter import SocialSourceUnusable
 from extensions.soup_utils import WebConnectionException
 from extensions.wiki_opensearch_api import WikiOpenSearchAPI
 from extensions.llm import LLMResponseException
-from extensions.llm_adapter import LLM
+from muse.integrations.llm_adapter import LLM
 from library_data.blacklist import Blacklist, BlacklistException
 from library_data.media_track import MediaTrack
 from muse import content_sources

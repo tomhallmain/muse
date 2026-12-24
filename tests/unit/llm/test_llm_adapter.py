@@ -1,4 +1,4 @@
-"""Tests for extensions/llm_adapter.py, against a scripted fake backend."""
+"""Tests for muse/integrations/llm_adapter.py, against a scripted fake backend."""
 
 import threading
 import time
@@ -9,7 +9,7 @@ import pytest
 from extensions.llm import LLMClient, LLMResponseException, LLMSettings
 from extensions.llm.client import FAILURE_THRESHOLD
 from extensions.llm.types import Delta, Final
-from extensions.llm_adapter import _CUT_OFF_NOTE, LLM, speakable_text
+from muse.integrations.llm_adapter import _CUT_OFF_NOTE, LLM, speakable_text
 from tests.unit.llm.fakes import FakeBackend, text_script
 
 

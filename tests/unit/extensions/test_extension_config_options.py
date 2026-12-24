@@ -9,15 +9,15 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from extensions.extension_manager import ExtensionManager
+from muse.integrations.extension_manager import ExtensionManager
 from utils.config import config
 
 
 @pytest.fixture(autouse=True)
 def stub_llm_and_prompter(monkeypatch):
     """ExtensionManager.__init__ builds an LLM and a Prompter; neither is needed here."""
-    monkeypatch.setattr("extensions.extension_manager.LLM", MagicMock())
-    monkeypatch.setattr("extensions.extension_manager.Prompter", MagicMock())
+    monkeypatch.setattr("muse.integrations.extension_manager.LLM", MagicMock())
+    monkeypatch.setattr("muse.integrations.extension_manager.Prompter", MagicMock())
 
 
 def _manager(llm=None):

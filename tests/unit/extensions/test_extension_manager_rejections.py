@@ -1,9 +1,9 @@
-"""Tests for extension rejection feedback (extensions/extension_manager.py)."""
+"""Tests for extension rejection feedback (muse/integrations/extension_manager.py)."""
 
 import pytest
 
-import extensions.extension_manager as extension_manager_mod
-from extensions.extension_manager import ExtensionManager
+import muse.integrations.extension_manager as extension_manager_mod
+from muse.integrations.extension_manager import ExtensionManager
 from utils.globals import TrackAttribute
 
 
@@ -104,7 +104,7 @@ class TestRejectPendingCandidate:
         # field is a nested object, not a plain string. Rejecting a candidate
         # used to leak that nested dict into rejected_extensions, crashing
         # _recompute_rejected_ids with TypeError: unhashable type: 'dict'.
-        from extensions.library_extender import q27, q28, q29
+        from muse.integrations.library_extender import q27, q28, q29
 
         ExtensionManager.pending_candidate = {
             "id": "item-42",
@@ -145,7 +145,7 @@ class TestRejectExtension:
         assert "vid-1" in ExtensionManager.rejected_ids
 
     def test_adds_rejection_record_from_legacy_nested_id(self):
-        from extensions.library_extender import q20, q23, q27, q28
+        from muse.integrations.library_extender import q20, q23, q27, q28
 
         extension = {
             q20: {q27: q28, q23: "vid-1"},
@@ -164,7 +164,7 @@ class TestRejectExtension:
         assert "vid-1" in ExtensionManager.rejected_ids
 
     def test_is_rejected_excludes_candidate_after_deletion(self):
-        from extensions.library_extender import q20, q23
+        from muse.integrations.library_extender import q20, q23
 
         extension = {q20: {q23: "vid-2"}, "snippet": {"title": "T"}}
         ExtensionManager.reject_extension(extension)
@@ -177,7 +177,7 @@ class TestRejectExtension:
         assert ExtensionManager.rejected_extensions == []
 
     def test_already_rejected_id_is_not_duplicated(self):
-        from extensions.library_extender import q20, q23
+        from muse.integrations.library_extender import q20, q23
 
         extension = {q20: {q23: "vid-dup"}, "snippet": {"title": "T"}}
         ExtensionManager.reject_extension(extension)
@@ -186,7 +186,7 @@ class TestRejectExtension:
         assert len(ExtensionManager.rejected_extensions) == 1
 
     def test_persists_via_store_extensions(self):
-        from extensions.library_extender import q20, q23
+        from muse.integrations.library_extender import q20, q23
 
         extension = {q20: {q23: "vid-3"}, "snippet": {"title": "T"}}
         ExtensionManager.reject_extension(extension)
@@ -226,7 +226,7 @@ class TestRepairCorruptedRejectedIds:
     # the nested id object by the now-fixed reject_pending_candidate bug --
     # load_extensions() used to crash on this with "unhashable type: dict".
     def test_nested_dict_id_is_flattened_on_load(self, monkeypatch):
-        from extensions.library_extender import q23, q27, q28
+        from muse.integrations.library_extender import q23, q27, q28
 
         cache = _FakeCache({
             "rejected_extensions": [{
@@ -245,7 +245,7 @@ class TestRepairCorruptedRejectedIds:
         assert ExtensionManager.rejected_ids == {"vid-corrupt"}
 
     def test_repair_is_persisted(self, monkeypatch):
-        from extensions.library_extender import q23, q27, q28
+        from muse.integrations.library_extender import q23, q27, q28
 
         cache = _FakeCache({
             "rejected_extensions": [{

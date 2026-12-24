@@ -19,29 +19,6 @@ _ALLOWED = {
     **{name: _APPLICATION | {"extensions", "lib"} for name in _APPLICATION},
 }
 
-# Imports that break the rule and are still to be resolved. Only ever shrinks.
-_OPEN_EXCEPTIONS = {
-    ("extensions/extension_filer.py", "library_data.media_track"),
-    ("extensions/extension_filer.py", "utils.config"),
-    ("extensions/extension_filer.py", "utils.globals"),
-    ("extensions/extension_manager.py", "library_data.blacklist"),
-    ("extensions/extension_manager.py", "library_data.composer"),
-    ("extensions/extension_manager.py", "library_data.media_track"),
-    ("extensions/extension_manager.py", "muse.playback_config_master"),
-    ("extensions/extension_manager.py", "muse.prompter"),
-    ("extensions/extension_manager.py", "muse.track_affinity"),
-    ("extensions/extension_manager.py", "utils.app_info_cache"),
-    ("extensions/extension_manager.py", "utils.config"),
-    ("extensions/extension_manager.py", "utils.globals"),
-    ("extensions/extension_manager.py", "utils.name_ops"),
-    ("extensions/lastfm_api.py", "utils.config"),
-    ("extensions/lastfm_api.py", "utils.db"),
-    ("extensions/library_extender.py", "utils.app_info_cache"),
-    ("extensions/library_extender.py", "utils.config"),
-    ("extensions/llm_adapter.py", "utils.llm_config"),
-    ("extensions/musicbrainz_api.py", "utils.db"),
-}
-
 
 def _sources(top):
     single = _ROOT / f"{top}.py"
@@ -67,23 +44,14 @@ def _violations(top):
     return found
 
 
-def _open_exceptions(top):
-    return {entry for entry in _OPEN_EXCEPTIONS if entry[0].split("/")[0].removesuffix(".py") == top}
-
-
 @pytest.mark.parametrize("top", sorted(_ALLOWED))
 def test_package_was_found(top):
     assert _sources(top)
 
 
 @pytest.mark.parametrize("top", sorted(_ALLOWED))
-def test_no_new_violation(top):
-    assert sorted(_violations(top) - _open_exceptions(top)) == []
-
-
-@pytest.mark.parametrize("top", sorted(_ALLOWED))
-def test_resolved_exceptions_are_removed_from_the_list(top):
-    assert sorted(_open_exceptions(top) - _violations(top)) == []
+def test_imports_only_what_the_rule_allows(top):
+    assert sorted(_violations(top)) == []
 
 
 @pytest.mark.parametrize("top", ["scripts", "tests"])

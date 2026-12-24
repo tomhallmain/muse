@@ -7,7 +7,7 @@ from unittest.mock import MagicMock
 import pytest
 
 from extensions.llm import LLMResponseException
-from extensions.llm_adapter import LLMResult
+from muse.integrations.llm_adapter import LLMResult
 from muse.dj_persona import DJPersona
 from muse.muse import Muse
 from muse.prompter import Prompter

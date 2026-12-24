@@ -29,7 +29,7 @@ from lib.translations import I18N
 _ = I18N._
 
 if TYPE_CHECKING:
-    from extensions.llm_adapter import LLM
+    from muse.integrations.llm_adapter import LLM
 
 logger = get_logger(__name__)
 

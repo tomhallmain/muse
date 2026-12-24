@@ -1,11 +1,11 @@
-"""Tests for LLM- and embedding-assisted search-result scoring (extensions/extension_manager.py)."""
+"""Tests for LLM- and embedding-assisted search-result scoring (muse/integrations/extension_manager.py)."""
 
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 
 import pytest
 
-from extensions.extension_manager import ExtensionManager
+from muse.integrations.extension_manager import ExtensionManager
 from extensions.llm import LLMResponseException
 
 
@@ -207,19 +207,19 @@ class TestEmbeddingScoreOptions:
     def test_valid_vectors_return_int_keyed_similarity_scores(self, monkeypatch):
         manager = ExtensionManager.__new__(ExtensionManager)
         vectors = [[1.0, 0.0], [1.0, 0.0], [0.0, 1.0]]
-        monkeypatch.setattr("extensions.extension_manager.embed_texts", lambda texts: vectors)
+        monkeypatch.setattr("muse.integrations.extension_manager.embed_texts", lambda texts: vectors)
         scores = manager._embedding_score_options("q", [_candidate("a"), _candidate("b")])
         assert scores[0] == pytest.approx(1.0)
         assert scores[1] == pytest.approx(0.0)
 
     def test_unavailable_embedding_model_returns_none(self, monkeypatch):
         manager = ExtensionManager.__new__(ExtensionManager)
-        monkeypatch.setattr("extensions.extension_manager.embed_texts", lambda texts: None)
+        monkeypatch.setattr("muse.integrations.extension_manager.embed_texts", lambda texts: None)
         assert manager._embedding_score_options("q", [_candidate("a")]) is None
 
     def test_wrong_length_vectors_returns_none(self, monkeypatch):
         manager = ExtensionManager.__new__(ExtensionManager)
-        monkeypatch.setattr("extensions.extension_manager.embed_texts", lambda texts: [[1.0, 0.0]])
+        monkeypatch.setattr("muse.integrations.extension_manager.embed_texts", lambda texts: [[1.0, 0.0]])
         assert manager._embedding_score_options("q", [_candidate("a"), _candidate("b")]) is None
 
     def test_embedding_call_raising_returns_none(self, monkeypatch):
@@ -228,12 +228,12 @@ class TestEmbeddingScoreOptions:
         def _raise(texts):
             raise RuntimeError("boom")
 
-        monkeypatch.setattr("extensions.extension_manager.embed_texts", _raise)
+        monkeypatch.setattr("muse.integrations.extension_manager.embed_texts", _raise)
         assert manager._embedding_score_options("q", [_candidate("a")]) is None
 
     def test_opposed_vectors_are_clamped_to_zero(self, monkeypatch):
         manager = ExtensionManager.__new__(ExtensionManager)
         vectors = [[1.0, 0.0], [-1.0, 0.0]]
-        monkeypatch.setattr("extensions.extension_manager.embed_texts", lambda texts: vectors)
+        monkeypatch.setattr("muse.integrations.extension_manager.embed_texts", lambda texts: vectors)
         scores = manager._embedding_score_options("q", [_candidate("a")])
         assert scores[0] == 0.0

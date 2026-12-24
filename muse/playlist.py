@@ -935,10 +935,10 @@ class Playlist:
                 size = sizes.get(value)
                 if not size:
                     continue
-                # Decay leaves the count fractional, so a group played exactly
-                # enough lands a hair under its requirement and would resist for
-                # ever. The tolerance is far below one play.
-                if plays_recorded(log_attribute, value) + 1e-6 < tracks_to_spend(size):
+                # The count decays from the moment a track starts, so a group
+                # played exactly enough is always below its requirement. Half a
+                # play of tolerance keeps a single track spent for one half-life.
+                if plays_recorded(log_attribute, value) + 0.5 < tracks_to_spend(size):
                     key = (value or "").lower()
                     inclusion_chance[key] = max(inclusion_chance.get(key, 0.0), 1.0)
                     exempt += 1

@@ -453,7 +453,7 @@ def llm_group_scores(reference: Optional[AffinityReference], group_values: List[
         logger.info(f"Scoring only the first {MAX_LLM_SCORED_GROUPS} of {len(group_values)} groups")
 
     try:
-        from extensions.llm_adapter import LLM
+        from muse.integrations.llm_adapter import LLM
         from muse.prompter import Prompter
 
         if llm is None:

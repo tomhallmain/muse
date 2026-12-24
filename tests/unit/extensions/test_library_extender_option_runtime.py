@@ -1,7 +1,7 @@
 import pytest
 
-from extensions import library_extender
-from extensions.library_extender import (
+from muse.integrations import library_extender
+from muse.integrations.library_extender import (
     EogfiaqREkb, q4, q19, q20, q21, q23, q27, q29,
 )
 

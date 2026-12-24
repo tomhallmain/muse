@@ -2,7 +2,7 @@
 
 import pytest
 
-from extensions.extension_manager import ExtensionManager
+from muse.integrations.extension_manager import ExtensionManager
 from muse.track_affinity import AttributeFavorites
 from utils.globals import TrackAttribute
 
@@ -13,16 +13,16 @@ def _manager():
 
 @pytest.fixture
 def always_bias(monkeypatch):
-    monkeypatch.setattr("extensions.extension_manager.random.random", lambda: 0.0)
+    monkeypatch.setattr("muse.integrations.extension_manager.random.random", lambda: 0.0)
 
 
 @pytest.fixture
 def never_bias(monkeypatch):
-    monkeypatch.setattr("extensions.extension_manager.random.random", lambda: 1.0)
+    monkeypatch.setattr("muse.integrations.extension_manager.random.random", lambda: 1.0)
 
 
 def _profile(monkeypatch, profile):
-    monkeypatch.setattr("extensions.extension_manager.current_favorites_profile", lambda: profile)
+    monkeypatch.setattr("muse.integrations.extension_manager.current_favorites_profile", lambda: profile)
 
 
 def _favorites(*values):

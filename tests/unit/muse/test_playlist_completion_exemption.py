@@ -5,11 +5,14 @@ grouping was in force, so the next sort demotes a group the listener has barely
 started. A group stays eligible until enough of it has actually been heard.
 """
 
+from types import SimpleNamespace
+
 import pytest
 
-from muse import Playlist
+from muse import Playlist, track_affinity
 from muse.track_affinity import (
     COMPLETION_CAP,
+    SATURATION_HALF_LIFE_SECONDS,
     clear_listening_log,
     record_listening,
     tracks_to_spend,
@@ -56,6 +59,14 @@ def _playlist(mock_data_callbacks, tracks, library=None,
 
 
 @pytest.fixture(autouse=True)
+def clock(monkeypatch):
+    """The time the listening log sees; it stands still unless a test moves it."""
+    fake = SimpleNamespace(now=1_000_000.0)
+    monkeypatch.setattr(track_affinity, "time", SimpleNamespace(time=lambda: fake.now))
+    return fake
+
+
+@pytest.fixture(autouse=True)
 def clean_log():
     clear_listening_log()
     yield
@@ -99,8 +110,7 @@ class TestCompletionExemptions:
         assert chance == {"an album": 1.0}
 
     def test_enough_tracks_spend_it(self, mock_data_callbacks):
-        """Exactly enough must be enough. The count decays, so it comes back a
-        hair under a whole number and a bare comparison would resist for ever."""
+        """Exactly enough must be enough."""
         library = _Library({"An Album": 15})
         playlist = _playlist(mock_data_callbacks, [], library)
         for i in range(tracks_to_spend(15)):
@@ -131,6 +141,31 @@ class TestCompletionExemptions:
         playlist._add_completion_exemptions(chance, "album", ["A Single"])
 
         assert chance == {}
+
+    def test_enough_tracks_at_listening_pace_spend_it(self, mock_data_callbacks, clock):
+        """The earlier plays have decayed by the time the last track starts."""
+        playlist = _playlist(mock_data_callbacks, [], _Library({"An Album": 15}))
+        for i in range(tracks_to_spend(15)):
+            clock.now += 300
+            record_listening(_track(i))
+
+        chance = {}
+        playlist._add_completion_exemptions(chance, "album", ["An Album"])
+
+        assert chance == {}
+
+    @pytest.mark.parametrize("half_lives, expected", [(0.9, {}), (1.1, {"a single": 1.0})])
+    def test_a_single_stays_spent_for_one_half_life(
+        self, mock_data_callbacks, clock, half_lives, expected,
+    ):
+        playlist = _playlist(mock_data_callbacks, [], _Library({"A Single": 1}))
+        record_listening(_track(0, album="A Single"))
+        clock.now += half_lives * SATURATION_HALF_LIFE_SECONDS
+
+        chance = {}
+        playlist._add_completion_exemptions(chance, "album", ["A Single"])
+
+        assert chance == expected
 
     def test_nothing_played_leaves_the_group_eligible(self, mock_data_callbacks):
         library = _Library({"An Album": 15})

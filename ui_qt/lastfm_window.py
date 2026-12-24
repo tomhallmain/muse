@@ -25,8 +25,8 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
-from extensions.lastfm_api import LastFmAPIError, LastFmReadAPI, get_lastfm_cache
-from extensions.musicbrainz_api import MusicBrainzReadAPI, get_mb_cache
+from muse.integrations.lastfm_api import LastFmAPIError, LastFmReadAPI, get_lastfm_cache
+from muse.integrations.musicbrainz_api import MusicBrainzReadAPI, get_mb_cache
 from lib.multi_display_qt import SmartWindow
 from ui_qt.app_style import AppStyle
 from lib.translations import I18N

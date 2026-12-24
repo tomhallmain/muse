@@ -144,7 +144,7 @@ print()
 # Verify cache classes
 print("── Cache class checks ───────────────────")
 try:
-    from extensions.musicbrainz_api import get_mb_cache
+    from muse.integrations.musicbrainz_api import get_mb_cache
     mb = get_mb_cache()
     print(f"  MusicBrainzCache.size: {mb.size}")
     # Round-trip a record
@@ -174,7 +174,7 @@ except Exception as e:
     print(f"  MusicBrainzCache ERROR: {e}")
 
 try:
-    from extensions.lastfm_api import get_lastfm_cache
+    from muse.integrations.lastfm_api import get_lastfm_cache
     lfm = get_lastfm_cache()
     # Round-trip a scope
     test_user = "__verify_test_user__"

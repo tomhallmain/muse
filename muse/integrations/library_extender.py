@@ -1,4 +1,4 @@
-from extensions import library_extender_q_dict
+from muse.integrations import library_extender_q_dict
 from lib.utils import Utils
 from utils.app_info_cache import app_info_cache
 from utils.config import config
