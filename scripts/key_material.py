@@ -31,7 +31,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent
 sys.path.insert(0, str(REPO_ROOT))
 
-from utils.globals import AppInfo  # noqa: E402
+from lib.app_info import AppInfo  # noqa: E402
 from lib.encryptor import (  # noqa: E402
     AUTO_BACKUP_KEY_STORE,
     ENCRYPTOR_TYPE_KEY,

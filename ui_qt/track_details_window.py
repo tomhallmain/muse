@@ -24,6 +24,7 @@ from PySide6.QtCore import Qt
 from lib.multi_display_qt import SmartWindow
 from extensions.open_weather import OpenWeatherAPI
 from ui_qt.app_style import AppStyle
+from utils.config import config
 from utils.track_path_preview import DirAction, TrackActionKey
 from lib.translations import I18N
 
@@ -51,7 +52,7 @@ class TrackDetailsWindow(SmartWindow):
         TrackDetailsWindow.AUDIO_TRACK = audio_track
         self.master = master
         self.app_actions = app_actions
-        self.open_weather_api = OpenWeatherAPI()
+        self.open_weather_api = OpenWeatherAPI(config.open_weather_api_key)
 
         self.setStyleSheet(AppStyle.get_stylesheet())
         outer = QVBoxLayout(self)

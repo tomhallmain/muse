@@ -1,7 +1,9 @@
 from datetime import datetime
+import sys
+from typing import Optional
+
 import requests
 
-from utils.config import config
 from lib.logging_setup import get_logger
 
 logger = get_logger(__name__)
@@ -217,12 +219,11 @@ class OpenWeatherAPI:
     WEATHER_ENDPOINT = "https://api.openweathermap.org/data/2.5/weather"
     HOURLY_FORECAST_ENDPOINT = "https://api.openweathermap.org/data/2.5/forecast"
     GEO_ENDPOINT = "https://api.openweathermap.org/geo/1.0/direct"
-    api_key = config.open_weather_api_key
-    
-    def __init__(self):
-        pass
 
-    def get_coordinates(self, city=config.open_weather_city):
+    def __init__(self, api_key: Optional[str]):
+        self.api_key = api_key
+
+    def get_coordinates(self, city):
         url = f"{self.GEO_ENDPOINT}?q={city}&limit=3&appid={self.api_key}"
         response = requests.get(url)
         resp_json = response.json()[0]
@@ -243,7 +244,8 @@ class OpenWeatherAPI:
 
 
 if __name__ == "__main__":
-    api = OpenWeatherAPI()
+    # Usage: python -m extensions.open_weather <api key>
+    api = OpenWeatherAPI(sys.argv[1])
     weather = api.get_weather_for_city("Washington")
     
     # Test the new incomplete day detection

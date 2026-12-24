@@ -180,16 +180,9 @@ def _regenerate_unix(cache_gen: Path, plugins_dir: Path) -> bool:
     return False
 
 
-def _config_allows_fix() -> bool:
+def _fix_allowed(auto_fix: bool) -> bool:
     skip = os.environ.get("MUSE_SKIP_VLC_PLUGIN_CACHE_FIX", "").strip().lower()
-    if skip in ("1", "true", "yes", "on"):
-        return False
-    try:
-        from utils.config import config
-
-        return bool(getattr(config, "auto_fix_vlc_plugin_cache", True))
-    except Exception:
-        return True
+    return auto_fix and skip not in ("1", "true", "yes", "on")
 
 
 _ensure_ran = False
@@ -200,13 +193,16 @@ _windows_stale_cache_needs_prompt: bool = False
 _windows_stale_cache_dialog_shown: bool = False
 
 
-def should_show_windows_stale_cache_dialog() -> bool:
-    """True if the UI should ask the user to launch the elevated cache fixer (Windows only)."""
+def should_show_windows_stale_cache_dialog(auto_fix: bool) -> bool:
+    """True if the UI should ask the user to launch the elevated cache fixer (Windows only).
+
+    ``auto_fix`` is the user's ``auto_fix_vlc_plugin_cache`` setting.
+    """
     if platform.system() != "Windows":
         return False
     if not _windows_stale_cache_needs_prompt or _windows_stale_cache_dialog_shown:
         return False
-    return _config_allows_fix()
+    return _fix_allowed(auto_fix)
 
 
 def mark_windows_stale_cache_dialog_shown() -> None:
@@ -242,10 +238,11 @@ def launch_windows_vlc_cache_fixer() -> bool:
     return True
 
 
-def ensure_vlc_plugin_cache_if_stale() -> None:
+def ensure_vlc_plugin_cache_if_stale(auto_fix: bool) -> None:
     """
     If the VLC plugin cache appears stale, run vlc-cache-gen once per process.
     Safe to call multiple times; subsequent calls no-op after the first run.
+    ``auto_fix`` is the user's ``auto_fix_vlc_plugin_cache`` setting.
     """
     global _ensure_ran
     global _windows_stale_cache_needs_prompt
@@ -255,7 +252,7 @@ def ensure_vlc_plugin_cache_if_stale() -> None:
         if _ensure_ran:
             return
         try:
-            if not _config_allows_fix():
+            if not _fix_allowed(auto_fix):
                 logger.debug("VLC plugin cache auto-fix skipped (config or env).")
                 return
 
@@ -275,8 +272,7 @@ def ensure_vlc_plugin_cache_if_stale() -> None:
                     "vlc-cache-gen with administrator rights.",
                     plugins_dir,
                 )
-                if _config_allows_fix():
-                    _windows_stale_cache_needs_prompt = True
+                _windows_stale_cache_needs_prompt = True
                 return
 
             logger.info(

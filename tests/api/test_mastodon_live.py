@@ -13,9 +13,10 @@ true, and whether real post content still gets through the gates intact.
 
 import pytest
 
-from extensions.mastodon_api import MastodonAPI, MastodonItem
+from extensions.mastodon_api import MastodonItem
 from extensions.social_filter import SocialSourceUnusable
 from library_data.blacklist import Blacklist
+from muse.content_sources import mastodon_api
 from utils.config import config
 
 # Pinned rather than read from config so a user's own instance choice does not
@@ -30,7 +31,7 @@ def api(monkeypatch):
     monkeypatch.setattr(config, "mastodon_max_age_hours", 24)
     monkeypatch.setattr(config, "social_min_surviving_items", 3)
     monkeypatch.setattr(config, "social_max_rejection_ratio", 0.4)
-    return MastodonAPI(instance=_INSTANCE)
+    return mastodon_api(instance=_INSTANCE)
 
 
 class TestUnauthenticatedAccess:

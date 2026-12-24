@@ -11,9 +11,10 @@ the message says so.
 
 import pytest
 
-from extensions.reddit_api import RedditAPI, RedditItem
+from extensions.reddit_api import RedditItem
 from extensions.social_filter import SocialSourceUnusable
 from library_data.blacklist import Blacklist
+from muse.content_sources import reddit_api
 from utils.config import config
 
 # Pinned rather than read from config so the user's own allowlist does not
@@ -27,14 +28,21 @@ def api(monkeypatch):
     monkeypatch.setattr(config, "reddit_max_age_hours", 24)
     monkeypatch.setattr(config, "social_min_surviving_items", 3)
     monkeypatch.setattr(config, "social_max_rejection_ratio", 0.4)
-    return RedditAPI(subreddits=_SUBS)
+    return reddit_api(subreddits=_SUBS)
 
 
 @pytest.fixture
-def json_api(api, monkeypatch):
-    """Forces the unauthenticated path even where credentials are configured."""
+def _no_credentials(monkeypatch):
     monkeypatch.setattr(config, "reddit_client_id", None)
     monkeypatch.setattr(config, "reddit_client_secret", None)
+
+
+@pytest.fixture
+def json_api(_no_credentials, api):
+    """Forces the unauthenticated path even where credentials are configured.
+
+    The client takes its credentials when it is built, so they are cleared first.
+    """
     return api
 
 

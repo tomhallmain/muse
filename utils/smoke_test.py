@@ -96,7 +96,7 @@ class SmokeTest:
     def check_data(self) -> None:
         """Encrypted bundled data decrypts, and the library DB is created and seeded."""
         from lib.encryptor import symmetric_decrypt_data_from_file
-        from utils.globals import AppInfo
+        from lib.app_info import AppInfo
         from lib.utils import Utils
 
         def default_blacklist():

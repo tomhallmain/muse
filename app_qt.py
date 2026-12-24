@@ -13,8 +13,9 @@ import traceback
 from typing import Optional
 
 from lib.vlc_plugin_cache import ensure_vlc_plugin_cache_if_stale
+from utils.config import config
 
-ensure_vlc_plugin_cache_if_stale()
+ensure_vlc_plugin_cache_if_stale(config.auto_fix_vlc_plugin_cache)
 
 from PySide6.QtWidgets import (
     QApplication,
@@ -59,7 +60,6 @@ from utils.crash_log import enable_fault_log
 from utils.unpack_cleanup import remove_stale_unpack_dirs
 from utils.version import describe as describe_version, source_drift
 from utils.spinning_record import SpinningRecordVideos
-from utils.config import config
 from utils.runner_app_config import RunnerAppConfig
 from lib.ffmpeg_handler import FFmpegHandler
 from lib.job_queue import JobQueue
@@ -103,7 +103,7 @@ class MuseAppQt(FramelessWindowMixin, SmartMainWindow):
 
     def __init__(self):
         # Initialize SmartMainWindow with geometry persistence enabled
-        super().__init__(restore_geometry=True)
+        super().__init__(geometry_store=app_info_cache)
         # Set up frameless window with custom title bar
         self.setup_frameless_window(title=_(" Muse "), corner_radius=10)
         self.setWindowTitle(_(" Muse "))
@@ -1431,7 +1431,7 @@ class MuseAppQt(FramelessWindowMixin, SmartMainWindow):
         """Windows: offer to run the elevated VLC plugin cache fixer when the cache is stale."""
         from lib import vlc_plugin_cache as vpc
 
-        if not vpc.should_show_windows_stale_cache_dialog():
+        if not vpc.should_show_windows_stale_cache_dialog(config.auto_fix_vlc_plugin_cache):
             return
         vpc.mark_windows_stale_cache_dialog_shown()
         title = _("VLC plugin cache")

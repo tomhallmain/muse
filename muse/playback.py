@@ -4,8 +4,9 @@ import time
 import traceback
 
 from lib.vlc_plugin_cache import ensure_vlc_plugin_cache_if_stale
+from utils.config import config
 
-ensure_vlc_plugin_cache_if_stale()
+ensure_vlc_plugin_cache_if_stale(config.auto_fix_vlc_plugin_cache)
 import vlc
 from typing import TYPE_CHECKING, Any, Callable, Optional
 
@@ -16,7 +17,6 @@ from muse.playback_config import PlaybackConfig
 from muse.run_context import RunContext
 from muse.schedules_manager import ScheduledShutdownException
 from tts.speech_gate import DROPPED_SPEECH_DEFER, SpeechGate, SpeechOrigin, dropped_speech_handling
-from utils.config import config
 from utils.globals import Globals, PlaylistSortType, TrackResult
 from lib.logging_setup import get_logger
 from utils.spinning_record import SpinningRecordVideos

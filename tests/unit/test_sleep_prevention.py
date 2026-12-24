@@ -12,12 +12,11 @@ systemd-inhibit / caffeinate process.
 
 import json
 import os
-import sys
 
 import pytest
 
 import lib.sleep_prevention as sp
-from utils.globals import AppInfo
+from lib.app_info import AppInfo
 
 
 @pytest.fixture(autouse=True)
@@ -29,7 +28,6 @@ def isolated_state(tmp_path, monkeypatch):
     monkeypatch.setattr(sp, "_local_refs", {"SYSTEM": 0, "DISPLAY": 0})
     monkeypatch.setattr(sp, "_bootstrapped", False)
     monkeypatch.setattr(sp, "_prev_effective", None)
-    monkeypatch.setattr(sp, "_app_id_cache", None)
     yield
 
 
@@ -43,13 +41,6 @@ class TestApplicationIdentity:
         """Not the source project's id -- a wrong value is silent and misfiles rows."""
         assert sp._app_identifier() == AppInfo.APP_IDENTIFIER
         assert sp._app_identifier() == "muse"
-
-    def test_falls_back_without_adopting_another_app(self, monkeypatch):
-        """A None entry in sys.modules makes the lazy import raise ImportError."""
-        monkeypatch.setitem(sys.modules, "utils.globals", None)
-        assert sp._app_identifier() == sp._FALLBACK_APP_ID
-        # The fallback must name this app, not the project ported from.
-        assert sp._FALLBACK_APP_ID == "muse"
 
 
 class TestStateDirIsShared:

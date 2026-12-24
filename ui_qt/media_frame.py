@@ -42,7 +42,7 @@ except ImportError:
 try:
     from lib.vlc_plugin_cache import ensure_vlc_plugin_cache_if_stale
 
-    ensure_vlc_plugin_cache_if_stale()
+    ensure_vlc_plugin_cache_if_stale(config.auto_fix_vlc_plugin_cache)
     import vlc
     _VLC_AVAILABLE = True
 except ImportError:

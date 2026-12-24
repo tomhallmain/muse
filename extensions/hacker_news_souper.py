@@ -1,7 +1,7 @@
 import datetime
+from typing import Callable, Collection
 
 from extensions.soup_utils import SoupUtils
-from library_data.blacklist import Blacklist
 from lib.logging_setup import get_logger
 from lib.translations import I18N
 
@@ -66,6 +66,10 @@ class HackerNewsItem:
 
 class HackerNewsSouper():
 
+    def __init__(self, find_blacklisted: Callable[[str], Collection[str]]) -> None:
+        """``find_blacklisted`` returns the blacklist matches in a title, empty for none."""
+        self._find_blacklisted = find_blacklisted
+
     @staticmethod
     def get_hacker_news_items():
         # There is one table with alternating classes containing title and subline, so need to update the news item on every other row.
@@ -106,21 +110,19 @@ class HackerNewsSouper():
 
         return items
 
-    @staticmethod
-    def get_nonblacklisted_stories(items=[]):
+    def get_nonblacklisted_stories(self, items):
         headlines = []
         for item in items:
-            blacklist_items = list(Blacklist.find_blacklisted_items(item.title).keys())
+            blacklist_items = list(self._find_blacklisted(item.title))
             if len(blacklist_items) > 0:
                 logger.info(f"item blacklisted: {item.title} ({blacklist_items})")
             else:
                 headlines.append(item)
         return headlines
 
-    @staticmethod
-    def get_news(total=15):
+    def get_news(self, total=15):
         news_items = HackerNewsSouper.get_hacker_news_items()
-        news_items = HackerNewsSouper.get_nonblacklisted_stories(news_items)
+        news_items = self.get_nonblacklisted_stories(news_items)
         if len(news_items) < 2:
             raise Exception("Not enough valid news found! Check log for blacklist reasons.")
         out = "Today's top stories from Hacker News:\n"

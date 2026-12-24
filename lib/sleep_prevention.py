@@ -64,6 +64,7 @@ from contextlib import contextmanager
 from enum import IntFlag
 from typing import Any, Dict, Iterator, Optional, Tuple
 
+from lib.app_info import AppInfo
 from lib.logging_setup import get_logger
 
 logger = get_logger("sleep_prevention")
@@ -98,11 +99,6 @@ class WakeLevel(IntFlag):
     FULL = SYSTEM | DISPLAY
 
 
-# Identifier used when the host application's own constant can't be resolved.
-# Each port sets this to its own app; a wrong value silently files this
-# process's rows under another application's name.
-_FALLBACK_APP_ID = "muse"
-
 # Shown by ``systemd-inhibit --list`` alongside the app id in ``--who``. Kept
 # app-neutral: this module is shared, and naming one app's workload here
 # mislabels every other app's inhibitor.
@@ -117,29 +113,9 @@ _SHARED_STATE_DIRNAME = "sleep_prevention"
 # must not read or mutate the real machine-local state.
 _STATE_DIR_ENV_VAR = "SLEEP_PREVENTION_STATE_DIR"
 
-_app_id_cache: Optional[str] = None
-
-
 def _app_identifier() -> str:
-    """This application's key in the shared state file.
-
-    Imported lazily and cached: this module lives in ``lib/`` and must not pull
-    project modules in at load time. Resolution failure is logged once rather
-    than silently adopting another application's identity.
-    """
-    global _app_id_cache
-    if _app_id_cache is None:
-        try:
-            from utils.globals import AppInfo
-
-            _app_id_cache = AppInfo.APP_IDENTIFIER
-        except Exception as e:
-            logger.warning(
-                "sleep_prevention could not resolve APP_IDENTIFIER (%s); filing state under %r",
-                e, _FALLBACK_APP_ID,
-            )
-            _app_id_cache = _FALLBACK_APP_ID
-    return _app_id_cache
+    """This application's key in the shared state file."""
+    return AppInfo.APP_IDENTIFIER
 
 
 def state_dir() -> str:
@@ -1081,7 +1057,7 @@ __all__ = [
 
 if __name__ == "__main__":
     # Allow ``python lib/sleep_prevention.py`` as well as ``python -m
-    # lib.sleep_prevention`` (repo root resolves ``utils``, etc.; redundant
+    # lib.sleep_prevention`` (repo root resolves ``lib``; redundant
     # but harmless under -m).
     _repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     if _repo_root not in sys.path:

@@ -7,7 +7,7 @@ import threading
 from lib.position_data_qt import PositionData
 from lib.app_paths import cache_dir
 from lib.encryptor import encrypt_data_to_file, decrypt_data_from_file, stored_keys_need_unavailable_oqs
-from utils.globals import AppInfo
+from lib.app_info import AppInfo
 from lib.logging_setup import get_logger
 from utils.runner_app_config import RunnerAppConfig
 

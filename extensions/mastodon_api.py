@@ -15,6 +15,7 @@ from typing import List
 import requests
 
 from extensions.social_filter import (
+    SocialGates,
     SocialSourceUnusable,
     assemble_payload,
     filter_items,
@@ -22,7 +23,6 @@ from extensions.social_filter import (
     source_is_blacklisted,
 )
 from extensions.soup_utils import WebConnectionException
-from utils.config import config
 from lib.logging_setup import get_logger
 
 logger = get_logger(__name__)
@@ -94,9 +94,10 @@ class MastodonItem:
 
 class MastodonAPI:
 
-    def __init__(self, instance: str = "") -> None:
-        self.instance = (instance or config.mastodon_instance or "").strip().rstrip("/")
-        self.instance = re.sub(r"^https?://", "", self.instance)
+    def __init__(self, instance: str, *, gates: SocialGates, languages: List[str]) -> None:
+        self.instance = re.sub(r"^https?://", "", instance.strip().rstrip("/"))
+        self._gates = gates
+        self._languages = languages
 
     def _endpoint(self) -> str:
         return f"https://{self.instance}/api/v1/trends/statuses"
@@ -109,7 +110,7 @@ class MastodonAPI:
         """
         if not self.instance:
             raise SocialSourceUnusable("No Mastodon instance is configured")
-        if source_is_blacklisted(self.instance):
+        if source_is_blacklisted(self.instance, self._gates):
             raise SocialSourceUnusable(f"Mastodon instance is blacklisted: {self.instance}")
 
         url = self._endpoint()
@@ -140,7 +141,7 @@ class MastodonAPI:
     def _in_configured_language(self, items: List[MastodonItem]) -> List[MastodonItem]:
         """Items the DJ can read out. A trending feed is multilingual, and an
         unset language is left in rather than guessed at."""
-        allowed = [code.lower() for code in config.mastodon_languages]
+        allowed = [code.lower() for code in self._languages]
         if not allowed:
             return items
         return [i for i in items if not i.language or i.language.lower().split("-")[0] in allowed]
@@ -152,13 +153,7 @@ class MastodonAPI:
         topic handler dispatches the same way for all three.
         """
         items = self._in_configured_language(self.get_items())
-        items = filter_items(
-            items,
-            min_score=config.mastodon_min_score,
-            max_age_hours=config.mastodon_max_age_hours,
-            min_surviving=config.social_min_surviving_items,
-            max_rejection_ratio=config.social_max_rejection_ratio,
-        )
+        items = filter_items(items, self._gates)
         items.sort(key=lambda i: i.score, reverse=True)
         return assemble_payload(
             f"Posts people are sharing today on {self.instance}:", items, total=total

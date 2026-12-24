@@ -17,7 +17,7 @@ from utils.app_info_cache import app_info_cache
 
 @pytest.fixture
 def window(qapp):
-    win = SmartMainWindow(restore_geometry=True)
+    win = SmartMainWindow(geometry_store=app_info_cache)
     yield win
     win.close()
     qapp.processEvents()

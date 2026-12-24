@@ -25,7 +25,7 @@ from lib.translations import I18N
 
 _ = I18N._
 
-ensure_vlc_plugin_cache_if_stale()
+ensure_vlc_plugin_cache_if_stale(config.auto_fix_vlc_plugin_cache)
 import vlc
 
 logger = get_logger(__name__)

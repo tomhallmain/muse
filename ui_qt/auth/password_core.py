@@ -4,7 +4,8 @@ This module contains the foundational password management and configuration clas
 It has no dependencies on other password modules to avoid circular imports.
 """
 
-from utils.globals import AppInfo, ProtectedActions
+from lib.app_info import AppInfo
+from utils.globals import ProtectedActions
 from utils.app_info_cache import app_info_cache
 from lib.encryptor import (
     delete_stored_password,

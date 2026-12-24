@@ -12,10 +12,11 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from extensions.bluesky_api import BlueskyAPI, BlueskyItem, feed_name, visible_text
+from extensions.bluesky_api import BlueskyItem, feed_name, visible_text
 from extensions.social_filter import SocialSourceUnusable
 from extensions.soup_utils import WebConnectionException
 from library_data.blacklist import Blacklist, BlacklistItem
+from muse.content_sources import bluesky_api
 from utils.config import config
 
 _FEED = "at://did:plc:example/app.bsky.feed.generator/whats-hot"
@@ -186,7 +187,7 @@ class TestSourceAllowlist:
 
         with patch("extensions.bluesky_api.requests.get",
                    return_value=_feed_response([_post()] * 5)) as get:
-            BlueskyAPI().get_items()
+            bluesky_api().get_items()
 
         requested = [call.kwargs["params"]["feed"] for call in get.call_args_list]
         assert bad not in requested
@@ -194,7 +195,7 @@ class TestSourceAllowlist:
 
     def test_no_configured_feeds_names_the_setting(self):
         with pytest.raises(SocialSourceUnusable) as excinfo:
-            BlueskyAPI(feeds=[]).get_items()
+            bluesky_api(feeds=[]).get_items()
 
         assert "bluesky_feeds" in str(excinfo.value)
 
@@ -203,7 +204,7 @@ class TestSourceAllowlist:
                             ["at://did:plc:example/app.bsky.feed.generator/badword"])
 
         with pytest.raises(SocialSourceUnusable):
-            BlueskyAPI().get_items()
+            bluesky_api().get_items()
 
     def test_the_fetch_is_capped_regardless_of_how_many_are_configured(self, monkeypatch):
         monkeypatch.setattr(config, "bluesky_feeds", [
@@ -211,7 +212,7 @@ class TestSourceAllowlist:
 
         with patch("extensions.bluesky_api.requests.get",
                    return_value=_feed_response([_post()] * 5)) as get:
-            BlueskyAPI().get_items()
+            bluesky_api().get_items()
 
         assert get.call_count <= 3
 
@@ -221,7 +222,7 @@ class TestAnonymousPath:
     def test_the_appview_is_read_without_credentials(self):
         with patch("extensions.bluesky_api.requests.get",
                    return_value=_feed_response([_post()] * 3)) as get:
-            items = BlueskyAPI().get_items()
+            items = bluesky_api().get_items()
 
         assert len(items) == 3
         url = get.call_args.args[0]
@@ -231,14 +232,14 @@ class TestAnonymousPath:
     def test_a_refusal_names_the_credential_settings(self):
         with patch("extensions.bluesky_api.requests.get", return_value=_error_response(403)):
             with pytest.raises(SocialSourceUnusable) as excinfo:
-                BlueskyAPI().get_items()
+                bluesky_api().get_items()
 
         assert "bluesky_handle" in str(excinfo.value)
 
     def test_an_unknown_feed_names_the_feed_setting(self):
         with patch("extensions.bluesky_api.requests.get", return_value=_error_response(400)):
             with pytest.raises(SocialSourceUnusable) as excinfo:
-                BlueskyAPI().get_items()
+                bluesky_api().get_items()
 
         assert "bluesky_feeds" in str(excinfo.value)
 
@@ -247,12 +248,12 @@ class TestAnonymousPath:
 
         with patch("extensions.bluesky_api.requests.get",
                    side_effect=[_error_response(503), _feed_response([_post()] * 4)]):
-            assert len(BlueskyAPI().get_items()) == 4
+            assert len(bluesky_api().get_items()) == 4
 
     def test_a_server_error_on_every_feed_is_unusable(self):
         with patch("extensions.bluesky_api.requests.get", return_value=_error_response(503)):
             with pytest.raises(SocialSourceUnusable):
-                BlueskyAPI().get_items()
+                bluesky_api().get_items()
 
     def test_a_payload_with_no_feed_is_skipped(self):
         response = MagicMock()
@@ -262,7 +263,7 @@ class TestAnonymousPath:
 
         with patch("extensions.bluesky_api.requests.get", return_value=response):
             with pytest.raises(SocialSourceUnusable):
-                BlueskyAPI().get_items()
+                bluesky_api().get_items()
 
 
 @pytest.mark.unit
@@ -281,7 +282,7 @@ class TestAppPasswordPath:
         with patch("extensions.bluesky_api.requests.post", return_value=credentialed):
             with patch("extensions.bluesky_api.requests.get",
                        return_value=_feed_response([_post()] * 3)) as get:
-                BlueskyAPI().get_items()
+                bluesky_api().get_items()
 
         headers = get.call_args.kwargs["headers"]
         assert headers["Authorization"] == "Bearer a-token"
@@ -293,7 +294,7 @@ class TestAppPasswordPath:
         with patch("extensions.bluesky_api.requests.post", return_value=credentialed) as post:
             with patch("extensions.bluesky_api.requests.get",
                        return_value=_feed_response([_post()] * 3)):
-                BlueskyAPI().get_items()
+                bluesky_api().get_items()
 
         assert post.call_count == 1
 
@@ -301,7 +302,7 @@ class TestAppPasswordPath:
         with patch("extensions.bluesky_api.requests.post", return_value=_error_response(401)):
             with patch("extensions.bluesky_api.requests.get"):
                 with pytest.raises(SocialSourceUnusable) as excinfo:
-                    BlueskyAPI().get_items()
+                    bluesky_api().get_items()
 
         assert "bluesky_app_password" in str(excinfo.value)
 
@@ -314,7 +315,7 @@ class TestAppPasswordPath:
                    return_value=_error_response(401)) as post:
             with patch("extensions.bluesky_api.requests.get") as get:
                 with pytest.raises(SocialSourceUnusable):
-                    BlueskyAPI().get_items()
+                    bluesky_api().get_items()
 
         assert post.call_count == 1
         get.assert_not_called()
@@ -330,7 +331,7 @@ class TestAppPasswordPath:
         with patch("extensions.bluesky_api.requests.post", return_value=session):
             with patch("extensions.bluesky_api.requests.get"):
                 with pytest.raises(WebConnectionException):
-                    BlueskyAPI().get_items()
+                    bluesky_api().get_items()
 
     def test_a_session_without_a_token_is_a_connection_error(self, monkeypatch):
         monkeypatch.setattr(config, "bluesky_handle", "dj.bsky.social")
@@ -343,7 +344,7 @@ class TestAppPasswordPath:
         with patch("extensions.bluesky_api.requests.post", return_value=session):
             with patch("extensions.bluesky_api.requests.get"):
                 with pytest.raises(WebConnectionException):
-                    BlueskyAPI().get_items()
+                    bluesky_api().get_items()
 
 
 @pytest.mark.unit
@@ -352,7 +353,7 @@ class TestGetNews:
         posts = [_post(text=f"Ordinary post {i}") for i in range(5)]
 
         with patch("extensions.bluesky_api.requests.get", return_value=_feed_response(posts)):
-            payload = BlueskyAPI().get_news()
+            payload = bluesky_api().get_news()
 
         assert "Bluesky" in payload
         assert "whats-hot" in payload
@@ -363,7 +364,7 @@ class TestGetNews:
         posts.append(_post(text="This one says badword aloud"))
 
         with patch("extensions.bluesky_api.requests.get", return_value=_feed_response(posts)):
-            payload = BlueskyAPI().get_news()
+            payload = bluesky_api().get_news()
 
         assert "badword" not in payload
 
@@ -372,7 +373,7 @@ class TestGetNews:
         posts.append(_post(text="A labelled post", labels=("graphic-media",)))
 
         with patch("extensions.bluesky_api.requests.get", return_value=_feed_response(posts)):
-            payload = BlueskyAPI().get_news()
+            payload = bluesky_api().get_news()
 
         assert "A labelled post" not in payload
 
@@ -381,7 +382,7 @@ class TestGetNews:
         posts.append(_post(text="Ein gewoehnlicher Beitrag", langs=("de",)))
 
         with patch("extensions.bluesky_api.requests.get", return_value=_feed_response(posts)):
-            payload = BlueskyAPI().get_news()
+            payload = bluesky_api().get_news()
 
         assert "gewoehnlicher" not in payload
 
@@ -392,7 +393,7 @@ class TestGetNews:
         posts = [_post(text=f"Ordinary post {i}") for i in range(4)]
 
         with patch("extensions.bluesky_api.requests.get", return_value=_feed_response(posts)):
-            payload = BlueskyAPI().get_news()
+            payload = bluesky_api().get_news()
 
         assert payload.count("Ordinary post 0") == 1
 
@@ -400,7 +401,7 @@ class TestGetNews:
         with patch("extensions.bluesky_api.requests.get",
                    return_value=_feed_response([_post()])):
             with pytest.raises(SocialSourceUnusable):
-                BlueskyAPI().get_news()
+                bluesky_api().get_news()
 
     def test_the_payload_is_ordered_by_engagement(self):
         posts = [
@@ -410,7 +411,7 @@ class TestGetNews:
         ]
 
         with patch("extensions.bluesky_api.requests.get", return_value=_feed_response(posts)):
-            payload = BlueskyAPI().get_news()
+            payload = bluesky_api().get_news()
 
         assert payload.index("Loud post") < payload.index("Middling post") < payload.index("Quiet post")
 
@@ -418,6 +419,6 @@ class TestGetNews:
         posts = [_post(text=f"Ordinary post {i}") for i in range(20)]
 
         with patch("extensions.bluesky_api.requests.get", return_value=_feed_response(posts)):
-            payload = BlueskyAPI().get_news(total=4)
+            payload = bluesky_api().get_news(total=4)
 
         assert payload.count("Ordinary post") == 4

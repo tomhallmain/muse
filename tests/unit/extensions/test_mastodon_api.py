@@ -11,10 +11,11 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from extensions.mastodon_api import MastodonAPI, MastodonItem, visible_text
+from extensions.mastodon_api import MastodonItem, visible_text
 from extensions.social_filter import SocialSourceUnusable
 from extensions.soup_utils import WebConnectionException
 from library_data.blacklist import Blacklist, BlacklistItem
+from muse.content_sources import mastodon_api
 from utils.config import config
 
 _INSTANCE = "example.social"
@@ -171,7 +172,7 @@ class TestMastodonItem:
 class TestGetItems:
     def test_statuses_become_items(self):
         with patch("extensions.mastodon_api.requests.get", return_value=_response([_status()] * 3)):
-            items = MastodonAPI().get_items()
+            items = mastodon_api().get_items()
 
         assert len(items) == 3
         assert all(isinstance(item, MastodonItem) for item in items)
@@ -180,31 +181,31 @@ class TestGetItems:
         monkeypatch.setattr(config, "mastodon_instance", "")
 
         with pytest.raises(SocialSourceUnusable):
-            MastodonAPI().get_items()
+            mastodon_api().get_items()
 
     def test_a_blacklisted_instance_is_never_fetched(self):
         Blacklist.set_blacklist([BlacklistItem("badword")])
 
         with patch("extensions.mastodon_api.requests.get") as get:
             with pytest.raises(SocialSourceUnusable):
-                MastodonAPI(instance="badword.social").get_items()
+                mastodon_api(instance="badword.social").get_items()
 
         get.assert_not_called()
 
     def test_a_scheme_in_the_configured_instance_is_tolerated(self):
-        assert MastodonAPI(instance="https://example.social/").instance == _INSTANCE
+        assert mastodon_api(instance="https://example.social/").instance == _INSTANCE
 
     def test_an_instance_requiring_auth_is_unusable_not_a_connection_error(self):
         """Public read being closed is a configuration problem, not a network
         fault, so the DJ should not apologize for connectivity."""
         with patch("extensions.mastodon_api.requests.get", return_value=_response([], 401)):
             with pytest.raises(SocialSourceUnusable):
-                MastodonAPI().get_items()
+                mastodon_api().get_items()
 
     def test_a_server_error_is_a_connection_error(self):
         with patch("extensions.mastodon_api.requests.get", return_value=_response([], 503)):
             with pytest.raises(WebConnectionException):
-                MastodonAPI().get_items()
+                mastodon_api().get_items()
 
     def test_an_unreachable_host_is_a_connection_error(self):
         import requests as requests_mod
@@ -212,13 +213,13 @@ class TestGetItems:
         with patch("extensions.mastodon_api.requests.get",
                    side_effect=requests_mod.ConnectionError("no route")):
             with pytest.raises(WebConnectionException):
-                MastodonAPI().get_items()
+                mastodon_api().get_items()
 
     def test_a_non_list_payload_is_a_connection_error(self):
         with patch("extensions.mastodon_api.requests.get",
                    return_value=_response({"error": "nope"})):
             with pytest.raises(WebConnectionException):
-                MastodonAPI().get_items()
+                mastodon_api().get_items()
 
 
 @pytest.mark.unit
@@ -227,7 +228,7 @@ class TestGetNews:
         statuses = [_status(content=f"<p>Ordinary post {i}</p>") for i in range(5)]
 
         with patch("extensions.mastodon_api.requests.get", return_value=_response(statuses)):
-            payload = MastodonAPI().get_news()
+            payload = mastodon_api().get_news()
 
         assert _INSTANCE in payload
         for i in range(5):
@@ -238,7 +239,7 @@ class TestGetNews:
         statuses.append(_status(content="<p>This one says badword aloud</p>"))
 
         with patch("extensions.mastodon_api.requests.get", return_value=_response(statuses)):
-            payload = MastodonAPI().get_news()
+            payload = mastodon_api().get_news()
 
         assert "badword" not in payload
 
@@ -247,7 +248,7 @@ class TestGetNews:
         statuses.append(_status(content="<p>Ein gewoehnlicher Beitrag</p>", language="de"))
 
         with patch("extensions.mastodon_api.requests.get", return_value=_response(statuses)):
-            payload = MastodonAPI().get_news()
+            payload = mastodon_api().get_news()
 
         assert "gewoehnlicher" not in payload
 
@@ -255,7 +256,7 @@ class TestGetNews:
         statuses = [_status(content=f"<p>Ordinary post {i}</p>", language="en-GB") for i in range(4)]
 
         with patch("extensions.mastodon_api.requests.get", return_value=_response(statuses)):
-            payload = MastodonAPI().get_news()
+            payload = mastodon_api().get_news()
 
         assert "Ordinary post 0" in payload
 
@@ -263,14 +264,14 @@ class TestGetNews:
         statuses = [_status(content=f"<p>Ordinary post {i}</p>", language=None) for i in range(4)]
 
         with patch("extensions.mastodon_api.requests.get", return_value=_response(statuses)):
-            payload = MastodonAPI().get_news()
+            payload = mastodon_api().get_news()
 
         assert "Ordinary post 0" in payload
 
     def test_too_few_survivors_aborts_the_topic(self):
         with patch("extensions.mastodon_api.requests.get", return_value=_response([_status()])):
             with pytest.raises(SocialSourceUnusable):
-                MastodonAPI().get_news()
+                mastodon_api().get_news()
 
     def test_the_payload_is_ordered_by_engagement(self):
         statuses = [
@@ -280,7 +281,7 @@ class TestGetNews:
         ]
 
         with patch("extensions.mastodon_api.requests.get", return_value=_response(statuses)):
-            payload = MastodonAPI().get_news()
+            payload = mastodon_api().get_news()
 
         assert payload.index("Loud post") < payload.index("Middling post") < payload.index("Quiet post")
 
@@ -288,6 +289,6 @@ class TestGetNews:
         statuses = [_status(content=f"<p>Ordinary post {i}</p>") for i in range(20)]
 
         with patch("extensions.mastodon_api.requests.get", return_value=_response(statuses)):
-            payload = MastodonAPI().get_news(total=4)
+            payload = mastodon_api().get_news(total=4)
 
         assert payload.count("Ordinary post") == 4

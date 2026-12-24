@@ -47,7 +47,7 @@ class WeatherWindow(SmartWindow):
         WeatherWindow.top_level = self
         self.master = master
         self.app_actions = app_actions
-        self.open_weather_api = OpenWeatherAPI()
+        self.open_weather_api = OpenWeatherAPI(config.open_weather_api_key)
 
         self.weather_result.connect(self._on_weather_result)
 

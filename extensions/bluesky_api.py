@@ -27,6 +27,7 @@ from typing import List, Optional
 import requests
 
 from extensions.social_filter import (
+    SocialGates,
     SocialSourceUnusable,
     assemble_payload,
     filter_items,
@@ -34,7 +35,6 @@ from extensions.social_filter import (
     source_is_blacklisted,
 )
 from extensions.soup_utils import WebConnectionException
-from utils.config import config
 from lib.logging_setup import get_logger
 from lib.translations import I18N
 
@@ -124,13 +124,17 @@ class BlueskyItem:
 
 class BlueskyAPI:
 
-    def __init__(self, feeds: Optional[List[str]] = None) -> None:
-        configured = feeds if feeds is not None else config.bluesky_feeds
-        self.feeds = [uri.strip() for uri in configured if uri and uri.strip()]
+    def __init__(self, feeds: List[str], *, gates: SocialGates, languages: List[str],
+                 handle: Optional[str] = None, app_password: Optional[str] = None) -> None:
+        self.feeds = [uri.strip() for uri in feeds if uri and uri.strip()]
+        self._gates = gates
+        self._languages = languages
+        self._handle = handle
+        self._app_password = app_password
         self._token = None
 
     def _has_credentials(self) -> bool:
-        return bool(config.bluesky_handle) and bool(config.bluesky_app_password)
+        return bool(self._handle) and bool(self._app_password)
 
     def _allowed_feeds(self) -> List[str]:
         """The configured feed list, minus blacklisted names, sampled down.
@@ -138,7 +142,7 @@ class BlueskyAPI:
         The feed list is the source gate for this topic; there is no path here
         that reads an unfiltered firehose.
         """
-        allowed = [uri for uri in self.feeds if not source_is_blacklisted(feed_name(uri))]
+        allowed = [uri for uri in self.feeds if not source_is_blacklisted(feed_name(uri), self._gates)]
         if not allowed:
             raise SocialSourceUnusable(
                 "No Bluesky feeds are configured (bluesky_feeds)" if not self.feeds
@@ -160,8 +164,8 @@ class BlueskyAPI:
         try:
             response = requests.post(
                 url,
-                json={"identifier": config.bluesky_handle,
-                      "password": config.bluesky_app_password},
+                json={"identifier": self._handle,
+                      "password": self._app_password},
                 headers={"User-Agent": _USER_AGENT},
                 timeout=_TIMEOUT_SECONDS,
             )
@@ -169,7 +173,7 @@ class BlueskyAPI:
             raise WebConnectionException(f"Failed to reach {url}: {e}")
         if response.status_code in (400, 401, 403):
             raise SocialSourceUnusable(
-                f"Bluesky rejected the app password for {config.bluesky_handle} "
+                f"Bluesky rejected the app password for {self._handle} "
                 f"(HTTP {response.status_code}); check bluesky_app_password"
             )
         if not response.ok:
@@ -275,7 +279,7 @@ class BlueskyAPI:
     def _in_configured_language(self, items: List[BlueskyItem]) -> List[BlueskyItem]:
         """Items the DJ can read out. A feed is multilingual, and an unset
         language is left in rather than guessed at."""
-        allowed = [code.lower() for code in config.bluesky_languages]
+        allowed = [code.lower() for code in self._languages]
         if not allowed:
             return items
         return [i for i in items
@@ -288,13 +292,7 @@ class BlueskyAPI:
         same way for all of them.
         """
         items = self._without_reposts(self._in_configured_language(self.get_items()))
-        items = filter_items(
-            items,
-            min_score=config.bluesky_min_score,
-            max_age_hours=config.bluesky_max_age_hours,
-            min_surviving=config.social_min_surviving_items,
-            max_rejection_ratio=config.social_max_rejection_ratio,
-        )
+        items = filter_items(items, self._gates)
         items.sort(key=lambda item: item.score, reverse=True)
         feeds = sorted({item.feed for item in items})
         return assemble_payload(

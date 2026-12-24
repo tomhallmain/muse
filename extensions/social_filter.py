@@ -16,16 +16,30 @@ objectionable.
 """
 
 import datetime
-from typing import List, Optional
+from dataclasses import dataclass
+from typing import Callable, Collection, List, Optional
 
-from library_data.blacklist import Blacklist
-from utils.globals import BlacklistItemType
 from lib.logging_setup import get_logger
 from lib.translations import I18N
 
 _ = I18N._
 
 logger = get_logger(__name__)
+
+
+@dataclass(frozen=True)
+class SocialGates:
+    """The thresholds and blacklist lookups a fetched set is filtered by.
+
+    Both lookups return the matches they found, empty for none. They have no
+    default, so a source cannot be built without a blacklist by oversight.
+    """
+    min_score: int
+    max_age_hours: float
+    min_surviving: int
+    max_rejection_ratio: float
+    find_blacklisted: Callable[[str], Collection[str]]
+    find_blacklisted_source: Callable[[str], Collection[str]]
 
 
 class SocialSourceUnusable(Exception):
@@ -57,22 +71,17 @@ def iso_age_hours(timestamp) -> float:
     return max(0.0, (now - stamp).total_seconds() / 3600.0)
 
 
-def source_is_blacklisted(name: str) -> bool:
-    """Whether a community or instance name is itself blacklisted.
-
-    Checked as a CHANNEL, the type the extension downloader already uses for
-    video channels, so a name blacklisted once is blacklisted everywhere.
-    """
+def source_is_blacklisted(name: str, gates: SocialGates) -> bool:
+    """Whether a community or instance name is itself blacklisted."""
     if not name:
         return False
-    items = Blacklist.find_blacklisted_items(name, item_type=BlacklistItemType.CHANNEL)
-    if items:
-        logger.info(f"Social source blacklisted: {name} ({list(items.keys())})")
-        return True
-    return False
+    matches = list(gates.find_blacklisted_source(name))
+    if matches:
+        logger.info(f"Social source blacklisted: {name} ({matches})")
+    return bool(matches)
 
 
-def _metadata_rejection(item, min_score: int, max_age_hours: float) -> Optional[str]:
+def _metadata_rejection(item, gates: SocialGates) -> Optional[str]:
     """Why the platform's own metadata disqualifies an item, or None.
 
     Runs before any text matching: these flags are authoritative and free.
@@ -81,28 +90,21 @@ def _metadata_rejection(item, min_score: int, max_age_hours: float) -> Optional[
         return "flagged sensitive"
     if item.restricted:
         return "not public"
-    if item.score < min_score:
-        return f"score {item.score} below {min_score}"
-    if item.age_hours > max_age_hours:
-        return f"{item.age_hours:.0f}h old, over {max_age_hours}h"
+    if item.score < gates.min_score:
+        return f"score {item.score} below {gates.min_score}"
+    if item.age_hours > gates.max_age_hours:
+        return f"{item.age_hours:.0f}h old, over {gates.max_age_hours}h"
     if not item.title.strip():
         return "no text"
     return None
 
 
-def _blacklist_rejection(item) -> Optional[str]:
-    tags = list(Blacklist.find_blacklisted_items(item.filter_text).keys())
+def _blacklist_rejection(item, gates: SocialGates) -> Optional[str]:
+    tags = list(gates.find_blacklisted(item.filter_text))
     return f"blacklisted: {tags}" if tags else None
 
 
-def filter_items(
-    items: List,
-    *,
-    min_score: int,
-    max_age_hours: float,
-    min_surviving: int,
-    max_rejection_ratio: float,
-) -> List:
+def filter_items(items: List, gates: SocialGates) -> List:
     """Items fit to hand to the LLM.
 
     Raises SocialSourceUnusable when too few survive, or when too large a share
@@ -116,7 +118,7 @@ def filter_items(
 
     kept = []
     for item in items:
-        reason = _metadata_rejection(item, min_score, max_age_hours) or _blacklist_rejection(item)
+        reason = _metadata_rejection(item, gates) or _blacklist_rejection(item, gates)
         if reason is None:
             kept.append(item)
         else:
@@ -126,13 +128,13 @@ def filter_items(
     ratio = rejected / len(items)
     logger.info(f"Social filter kept {len(kept)} of {len(items)} items ({ratio:.0%} rejected)")
 
-    if len(kept) < min_surviving:
+    if len(kept) < gates.min_surviving:
         raise SocialSourceUnusable(
-            f"Only {len(kept)} of {len(items)} items survived filtering, need {min_surviving}"
+            f"Only {len(kept)} of {len(items)} items survived filtering, need {gates.min_surviving}"
         )
-    if ratio > max_rejection_ratio:
+    if ratio > gates.max_rejection_ratio:
         raise SocialSourceUnusable(
-            f"{ratio:.0%} of {len(items)} items were rejected, over the {max_rejection_ratio:.0%} "
+            f"{ratio:.0%} of {len(items)} items were rejected, over the {gates.max_rejection_ratio:.0%} "
             f"limit -- the survivors are a biased remnant"
         )
     return kept

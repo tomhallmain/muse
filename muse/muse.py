@@ -5,12 +5,6 @@ import time
 import traceback
 from typing import Optional, List, Callable
 
-from extensions.hacker_news_souper import HackerNewsSouper
-from extensions.bluesky_api import BlueskyAPI
-from extensions.mastodon_api import MastodonAPI
-from extensions.reddit_api import RedditAPI
-from extensions.news_api import NewsAPI
-from extensions.open_weather import OpenWeatherAPI
 from extensions.social_filter import SocialSourceUnusable
 from extensions.soup_utils import WebConnectionException
 from extensions.wiki_opensearch_api import WikiOpenSearchAPI
@@ -18,6 +12,7 @@ from extensions.llm import LLMResponseException
 from extensions.llm_adapter import LLM
 from library_data.blacklist import Blacklist, BlacklistException
 from library_data.media_track import MediaTrack
+from muse import content_sources
 from muse.dj_persona import DJPersona
 from muse.intro_type import determine_intro_type
 from muse.muse_memory import muse_memory
@@ -90,12 +85,6 @@ class Muse:
             self.voice = Voice(initial_voice, run_context=self._run_context)
             self.wiki_search = WikiOpenSearchAPI(language_code=Utils.get_default_user_language())
             
-        self.open_weather_api = OpenWeatherAPI()
-        self.news_api = NewsAPI()
-        self.hacker_news_souper = HackerNewsSouper()
-        self.reddit_api = RedditAPI()
-        self.bluesky_api = BlueskyAPI()
-        self.mastodon_api = MastodonAPI()
         self.prompter = Prompter()
         self.has_started_prep = False
         self.preparation_id = None # TODO pass a prep ID along with the speech request so things can be deleted before spoke if necessary.
@@ -619,22 +608,22 @@ class Muse:
         return topic_succeeded
 
     def talk_about_weather(self, city="Washington", spot_profile=None):
-        weather = self.open_weather_api.get_weather_for_city(city)
+        weather = content_sources.open_weather_api().get_weather_for_city(city)
         weather_summary = self.generate_text(
             self.get_prompt(Topic.WEATHER) + city + ":\n\n" + str(weather))
         self.say_at_some_point(weather_summary, spot_profile, Topic.WEATHER)
 
     def talk_about_news(self, topic=None, spot_profile=None):
         if topic == Topic.HACKERNEWS:
-            news = self.hacker_news_souper.get_news(total=15)
+            news = content_sources.hacker_news().get_news(total=15)
         elif topic == Topic.REDDIT:
-            news = self.reddit_api.get_news()
+            news = content_sources.reddit_api().get_news()
         elif topic == Topic.BLUESKY:
-            news = self.bluesky_api.get_news()
+            news = content_sources.bluesky_api().get_news()
         elif topic == Topic.MASTODON:
-            news = self.mastodon_api.get_news()
+            news = content_sources.mastodon_api().get_news()
         else:
-            news = self.news_api.get_news(topic=topic)
+            news = content_sources.news_api().get_news(topic=topic)
         news_summary = self.generate_text(
             self.get_prompt(topic) + "\n\n" + str(news),
             exempt_prompt_violations=topic.exempts_prompt_violations())

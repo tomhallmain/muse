@@ -12,7 +12,7 @@ from typing import Optional
 
 from lib.app_paths import cache_dir, resource_path
 from lib.encryptor import symmetric_decrypt_data_from_file, symmetric_encrypt_data_to_file
-from utils.globals import AppInfo
+from lib.app_info import AppInfo
 from lib.logging_setup import get_logger
 from lib.translations import I18N
 from lib.utils import Utils

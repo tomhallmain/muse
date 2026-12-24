@@ -103,6 +103,17 @@ def _pin_key_backup_dir() -> None:
         os.environ["MUSE_KEY_BACKUP_DIR"] = os.path.join(cache_dir, "key_backup")
 
 
+def _pin_sleep_prevention_dir() -> None:
+    """Keep lib.sleep_prevention's state file inside the throwaway directory.
+
+    The real one is shared with other running applications, and the module
+    rewrites it from an exit handler, after every fixture has been undone.
+    """
+    cache_dir = os.environ.get("MUSE_CACHE_DIR")
+    if cache_dir:
+        os.environ["SLEEP_PREVENTION_STATE_DIR"] = os.path.join(cache_dir, "sleep_prevention")
+
+
 def apply() -> None:
     global _applied
     # The temp dirs come before the first project import, which the keyring
@@ -112,6 +123,7 @@ def apply() -> None:
         _redirect_user_data()
     _install_fake_keyring()
     _pin_key_backup_dir()
+    _pin_sleep_prevention_dir()
     _applied = True
 
 

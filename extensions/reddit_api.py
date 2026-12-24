@@ -20,13 +20,13 @@ from typing import List, Optional
 import requests
 
 from extensions.social_filter import (
+    SocialGates,
     SocialSourceUnusable,
     assemble_payload,
     filter_items,
     source_is_blacklisted,
 )
 from extensions.soup_utils import WebConnectionException
-from utils.config import config
 from lib.logging_setup import get_logger
 from lib.translations import I18N
 
@@ -101,14 +101,17 @@ class RedditItem:
 
 class RedditAPI:
 
-    def __init__(self, subreddits: Optional[List[str]] = None) -> None:
-        configured = subreddits if subreddits is not None else config.reddit_subreddits
+    def __init__(self, subreddits: List[str], *, gates: SocialGates,
+                 client_id: Optional[str] = None, client_secret: Optional[str] = None) -> None:
         self.subreddits = [name.strip().lstrip("/").removeprefix("r/")
-                           for name in configured if name and name.strip()]
+                           for name in subreddits if name and name.strip()]
+        self._gates = gates
+        self._client_id = client_id
+        self._client_secret = client_secret
         self._reddit = None
 
     def _has_credentials(self) -> bool:
-        return bool(config.reddit_client_id) and bool(config.reddit_client_secret)
+        return bool(self._client_id) and bool(self._client_secret)
 
     def _allowed_subreddits(self) -> List[str]:
         """The configured allowlist, minus blacklisted names, sampled down.
@@ -117,7 +120,7 @@ class RedditAPI:
         cannot be filtered into safety by keyword matching, so there is no
         path here that reads r/all or r/popular.
         """
-        allowed = [name for name in self.subreddits if not source_is_blacklisted(name)]
+        allowed = [name for name in self.subreddits if not source_is_blacklisted(name, self._gates)]
         if not allowed:
             raise SocialSourceUnusable(
                 "No usable subreddits are configured" if not self.subreddits
@@ -161,8 +164,8 @@ class RedditAPI:
             import praw
 
             self._reddit = praw.Reddit(
-                client_id=config.reddit_client_id,
-                client_secret=config.reddit_client_secret,
+                client_id=self._client_id,
+                client_secret=self._client_secret,
                 user_agent=_USER_AGENT,
             )
         return self._reddit
@@ -248,13 +251,7 @@ class RedditAPI:
         topic handler dispatches the same way for all of them.
         """
         items = self._without_announcements(self.get_items())
-        items = filter_items(
-            items,
-            min_score=config.reddit_min_score,
-            max_age_hours=config.reddit_max_age_hours,
-            min_surviving=config.social_min_surviving_items,
-            max_rejection_ratio=config.social_max_rejection_ratio,
-        )
+        items = filter_items(items, self._gates)
         items.sort(key=lambda item: item.score, reverse=True)
         sources = sorted({item.source for item in items})
         return assemble_payload(

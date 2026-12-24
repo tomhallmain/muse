@@ -10,9 +10,10 @@ password path is the only one.
 
 import pytest
 
-from extensions.bluesky_api import BlueskyAPI, BlueskyItem
+from extensions.bluesky_api import BlueskyItem
 from extensions.social_filter import SocialSourceUnusable
 from library_data.blacklist import Blacklist
+from muse.content_sources import bluesky_api
 from utils.config import config
 
 # Pinned rather than read from config so the user's own feed list does not
@@ -30,7 +31,7 @@ def api(monkeypatch):
     monkeypatch.setattr(config, "bluesky_max_age_hours", 24)
     monkeypatch.setattr(config, "social_min_surviving_items", 3)
     monkeypatch.setattr(config, "social_max_rejection_ratio", 0.4)
-    return BlueskyAPI(feeds=[_FEED])
+    return bluesky_api(feeds=[_FEED])
 
 
 class TestUnauthenticatedAccess:

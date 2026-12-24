@@ -21,7 +21,6 @@ _ALLOWED = {
 
 # Imports that break the rule and are still to be resolved. Only ever shrinks.
 _OPEN_EXCEPTIONS = {
-    ("extensions/bluesky_api.py", "utils.config"),
     ("extensions/extension_filer.py", "library_data.media_track"),
     ("extensions/extension_filer.py", "utils.config"),
     ("extensions/extension_filer.py", "utils.globals"),
@@ -35,24 +34,12 @@ _OPEN_EXCEPTIONS = {
     ("extensions/extension_manager.py", "utils.config"),
     ("extensions/extension_manager.py", "utils.globals"),
     ("extensions/extension_manager.py", "utils.name_ops"),
-    ("extensions/hacker_news_souper.py", "library_data.blacklist"),
     ("extensions/lastfm_api.py", "utils.config"),
     ("extensions/lastfm_api.py", "utils.db"),
     ("extensions/library_extender.py", "utils.app_info_cache"),
     ("extensions/library_extender.py", "utils.config"),
-    ("extensions/library_extender_q_dict.py", "utils.globals"),
     ("extensions/llm_adapter.py", "utils.llm_config"),
-    ("extensions/mastodon_api.py", "utils.config"),
     ("extensions/musicbrainz_api.py", "utils.db"),
-    ("extensions/news_api.py", "library_data.blacklist"),
-    ("extensions/news_api.py", "utils.config"),
-    ("extensions/open_weather.py", "utils.config"),
-    ("extensions/reddit_api.py", "utils.config"),
-    ("extensions/social_filter.py", "library_data.blacklist"),
-    ("extensions/social_filter.py", "utils.globals"),
-    ("lib/multi_display_qt.py", "utils.app_info_cache"),
-    ("lib/sleep_prevention.py", "utils.globals"),
-    ("lib/vlc_plugin_cache.py", "utils.config"),
 }
 
 
