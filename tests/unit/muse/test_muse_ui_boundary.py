@@ -1,5 +1,5 @@
 """
-muse/ is the UI-framework-agnostic playback/DJ core: no module in it may import
+muse/core and muse/integrations are independent of the UI framework: no module in them may import
 ui_qt or PySide6 at runtime. Imports under `if TYPE_CHECKING:` are allowed,
 since they exist only for type hints.
 
@@ -12,6 +12,7 @@ from pathlib import Path
 import pytest
 
 MUSE_DIR = Path(__file__).resolve().parents[3] / "muse"
+CHECKED_DIRS = [MUSE_DIR / "core", MUSE_DIR / "integrations"]
 FORBIDDEN_ROOTS = {"ui_qt", "PySide6"}
 
 
@@ -41,17 +42,17 @@ def _runtime_imports(tree: ast.AST):
 
 def _violations():
     found = []
-    for path in sorted(MUSE_DIR.glob("*.py")):
+    for path in sorted(p for folder in CHECKED_DIRS for p in folder.glob("*.py")):
         tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
         for lineno, module in _runtime_imports(tree):
             if module.split(".")[0] in FORBIDDEN_ROOTS:
-                found.append(f"muse/{path.name}:{lineno} imports {module}")
+                found.append(f"{path.relative_to(MUSE_DIR.parent).as_posix()}:{lineno} imports {module}")
     return found
 
 
 @pytest.mark.unit
 def test_muse_sources_found():
-    assert any(MUSE_DIR.glob("*.py"))
+    assert all(any(folder.glob("*.py")) for folder in CHECKED_DIRS)
 
 
 @pytest.mark.unit

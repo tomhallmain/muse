@@ -3,7 +3,7 @@
 import pytest
 from PySide6.QtWidgets import QDialog
 
-from muse.sort_config import SortConfig
+from muse.core.sort_config import SortConfig
 from tests.utils.qt_test_helpers import process_events_for
 
 

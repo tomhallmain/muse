@@ -6,8 +6,8 @@ proxy missing here breaks basic playback rather than a narrow feature.
 """
 import pytest
 
-from muse.playback_config import PlaybackConfig
-from muse.playback_config_master import PlaybackConfigMaster
+from muse.core.playback_config import PlaybackConfig
+from muse.core.playback_config_master import PlaybackConfigMaster
 
 
 @pytest.mark.unit

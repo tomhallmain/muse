@@ -156,7 +156,7 @@ def wait_for_playback(timeout: float = 15.0,
     Raises ``AssertionError`` if playback does not start within *timeout*
     seconds (plus an optional *extra_settle* grace period).
     """
-    from muse.playback_state import PlaybackStateManager
+    from muse.core.playback_state import PlaybackStateManager
 
     print(f"\n=== Waiting up to {timeout}s for playback to start ===")
     deadline = time.time() + timeout
@@ -194,7 +194,7 @@ def wait_for_track_change(played_count_before: int,
     Returns ``True`` if a track change was detected, ``False`` on timeout.
     Prints progress every 30 s.
     """
-    from muse.playback_state import PlaybackStateManager
+    from muse.core.playback_state import PlaybackStateManager
 
     print(f"  Waiting for track change (current played count: {played_count_before})...")
     start = time.time()

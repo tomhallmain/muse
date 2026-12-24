@@ -1,4 +1,4 @@
-"""Unit tests for saturation in muse/track_affinity.py.
+"""Unit tests for saturation in muse/core/track_affinity.py.
 
 Saturation answers "what has the listener had enough of", measured in listening
 time. The log is process-wide, so every test here clears it first.
@@ -8,7 +8,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from muse.track_affinity import (
+from muse.core.track_affinity import (
     SATURATION_HALF_LIFE_SECONDS,
     SATURATION_SECONDS_THRESHOLD,
     affinity,
@@ -109,7 +109,7 @@ class TestListeningLog:
         assert saturation_reference().values["composer"] == {"mozart"}
 
     def test_saturation_decays(self):
-        import muse.track_affinity as module
+        import muse.core.track_affinity as module
 
         record_listening(_Track(composer="Mozart", seconds=SATURATION_SECONDS_THRESHOLD * 1.5))
         assert saturation_reference() is not None

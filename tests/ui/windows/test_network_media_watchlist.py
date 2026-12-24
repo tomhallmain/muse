@@ -8,7 +8,7 @@ from tests.utils.qt_test_helpers import process_events_for
 @pytest.fixture(autouse=True)
 def empty_watchlist():
     """An empty list, and no evaluator left over from another test's cache."""
-    from muse.radio_watchlist import save_entries, watchlist_service
+    from muse.core.radio_watchlist import save_entries, watchlist_service
     save_entries([])
     watchlist_service._novelty = None
     yield
@@ -30,7 +30,7 @@ class TestWatchlistDiscovery:
     def test_discovery_mode_swaps_the_match_fields_for_the_classical_setting(
         self, qapp, qt_master, mock_app_actions
     ):
-        from muse.radio_watchlist import MODE_NOVEL
+        from muse.core.radio_watchlist import MODE_NOVEL
 
         window = _window(qt_master, mock_app_actions)
         assert window._watch_match_rows.isVisible()
@@ -44,7 +44,7 @@ class TestWatchlistDiscovery:
     def test_adding_a_discovery_entry_stores_its_mode_and_classical_setting(
         self, qapp, qt_master, mock_app_actions
     ):
-        from muse.radio_watchlist import MODE_NOVEL, load_entries
+        from muse.core.radio_watchlist import MODE_NOVEL, load_entries
 
         window = _window(qt_master, mock_app_actions)
         window._watch_uuid_entry.setText("uuid-1")
@@ -64,7 +64,7 @@ class TestWatchlistDiscovery:
     def test_suppressed_suggestions_are_counted_and_can_be_cleared(
         self, qapp, qt_master, mock_app_actions, monkeypatch
     ):
-        from muse.radio_watchlist import watchlist_service
+        from muse.core.radio_watchlist import watchlist_service
         from lib.translations import I18N
 
         state = {"count": 2}

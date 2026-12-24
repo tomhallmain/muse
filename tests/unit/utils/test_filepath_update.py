@@ -566,7 +566,7 @@ class TestLibFileDelete:
 
 class TestPlaylistFileDelete:
     def test_removes_from_recently_played_filepaths(self):
-        from muse.playlist import Playlist
+        from muse.core.playlist import Playlist
         from utils.filepath_update import _playlist_file_delete
 
         Playlist.recently_played_filepaths = [P_TRACK, P_TRACK_NEW]
@@ -577,7 +577,7 @@ class TestPlaylistFileDelete:
         assert P_TRACK_NEW in Playlist.recently_played_filepaths
 
     def test_persists_removal_to_app_info_cache(self):
-        from muse.playlist import Playlist
+        from muse.core.playlist import Playlist
         from utils.app_info_cache import app_info_cache
         from utils.globals import HistoryType
         from utils.filepath_update import _playlist_file_delete

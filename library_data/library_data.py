@@ -315,7 +315,7 @@ class LibraryDataSearch:
                     scores[filepath] = 0.0
             if not texts:
                 return False
-            from muse.track_affinity import cosine_similarity, embed_texts
+            from muse.core.track_affinity import cosine_similarity, embed_texts
             vectors = embed_texts([query_text] + texts)
             if not vectors or len(vectors) != len(texts) + 1:
                 return False

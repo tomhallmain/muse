@@ -1,4 +1,4 @@
-"""Unit tests for muse/playback.py.
+"""Unit tests for muse/core/playback.py.
 
 Strategy: patch the module-level `INSTANCE` so that `Playback.__init__`'s
 `INSTANCE.media_player_new()` call returns a MagicMock.  All VLC media-player
@@ -32,7 +32,7 @@ def mock_vlc_instance(monkeypatch):
     accidental real-VLC calls even if a test constructs Playback directly
     instead of going through the `playback` fixture.
     """
-    import muse.playback as playback_mod
+    import muse.core.playback as playback_mod
     mock_inst = MagicMock()
     mock_inst.media_player_new.return_value = MagicMock()
     monkeypatch.setattr(playback_mod, "INSTANCE", mock_inst)
@@ -42,8 +42,8 @@ def mock_vlc_instance(monkeypatch):
 @pytest.fixture
 def playback(mock_vlc_instance, mock_data_callbacks):
     """A Playback with an empty playlist and no run/ui context."""
-    from muse.playback import Playback
-    from muse.playback_config import PlaybackConfig
+    from muse.core.playback import Playback
+    from muse.core.playback_config import PlaybackConfig
     pc = PlaybackConfig(data_callbacks=mock_data_callbacks, explicit_tracks=[])
     return Playback(playback_config=pc, ui_callbacks=None, run=None)
 
@@ -68,8 +68,8 @@ def mock_track():
 @pytest.mark.unit
 class TestPlaybackInit:
     def test_vlc_media_player_created_from_instance(self, mock_vlc_instance, mock_data_callbacks):
-        from muse.playback import Playback
-        from muse.playback_config import PlaybackConfig
+        from muse.core.playback import Playback
+        from muse.core.playback_config import PlaybackConfig
         pc = PlaybackConfig(data_callbacks=mock_data_callbacks, explicit_tracks=[])
         Playback(playback_config=pc, ui_callbacks=None, run=None)
         mock_vlc_instance.media_player_new.assert_called_once()
@@ -423,7 +423,7 @@ class TestStartAlbumArtworkConsistency:
     @pytest.fixture
     def spy(self, playback, monkeypatch):
         """Records synchronous runs and spawned threads separately."""
-        import muse.playback as playback_mod
+        import muse.core.playback as playback_mod
         sync = MagicMock(return_value=False)
         threads = MagicMock()
         monkeypatch.setattr(playback, "_ensure_album_artwork", sync)
@@ -519,7 +519,7 @@ class TestDelayHoldsTheSpinningRecord:
         def _boom(_seconds):
             raise KeyboardInterrupt
 
-        import muse.playback as playback_mod
+        import muse.core.playback as playback_mod
         monkeypatch.setattr(playback_mod.time, "sleep", _boom)
 
         with pytest.raises(KeyboardInterrupt):
@@ -553,7 +553,7 @@ class TestDelayHoldsTheSpinningRecord:
 class TestRandomImageAsset:
     def _capture_patterns(self, monkeypatch, filenames):
         """Record the patterns handed to the asset lookup, and control its result."""
-        import muse.playback as playback_mod
+        import muse.core.playback as playback_mod
         captured = []
 
         def fake_get_assets_filenames(filename_filter=None):
@@ -599,7 +599,7 @@ class TestRandomImageAsset:
 def _spot_profile(track, previous_track=None, prepared=True, says_something=True,
                   preparation_time=100.0, overwritten_time=None):
     """A MuseSpotProfile with only the fields this behaviour reads."""
-    from muse.muse_spot_profile import MuseSpotProfile
+    from muse.core.muse_spot_profile import MuseSpotProfile
     profile = MuseSpotProfile.__new__(MuseSpotProfile)
     profile.track = track
     profile.previous_track = previous_track

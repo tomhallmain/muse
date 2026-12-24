@@ -84,7 +84,7 @@ def scale_dims(dims, max_dims, maximize=False):
 class MediaFrame(QFrame):
     """
     Display image (with pan/zoom via QGraphicsView) and optional in-window video via VLC.
-    Provides winId() for VLC embedding (used by muse/playback.py).
+    Provides winId() for VLC embedding (used by muse/core/playback.py).
     """
 
     seek_requested = Signal(int)
@@ -499,6 +499,6 @@ class MediaFrame(QFrame):
         self._controls_overlay.dismiss()
 
     def get_media_frame_handle(self):
-        """Return window id for VLC embedding (muse/playback.py)."""
+        """Return window id for VLC embedding (muse/core/playback.py)."""
         wid = self.winId()
         return int(wid) if wid else None

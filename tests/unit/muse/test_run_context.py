@@ -1,5 +1,5 @@
 """
-Unit tests for muse/run_context.py.
+Unit tests for muse/core/run_context.py.
 
 Run.execute() calls RunContext.reset() at the start of each run, so after a
 reset nothing from the previous run (including a cancel) may remain.
@@ -7,7 +7,7 @@ reset nothing from the previous run (including a cancel) may remain.
 
 import pytest
 
-from muse.run_context import RunContext, UserAction
+from muse.core.run_context import RunContext, UserAction
 
 
 @pytest.mark.unit

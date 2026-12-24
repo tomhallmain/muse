@@ -4,8 +4,8 @@ from types import SimpleNamespace
 
 import pytest
 
-import muse.playback as playback_module
-from muse.playback import Playback
+import muse.core.playback as playback_module
+from muse.core.playback import Playback
 
 
 def _track(**overrides):

@@ -1,10 +1,10 @@
-"""Unit tests for muse/run_config.py."""
+"""Unit tests for muse/core/run_config.py."""
 
 from types import SimpleNamespace
 
 import pytest
 
-from muse.run_config import RunConfig
+from muse.core.run_config import RunConfig
 
 
 @pytest.mark.unit

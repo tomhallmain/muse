@@ -407,7 +407,7 @@ def _lib_directory(old_dir: str, new_dir: str) -> None:
 # ---------------------------------------------------------------------------
 
 def _playlist_file(old_path: str, new_path: str) -> None:
-    from muse.playlist import Playlist
+    from muse.core.playlist import Playlist
     from utils.globals import HistoryType
     key = HistoryType.TRACKS.value
 
@@ -426,7 +426,7 @@ def _playlist_file(old_path: str, new_path: str) -> None:
 
 
 def _playlist_directory(old_dir: str, new_dir: str) -> None:
-    from muse.playlist import Playlist
+    from muse.core.playlist import Playlist
     from utils.globals import HistoryType
     key = HistoryType.TRACKS.value
 
@@ -447,7 +447,7 @@ def _playlist_directory(old_dir: str, new_dir: str) -> None:
 # ---------------------------------------------------------------------------
 
 def _session_file(old_path: str, new_path: str) -> None:
-    from muse.playback_session import LAST_SESSION_KEY
+    from muse.core.playback_session import LAST_SESSION_KEY
     from utils.app_info_cache import app_info_cache
 
     session = app_info_cache.get(LAST_SESSION_KEY)
@@ -475,7 +475,7 @@ def _session_file(old_path: str, new_path: str) -> None:
 
 
 def _session_directory(old_dir: str, new_dir: str) -> None:
-    from muse.playback_session import LAST_SESSION_KEY
+    from muse.core.playback_session import LAST_SESSION_KEY
     from utils.app_info_cache import app_info_cache
 
     session = app_info_cache.get(LAST_SESSION_KEY)
@@ -555,8 +555,8 @@ def _patch_descriptor_list_dir(descriptors: list, old_dir: str, new_dir: str) ->
 
 
 def _playlist_descriptors_file(old_path: str, new_path: str) -> None:
-    from muse.playlist_descriptor import PLAYLIST_DESCRIPTORS_CACHE_KEY
-    from muse.playback_session import RECENT_DESCRIPTORS_KEY
+    from muse.core.playlist_descriptor import PLAYLIST_DESCRIPTORS_CACHE_KEY
+    from muse.core.playback_session import RECENT_DESCRIPTORS_KEY
     from utils.app_info_cache import app_info_cache
 
     raw = app_info_cache.get(PLAYLIST_DESCRIPTORS_CACHE_KEY, {})
@@ -573,8 +573,8 @@ def _playlist_descriptors_file(old_path: str, new_path: str) -> None:
 
 
 def _playlist_descriptors_directory(old_dir: str, new_dir: str) -> None:
-    from muse.playlist_descriptor import PLAYLIST_DESCRIPTORS_CACHE_KEY
-    from muse.playback_session import RECENT_DESCRIPTORS_KEY
+    from muse.core.playlist_descriptor import PLAYLIST_DESCRIPTORS_CACHE_KEY
+    from muse.core.playback_session import RECENT_DESCRIPTORS_KEY
     from utils.app_info_cache import app_info_cache
 
     raw = app_info_cache.get(PLAYLIST_DESCRIPTORS_CACHE_KEY, {})
@@ -678,7 +678,7 @@ def _lib_file_delete(filepath: str) -> None:
 
 
 def _playlist_file_delete(filepath: str) -> None:
-    from muse.playlist import Playlist
+    from muse.core.playlist import Playlist
     from utils.globals import HistoryType
     from utils.app_info_cache import app_info_cache
     key = HistoryType.TRACKS.value
@@ -694,7 +694,7 @@ def _playlist_file_delete(filepath: str) -> None:
 
 
 def _session_file_delete(filepath: str) -> None:
-    from muse.playback_session import LAST_SESSION_KEY
+    from muse.core.playback_session import LAST_SESSION_KEY
     from utils.app_info_cache import app_info_cache
 
     session = app_info_cache.get(LAST_SESSION_KEY)
@@ -741,8 +741,8 @@ def _favorites_file_delete(filepath: str) -> None:
 
 
 def _playlist_descriptors_file_delete(filepath: str) -> None:
-    from muse.playlist_descriptor import PLAYLIST_DESCRIPTORS_CACHE_KEY
-    from muse.playback_session import RECENT_DESCRIPTORS_KEY
+    from muse.core.playlist_descriptor import PLAYLIST_DESCRIPTORS_CACHE_KEY
+    from muse.core.playback_session import RECENT_DESCRIPTORS_KEY
     from utils.app_info_cache import app_info_cache
 
     def _remove_from_desc(data: dict) -> bool:
@@ -834,7 +834,7 @@ def _lib_directory_delete(dir_path: str) -> None:
 
 
 def _playlist_directory_delete(dir_path: str) -> None:
-    from muse.playlist import Playlist
+    from muse.core.playlist import Playlist
     from utils.globals import HistoryType
     from utils.app_info_cache import app_info_cache
     key = HistoryType.TRACKS.value
@@ -850,7 +850,7 @@ def _playlist_directory_delete(dir_path: str) -> None:
 
 
 def _session_directory_delete(dir_path: str) -> None:
-    from muse.playback_session import LAST_SESSION_KEY
+    from muse.core.playback_session import LAST_SESSION_KEY
     from utils.app_info_cache import app_info_cache
 
     session = app_info_cache.get(LAST_SESSION_KEY)
@@ -909,8 +909,8 @@ def _prune_descriptor_directory(data: dict, dir_path: str) -> bool:
 
 
 def _playlist_descriptors_directory_delete(dir_path: str) -> None:
-    from muse.playlist_descriptor import PLAYLIST_DESCRIPTORS_CACHE_KEY
-    from muse.playback_session import RECENT_DESCRIPTORS_KEY
+    from muse.core.playlist_descriptor import PLAYLIST_DESCRIPTORS_CACHE_KEY
+    from muse.core.playback_session import RECENT_DESCRIPTORS_KEY
     from utils.app_info_cache import app_info_cache
 
     raw = app_info_cache.get(PLAYLIST_DESCRIPTORS_CACHE_KEY, {})

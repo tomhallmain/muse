@@ -1,8 +1,8 @@
 """Tests for PlaybackConfigMaster's per-group track-count and time limits."""
 import pytest
 
-from muse.playback_config_master import PlaybackConfigMaster
-from muse.playlist import GROUP_MAX_MINUTES_KEY, GROUP_MAX_TRACKS_KEY
+from muse.core.playback_config_master import PlaybackConfigMaster
+from muse.core.playlist import GROUP_MAX_MINUTES_KEY, GROUP_MAX_TRACKS_KEY
 from utils.globals import TrackResult
 
 

@@ -12,7 +12,7 @@ import pytest
 from extensions.llm import LLMUnavailable
 from extensions.social_filter import SocialSourceUnusable
 from extensions.soup_utils import WebConnectionException
-from muse.muse import Muse
+from muse.core.muse import Muse
 from utils.globals import Topic
 
 

@@ -2,7 +2,7 @@
 
 import pytest
 
-from muse.playlist import Playlist
+from muse.core.playlist import Playlist
 from tests.utils.qt_test_helpers import process_events_for
 
 

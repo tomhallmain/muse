@@ -3,7 +3,7 @@
 Vectors are supplied directly rather than computed, so what is under test is the
 blend arithmetic, the binding of scores to what they were computed from, and the
 decline paths -- not the model. The stub replaces ``embed_texts`` in
-``muse.track_affinity``, which is the seam the caller reads: the import inside
+``muse.core.track_affinity``, which is the seam the caller reads: the import inside
 compute_embedding_scores() is deferred, so it picks up the patched attribute.
 Supplying the vectors as a mapping from text also pins which texts get embedded,
 which a positional list would leave unchecked.
@@ -46,14 +46,14 @@ def _vectors_for(monkeypatch, by_text):
     def fake_embed_texts(texts):
         return [by_text[text] for text in texts]
 
-    monkeypatch.setattr("muse.track_affinity.embed_texts", fake_embed_texts)
+    monkeypatch.setattr("muse.core.track_affinity.embed_texts", fake_embed_texts)
 
 
 def _unreachable_model(monkeypatch, why):
     def fail(texts):
         raise AssertionError(f"the model must not be reached {why}")
 
-    monkeypatch.setattr("muse.track_affinity.embed_texts", fail)
+    monkeypatch.setattr("muse.core.track_affinity.embed_texts", fail)
 
 
 @pytest.fixture(autouse=True)
@@ -342,7 +342,7 @@ class TestDeclinePaths:
 
     def test_a_missing_model_leaves_the_lexical_order(self, monkeypatch):
         """embed_texts() answers None where sentence-transformers is absent."""
-        monkeypatch.setattr("muse.track_affinity.embed_texts", lambda texts: None)
+        monkeypatch.setattr("muse.core.track_affinity.embed_texts", lambda texts: None)
         search = self._search()
 
         assert search.compute_embedding_scores() is False
@@ -352,7 +352,7 @@ class TestDeclinePaths:
         def _raise(texts):
             raise RuntimeError("no model")
 
-        monkeypatch.setattr("muse.track_affinity.embed_texts", _raise)
+        monkeypatch.setattr("muse.core.track_affinity.embed_texts", _raise)
         search = self._search()
 
         assert search.compute_embedding_scores() is False
@@ -360,14 +360,14 @@ class TestDeclinePaths:
 
     def test_a_short_answer_is_rejected(self, monkeypatch):
         """One vector back for a query and a result is not a usable answer."""
-        monkeypatch.setattr("muse.track_affinity.embed_texts", lambda texts: [QUERY_VECTOR])
+        monkeypatch.setattr("muse.core.track_affinity.embed_texts", lambda texts: [QUERY_VECTOR])
         search = self._search()
 
         assert search.compute_embedding_scores() is False
         assert search._embedding_ranking is None
 
     def test_an_incomparable_vector_is_rejected(self, monkeypatch):
-        monkeypatch.setattr("muse.track_affinity.embed_texts",
+        monkeypatch.setattr("muse.core.track_affinity.embed_texts",
                             lambda texts: [QUERY_VECTOR, [0.0, 0.0]])
         search = self._search()
 

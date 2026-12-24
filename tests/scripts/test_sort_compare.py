@@ -14,9 +14,9 @@ if _project_root not in sys.path:
 from tests.utils.project_setup import load_library_data
 
 from library_data.library_data import LibraryDataSearch
-from muse.playback_config import PlaybackConfig
-from muse.playlist_descriptor import PlaylistDescriptor
-from muse.sort_config import SortConfig
+from muse.core.playback_config import PlaybackConfig
+from muse.core.playlist_descriptor import PlaylistDescriptor
+from muse.core.sort_config import SortConfig
 from utils.globals import PlaylistSortType
 
 # ── 1. Load caches ──

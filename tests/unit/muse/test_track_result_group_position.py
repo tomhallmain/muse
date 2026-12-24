@@ -4,7 +4,7 @@ Verifies that next_track() correctly populates these fields throughout a group,
 including mid-group advances where old_grouping/new_grouping are both None.
 """
 import pytest
-from muse import Playlist
+from muse.core.playlist import Playlist
 from tests.conftest import MockMediaTrack, MockDataCallbacks
 from utils.globals import PlaylistSortType
 

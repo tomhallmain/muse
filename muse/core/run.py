@@ -6,14 +6,14 @@ from typing import TYPE_CHECKING, Optional, Any
 from utils.globals import PlaybackMasterStrategy
 
 from library_data.library_data import LibraryData
-from muse.muse import Muse
-from muse.playback import Playback
-from muse.playback_config import PlaybackConfig
-from muse.playback_config_master import PlaybackConfigMaster
-from muse.playback_state import PlaybackStateManager
-from muse.run_config import RunConfig
-from muse.run_context import RunContext, UserAction
-from muse.schedules_manager import ScheduledShutdownException
+from muse.core.muse import Muse
+from muse.core.playback import Playback
+from muse.core.playback_config import PlaybackConfig
+from muse.core.playback_config_master import PlaybackConfigMaster
+from muse.core.playback_state import PlaybackStateManager
+from muse.core.run_config import RunConfig
+from muse.core.run_context import RunContext, UserAction
+from muse.core.schedules_manager import ScheduledShutdownException
 from utils.config import config
 from lib.ffmpeg_handler import FFmpegHandler
 from lib.logging_setup import get_logger

@@ -3,8 +3,9 @@ import pickle
 import time
 from typing import Optional, Dict
 
-from muse.dj_persona import DJPersonaManager
-from muse.muse_spot_profile import MuseSpotProfile
+from muse.core.dj_persona import DJPersonaManager
+from muse.core.muse_spot_profile import MuseSpotProfile
+from muse.core.pickle_compat import load_pickle
 from lib.cache_paths import resolve_cache_file
 from utils.globals import Topic
 from lib.logging_setup import get_logger
@@ -100,7 +101,7 @@ class MuseMemory:
             
         try:
             with open(self._memory_path, 'rb') as f:
-                loaded = pickle.load(f)
+                loaded = load_pickle(f)
                 # Copy all attributes from loaded instance, being selective
                 for key, value in loaded.__dict__.items():
                     if not key.startswith('_') or key in ['_historical_snapshots']:

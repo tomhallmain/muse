@@ -218,7 +218,7 @@ class TestWhereTheyLand:
         ones as unrelated, tier 2 cannot overtake tier 0 or tier 1."""
         search, prefix, boundary, missed = self._searched(index_for)
         monkeypatch.setattr(config, "search_enable_embedding_ranking", True, raising=False)
-        monkeypatch.setattr("muse.track_affinity.embed_texts", lambda texts: [
+        monkeypatch.setattr("muse.core.track_affinity.embed_texts", lambda texts: [
             {"title: beethoven": [1.0, 0.0],
              "title: beethoven sonata": [0.0, 1.0],
              "title: piano: beethoven": [0.0, 1.0],

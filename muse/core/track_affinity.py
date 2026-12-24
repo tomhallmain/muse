@@ -454,7 +454,7 @@ def llm_group_scores(reference: Optional[AffinityReference], group_values: List[
 
     try:
         from muse.integrations.llm_adapter import LLM
-        from muse.prompter import Prompter
+        from muse.core.prompter import Prompter
 
         if llm is None:
             # Its own failure state: scoring going quiet must not count towards

@@ -2,9 +2,9 @@
 
 import pytest
 
-from muse.playback_config import PlaybackConfig
-from muse.playlist import Playlist
-from muse.sort_config import SortConfig
+from muse.core.playback_config import PlaybackConfig
+from muse.core.playlist import Playlist
+from muse.core.sort_config import SortConfig
 from tests.utils.playlist_assertions import build_expected_queue, verify_queue_order
 from tests.utils.qt_test_helpers import find_highlighted, process_events_for, read_preview_items
 from tests.utils.ui_window_helpers import build_fixture_playback_master

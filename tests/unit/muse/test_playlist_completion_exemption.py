@@ -1,4 +1,4 @@
-"""Tests for cross-sort completion exemption in muse/playlist.py.
+"""Tests for cross-sort completion exemption in muse/core/playlist.py.
 
 One track played marks its album, composer and genre as recently played whatever
 grouping was in force, so the next sort demotes a group the listener has barely
@@ -9,8 +9,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from muse import Playlist, track_affinity
-from muse.track_affinity import (
+from muse.core import track_affinity
+from muse.core.playlist import Playlist
+from muse.core.track_affinity import (
     COMPLETION_CAP,
     SATURATION_HALF_LIFE_SECONDS,
     clear_listening_log,

@@ -85,7 +85,7 @@ class TestSearchWindow:
         search -- Playlist would silently drop it as a start track and crash
         (see set_start_track's "Playlist start track not in playlist!")."""
         from ui_qt.search_window import SearchWindow
-        from muse.playlist import TRACK_EXCLUSIONS_KEY
+        from muse.core.playlist import TRACK_EXCLUSIONS_KEY
         from utils.app_info_cache import app_info_cache
 
         app_info_cache.set(TRACK_EXCLUSIONS_KEY, ["Beethoven"])
@@ -109,7 +109,7 @@ class TestSearchWindow:
         self, qapp, qt_master, mock_app_actions, fixture_library_data
     ):
         from ui_qt.search_window import SearchWindow
-        from muse.playlist import TRACK_EXCLUSIONS_KEY
+        from muse.core.playlist import TRACK_EXCLUSIONS_KEY
         from utils.app_info_cache import app_info_cache
 
         app_info_cache.set(TRACK_EXCLUSIONS_KEY, ["Beethoven"])

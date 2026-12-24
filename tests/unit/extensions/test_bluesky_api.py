@@ -16,7 +16,7 @@ from extensions.bluesky_api import BlueskyItem, feed_name, visible_text
 from extensions.social_filter import SocialSourceUnusable
 from extensions.soup_utils import WebConnectionException
 from library_data.blacklist import Blacklist, BlacklistItem
-from muse.content_sources import bluesky_api
+from muse.core.content_sources import bluesky_api
 from utils.config import config
 
 _FEED = "at://did:plc:example/app.bsky.feed.generator/whats-hot"

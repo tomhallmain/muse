@@ -13,9 +13,9 @@ from typing import TYPE_CHECKING, Any, Callable, Optional
 from lib.sleep_prevention import WakeLevel, acquire_wake, release_wake
 from library_data import play_counts
 from library_data.media_track import MediaTrack
-from muse.playback_config import PlaybackConfig
-from muse.run_context import RunContext
-from muse.schedules_manager import ScheduledShutdownException
+from muse.core.playback_config import PlaybackConfig
+from muse.core.run_context import RunContext
+from muse.core.schedules_manager import ScheduledShutdownException
 from tts.speech_gate import DROPPED_SPEECH_DEFER, SpeechGate, SpeechOrigin, dropped_speech_handling
 from utils.globals import Globals, PlaylistSortType, TrackResult
 from lib.logging_setup import get_logger
@@ -25,8 +25,8 @@ from lib.translations import I18N
 from utils.vlc_video_output import set_video_output_window
 
 if TYPE_CHECKING:
-    from muse.muse import Muse
-    from muse.muse_spot_profile import MuseSpotProfile
+    from muse.core.muse import Muse
+    from muse.core.muse_spot_profile import MuseSpotProfile
 
 _ = I18N._
 

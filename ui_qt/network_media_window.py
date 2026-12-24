@@ -25,7 +25,7 @@ from PySide6.QtCore import Qt, QTimer, Signal
 
 from lib.multi_display_qt import SmartWindow
 from ui_qt.app_style import AppStyle
-from muse.radio_watchlist import (
+from muse.core.radio_watchlist import (
     MODE_MATCH, MODE_NOVEL, WatchEntry, load_entries, save_entries, watchlist_service,
 )
 from utils.app_info_cache import app_info_cache

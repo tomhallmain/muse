@@ -13,7 +13,7 @@ import pytest
 from extensions.bluesky_api import BlueskyItem
 from extensions.social_filter import SocialSourceUnusable
 from library_data.blacklist import Blacklist
-from muse.content_sources import bluesky_api
+from muse.core.content_sources import bluesky_api
 from utils.config import config
 
 # Pinned rather than read from config so the user's own feed list does not

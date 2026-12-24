@@ -72,11 +72,11 @@ def build_fixture_playback_master(
     advance: int = 3,
 ):
     """Build a ``PlaybackConfigMaster`` on fixture tracks and register it as active."""
-    from muse.playback_config import PlaybackConfig
-    from muse.playback_config_master import PlaybackConfigMaster
-    from muse.playback_state import PlaybackStateManager
-    from muse.playlist import Playlist
-    from muse.sort_config import SortConfig
+    from muse.core.playback_config import PlaybackConfig
+    from muse.core.playback_config_master import PlaybackConfigMaster
+    from muse.core.playback_state import PlaybackStateManager
+    from muse.core.playlist import Playlist
+    from muse.core.sort_config import SortConfig
 
     tracks = callbacks.get_all_tracks()[:num_tracks]
     filepaths = [t.filepath for t in tracks]

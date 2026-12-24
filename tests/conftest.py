@@ -141,17 +141,17 @@ def _reset_library_caches() -> None:
 
 
 def _reset_playlist_history() -> None:
-    from muse.playlist import Playlist
+    from muse.core.playlist import Playlist
 
     for history_type in HistoryType:
         setattr(Playlist, history_type.value, [])
 
 
 def _reset_playback_state() -> None:
-    from muse.playback_config import PlaybackConfig
-    from muse.playback_config_master import PlaybackConfigMaster
-    from muse.playback_state import PlaybackStateManager
-    from muse.muse_spot_profile import MuseSpotProfile
+    from muse.core.playback_config import PlaybackConfig
+    from muse.core.playback_config_master import PlaybackConfigMaster
+    from muse.core.playback_state import PlaybackStateManager
+    from muse.core.muse_spot_profile import MuseSpotProfile
 
     PlaybackConfig.open_configs.clear()
     PlaybackConfigMaster.open_configs.clear()
@@ -286,8 +286,8 @@ def repoint_singleton_bindings(monkeypatch, attr_name, old_obj, new_obj) -> None
 
 
 def _patch_muse_memory_singleton(monkeypatch, memory_instance) -> None:
-    import muse.muse as muse_mod
-    import muse.muse_memory as muse_memory_mod
+    import muse.core.muse as muse_mod
+    import muse.core.muse_memory as muse_memory_mod
     import utils.persistent_data_manager as pdm
 
     monkeypatch.setattr(muse_memory_mod, "muse_memory", memory_instance)
@@ -417,7 +417,7 @@ def isolated_singletons(tmp_path, monkeypatch):
     except Exception:
         pass
 
-    import muse.muse_memory as mm
+    import muse.core.muse_memory as mm
 
     new_memory = mm.MuseMemory()
     _patch_muse_memory_singleton(monkeypatch, new_memory)

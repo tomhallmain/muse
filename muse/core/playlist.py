@@ -3,8 +3,8 @@ import re
 from typing import Dict, List, Optional, TYPE_CHECKING
 
 from library_data.media_track import MediaTrack
-from muse.sort_config import SortConfig
-from muse.track_affinity import (
+from muse.core.sort_config import SortConfig
+from muse.core.track_affinity import (
     DEFAULT_AFFINITY_WINDOW,
     AffinityReference,
     SATURATION_WEIGHT,

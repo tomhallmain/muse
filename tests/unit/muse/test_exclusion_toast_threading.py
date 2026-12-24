@@ -18,15 +18,15 @@ from utils.globals import TrackResult
 
 @pytest.fixture(autouse=True)
 def mock_vlc(monkeypatch):
-    import muse.playback as playback_mod
+    import muse.core.playback as playback_mod
     mock_inst = MagicMock()
     mock_inst.media_player_new.return_value = MagicMock()
     monkeypatch.setattr(playback_mod, "INSTANCE", mock_inst)
 
 
 def _make_playback(ui_callbacks, mock_data_callbacks, excluded_count=3):
-    from muse.playback import Playback
-    from muse.playback_config import PlaybackConfig
+    from muse.core.playback import Playback
+    from muse.core.playback_config import PlaybackConfig
     pc = PlaybackConfig(data_callbacks=mock_data_callbacks, explicit_tracks=[])
     p = Playback(playback_config=pc, ui_callbacks=ui_callbacks, run=None)
     mock_config = MagicMock()

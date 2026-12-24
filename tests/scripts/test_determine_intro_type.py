@@ -21,8 +21,8 @@ if _project_root not in sys.path:
 
 from tests.utils.formatting import format_time, format_time_diff, mktime
 
-from muse.intro_type import determine_intro_type
-from muse.dj_persona import DJPersona
+from muse.core.intro_type import determine_intro_type
+from muse.core.dj_persona import DJPersona
 from utils.globals import IntroType
 
 def create_test_persona(last_hello_time=None, last_signoff_time=None):

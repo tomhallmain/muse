@@ -1,4 +1,4 @@
-"""Unit tests for muse/track_affinity.py.
+"""Unit tests for muse/core/track_affinity.py.
 
 Scores are checked against the default attribute weights, so the expected values
 below are derived rather than magic: a reference is normalised by the weight of
@@ -9,7 +9,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from muse.track_affinity import (
+from muse.core.track_affinity import (
     AFFINITY_OFF,
     AFFINITY_ON,
     DEFAULT_AFFINITY_PREFERENCE,
@@ -317,7 +317,7 @@ class TestReferenceFor:
 
     def test_favorites_apply_only_when_nothing_more_specific_exists(self, config, monkeypatch):
         config.affinity_preference = AFFINITY_ON
-        monkeypatch.setattr("muse.track_affinity.current_favorites_profile",
+        monkeypatch.setattr("muse.core.track_affinity.current_favorites_profile",
                             lambda: {"composer": AttributeFavorites(top=[("Bach", 1)], total=1)})
 
         assert reference_for(_descriptor()).values["composer"] == {"bach"}
@@ -325,7 +325,7 @@ class TestReferenceFor:
     def test_favorites_do_not_dilute_a_search(self, config, monkeypatch):
         """A favorite outscoring what was actually searched for would be wrong."""
         config.affinity_preference = AFFINITY_ON
-        monkeypatch.setattr("muse.track_affinity.current_favorites_profile",
+        monkeypatch.setattr("muse.core.track_affinity.current_favorites_profile",
                             lambda: {"composer": AttributeFavorites(top=[("Bach", 1)], total=1)})
 
         reference = reference_for(_descriptor(search_query={"composer": "Mozart"}))
@@ -334,7 +334,7 @@ class TestReferenceFor:
 
     def test_nothing_to_go_on_gives_no_reference(self, config, monkeypatch):
         config.affinity_preference = AFFINITY_ON
-        monkeypatch.setattr("muse.track_affinity.current_favorites_profile", lambda: {})
+        monkeypatch.setattr("muse.core.track_affinity.current_favorites_profile", lambda: {})
 
         assert reference_for(_descriptor()) is None
         assert reference_for(None, None) is None
@@ -347,7 +347,7 @@ class TestReferenceFor:
 
     def test_unreadable_favorites_do_not_raise(self, config, monkeypatch):
         config.affinity_preference = AFFINITY_ON
-        monkeypatch.setattr("muse.track_affinity.current_favorites_profile",
+        monkeypatch.setattr("muse.core.track_affinity.current_favorites_profile",
                             lambda: (_ for _ in ()).throw(RuntimeError("cache gone")))
 
         assert reference_for(_descriptor()) is None

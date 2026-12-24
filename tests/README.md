@@ -50,7 +50,7 @@ Cache file overrides use `MUSE_CACHE_DIR` via `lib/cache_paths.py`. Config overr
 
 ### Intro type tests
 
-- **Pytest:** `tests/unit/test_determine_intro_type.py` — calls `muse.intro_type.determine_intro_type` only (no `Muse`, no `muse_memory`).
+- **Pytest:** `tests/unit/test_determine_intro_type.py` — calls `muse.core.intro_type.determine_intro_type` only (no `Muse`, no `muse_memory`).
 - **Manual script:** `tests/scripts/test_determine_intro_type.py` — heatmaps and printed cases; not collected (`pytest.ini` → `norecursedirs = scripts`).
 
 The former `tests/integration/test_intro_type.py` was removed; it depended on the global `muse_memory` singleton and full `Muse` construction without isolation.

@@ -34,13 +34,13 @@ from extensions.llm.settings import (
     is_remote_url,
 )
 from lib.multi_display_qt import SmartWindow
-from muse.playlist import (
+from muse.core.playlist import (
     GROUP_MAX_MINUTES_KEY,
     GROUP_MAX_TRACKS_KEY,
     TRACK_EXCLUSIONS_KEY,
     DEFAULT_TRACK_EXCLUSIONS,
 )
-from muse.track_affinity import AFFINITY_OFF, AFFINITY_ON
+from muse.core.track_affinity import AFFINITY_OFF, AFFINITY_ON
 from tts.speech_gate import DROPPED_SPEECH_DEFER, DROPPED_SPEECH_DROP, DROPPED_SPEECH_KEEP_COPY
 from ui_qt.app_style import AppStyle
 from ui_qt.auth.password_utils import require_password

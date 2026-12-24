@@ -26,7 +26,7 @@ from PySide6.QtCore import Qt
 from lib.multi_display_qt import SmartWindow
 from ui_qt.app_style import AppStyle
 from ui_qt.auth.password_utils import require_password
-from muse.dj_persona import DJPersona, DJPersonaManager
+from muse.core.dj_persona import DJPersona, DJPersonaManager
 from tts.speakers import speakers
 from utils.globals import ProtectedActions, PersonaSex, Topic
 from lib.logging_setup import get_logger
@@ -55,7 +55,7 @@ class PersonasWindow(SmartWindow):
         self.master = master
         self.app_actions = app_actions
 
-        from muse.muse_memory import muse_memory
+        from muse.core.muse_memory import muse_memory
         self.persona_manager = muse_memory.get_persona_manager()
         if not self.persona_manager:
             self.persona_manager = DJPersonaManager()

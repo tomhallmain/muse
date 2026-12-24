@@ -5,7 +5,7 @@ Persists a list of WatchEntry objects in ``app_info_cache`` under
 per unique station UUID. A "match" entry switches playback
 (``app_actions.start_play_callback``) when the StreamTitle matches its
 criteria; a "novel" entry never switches on its own, and instead asks the UI to
-suggest titles that muse.radio_novelty judges new to the listener.
+suggest titles that muse.core.radio_novelty judges new to the listener.
 """
 
 import dataclasses
@@ -46,7 +46,7 @@ class WatchEntry:
     # as classical, which weakens the new-artist signal.
     classical: str = "auto"
     # "novel" mode only: optional {"weights": {signal: weight}, "threshold": n}
-    # overriding muse.radio_novelty's defaults.
+    # overriding muse.core.radio_novelty's defaults.
     novelty: Dict[str, Any] = field(default_factory=dict)
 
     def is_active(self) -> bool:
@@ -218,7 +218,7 @@ class WatchlistService:
 
     def _get_novelty(self):
         if self._novelty is None:
-            from muse.radio_novelty import build_evaluator
+            from muse.core.radio_novelty import build_evaluator
             self._novelty = build_evaluator()
         return self._novelty
 
@@ -271,7 +271,7 @@ class WatchlistService:
         if self._app_actions is None:
             return
         try:
-            from muse.radio_novelty import StationInfo
+            from muse.core.radio_novelty import StationInfo
             station = self._stations.get(uuid) or {}
             info = StationInfo(
                 uuid=uuid,

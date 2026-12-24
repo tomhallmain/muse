@@ -21,7 +21,8 @@ script_dir = os.path.dirname(os.path.abspath(__file__))
 root_dir = os.path.dirname(script_dir)
 os.chdir(root_dir)
 
-from muse.schedules_manager import SchedulesManager
+from muse.core.pickle_compat import load_pickle
+from muse.core.schedules_manager import SchedulesManager
 from lib.cache_paths import resolve_cache_file
 
 
@@ -50,7 +51,7 @@ def main():
     print(f"Target voice: {voice_name}")
 
     with open(memory_path, "rb") as f:
-        memory = pickle.load(f)
+        memory = load_pickle(f)
 
     persona_manager = memory.persona_manager
     if persona_manager is None:

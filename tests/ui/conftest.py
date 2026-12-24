@@ -128,8 +128,8 @@ def _reset_window_state():
 @pytest.fixture(autouse=True)
 def reset_ui_window_state():
     """Clear class-level UI lists so tests do not share recent searches/favorites."""
-    from muse.playback_config_master import PlaybackConfigMaster
-    from muse.playback_state import PlaybackStateManager
+    from muse.core.playback_config_master import PlaybackConfigMaster
+    from muse.core.playback_state import PlaybackStateManager
 
     _reset_window_state()
     PlaybackStateManager.reset()

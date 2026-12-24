@@ -1,13 +1,13 @@
-"""Tests for muse.radio_novelty: the gates, signals and scoring behind radio suggestions."""
+"""Tests for muse.core.radio_novelty: the gates, signals and scoring behind radio suggestions."""
 
 import importlib
 from types import SimpleNamespace
 
 import pytest
 
-from muse import radio_novelty
+from muse.core import radio_novelty
 from library_data.work import Work
-from muse.radio_novelty import (
+from muse.core.radio_novelty import (
     SIGNAL_AFFINITY,
     SIGNAL_ARTIST,
     SIGNAL_COMPOSER,

@@ -19,7 +19,7 @@ from utils.globals import TrackResult
 @pytest.fixture(autouse=True)
 def clear_spot_session():
     """Reset class-level track/spoken history between tests."""
-    from muse.muse_spot_profile import MuseSpotProfile
+    from muse.core.muse_spot_profile import MuseSpotProfile
     MuseSpotProfile.clear_session()
     yield
     MuseSpotProfile.clear_session()
@@ -27,7 +27,7 @@ def clear_spot_session():
 
 @pytest.fixture
 def memory():
-    import muse.muse_memory as mm
+    import muse.core.muse_memory as mm
     return mm.muse_memory
 
 

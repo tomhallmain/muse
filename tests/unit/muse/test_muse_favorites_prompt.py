@@ -2,8 +2,8 @@
 
 import pytest
 
-from muse import Muse
-from muse.track_affinity import AttributeFavorites
+from muse.core.muse import Muse
+from muse.core.track_affinity import AttributeFavorites
 from utils.globals import TrackAttribute
 from lib.translations import I18N
 
@@ -11,7 +11,7 @@ _ = I18N._
 
 
 def _profile(monkeypatch, profile):
-    monkeypatch.setattr("muse.muse.current_favorites_profile", lambda: profile)
+    monkeypatch.setattr("muse.core.muse.current_favorites_profile", lambda: profile)
 
 
 def _favorites(*top, total=None):

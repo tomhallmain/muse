@@ -33,7 +33,7 @@ def load_library_data():
     fresh ``LibraryData`` instance.  Prints progress to stdout."""
     ensure_project_root()
     from library_data.library_data import LibraryData
-    from muse.playlist import Playlist
+    from muse.core.playlist import Playlist
 
     print("Loading caches...")
     LibraryData.load_directory_cache()

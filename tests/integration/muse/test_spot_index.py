@@ -18,7 +18,7 @@ from utils.globals import TrackResult
 @pytest.fixture(autouse=True)
 def clear_spot_session():
     """Reset class-level track/spoken history between tests."""
-    from muse.muse_spot_profile import MuseSpotProfile
+    from muse.core.muse_spot_profile import MuseSpotProfile
     MuseSpotProfile.clear_session()
     yield
     MuseSpotProfile.clear_session()
@@ -27,12 +27,12 @@ def clear_spot_session():
 @pytest.mark.integration
 class TestSpotIndexAndSayGoodDay:
     def test_spot_index_increments_and_say_good_day_fires_at_index_two(self, mock_tracks):
-        import muse.muse_memory as mm
+        import muse.core.muse_memory as mm
         memory = mm.muse_memory  # isolated fresh instance from isolated_singletons
 
         t0, t1, t2, t3 = mock_tracks[:4]
 
-        with patch("muse.muse_spot_profile.random.random", return_value=0.0):
+        with patch("muse.core.muse_spot_profile.random.random", return_value=0.0):
             sp0 = memory.get_spot_profile(previous_track=None, track_result=TrackResult(t0))
             assert sp0.get_spot_index() == 0
             assert not sp0.say_good_day
@@ -54,12 +54,12 @@ class TestSpotIndexAndSayGoodDay:
 
     def test_say_good_day_false_when_random_above_threshold(self, mock_tracks):
         """50 % chance: random >= 0.5 suppresses say_good_day even at index 2."""
-        import muse.muse_memory as mm
+        import muse.core.muse_memory as mm
         memory = mm.muse_memory
 
         t0, t1, t2 = mock_tracks[:3]
 
-        with patch("muse.muse_spot_profile.random.random", return_value=0.5):
+        with patch("muse.core.muse_spot_profile.random.random", return_value=0.5):
             memory.get_spot_profile(previous_track=None, track_result=TrackResult(t0))
             time.sleep(0.02)
             memory.get_spot_profile(previous_track=t0, track_result=TrackResult(t1))

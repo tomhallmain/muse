@@ -1,4 +1,4 @@
-"""Unit tests for muse.radio_watchlist."""
+"""Unit tests for muse.core.radio_watchlist."""
 
 import importlib.util
 import sys
@@ -22,7 +22,7 @@ def _stub(name, **attrs):
 
 
 def _load_watchlist():
-    """Load muse.radio_watchlist with minimal stubs."""
+    """Load muse.core.radio_watchlist with minimal stubs."""
     for mod in ["lib.logging_setup", "utils.logging"]:
         if mod not in sys.modules:
             stub = types.ModuleType(mod)
@@ -54,10 +54,10 @@ def _load_watchlist():
         _stub("muse")
 
     spec = importlib.util.spec_from_file_location(
-        "muse.radio_watchlist", _ROOT / "muse" / "radio_watchlist.py"
+        "muse.core.radio_watchlist", _ROOT / "muse" / "core" / "radio_watchlist.py"
     )
     mod = importlib.util.module_from_spec(spec)
-    sys.modules["muse.radio_watchlist"] = mod
+    sys.modules["muse.core.radio_watchlist"] = mod
     spec.loader.exec_module(mod)
     return mod
 
@@ -279,14 +279,14 @@ def test_max_stations_cap():
 # ── "novel" mode ──────────────────────────────────────────────────────────────
 
 def _ensure_novelty_module():
-    """The novel path imports muse.radio_novelty; load it the same way as the watchlist."""
-    if "muse.radio_novelty" in sys.modules:
-        return sys.modules["muse.radio_novelty"]
+    """The novel path imports muse.core.radio_novelty; load it the same way as the watchlist."""
+    if "muse.core.radio_novelty" in sys.modules:
+        return sys.modules["muse.core.radio_novelty"]
     spec = importlib.util.spec_from_file_location(
-        "muse.radio_novelty", _ROOT / "muse" / "radio_novelty.py"
+        "muse.core.radio_novelty", _ROOT / "muse" / "core" / "radio_novelty.py"
     )
     mod = importlib.util.module_from_spec(spec)
-    sys.modules["muse.radio_novelty"] = mod
+    sys.modules["muse.core.radio_novelty"] = mod
     spec.loader.exec_module(mod)
     return mod
 

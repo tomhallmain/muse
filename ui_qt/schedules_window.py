@@ -19,8 +19,8 @@ from PySide6.QtWidgets import (
 from PySide6.QtCore import Qt
 
 from lib.multi_display_qt import SmartWindow
-from muse.schedule import Schedule
-from muse.schedules_manager import schedules_manager
+from muse.core.schedule import Schedule
+from muse.core.schedules_manager import schedules_manager
 from tts.speakers import speakers
 from ui_qt.app_style import AppStyle
 from ui_qt.auth.password_utils import require_password

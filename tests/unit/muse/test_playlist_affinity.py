@@ -1,4 +1,4 @@
-"""Unit tests for affinity ordering of the upcoming window in muse/playlist.py.
+"""Unit tests for affinity ordering of the upcoming window in muse/core/playlist.py.
 
 The tracks are assigned to ``sorted_tracks`` directly rather than sorted into
 place, so that the group layout each case needs is exact and the assertions are
@@ -7,8 +7,8 @@ about the reordering alone.
 
 import pytest
 
-from muse import Playlist
-from muse.track_affinity import (
+from muse.core.playlist import Playlist
+from muse.core.track_affinity import (
     DEFAULT_AFFINITY_WINDOW,
     SATURATION_WEIGHT,
     AffinityReference,
@@ -64,14 +64,14 @@ def _reference(composer):
 @pytest.fixture
 def affinity_on(monkeypatch):
     """Turn ordering on without touching the user's config."""
-    monkeypatch.setattr("muse.playlist.affinity_enabled", lambda: True)
+    monkeypatch.setattr("muse.core.playlist.affinity_enabled", lambda: True)
 
 
 @pytest.fixture(autouse=True)
 def no_saturation(monkeypatch):
     """Most cases are about attraction. Saturation is process-wide state, so it
     is silenced here and turned on explicitly where it is the subject."""
-    monkeypatch.setattr("muse.playlist.saturation_reference", lambda: None)
+    monkeypatch.setattr("muse.core.playlist.saturation_reference", lambda: None)
 
 
 @pytest.mark.unit
@@ -117,7 +117,7 @@ class TestApplyAffinityOrdering:
         assert playlist.apply_affinity_ordering(_composer_of) is False
 
     def test_disabled_preference_means_no_reordering(self, mock_data_callbacks, monkeypatch):
-        monkeypatch.setattr("muse.playlist.affinity_enabled", lambda: False)
+        monkeypatch.setattr("muse.core.playlist.affinity_enabled", lambda: False)
         playlist = _playlist(mock_data_callbacks, _grouped([2, 2]), _reference("Composer1"))
         before = list(playlist.sorted_tracks)
 
@@ -277,7 +277,7 @@ class TestResortUpcoming:
         """Skipping counts a track's full length, so the group being skipped
         through is the first to read as over-heard. It must still not be broken
         up underneath the listener."""
-        monkeypatch.setattr("muse.playlist.saturation_reference",
+        monkeypatch.setattr("muse.core.playlist.saturation_reference",
                             lambda: _reference("Composer0"))
         playlist = _playlist(mock_data_callbacks, _grouped([3] * 4), _reference("Composer0"),
                              saturation_enabled=True)
@@ -335,7 +335,7 @@ class TestUpcomingGroupValues:
 @pytest.mark.unit
 class TestRefreshLlmGroupScores:
     def test_learned_scores_are_kept(self, mock_data_callbacks, affinity_on, monkeypatch):
-        monkeypatch.setattr("muse.playlist.llm_group_scores",
+        monkeypatch.setattr("muse.core.playlist.llm_group_scores",
                             lambda reference, values: {v: 0.5 for v in values})
         playlist = _playlist(mock_data_callbacks, _grouped([2] * 3), _reference("Composer0"))
 
@@ -350,7 +350,7 @@ class TestRefreshLlmGroupScores:
             asked.append(list(values))
             return {v: 0.5 for v in values}
 
-        monkeypatch.setattr("muse.playlist.llm_group_scores", _scores)
+        monkeypatch.setattr("muse.core.playlist.llm_group_scores", _scores)
         playlist = _playlist(mock_data_callbacks, _grouped([2] * 3), _reference("Composer0"))
         playlist.llm_affinity_scores["Composer0"] = 0.9
 
@@ -363,14 +363,14 @@ class TestRefreshLlmGroupScores:
         def _fail(*_a, **_k):
             raise AssertionError("should not have been called")
 
-        monkeypatch.setattr("muse.playlist.llm_group_scores", _fail)
+        monkeypatch.setattr("muse.core.playlist.llm_group_scores", _fail)
         playlist = _playlist(mock_data_callbacks, _grouped([2] * 2), _reference("Composer0"))
         playlist.llm_affinity_scores.update({"Composer0": 0.1, "Composer1": 0.2})
 
         assert playlist.refresh_llm_group_scores() is False
 
     def test_a_declined_answer_changes_nothing(self, mock_data_callbacks, affinity_on, monkeypatch):
-        monkeypatch.setattr("muse.playlist.llm_group_scores", lambda *_a: None)
+        monkeypatch.setattr("muse.core.playlist.llm_group_scores", lambda *_a: None)
         playlist = _playlist(mock_data_callbacks, _grouped([2] * 3), _reference("Composer0"))
 
         assert playlist.refresh_llm_group_scores() is False
@@ -380,18 +380,18 @@ class TestRefreshLlmGroupScores:
         def _fail(*_a, **_k):
             raise AssertionError("should not have been called")
 
-        monkeypatch.setattr("muse.playlist.llm_group_scores", _fail)
+        monkeypatch.setattr("muse.core.playlist.llm_group_scores", _fail)
         playlist = _playlist(mock_data_callbacks, _grouped([2] * 3))
 
         assert playlist.refresh_llm_group_scores() is False
 
     def test_disabled_preference_means_no_call(self, mock_data_callbacks, monkeypatch):
-        monkeypatch.setattr("muse.playlist.affinity_enabled", lambda: False)
+        monkeypatch.setattr("muse.core.playlist.affinity_enabled", lambda: False)
 
         def _fail(*_a, **_k):
             raise AssertionError("should not have been called")
 
-        monkeypatch.setattr("muse.playlist.llm_group_scores", _fail)
+        monkeypatch.setattr("muse.core.playlist.llm_group_scores", _fail)
         playlist = _playlist(mock_data_callbacks, _grouped([2] * 3), _reference("Composer0"))
 
         assert playlist.refresh_llm_group_scores() is False
@@ -405,7 +405,7 @@ class TestRefreshLlmGroupScores:
         def _fail(*_a, **_k):
             raise AssertionError("should not have been called")
 
-        monkeypatch.setattr("muse.playlist.llm_group_scores", _fail)
+        monkeypatch.setattr("muse.core.playlist.llm_group_scores", _fail)
         playlist = _playlist(mock_data_callbacks, _grouped([DEFAULT_AFFINITY_WINDOW + 5]),
                              _reference("Composer0"))
 
@@ -419,7 +419,7 @@ class TestSaturationOrdering:
     def _saturated(self, monkeypatch, composer):
         reference = AffinityReference()
         reference.add("composer", composer)
-        monkeypatch.setattr("muse.playlist.saturation_reference", lambda: reference)
+        monkeypatch.setattr("muse.core.playlist.saturation_reference", lambda: reference)
 
     def test_over_heard_material_is_pushed_back(self, mock_data_callbacks, affinity_on, monkeypatch):
         self._saturated(monkeypatch, "Composer0")
@@ -461,7 +461,7 @@ class TestSaturationOrdering:
             ["Composer0"] * 2 if expected > 0.0 else ["Composer1"] * 2)
 
     def test_nothing_over_heard_leaves_the_order_alone(self, mock_data_callbacks, affinity_on, monkeypatch):
-        monkeypatch.setattr("muse.playlist.saturation_reference", lambda: None)
+        monkeypatch.setattr("muse.core.playlist.saturation_reference", lambda: None)
         playlist = _playlist(mock_data_callbacks, _grouped([2] * 3), saturation_enabled=True)
         before = list(playlist.sorted_tracks)
 
@@ -508,7 +508,7 @@ class TestGroupAttributeName:
 @pytest.mark.unit
 class TestRefreshEmbeddingGroupScores:
     def test_learned_scores_are_kept_separately(self, mock_data_callbacks, affinity_on, monkeypatch):
-        monkeypatch.setattr("muse.playlist.embedding_group_scores",
+        monkeypatch.setattr("muse.core.playlist.embedding_group_scores",
                             lambda reference, values, attribute="": {v: 0.4 for v in values})
         playlist = _playlist(mock_data_callbacks, _grouped([2] * 2), _reference("Composer0"))
 
@@ -523,14 +523,14 @@ class TestRefreshEmbeddingGroupScores:
             seen["attribute"] = attribute
             return {v: 0.4 for v in values}
 
-        monkeypatch.setattr("muse.playlist.embedding_group_scores", _scores)
+        monkeypatch.setattr("muse.core.playlist.embedding_group_scores", _scores)
         playlist = _playlist(mock_data_callbacks, _grouped([2, 2]), _reference("Composer0"))
         playlist.refresh_embedding_group_scores()
 
         assert seen["attribute"] == "composer"
 
     def test_a_declined_answer_changes_nothing(self, mock_data_callbacks, affinity_on, monkeypatch):
-        monkeypatch.setattr("muse.playlist.embedding_group_scores", lambda *_a, **_k: None)
+        monkeypatch.setattr("muse.core.playlist.embedding_group_scores", lambda *_a, **_k: None)
         playlist = _playlist(mock_data_callbacks, _grouped([2] * 2), _reference("Composer0"))
 
         assert playlist.refresh_embedding_group_scores() is False
@@ -543,7 +543,7 @@ class TestRefreshEmbeddingGroupScores:
             asked.append(list(values))
             return {v: 0.4 for v in values}
 
-        monkeypatch.setattr("muse.playlist.embedding_group_scores", _scores)
+        monkeypatch.setattr("muse.core.playlist.embedding_group_scores", _scores)
         playlist = _playlist(mock_data_callbacks, _grouped([2] * 3), _reference("Composer0"))
         playlist.embedding_affinity_scores["Composer0"] = 0.9
 
@@ -557,7 +557,7 @@ class TestRefreshEmbeddingGroupScores:
         def _fail(*_a, **_k):
             raise AssertionError("should not have been called")
 
-        monkeypatch.setattr("muse.playlist.embedding_group_scores", _fail)
+        monkeypatch.setattr("muse.core.playlist.embedding_group_scores", _fail)
         playlist = _playlist(mock_data_callbacks, _grouped([DEFAULT_AFFINITY_WINDOW + 5]),
                              _reference("Composer0"))
 

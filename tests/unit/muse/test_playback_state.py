@@ -1,9 +1,9 @@
-"""Unit tests for muse/playback_state.py."""
+"""Unit tests for muse/core/playback_state.py."""
 
 import pytest
 
-from muse.playback_state import PlaybackStateManager
-from muse.sort_config import SortConfig
+from muse.core.playback_state import PlaybackStateManager
+from muse.core.sort_config import SortConfig
 
 
 @pytest.mark.unit

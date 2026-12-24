@@ -8,9 +8,9 @@ import pytest
 
 from extensions.llm import LLMResponseException
 from muse.integrations.llm_adapter import LLMResult
-from muse.dj_persona import DJPersona
-from muse.muse import Muse
-from muse.prompter import Prompter
+from muse.core.dj_persona import DJPersona
+from muse.core.muse import Muse
+from muse.core.prompter import Prompter
 from lib.translations import I18N
 
 _ = I18N._
@@ -29,7 +29,7 @@ def _persona(**overrides):
 
 @pytest.fixture
 def muse(mock_args, mock_data_callbacks):
-    from muse.run_context import RunContext
+    from muse.core.run_context import RunContext
 
     mock_args.muse = True
     instance = Muse(args=mock_args, library_data=mock_data_callbacks,

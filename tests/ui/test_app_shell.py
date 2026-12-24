@@ -148,9 +148,9 @@ class TestAppShell:
         from PySide6.QtCore import Qt
         from PySide6.QtTest import QTest
 
-        import muse.playback as playback_mod
+        import muse.core.playback as playback_mod
         from app_qt import MuseAppQt
-        from muse.playback import Playback
+        from muse.core.playback import Playback
         from ui_qt.playlist_window import MasterPlaylistWindow
         from utils.globals import PlaybackMasterStrategy
 
@@ -320,8 +320,8 @@ class TestAppShell:
         to All Music instead of raising.
         """
         from app_qt import MuseAppQt
-        from muse.playback_session import PlaybackSession, PlaybackSessionStore
-        from muse.playback_state import PlaybackStateManager
+        from muse.core.playback_session import PlaybackSession, PlaybackSessionStore
+        from muse.core.playback_state import PlaybackStateManager
         from utils.globals import PlaybackMasterStrategy
         from lib.utils import Utils
 

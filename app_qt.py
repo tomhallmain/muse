@@ -42,14 +42,14 @@ from ui_qt.custom_title_bar import FramelessWindowMixin, WindowResizeHandler
 from lib.multi_display_qt import SmartMainWindow
 
 from utils.globals import Globals, PlaylistSortType, PlaybackMasterStrategy, ProtectedActions
-from muse.playback_state import PlaybackStateManager
+from muse.core.playback_state import PlaybackStateManager
 from library_data.library_data import LibraryData
 from ui_qt.app_actions import AppActions
 from ui_qt.auth.password_utils import require_password
 from ui_qt.app_style import AppStyle
 from ui_qt.media_frame import MediaFrame
-from muse.run import Run
-from muse.run_config import RunConfig
+from muse.core.run import Run
+from muse.core.run_config import RunConfig
 from utils.persistent_data_manager import PersistentDataManager
 from lib.debounce_qt import QtDebouncer
 from lib.qt_alert import qt_alert
@@ -601,7 +601,7 @@ class MuseAppQt(FramelessWindowMixin, SmartMainWindow):
 
     def _start_watchlist_service(self) -> None:
         try:
-            from muse.radio_watchlist import watchlist_service
+            from muse.core.radio_watchlist import watchlist_service
             watchlist_service.start(self.app_actions)
         except Exception:
             pass
@@ -609,7 +609,7 @@ class MuseAppQt(FramelessWindowMixin, SmartMainWindow):
     def _final_cleanup(self):
         """Final cleanup after all state is saved."""
         try:
-            from muse.radio_watchlist import watchlist_service
+            from muse.core.radio_watchlist import watchlist_service
             watchlist_service.stop()
         except Exception:
             pass
@@ -622,7 +622,7 @@ class MuseAppQt(FramelessWindowMixin, SmartMainWindow):
     def _save_playback_session(self) -> None:
         """Snapshot the active playlist and in-track position to app_info_cache."""
         from datetime import datetime
-        from muse.playback_session import PlaybackSession, PlaybackSessionStore
+        from muse.core.playback_session import PlaybackSession, PlaybackSessionStore
 
         active = PlaybackStateManager.get_active_config()
         if active is None:
@@ -666,10 +666,10 @@ class MuseAppQt(FramelessWindowMixin, SmartMainWindow):
 
     def continue_last_session(self) -> None:
         """Restore the last saved playback session."""
-        from muse.playback_config import PlaybackConfig
-        from muse.playback_config_master import PlaybackConfigMaster
-        from muse.playlist_descriptor import PlaylistDescriptor
-        from muse.playback_session import PlaybackSessionStore
+        from muse.core.playback_config import PlaybackConfig
+        from muse.core.playback_config_master import PlaybackConfigMaster
+        from muse.core.playlist_descriptor import PlaylistDescriptor
+        from muse.core.playback_session import PlaybackSessionStore
         from utils.globals import PlaylistSortType
 
         session = PlaybackSessionStore.load()

@@ -77,12 +77,12 @@ CHECKPOINT_SECONDS = 120
 # Deferred the way the other readers of track_affinity reach it: importing muse
 # pulls in the playback package, and loading the model pulls in torch.
 def _model_name() -> str:
-    from muse.track_affinity import EMBED_MODEL_NAME
+    from muse.core.track_affinity import EMBED_MODEL_NAME
     return EMBED_MODEL_NAME
 
 
 def _model() -> Any:
-    from muse.track_affinity import embedding_model
+    from muse.core.track_affinity import embedding_model
     return embedding_model()
 
 

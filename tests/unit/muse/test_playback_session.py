@@ -1,5 +1,5 @@
 """
-Unit tests for muse/playback_session.py.
+Unit tests for muse/core/playback_session.py.
 
 Covers PlaybackSession serialization/deserialization and PlaybackSessionStore
 save/load/recent-descriptor operations.
@@ -11,7 +11,7 @@ user data is touched and tests don't bleed state into one another.
 
 import pytest
 
-from muse.playback_session import (
+from muse.core.playback_session import (
     PlaybackSession,
     PlaybackSessionStore,
     LAST_SESSION_KEY,
@@ -146,7 +146,7 @@ class TestPlaybackConfigPlaylistAttribute:
     of pc.get_list().  Verify PlaybackConfig exposes get_list() not playlist."""
 
     def test_playback_config_has_no_playlist_attribute(self, mock_data_callbacks):
-        from muse.playback_config import PlaybackConfig
+        from muse.core.playback_config import PlaybackConfig
         pc = PlaybackConfig(data_callbacks=mock_data_callbacks)
         assert not hasattr(pc, "playlist"), (
             "PlaybackConfig must not expose a 'playlist' attribute; "
@@ -154,8 +154,8 @@ class TestPlaybackConfigPlaylistAttribute:
         )
 
     def test_playback_config_get_list_returns_playlist_instance(self, mock_data_callbacks):
-        from muse.playback_config import PlaybackConfig
-        from muse.playlist import Playlist
+        from muse.core.playback_config import PlaybackConfig
+        from muse.core.playlist import Playlist
         pc = PlaybackConfig(data_callbacks=mock_data_callbacks, explicit_tracks=[])
         assert isinstance(pc.get_list(), Playlist)
 
@@ -174,10 +174,10 @@ class TestRunCancelGuard:
     def _make_run():
         """Construct a placeholder Run with Muse and LibraryData mocked out."""
         from unittest.mock import MagicMock, patch
-        from muse.run import Run
-        from muse.run_config import RunConfig
-        with patch("muse.run.Muse", return_value=MagicMock()), \
-             patch("muse.run.LibraryData", return_value=MagicMock()):
+        from muse.core.run import Run
+        from muse.core.run_config import RunConfig
+        with patch("muse.core.run.Muse", return_value=MagicMock()), \
+             patch("muse.core.run.LibraryData", return_value=MagicMock()):
             return Run(RunConfig(placeholder=True))
 
     def test_cancel_before_playback_initialized_does_not_raise(self):

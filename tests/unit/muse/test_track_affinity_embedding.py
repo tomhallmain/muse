@@ -1,4 +1,4 @@
-"""Unit tests for the embedding tier of muse/track_affinity.py.
+"""Unit tests for the embedding tier of muse/core/track_affinity.py.
 
 Vectors are supplied directly rather than computed, so the similarity arithmetic
 and the decline paths are what is under test -- not the model. The stub replaces
@@ -9,7 +9,7 @@ not take, and the test then silently runs against whatever is really installed.
 
 import pytest
 
-from muse.track_affinity import (
+from muse.core.track_affinity import (
     ATTRIBUTE_SIGNAL_WEIGHT,
     EMBEDDING_SIGNAL_WEIGHT,
     LLM_SIGNAL_WEIGHT,
@@ -29,7 +29,7 @@ def _reference(**values):
 
 def _vectors(monkeypatch, vectors):
     """Stand in for the model, returning fixed vectors for whatever is asked."""
-    monkeypatch.setattr("muse.track_affinity.embed_texts", lambda texts: vectors)
+    monkeypatch.setattr("muse.core.track_affinity.embed_texts", lambda texts: vectors)
 
 
 @pytest.mark.unit
@@ -61,7 +61,7 @@ class TestEmbedTexts:
     def reset_module_state(self):
         """The loaded model and the "gave up" flag are module-level, so they have
         to be cleared or one test's outcome decides the next one's."""
-        import muse.track_affinity as module
+        import muse.core.track_affinity as module
 
         before = (module._embedder, module._embedder_unavailable)
         module._embedder, module._embedder_unavailable = None, False
@@ -69,7 +69,7 @@ class TestEmbedTexts:
         module._embedder, module._embedder_unavailable = before
 
     def test_a_missing_package_reads_as_no_vectors(self, monkeypatch):
-        import muse.track_affinity as module
+        import muse.core.track_affinity as module
 
         monkeypatch.setattr(module, "_get_embedder", lambda: None)
 
@@ -80,7 +80,7 @@ class TestEmbedTexts:
         like, and is how this reads on a machine without the optional install."""
         import sys
 
-        import muse.track_affinity as module
+        import muse.core.track_affinity as module
 
         monkeypatch.setitem(sys.modules, "sentence_transformers", None)
 
@@ -91,7 +91,7 @@ class TestEmbedTexts:
         import cost forever."""
         import sys
 
-        import muse.track_affinity as module
+        import muse.core.track_affinity as module
 
         monkeypatch.setitem(sys.modules, "sentence_transformers", None)
         module._get_embedder()
@@ -103,7 +103,7 @@ class TestEmbedTexts:
         assert module._get_embedder() is None
 
     def test_a_model_that_raises_reads_as_no_vectors(self, monkeypatch):
-        import muse.track_affinity as module
+        import muse.core.track_affinity as module
 
         class _Broken:
             def encode(self, _texts):
@@ -115,7 +115,7 @@ class TestEmbedTexts:
 
     def test_vectors_come_back_as_plain_lists(self, monkeypatch):
         """The model returns arrays; cosine_similarity walks plain sequences."""
-        import muse.track_affinity as module
+        import muse.core.track_affinity as module
 
         class _Model:
             def encode(self, texts):
@@ -178,7 +178,7 @@ class TestEmbeddingGroupScores:
         def _raise(_texts):
             raise RuntimeError("model went away")
 
-        monkeypatch.setattr("muse.track_affinity.embed_texts", _raise)
+        monkeypatch.setattr("muse.core.track_affinity.embed_texts", _raise)
 
         assert embedding_group_scores(_reference(composer="Mozart"), ["Haydn"]) is None
 
@@ -186,7 +186,7 @@ class TestEmbeddingGroupScores:
         """A bare value gives the model nothing to place; the attribute says what
         kind of thing it is looking at."""
         asked = []
-        monkeypatch.setattr("muse.track_affinity.embed_texts",
+        monkeypatch.setattr("muse.core.track_affinity.embed_texts",
                             lambda texts: asked.append(list(texts)) or [[1.0], [1.0]])
 
         embedding_group_scores(_reference(composer="Mozart"), ["Haydn"], attribute="composer")

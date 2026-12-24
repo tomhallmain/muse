@@ -16,9 +16,9 @@ import importlib
 
 import pytest
 
-from muse.dj_persona import DJPersona
-from muse.muse_spot_profile import MuseSpotProfile
-from muse.run_context import RunContext
+from muse.core.dj_persona import DJPersona
+from muse.core.muse_spot_profile import MuseSpotProfile
+from muse.core.run_context import RunContext
 from utils.globals import Topic, TrackResult
 
 
@@ -43,7 +43,7 @@ def _add_test_persona(persona_manager, voice_name="test_teacher_voice", **overri
 
 @pytest.fixture
 def muse_instance(mock_args, mock_data_callbacks):
-    from muse import Muse
+    from muse.core.muse import Muse
     run_context = RunContext()
     return Muse(args=mock_args, library_data=mock_data_callbacks, run_context=run_context, ui_callbacks=None)
 
@@ -170,7 +170,7 @@ class TestTeachLanguage:
         pm = muse_instance.memory.get_persona_manager()
         _add_test_persona(pm, can_teach_languages=["fr", "es"])
 
-        import muse.muse as muse_module
+        import muse.core.muse as muse_module
         monkeypatch.setattr(muse_module.random, "choice", lambda seq: "es")
 
         monkeypatch.setattr(muse_instance, "get_prompt", lambda topic: "{LANGUAGE}|{LEVEL}|{WORD}")

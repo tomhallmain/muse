@@ -22,7 +22,7 @@ from PySide6.QtCore import Qt, QTimer, Signal
 
 from lib.multi_display_qt import SmartWindow
 from library_data.library_data import LibraryDataSearch
-from muse.playlist import get_exclusion_match
+from muse.core.playlist import get_exclusion_match
 from ui_qt.app_style import AppStyle
 from ui_qt.auth.password_utils import require_password
 from utils.app_info_cache import app_info_cache
@@ -854,7 +854,7 @@ class SearchWindow(SmartWindow):
     def _save_search_as_playlist(self):
         """Save the current search fields as a search-based PlaylistDescriptor."""
         from datetime import datetime
-        from muse.playlist_descriptor import PlaylistDescriptor, PlaylistDescriptorStore
+        from muse.core.playlist_descriptor import PlaylistDescriptor, PlaylistDescriptorStore
         from utils.app_info_cache import app_info_cache
 
         query = self._build_query_dict()
@@ -886,7 +886,7 @@ class SearchWindow(SmartWindow):
 
     def _add_track_to_playlist(self, track):
         """Add a single track to an existing track-based PlaylistDescriptor."""
-        from muse.playlist_descriptor import PlaylistDescriptor, PlaylistDescriptorStore
+        from muse.core.playlist_descriptor import PlaylistDescriptor, PlaylistDescriptorStore
         from utils.app_info_cache import app_info_cache
 
         all_playlists = PlaylistDescriptorStore.load_all(cache=app_info_cache)

@@ -1,4 +1,4 @@
-"""Unit tests for the model-scoring tier of muse/track_affinity.py.
+"""Unit tests for the model-scoring tier of muse/core/track_affinity.py.
 
 The tier exists to buy judgement attribute overlap cannot express -- that two
 different composers are close to each other. Most of what is checked here is
@@ -9,7 +9,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from muse.track_affinity import (
+from muse.core.track_affinity import (
     ATTRIBUTE_SIGNAL_WEIGHT,
     LLM_SIGNAL_WEIGHT,
     MAX_LLM_SCORED_GROUPS,

@@ -5,7 +5,7 @@ from unittest.mock import MagicMock
 
 from extensions.wiki_opensearch_api import RandomWikiResponse
 from library_data.blacklist import Blacklist, BlacklistItem
-from muse.muse import Muse
+from muse.core.muse import Muse
 
 
 def _make_response(title: str, paragraphs: list) -> RandomWikiResponse:

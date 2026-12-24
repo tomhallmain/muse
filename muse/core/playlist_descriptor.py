@@ -2,7 +2,7 @@ import os
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, TYPE_CHECKING
 
-from muse.sort_config import SortConfig
+from muse.core.sort_config import SortConfig
 from utils.globals import PlaylistSortType
 from lib.logging_setup import get_logger
 from lib.translations import I18N

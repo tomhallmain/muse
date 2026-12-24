@@ -9,7 +9,7 @@ _ = I18N._
 
 
 def _suggestion(uuid="st-1", artist="New Band", title="New Song", signals=("new_artist",)):
-    from muse.radio_novelty import Suggestion
+    from muse.core.radio_novelty import Suggestion
     return Suggestion(uuid, "Radio Example", artist, title, f"{artist} - {title}".lower(),
                       list(signals), 1.0)
 
@@ -59,7 +59,7 @@ class TestRadioSuggestionWindow:
         assert rows["st-2"].switch_btn.isEnabled()
 
     def test_switch_hands_the_suggestion_to_the_service(self, qapp, qt_master, mock_app_actions, monkeypatch):
-        from muse.radio_watchlist import watchlist_service
+        from muse.core.radio_watchlist import watchlist_service
         from ui_qt.radio_suggestion_window import RadioSuggestionWindow
 
         switched = []
@@ -86,7 +86,7 @@ class TestRadioSuggestionWindow:
         assert RadioSuggestionWindow.top_level is window
 
     def test_dont_suggest_again_suppresses_and_removes(self, qapp, qt_master, mock_app_actions, monkeypatch):
-        from muse.radio_watchlist import watchlist_service
+        from muse.core.radio_watchlist import watchlist_service
         from ui_qt.radio_suggestion_window import RadioSuggestionWindow
 
         suppressed = []
@@ -100,7 +100,7 @@ class TestRadioSuggestionWindow:
         assert RadioSuggestionWindow.top_level is None
 
     def test_a_new_work_is_named_and_affinity_is_described(self, qapp, qt_master, mock_app_actions):
-        from muse.radio_novelty import Suggestion
+        from muse.core.radio_novelty import Suggestion
         from ui_qt.radio_suggestion_window import RadioSuggestionWindow
 
         suggestion = Suggestion("st-1", "Radio Example", "Performer", "Bach: BWV 1008", "k",

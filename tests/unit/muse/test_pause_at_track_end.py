@@ -1,7 +1,7 @@
 """
 Regression tests: playlist stalls when a paused track reaches its end.
 
-Root cause (muse/playback.py): the track wait loop used
+Root cause (muse/core/playback.py): the track wait loop used
     is_playing() or is_paused
 VLC reports not playing when paused, so mid-track pause is handled correctly.
 When the track ends while paused, is_paused stays True and the loop never exits.

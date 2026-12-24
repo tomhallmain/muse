@@ -13,7 +13,7 @@ Two areas covered:
 """
 import pytest
 
-from muse.playlist import Playlist, _build_inclusion_chance, GROUP_REDUNDANCY_SCORE_KEY
+from muse.core.playlist import Playlist, _build_inclusion_chance, GROUP_REDUNDANCY_SCORE_KEY
 from utils.globals import PlaylistSortType
 
 
@@ -60,21 +60,21 @@ class TestBuildInclusionChance:
         assert result == {}
 
     def test_direct_tier_composer(self, monkeypatch):
-        import muse.playlist as pl_mod
+        import muse.core.playlist as pl_mod
         pl_mod.app_info_cache.set("favorites", [_composer_fav("Bach")])
 
         result = _build_inclusion_chance("composer", 0.5)
         assert result == {"bach": 0.5}
 
     def test_direct_tier_artist(self, monkeypatch):
-        import muse.playlist as pl_mod
+        import muse.core.playlist as pl_mod
         pl_mod.app_info_cache.set("favorites", [_artist_fav("Miles Davis")])
 
         result = _build_inclusion_chance("artist", 0.8)
         assert result == {"miles davis": 0.8}
 
     def test_implied_tier_from_track_title_favorite(self, monkeypatch):
-        import muse.playlist as pl_mod
+        import muse.core.playlist as pl_mod
         pl_mod.app_info_cache.set("favorites", [_title_fav("Any Title", composer="Debussy")])
 
         result = _build_inclusion_chance("composer", 0.5)
@@ -83,7 +83,7 @@ class TestBuildInclusionChance:
 
     def test_direct_tier_beats_implied_regardless_of_order(self, monkeypatch):
         """A direct attribute favorite must win even if an implied entry is seen first."""
-        import muse.playlist as pl_mod
+        import muse.core.playlist as pl_mod
         # implied entry appears before direct in the list
         pl_mod.app_info_cache.set("favorites", [
             _title_fav("Track A", composer="Bach"),  # implied → 0.25
@@ -95,7 +95,7 @@ class TestBuildInclusionChance:
 
     def test_direct_entry_is_not_overwritten_by_later_implied(self, monkeypatch):
         """A direct entry that appears before an implied one must not be downgraded."""
-        import muse.playlist as pl_mod
+        import muse.core.playlist as pl_mod
         pl_mod.app_info_cache.set("favorites", [
             _composer_fav("Bach"),                   # direct  → 0.5
             _title_fav("Track A", composer="Bach"),  # implied should be ignored
@@ -106,7 +106,7 @@ class TestBuildInclusionChance:
 
     def test_favorites_for_other_attributes_ignored(self, monkeypatch):
         """ARTIST favorites must not appear in a composer-shuffle inclusion dict."""
-        import muse.playlist as pl_mod
+        import muse.core.playlist as pl_mod
         pl_mod.app_info_cache.set("favorites", [_artist_fav("Miles Davis")])
 
         result = _build_inclusion_chance("composer", 0.5)
@@ -114,7 +114,7 @@ class TestBuildInclusionChance:
 
     def test_malformed_favorite_entry_skipped(self, monkeypatch):
         """A corrupt cache entry must not crash or pollute the result."""
-        import muse.playlist as pl_mod
+        import muse.core.playlist as pl_mod
         pl_mod.app_info_cache.set("favorites", [
             "not a dict",
             {"attribute": "INVALID_ATTR", "value": "x", "timestamp": 1.0},
@@ -125,7 +125,7 @@ class TestBuildInclusionChance:
         assert result == {"brahms": 0.5}
 
     def test_multiple_composers_all_present(self, monkeypatch):
-        import muse.playlist as pl_mod
+        import muse.core.playlist as pl_mod
         pl_mod.app_info_cache.set("favorites", [
             _composer_fav("Bach"),
             _composer_fav("Mozart"),
@@ -135,7 +135,7 @@ class TestBuildInclusionChance:
         assert result == {"bach": 1.0, "mozart": 1.0}
 
     def test_implied_from_album_attribute(self, monkeypatch):
-        import muse.playlist as pl_mod
+        import muse.core.playlist as pl_mod
         pl_mod.app_info_cache.set("favorites", [_title_fav("Some Track", album="Kind of Blue")])
 
         result = _build_inclusion_chance("album", 0.6)
@@ -144,14 +144,14 @@ class TestBuildInclusionChance:
     def test_direct_tier_main_artist(self, monkeypatch):
         """MAIN_ARTIST_SHUFFLE groups on get_main_artist, whose values are artist
         names, so an artist favorite must boost it as it boosts ARTIST_SHUFFLE."""
-        import muse.playlist as pl_mod
+        import muse.core.playlist as pl_mod
         pl_mod.app_info_cache.set("favorites", [_artist_fav("Herbert von Karajan")])
 
         result = _build_inclusion_chance("get_main_artist", 0.8)
         assert result == {"herbert von karajan": 0.8}
 
     def test_implied_tier_main_artist_from_track_title_favorite(self, monkeypatch):
-        import muse.playlist as pl_mod
+        import muse.core.playlist as pl_mod
         pl_mod.app_info_cache.set("favorites", [_title_fav("Any Title", artist="Glenn Gould")])
 
         result = _build_inclusion_chance("get_main_artist", 0.5)
@@ -161,7 +161,7 @@ class TestBuildInclusionChance:
         """Regression guard: these dicts are keyed by getter name, so omitting
         get_main_artist makes the favorite boost a silent no-op for that sort
         type rather than an error."""
-        from muse.playlist import _TRACK_ATTR_TO_ENUM, _TRACK_ATTR_TO_FAV_FIELD
+        from muse.core.playlist import _TRACK_ATTR_TO_ENUM, _TRACK_ATTR_TO_FAV_FIELD
         from utils.globals import PlaylistSortType, TrackAttribute
 
         getter = PlaylistSortType.MAIN_ARTIST_SHUFFLE.getter_name_mapping()

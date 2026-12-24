@@ -18,7 +18,7 @@ from PySide6.QtWidgets import (
 )
 from PySide6.QtCore import Qt
 
-from muse.sort_config import SortConfig
+from muse.core.sort_config import SortConfig
 from ui_qt.app_style import AppStyle
 from lib.translations import I18N
 

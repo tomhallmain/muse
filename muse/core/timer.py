@@ -2,7 +2,7 @@ import threading
 import time
 import logging
 
-from muse.playback import Playback
+from muse.core.playback import Playback
 from lib.translations import I18N
 
 _ = I18N._

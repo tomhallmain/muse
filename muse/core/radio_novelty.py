@@ -557,7 +557,7 @@ def _most_played_description(top_n: int = 5) -> str:
     """The most-played values per attribute, weighted by play count, as a description."""
     from library_data import play_counts
     from library_data.library_data import LibraryData
-    from muse.track_affinity import AffinityReference, reference_description
+    from muse.core.track_affinity import AffinityReference, reference_description
 
     totals: Dict[str, Dict[str, int]] = {}
     for filepath, count in play_counts.get_play_counts().items():
@@ -576,7 +576,7 @@ def _most_played_description(top_n: int = 5) -> str:
 
 
 def _favorites_description() -> str:
-    from muse.track_affinity import AffinityReference, current_favorites_profile, reference_description
+    from muse.core.track_affinity import AffinityReference, current_favorites_profile, reference_description
     return reference_description(AffinityReference.from_favorites_profile(current_favorites_profile()))
 
 
@@ -589,7 +589,7 @@ def build_evaluator() -> NoveltyEvaluator:
     from library_data.library_data import LibraryData
     from utils.app_info_cache import app_info_cache
 
-    from muse.track_affinity import affinity_enabled, cosine_similarity, embed_texts
+    from muse.core.track_affinity import affinity_enabled, cosine_similarity, embed_texts
 
     def infer(artist: str, title: str) -> List[str]:
         pseudo = SimpleNamespace(title=title, album=None, artist=artist or None,

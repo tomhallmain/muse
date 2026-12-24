@@ -1,8 +1,8 @@
-"""Unit tests for muse/sort_config.py."""
+"""Unit tests for muse/core/sort_config.py."""
 
 import pytest
 
-from muse.sort_config import SortConfig, DEFAULT_SORT_CONFIG
+from muse.core.sort_config import SortConfig, DEFAULT_SORT_CONFIG
 
 
 @pytest.mark.unit

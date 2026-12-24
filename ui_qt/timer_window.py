@@ -18,7 +18,7 @@ from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import QFont
 
 from lib.multi_display_qt import SmartWindow
-from muse.timer import Timer
+from muse.core.timer import Timer
 from ui_qt.app_style import AppStyle
 from lib.logging_setup import get_logger
 from lib.translations import I18N

@@ -1,6 +1,6 @@
 from typing import Optional
-from muse.playback_config_master import PlaybackConfigMaster
-from muse.sort_config import SortConfig
+from muse.core.playback_config_master import PlaybackConfigMaster
+from muse.core.sort_config import SortConfig
 
 
 class PlaybackStateManager:

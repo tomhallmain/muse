@@ -23,10 +23,10 @@ from tests.utils.project_setup import load_library_data
 from tests.utils.playlist_assertions import snapshot, build_expected_queue
 
 from library_data.library_data import LibraryDataSearch
-from muse.playback_config import PlaybackConfig
-from muse.playback_config_master import PlaybackConfigMaster
-from muse.playlist_descriptor import PlaylistDescriptor
-from muse.sort_config import SortConfig
+from muse.core.playback_config import PlaybackConfig
+from muse.core.playback_config_master import PlaybackConfigMaster
+from muse.core.playlist_descriptor import PlaylistDescriptor
+from muse.core.sort_config import SortConfig
 from utils.globals import PlaylistSortType
 
 DELAY = 5  # seconds between playlist actions

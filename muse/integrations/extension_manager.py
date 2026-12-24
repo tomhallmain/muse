@@ -11,9 +11,9 @@ from extensions.llm import LLMResponseException
 from muse.integrations.llm_adapter import LLM
 from muse.integrations.library_extender import LibraryExtender
 from extensions.soup_utils import SoupUtils
-from muse.playback_config_master import PlaybackConfigMaster
-from muse.prompter import Prompter
-from muse.track_affinity import cosine_similarity, current_favorites_profile, embed_texts
+from muse.core.playback_config_master import PlaybackConfigMaster
+from muse.core.prompter import Prompter
+from muse.core.track_affinity import cosine_similarity, current_favorites_profile, embed_texts
 from utils.app_info_cache import app_info_cache
 from utils.config import config
 from utils.globals import TrackAttribute, ExtensionStrategy, MediaFileType

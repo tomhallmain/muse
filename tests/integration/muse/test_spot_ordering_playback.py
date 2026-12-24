@@ -28,7 +28,7 @@ from unittest.mock import MagicMock, patch
 
 @pytest.fixture(autouse=True)
 def clear_spot_session():
-    from muse.muse_spot_profile import MuseSpotProfile
+    from muse.core.muse_spot_profile import MuseSpotProfile
     MuseSpotProfile.clear_session()
     yield
     MuseSpotProfile.clear_session()
@@ -36,7 +36,7 @@ def clear_spot_session():
 
 @pytest.fixture
 def mock_vlc(monkeypatch):
-    import muse.playback as playback_mod
+    import muse.core.playback as playback_mod
     inst = MagicMock()
     inst.media_player_new.return_value = MagicMock()
     monkeypatch.setattr(playback_mod, "INSTANCE", inst)
@@ -53,11 +53,11 @@ class TestSpotOrderingThroughPlayback:
           - say_good_day is False on spots 0, 1, and 3
           - say_good_day is True on spot 2 (the third spot in the session)
         """
-        from muse.muse import Muse
-        from muse.muse_spot_profile import MuseSpotProfile
-        from muse.playback import Playback
-        from muse.playback_config import PlaybackConfig
-        from muse.run_context import RunContext
+        from muse.core.muse import Muse
+        from muse.core.muse_spot_profile import MuseSpotProfile
+        from muse.core.playback import Playback
+        from muse.core.playback_config import PlaybackConfig
+        from muse.core.run_context import RunContext
 
         # Build a real Muse; stub the parts that would hit LLM / TTS / schedules.
         mock_args.muse = True
@@ -90,7 +90,7 @@ class TestSpotOrderingThroughPlayback:
 
         collected = []
 
-        with patch("muse.muse_spot_profile.random.random", return_value=0.0):
+        with patch("muse.core.muse_spot_profile.random.random", return_value=0.0):
             for _ in range(4):
                 time.sleep(0.02)          # guarantee distinct creation_time on Windows
                 playback.get_track()

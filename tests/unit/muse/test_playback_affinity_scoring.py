@@ -7,7 +7,7 @@ inline so the ordering between the two passes is observable.
 
 import pytest
 
-from muse.playback import Playback
+from muse.core.playback import Playback
 
 
 class _Playlist:
@@ -46,7 +46,7 @@ def inline_threads(monkeypatch):
         callable_(*(args or []))
         return None
 
-    monkeypatch.setattr("muse.playback.Utils.start_thread", _start)
+    monkeypatch.setattr("muse.core.playback.Utils.start_thread", _start)
     return started
 
 
@@ -126,7 +126,7 @@ class TestResortUpcomingTracks:
         def _cannot_start(*_a, **_k):
             raise RuntimeError("can't start new thread")
 
-        monkeypatch.setattr("muse.playback.Utils.start_thread", _cannot_start)
+        monkeypatch.setattr("muse.core.playback.Utils.start_thread", _cannot_start)
         playback = _playback(_Playlist())
 
         playback._resort_upcoming_tracks()

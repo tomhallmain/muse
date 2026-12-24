@@ -22,7 +22,7 @@ from PySide6.QtWidgets import (
 from PySide6.QtCore import Qt, Signal
 
 from lib.multi_display_qt import SmartWindow
-from muse.voice import Voice
+from muse.core.voice import Voice
 from tts.providers import TTSProviderType
 from ui_qt.app_style import AppStyle
 from lib.app_paths import IS_BUILD

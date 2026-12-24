@@ -18,8 +18,8 @@ from unittest.mock import MagicMock, patch
 @pytest.fixture
 def muse_instance(mock_args, mock_data_callbacks):
     """Muse with _do_introduction stubbed to avoid LLM/TTS calls."""
-    from muse.muse import Muse
-    from muse.run_context import RunContext
+    from muse.core.muse import Muse
+    from muse.core.run_context import RunContext
     mock_args.muse = True
     run_context = RunContext()
     muse = Muse(args=mock_args, library_data=mock_data_callbacks,
@@ -158,7 +158,7 @@ class TestCheckSchedulesSkipIntroFlag:
         muse_instance._schedule = MagicMock()
 
         muse_instance.change_voice = MagicMock()
-        with patch("muse.muse.SchedulesManager.get_active_schedule", return_value=mock_schedule):
+        with patch("muse.core.muse.SchedulesManager.get_active_schedule", return_value=mock_schedule):
             muse_instance.check_schedules()
 
         _, kwargs = muse_instance.change_voice.call_args

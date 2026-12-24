@@ -6,9 +6,9 @@ from unittest.mock import MagicMock
 import pytest
 import vlc
 
-import muse.playback as playback_module
+import muse.core.playback as playback_module
 from lib.sleep_prevention import WakeLevel
-from muse.playback import Playback
+from muse.core.playback import Playback
 
 
 @pytest.fixture

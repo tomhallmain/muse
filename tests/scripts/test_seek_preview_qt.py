@@ -49,7 +49,7 @@ PLAYBACK_WAIT = 15  # seconds to wait for seek to take effect
 
 def run_test(app):
     from ui_qt.playlist_window import MasterPlaylistWindow
-    from muse.playback_state import PlaybackStateManager
+    from muse.core.playback_state import PlaybackStateManager
 
     # ── 1–2. Boot application (volume = 0) ──
     window = boot_app()

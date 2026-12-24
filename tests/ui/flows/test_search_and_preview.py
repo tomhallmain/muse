@@ -32,9 +32,9 @@ class TestSearchAndPreviewFlow:
 
         results = search_win.library_data_search.get_results()[:10]
         filepaths = [t.filepath for t in results]
-        from muse.playback_config import PlaybackConfig
-        from muse.playlist import Playlist
-        from muse.sort_config import SortConfig
+        from muse.core.playback_config import PlaybackConfig
+        from muse.core.playlist import Playlist
+        from muse.core.sort_config import SortConfig
 
         playlist = Playlist(
             tracks=filepaths,
@@ -44,8 +44,8 @@ class TestSearchAndPreviewFlow:
         pc = PlaybackConfig(data_callbacks=audio_library_callbacks)
         pc.list = playlist
 
-        from muse.playback_config_master import PlaybackConfigMaster
-        from muse.playback_state import PlaybackStateManager
+        from muse.core.playback_config_master import PlaybackConfigMaster
+        from muse.core.playback_state import PlaybackStateManager
 
         master = PlaybackConfigMaster([pc])
         master.next_track()

@@ -12,15 +12,15 @@ from extensions.llm import LLMResponseException
 from muse.integrations.llm_adapter import LLM
 from library_data.blacklist import Blacklist, BlacklistException
 from library_data.media_track import MediaTrack
-from muse import content_sources
-from muse.dj_persona import DJPersona
-from muse.intro_type import determine_intro_type
-from muse.muse_memory import muse_memory
-from muse.schedules_manager import SchedulesManager, ScheduledShutdownException
-from muse.playback import Playback
-from muse.prompter import Prompter
-from muse.track_affinity import current_favorites_profile
-from muse.voice import Voice
+from muse.core import content_sources
+from muse.core.dj_persona import DJPersona
+from muse.core.intro_type import determine_intro_type
+from muse.core.muse_memory import muse_memory
+from muse.core.schedules_manager import SchedulesManager, ScheduledShutdownException
+from muse.core.playback import Playback
+from muse.core.prompter import Prompter
+from muse.core.track_affinity import current_favorites_profile
+from muse.core.voice import Voice
 from utils.config import config
 from utils.globals import Topic, IntroType, Globals, TrackAttribute
 from lib.app_paths import resource_path

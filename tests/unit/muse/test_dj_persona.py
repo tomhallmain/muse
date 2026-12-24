@@ -1,4 +1,4 @@
-"""Unit tests for muse.dj_persona.DJPersona: can_teach_languages and prompt_overrides.
+"""Unit tests for muse.core.dj_persona.DJPersona: can_teach_languages and prompt_overrides.
 
 These two fields let more than one language be taught at once: the listener's
 target languages live in config.muse_language_learning_languages (a list), and
@@ -10,7 +10,7 @@ prompts/<lang>/<topic>.txt file (see Muse.get_prompt).
 """
 import pytest
 
-from muse.dj_persona import DJPersona
+from muse.core.dj_persona import DJPersona
 
 
 def _make_persona(**overrides):

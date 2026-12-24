@@ -6,7 +6,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from muse.intro_type import determine_intro_type
+from muse.core.intro_type import determine_intro_type
 from utils.globals import IntroType
 
 

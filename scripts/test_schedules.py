@@ -8,7 +8,7 @@ os.chdir(root_dir)
 
 from datetime import datetime
 
-from muse.schedules_manager import SchedulesManager
+from muse.core.schedules_manager import SchedulesManager
 
 if __name__ == "__main__":
     now = datetime.now()

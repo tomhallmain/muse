@@ -17,7 +17,7 @@ from extensions.reddit_api import RedditItem
 from extensions.social_filter import SocialSourceUnusable
 from extensions.soup_utils import WebConnectionException
 from library_data.blacklist import Blacklist, BlacklistItem
-from muse.content_sources import reddit_api
+from muse.core.content_sources import reddit_api
 from utils.config import config
 
 _SUBS = ["cooking", "woodworking"]

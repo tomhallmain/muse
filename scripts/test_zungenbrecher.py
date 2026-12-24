@@ -5,9 +5,9 @@ script_dir = os.path.dirname(os.path.abspath(__file__))
 root_dir = os.path.dirname(script_dir)
 os.chdir(root_dir)
 
-from muse.muse import Muse, MuseSpotProfile
-from muse.run import Run
-from muse.run_config import RunConfig
+from muse.core.muse import Muse, MuseSpotProfile
+from muse.core.run import Run
+from muse.core.run_config import RunConfig
 from utils.config import config
 
 if __name__ == "__main__":

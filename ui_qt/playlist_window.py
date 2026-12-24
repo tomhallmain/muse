@@ -32,11 +32,11 @@ from PySide6.QtGui import QColor
 
 from lib.multi_display_qt import SmartWindow
 from library_data.library_data import LibraryDataSearch
-from muse.playback_config import PlaybackConfig
-from muse.playback_config_master import PlaybackConfigMaster
-from muse.playlist_descriptor import PlaylistDescriptor, PlaylistDescriptorStore
-from muse.playback_state import PlaybackStateManager
-from muse.sort_config import SortConfig
+from muse.core.playback_config import PlaybackConfig
+from muse.core.playback_config_master import PlaybackConfigMaster
+from muse.core.playlist_descriptor import PlaylistDescriptor, PlaylistDescriptorStore
+from muse.core.playback_state import PlaybackStateManager
+from muse.core.sort_config import SortConfig
 from ui_qt.app_style import AppStyle
 from ui_qt.sort_config_window import SortConfigWindow
 from utils.app_info_cache import app_info_cache

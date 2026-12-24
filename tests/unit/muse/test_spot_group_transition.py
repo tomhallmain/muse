@@ -17,7 +17,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from muse import MuseSpotProfile
+from muse.core.muse_spot_profile import MuseSpotProfile
 from utils.globals import TrackResult
 
 

@@ -1,8 +1,11 @@
 import pytest
-from muse import Muse, MuseSpotProfile, PlaybackConfig, Playlist
+from muse.core.muse import Muse
+from muse.core.muse_spot_profile import MuseSpotProfile
+from muse.core.playback_config import PlaybackConfig
+from muse.core.playlist import Playlist
 from utils.globals import PlaylistSortType, TrackResult
 from library_data.media_track import MediaTrack
-from muse.run_context import RunContext
+from muse.core.run_context import RunContext
 
 @pytest.mark.unit
 class TestMuse:
@@ -123,7 +126,7 @@ class TestPlaybackConfig:
     def test_search_query_reaches_the_playlist_s_affinity_reference(
         self, mock_data_callbacks, mock_args, monkeypatch
     ):
-        monkeypatch.setattr("muse.track_affinity.affinity_enabled", lambda: True)
+        monkeypatch.setattr("muse.core.track_affinity.affinity_enabled", lambda: True)
         mock_args.search_query = {"composer": "Mozart"}
 
         config = PlaybackConfig(args=mock_args, data_callbacks=mock_data_callbacks, explicit_tracks=[])

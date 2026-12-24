@@ -1,4 +1,4 @@
-"""Unit tests for muse/timer.py.
+"""Unit tests for muse/core/timer.py.
 
 Timer is a singleton that manages a countdown and optional playback volume
 reduction.  All threading is either mocked out or driven by direct method calls
@@ -22,7 +22,7 @@ import pytest
 @pytest.fixture(autouse=True)
 def reset_timer_singleton():
     """Destroy and recreate the Timer singleton around each test."""
-    import muse.timer as timer_mod
+    import muse.core.timer as timer_mod
     timer_mod.Timer._instance = None
     yield
     if timer_mod.Timer._instance is not None:
@@ -35,7 +35,7 @@ def reset_timer_singleton():
 
 @pytest.fixture
 def timer():
-    from muse.timer import Timer
+    from muse.core.timer import Timer
     return Timer()
 
 
@@ -48,7 +48,7 @@ def mock_playback():
 
 @pytest.fixture
 def mock_threading(monkeypatch):
-    """Replace muse.timer's reference to threading so Thread() returns a mock.
+    """Replace muse.core.timer's reference to threading so Thread() returns a mock.
 
     Patching the module-level name rather than threading.Thread itself avoids
     polluting the real threading module for other code running in the same
@@ -62,7 +62,7 @@ def mock_threading(monkeypatch):
     Timer.__init__ still gets real synchronisation primitives.  Either way,
     only Thread() calls (in start_timer / _start_beeping) return the mock.
     """
-    import muse.timer as timer_mod
+    import muse.core.timer as timer_mod
     import threading as real_threading
 
     fake = MagicMock(spec=real_threading)
@@ -84,11 +84,11 @@ def mock_threading(monkeypatch):
 @pytest.mark.unit
 class TestTimerSingleton:
     def test_two_calls_return_same_instance(self):
-        from muse.timer import Timer
+        from muse.core.timer import Timer
         assert Timer() is Timer()
 
     def test_init_runs_only_once(self):
-        from muse.timer import Timer
+        from muse.core.timer import Timer
         t = Timer()
         t._sentinel = True
         assert hasattr(Timer(), "_sentinel")

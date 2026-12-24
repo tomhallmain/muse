@@ -16,7 +16,7 @@ from PySide6.QtWidgets import (
 from PySide6.QtCore import Qt
 
 from lib.multi_display_qt import SmartWindow
-from muse.radio_novelty import (
+from muse.core.radio_novelty import (
     SIGNAL_AFFINITY,
     SIGNAL_ARTIST,
     SIGNAL_COMPOSER,
@@ -149,7 +149,7 @@ class RadioSuggestionWindow(SmartWindow):
         entry = self._rows.get(row)
         if entry is None:
             return
-        from muse.radio_watchlist import watchlist_service
+        from muse.core.radio_watchlist import watchlist_service
         watchlist_service.switch_to_suggestion(entry.suggestion)
         self._remove(row)
 
@@ -157,7 +157,7 @@ class RadioSuggestionWindow(SmartWindow):
         entry = self._rows.get(row)
         if entry is None:
             return
-        from muse.radio_watchlist import watchlist_service
+        from muse.core.radio_watchlist import watchlist_service
         watchlist_service.suppress_suggestion(entry.suggestion)
         self._remove(row)
 

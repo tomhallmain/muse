@@ -18,26 +18,26 @@ from utils.globals import TrackResult
 @pytest.mark.unit
 class TestPlaylistTrackExclusions:
     def test_tts_tracks_excluded_by_default(self, mock_data_callbacks):
-        from muse.playlist import Playlist
+        from muse.core.playlist import Playlist
         tracks = ["/music/track.flac", "/tts_output/TTS_hello.mp3"]
         playlist = Playlist(tracks, data_callbacks=mock_data_callbacks)
         assert "/tts_output/TTS_hello.mp3" not in playlist.in_sequence
         assert "/music/track.flac" in playlist.in_sequence
 
     def test_excluded_count_matches_filtered_tracks(self, mock_data_callbacks):
-        from muse.playlist import Playlist
+        from muse.core.playlist import Playlist
         tracks = ["/music/a.flac", "/tts/TTS_1.mp3", "/tts/TTS_2.mp3"]
         playlist = Playlist(tracks, data_callbacks=mock_data_callbacks)
         assert playlist.excluded_count == 2
 
     def test_excluded_count_zero_when_nothing_matches(self, mock_data_callbacks):
-        from muse.playlist import Playlist
+        from muse.core.playlist import Playlist
         tracks = ["/music/a.flac", "/music/b.flac"]
         playlist = Playlist(tracks, data_callbacks=mock_data_callbacks)
         assert playlist.excluded_count == 0
 
     def test_exclusion_is_case_sensitive(self, mock_data_callbacks):
-        from muse.playlist import Playlist
+        from muse.core.playlist import Playlist
         # "TTS" (uppercase) must not match "tts_voice" (lowercase)
         tracks = ["/output/tts_voice.mp3", "/output/TTS_UPPER.mp3", "/music/good.flac"]
         playlist = Playlist(tracks, data_callbacks=mock_data_callbacks)
@@ -47,7 +47,7 @@ class TestPlaylistTrackExclusions:
         assert "/music/good.flac" in playlist.in_sequence
 
     def test_no_false_positives_for_tts_substring_in_words(self, mock_data_callbacks):
-        from muse.playlist import Playlist
+        from muse.core.playlist import Playlist
         # Real-world false positives from the logs: "tts" embedded inside artist/album words.
         # None of these should be excluded by the default "TTS" filter.
         tracks = [
@@ -62,7 +62,7 @@ class TestPlaylistTrackExclusions:
         assert len(playlist.in_sequence) == 5
 
     def test_tts_label_in_filename_still_excluded(self, mock_data_callbacks):
-        from muse.playlist import Playlist
+        from muse.core.playlist import Playlist
         # Confirm that genuine TTS output files are still caught after the fix.
         tracks = [
             "/tts_output/TTS_hello.mp3",
@@ -74,13 +74,13 @@ class TestPlaylistTrackExclusions:
         assert "/music/good.flac" in playlist.in_sequence
 
     def test_pending_tracks_also_filtered(self, mock_data_callbacks):
-        from muse.playlist import Playlist
+        from muse.core.playlist import Playlist
         tracks = ["/tts/TTS_1.mp3", "/music/good.flac"]
         playlist = Playlist(tracks, data_callbacks=mock_data_callbacks)
         assert "/tts/TTS_1.mp3" not in playlist.pending_tracks
 
     def test_empty_exclusion_list_passes_all_tracks(self, mock_data_callbacks):
-        from muse.playlist import Playlist, TRACK_EXCLUSIONS_KEY
+        from muse.core.playlist import Playlist, TRACK_EXCLUSIONS_KEY
         from utils.app_info_cache import app_info_cache
         app_info_cache.set(TRACK_EXCLUSIONS_KEY, [])
         tracks = ["/tts/TTS_hello.mp3", "/music/track.flac"]
@@ -89,7 +89,7 @@ class TestPlaylistTrackExclusions:
         assert len(playlist.in_sequence) == 2
 
     def test_custom_exclusions_from_cache(self, mock_data_callbacks):
-        from muse.playlist import Playlist, TRACK_EXCLUSIONS_KEY
+        from muse.core.playlist import Playlist, TRACK_EXCLUSIONS_KEY
         from utils.app_info_cache import app_info_cache
         app_info_cache.set(TRACK_EXCLUSIONS_KEY, ["JINGLE"])
         tracks = ["/ads/JINGLE_intro.mp3", "/tts/TTS_track.mp3", "/music/good.flac"]
@@ -100,7 +100,7 @@ class TestPlaylistTrackExclusions:
         assert "/tts/TTS_track.mp3" in playlist.in_sequence
 
     def test_empty_playlist_has_zero_excluded_count(self, mock_data_callbacks):
-        from muse.playlist import Playlist
+        from muse.core.playlist import Playlist
         playlist = Playlist([], data_callbacks=mock_data_callbacks)
         assert playlist.excluded_count == 0
 
@@ -113,15 +113,15 @@ class TestPlaylistTrackExclusions:
 @pytest.mark.unit
 class TestGetExclusionMatch:
     def test_returns_matched_token_for_excluded_path(self):
-        from muse.playlist import get_exclusion_match
+        from muse.core.playlist import get_exclusion_match
         assert get_exclusion_match("/tts_output/TTS_hello.mp3") == "TTS"
 
     def test_returns_none_for_clean_path(self):
-        from muse.playlist import get_exclusion_match
+        from muse.core.playlist import get_exclusion_match
         assert get_exclusion_match("/music/good.flac") is None
 
     def test_uses_custom_exclusions_from_cache(self):
-        from muse.playlist import get_exclusion_match, TRACK_EXCLUSIONS_KEY
+        from muse.core.playlist import get_exclusion_match, TRACK_EXCLUSIONS_KEY
         from utils.app_info_cache import app_info_cache
         app_info_cache.set(TRACK_EXCLUSIONS_KEY, ["JINGLE"])
         assert get_exclusion_match("/ads/JINGLE_intro.mp3") == "JINGLE"
@@ -129,7 +129,7 @@ class TestGetExclusionMatch:
         assert get_exclusion_match("/tts/TTS_track.mp3") is None
 
     def test_no_false_positive_for_substring_in_word(self):
-        from muse.playlist import get_exclusion_match
+        from muse.core.playlist import get_exclusion_match
         assert get_exclusion_match(
             r"F:\iTunes Music\Tempesta di Mare & Clara Rottsolk\Scarlatti_ Cantatas\01 Tu sei.m4a"
         ) is None
@@ -143,15 +143,15 @@ class TestGetExclusionMatch:
 class TestExclusionToast:
     @pytest.fixture(autouse=True)
     def mock_vlc(self, monkeypatch):
-        import muse.playback as playback_mod
+        import muse.core.playback as playback_mod
         mock_inst = MagicMock()
         mock_inst.media_player_new.return_value = MagicMock()
         monkeypatch.setattr(playback_mod, "INSTANCE", mock_inst)
 
     def _make_playback_with_excluded_count(self, count, mock_data_callbacks, ui_callbacks=None):
         """Create a Playback whose mocked playlist reports `count` excluded tracks."""
-        from muse.playback import Playback
-        from muse.playback_config import PlaybackConfig
+        from muse.core.playback import Playback
+        from muse.core.playback_config import PlaybackConfig
         pc = PlaybackConfig(data_callbacks=mock_data_callbacks, explicit_tracks=[])
         p = Playback(playback_config=pc, ui_callbacks=ui_callbacks, run=None)
         mock_config = MagicMock()

@@ -17,7 +17,7 @@ from extensions.social_filter import (
     source_is_blacklisted,
 )
 from library_data.blacklist import Blacklist, BlacklistItem
-from muse.content_sources import find_blacklisted_source
+from muse.core.content_sources import find_blacklisted_source
 from utils.globals import BlacklistItemType
 
 _GATES = SocialGates(

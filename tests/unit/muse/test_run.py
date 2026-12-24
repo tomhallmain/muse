@@ -1,5 +1,5 @@
 """
-Unit tests for Run.run() in muse/run.py.
+Unit tests for Run.run() in muse/core/run.py.
 
 Covers the end-of-playback cleanup (FFmpeg cache and temp dir) on every way
 Playback.run() can end: normally, on a scheduled shutdown, on an error, and on
@@ -14,15 +14,15 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from muse.playback_state import PlaybackStateManager
-from muse.schedules_manager import ScheduledShutdownException
+from muse.core.playback_state import PlaybackStateManager
+from muse.core.schedules_manager import ScheduledShutdownException
 
 
 def _make_run(app_actions=None):
-    from muse.run import Run
-    from muse.run_config import RunConfig
-    with patch("muse.run.Muse", return_value=MagicMock()), \
-         patch("muse.run.LibraryData", return_value=MagicMock()):
+    from muse.core.run import Run
+    from muse.core.run_config import RunConfig
+    with patch("muse.core.run.Muse", return_value=MagicMock()), \
+         patch("muse.core.run.LibraryData", return_value=MagicMock()):
         run = Run(RunConfig(placeholder=True), app_actions)
     run.library_data = MagicMock()
     run._playback = MagicMock()
@@ -34,9 +34,9 @@ def _make_run(app_actions=None):
 def calls():
     """One parent mock, so the order of cleanup and callback calls is recorded."""
     parent = MagicMock()
-    with patch("muse.run.FFmpegHandler", parent.ffmpeg), \
-         patch("muse.run.TempDir", parent.temp_dir), \
-         patch("muse.run.config", SimpleNamespace(enable_library_extender=False)):
+    with patch("muse.core.run.FFmpegHandler", parent.ffmpeg), \
+         patch("muse.core.run.TempDir", parent.temp_dir), \
+         patch("muse.core.run.config", SimpleNamespace(enable_library_extender=False)):
         yield parent
 
 

@@ -7,10 +7,10 @@ so that the Qt app sees recent searches, favorites, etc.
 
 from muse.integrations.extension_manager import ExtensionManager
 from library_data.library_data import LibraryData
-from muse.muse_memory import muse_memory
-from muse.playback_state import PlaybackStateManager
-from muse.playlist import Playlist
-from muse.schedules_manager import SchedulesManager
+from muse.core.muse_memory import muse_memory
+from muse.core.playback_state import PlaybackStateManager
+from muse.core.playlist import Playlist
+from muse.core.schedules_manager import SchedulesManager
 from ui_qt.composers_window import ComposersWindow
 from ui_qt.favorites_window import FavoritesWindow
 from ui_qt.forms_window import FormsWindow

@@ -1,7 +1,7 @@
 """
 Isolated regression tests for Issue (1): Intermittent first-track skip.
 
-Root cause (muse/playback.py  Playback.run()):
+Root cause (muse/core/playback.py  Playback.run()):
 
     self.vlc_media_player.play()
     time.sleep(0.5)                          # ← fixed 500 ms grace period

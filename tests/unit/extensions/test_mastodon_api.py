@@ -15,7 +15,7 @@ from extensions.mastodon_api import MastodonItem, visible_text
 from extensions.social_filter import SocialSourceUnusable
 from extensions.soup_utils import WebConnectionException
 from library_data.blacklist import Blacklist, BlacklistItem
-from muse.content_sources import mastodon_api
+from muse.core.content_sources import mastodon_api
 from utils.config import config
 
 _INSTANCE = "example.social"
