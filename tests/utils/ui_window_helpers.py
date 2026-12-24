@@ -38,7 +38,7 @@ def _get_config_instance():
 
 def seed_library_data_from_tracks(tracks, audio_library_dir) -> "LibraryData":
     """Populate class caches so ``LibraryData.do_search`` sees fixture tracks only."""
-    from library_data.library_data import LibraryData
+    from muse.library_data.library_data import LibraryData
 
     LibraryData.MEDIA_TRACK_CACHE = {t.filepath: t for t in tracks}
     LibraryData.all_tracks = list(tracks)

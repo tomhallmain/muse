@@ -166,12 +166,12 @@ def propagate_directory_delete(dir_path: str) -> None:
 # not match.
 
 def _plays_file(old_path: str, new_path: str) -> None:
-    from library_data import play_counts
+    from muse.library_data import play_counts
     play_counts.rekey_files({old_path: new_path})
 
 
 def _plays_directory(old_dir: str, new_dir: str) -> None:
-    from library_data import play_counts
+    from muse.library_data import play_counts
     mapping = {}
     for key in play_counts.file_keys():
         remapped = _remap_under(old_dir, new_dir, key)
@@ -182,12 +182,12 @@ def _plays_directory(old_dir: str, new_dir: str) -> None:
 
 
 def _plays_file_delete(filepath: str) -> None:
-    from library_data import play_counts
+    from muse.library_data import play_counts
     play_counts.delete_files([filepath])
 
 
 def _plays_directory_delete(dir_path: str) -> None:
-    from library_data import play_counts
+    from muse.library_data import play_counts
     doomed = [key for key in play_counts.file_keys() if _is_under(dir_path, key)]
     if doomed:
         play_counts.delete_files(doomed)
@@ -335,7 +335,7 @@ def _db_directory(old_dir: str, new_dir: str) -> None:
 # ---------------------------------------------------------------------------
 
 def _lib_file(old_path: str, new_path: str) -> None:
-    from library_data.library_data import LibraryData
+    from muse.library_data.library_data import LibraryData
 
     # MEDIA_TRACK_CACHE
     track = LibraryData.MEDIA_TRACK_CACHE.pop(old_path, None)
@@ -374,7 +374,7 @@ def _lib_file(old_path: str, new_path: str) -> None:
 
 
 def _lib_directory(old_dir: str, new_dir: str) -> None:
-    from library_data.library_data import LibraryData
+    from muse.library_data.library_data import LibraryData
 
     # Re-key MEDIA_TRACK_CACHE for every file anywhere under old_dir
     # (handles both album renames and artist renames recursively).
@@ -661,7 +661,7 @@ def _db_dir_json_file_delete(filepath: str) -> None:
 
 
 def _lib_file_delete(filepath: str) -> None:
-    from library_data.library_data import LibraryData
+    from muse.library_data.library_data import LibraryData
 
     LibraryData.MEDIA_TRACK_CACHE.pop(filepath, None)
 
@@ -813,7 +813,7 @@ def _db_dir_rows_delete(dir_path: str) -> None:
 
 
 def _lib_directory_delete(dir_path: str) -> None:
-    from library_data.library_data import LibraryData
+    from muse.library_data.library_data import LibraryData
 
     for filepath in list(LibraryData.MEDIA_TRACK_CACHE):
         if _is_under(dir_path, filepath):

@@ -11,7 +11,7 @@ script_dir = os.path.dirname(os.path.abspath(__file__))
 root_dir = os.path.dirname(script_dir)
 os.chdir(root_dir)
 
-from library_data.library_data import LibraryData
+from muse.library_data.library_data import LibraryData
 from lib.logging_setup import get_logger
 
 logger = get_logger(__name__)

@@ -19,7 +19,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from library_data.library_data import SEARCH_EMBEDDING_WEIGHT, LibraryDataSearch
+from muse.library_data.library_data import SEARCH_EMBEDDING_WEIGHT, LibraryDataSearch
 from muse.utils.config import config
 
 # Two dimensions place a vector at any similarity to the query.

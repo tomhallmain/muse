@@ -40,7 +40,7 @@ sys.path.insert(0, _ROOT_DIR)
 
 import sqlite3
 
-from library_data.composer import ComposersData, composers_data
+from muse.library_data.composer import ComposersData, composers_data
 from muse.utils.db import get_connection
 
 SEED_PATH = os.path.join(_ROOT_DIR, "library_data", "data", "composers_example.json")

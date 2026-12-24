@@ -27,7 +27,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from library_data.media_track import (
+from muse.library_data.media_track import (
     MediaTrack,
     _ALBUMARTIST_PLACEHOLDERS,
     _MAIN_ARTIST_FEATURING_RE,

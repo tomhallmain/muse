@@ -1,8 +1,8 @@
-"""Unit tests for library_data/work.py's Work value object."""
+"""Unit tests for muse/library_data/work.py's Work value object."""
 
 import pytest
 
-from library_data.work import Work
+from muse.library_data.work import Work
 
 
 @pytest.mark.unit

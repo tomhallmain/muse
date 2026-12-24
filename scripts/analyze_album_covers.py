@@ -6,7 +6,7 @@ script_dir = os.path.dirname(os.path.abspath(__file__))
 root_dir = os.path.dirname(script_dir)
 os.chdir(root_dir)
 
-from library_data.library_data import LibraryData
+from muse.library_data.library_data import LibraryData
 from lib.utils import Utils
 
 def analyze_album_covers():

@@ -27,7 +27,7 @@ from PySide6.QtWidgets import (
 from PySide6.QtCore import Qt
 
 from lib.multi_display_qt import SmartWindow
-from library_data.blacklist import BlacklistItem, Blacklist
+from muse.library_data.blacklist import BlacklistItem, Blacklist
 from ui_qt.app_style import AppStyle
 from ui_qt.auth.password_utils import require_password
 from muse.utils.globals import ProtectedActions, BlacklistMode, BlacklistItemType

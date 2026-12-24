@@ -3,7 +3,7 @@ import datetime
 import time
 from typing import Dict, List, Optional, Any
 
-from library_data.media_track import MediaTrack
+from muse.library_data.media_track import MediaTrack
 from muse.core.playback_config import PlaybackConfig
 from muse.core.playlist import GROUP_MAX_MINUTES_KEY, GROUP_MAX_TRACKS_KEY, Playlist
 from muse.core.sort_config import SortConfig

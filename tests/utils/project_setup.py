@@ -32,7 +32,7 @@ def load_library_data():
     """Load directory / media-track / recently-played caches and return a
     fresh ``LibraryData`` instance.  Prints progress to stdout."""
     ensure_project_root()
-    from library_data.library_data import LibraryData
+    from muse.library_data.library_data import LibraryData
     from muse.core.playlist import Playlist
 
     print("Loading caches...")

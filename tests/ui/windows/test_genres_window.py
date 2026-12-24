@@ -4,7 +4,7 @@ import pytest
 from PySide6.QtTest import QTest
 from PySide6.QtCore import Qt
 
-from library_data.genre import GenresDataSearch
+from muse.library_data.genre import GenresDataSearch
 from tests.utils.qt_test_helpers import process_events_for
 
 
@@ -19,7 +19,7 @@ class TestGenresWindow:
         win.close()
 
     def test_search_baroque_in_seeded_genres(self, qapp, qt_master, mock_app_actions):
-        from library_data.genre import genre_data
+        from muse.library_data.genre import genre_data
         from ui_qt.genres_window import GenresWindow
 
         search = GenresDataSearch(genre="baroque")
@@ -49,7 +49,7 @@ class TestGenresWindow:
     def test_recent_genre_searches_stored_in_app_info_cache(
         self, qapp, qt_master, mock_app_actions, isolated_singletons
     ):
-        from library_data.genre import genre_data
+        from muse.library_data.genre import genre_data
         from ui_qt.genres_window import GenresWindow
         from muse.utils.app_info_cache import app_info_cache
 

@@ -15,7 +15,7 @@ import pytest
 
 from extensions.mastodon_api import MastodonItem
 from extensions.social_filter import SocialSourceUnusable
-from library_data.blacklist import Blacklist
+from muse.library_data.blacklist import Blacklist
 from muse.core.content_sources import mastodon_api
 from muse.utils.config import config
 

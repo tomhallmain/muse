@@ -48,25 +48,25 @@ def apply_metadata_paths_to_config(config, paths: Dict[str, str]) -> None:
 
 def reload_metadata_singletons(monkeypatch) -> None:
     """Rebuild in-memory metadata registries from the current ``config`` paths."""
-    from library_data.artist import ArtistsData
-    from library_data.composer import ComposersData
-    from library_data.form import FormsData
-    from library_data.genre import GenresData
-    from library_data.instrument import InstrumentsData
+    from muse.library_data.artist import ArtistsData
+    from muse.library_data.composer import ComposersData
+    from muse.library_data.form import FormsData
+    from muse.library_data.genre import GenresData
+    from muse.library_data.instrument import InstrumentsData
 
     patches = {
-        "library_data.composer.composers_data": ComposersData(),
-        "library_data.artist.artists_data": ArtistsData(),
-        "library_data.form.forms_data": FormsData(),
-        "library_data.genre.genre_data": GenresData(),
-        "library_data.instrument.instruments_data": InstrumentsData(),
+        "muse.library_data.composer.composers_data": ComposersData(),
+        "muse.library_data.artist.artists_data": ArtistsData(),
+        "muse.library_data.form.forms_data": FormsData(),
+        "muse.library_data.genre.genre_data": GenresData(),
+        "muse.library_data.instrument.instruments_data": InstrumentsData(),
     }
     for target, instance in patches.items():
         module_name, attr = target.rsplit(".", 1)
         module = importlib.import_module(module_name)
         monkeypatch.setattr(module, attr, instance)
 
-    import library_data.library_data as library_data_mod
+    import muse.library_data.library_data as library_data_mod
 
     ld_module = library_data_mod
     if hasattr(ld_module, "LibraryData"):

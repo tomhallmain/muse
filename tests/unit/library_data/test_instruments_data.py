@@ -6,7 +6,7 @@ import sqlite3
 
 import pytest
 
-from library_data.instrument import Instrument, InstrumentsData, InstrumentsDataSearch
+from muse.library_data.instrument import Instrument, InstrumentsData, InstrumentsDataSearch
 
 
 @pytest.mark.unit

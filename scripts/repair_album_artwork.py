@@ -60,7 +60,7 @@ import requests
 
 import muse.utils.media_file_tools as mf
 from muse.integrations.extension_filer import find_artwork_sidecar, read_sidecar_artwork
-from library_data.media_track import MediaTrack
+from muse.library_data.media_track import MediaTrack
 from lib.translations import I18N
 
 _ = I18N._

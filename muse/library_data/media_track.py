@@ -10,9 +10,9 @@ import traceback
 
 from pymediainfo import MediaInfo
 
-from library_data.composer import composers_data
-from library_data.form import forms_data
-from library_data.instrument import instruments_data
+from muse.library_data.composer import composers_data
+from muse.library_data.form import forms_data
+from muse.library_data.instrument import instruments_data
 from muse.utils.config import config
 from lib.ffmpeg_handler import FFmpegHandler
 from lib.logging_setup import get_logger

@@ -84,7 +84,7 @@ def _write_album(root, name, track_names, extras=()):
 @pytest.fixture
 def library(tmp_path, monkeypatch, app_info_cache):
     """Two albums under one artist folder, registered in the DB and every cache."""
-    from library_data.library_data import LibraryData
+    from muse.library_data.library_data import LibraryData
 
     root = tmp_path / "music"
     artist_dir = root / "Artist"
@@ -202,7 +202,7 @@ class TestDeleteAlbumPurgesCaches:
         assert _db_dir_files(library.artist_dir) == library.kept_tracks
 
     def test_library_data_caches_are_purged(self, library):
-        from library_data.library_data import LibraryData
+        from muse.library_data.library_data import LibraryData
 
         _delete_album(_StubApp(), library.doomed_dir)
 

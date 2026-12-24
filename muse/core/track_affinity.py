@@ -219,7 +219,7 @@ class AffinityReference:
         reference = cls()
         if not search_query:
             return reference
-        from library_data.library_data import LibraryDataSearch
+        from muse.library_data.library_data import LibraryDataSearch
 
         for key, raw in search_query.items():
             if not isinstance(raw, str) or not raw.strip():
@@ -671,7 +671,7 @@ def favorites_profile(raw_favorites: Optional[List[Any]], top_n: int = 5) -> Dic
     """
     if not raw_favorites:
         return {}
-    from library_data.favorite import Favorite
+    from muse.library_data.favorite import Favorite
 
     counters: Dict[str, Counter] = {}
     for raw in raw_favorites:

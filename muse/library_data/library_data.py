@@ -11,15 +11,16 @@ import threading
 import time
 import traceback
 
+from muse.core.pickle_compat import load_pickle
 from muse.integrations.extension_manager import ExtensionManager
-from library_data.artist import artists_data
-from library_data.composer import composers_data
-from library_data.form import forms_data
-from library_data.genre import genre_data
-from library_data.instrument import instruments_data
-from library_data.library_data_callbacks import LibraryDataCallbacks
-from library_data.media_track import MediaTrack
-from library_data.track_embedding_store import (
+from muse.library_data.artist import artists_data
+from muse.library_data.composer import composers_data
+from muse.library_data.form import forms_data
+from muse.library_data.genre import genre_data
+from muse.library_data.instrument import instruments_data
+from muse.library_data.library_data_callbacks import LibraryDataCallbacks
+from muse.library_data.media_track import MediaTrack
+from muse.library_data.track_embedding_store import (
     get_store, reset_store, semantic_fields, semantic_recall_enabled, track_text,
 )
 from muse.utils.app_info_cache import app_info_cache
@@ -31,8 +32,6 @@ from lib.utils import Utils
 from lib.translations import I18N
 
 _ = I18N._
-
-libary_dir = os.path.join(os.path.dirname(os.path.realpath(__file__)))
 
 logger = get_logger(__name__)
 
@@ -637,7 +636,7 @@ class LibraryData:
             directories_path = LibraryData.directories_cache_path()
             if os.path.exists(directories_path):
                 with open(directories_path, "rb") as f:
-                    LibraryData.DIRECTORIES_CACHE = pickle.load(f)
+                    LibraryData.DIRECTORIES_CACHE = load_pickle(f)
                 logger.debug(f"Loaded directories cache from {directories_path}")
                 LibraryData._directory_cache_loaded = True
                 return
@@ -732,7 +731,7 @@ class LibraryData:
         # Fallback: try loading from pickle file
         try:
             with open(LibraryData.media_track_cache_path(), "rb") as f:
-                LibraryData.MEDIA_TRACK_CACHE = pickle.load(f)
+                LibraryData.MEDIA_TRACK_CACHE = load_pickle(f)
         except FileNotFoundError:
             logger.info(_("No media track cache found, creating new one"))
 

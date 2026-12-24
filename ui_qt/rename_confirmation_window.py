@@ -64,7 +64,7 @@ class RenameConfirmationWindow(QDialog):
         self._on_confirm  = on_confirm
 
         # Extract IDs embedded in the current filename stem
-        from library_data.media_track import MediaTrack
+        from muse.library_data.media_track import MediaTrack
         current_stem = os.path.splitext(track.basename or "")[0]
         _stem, self._current_ids = MediaTrack.extract_ids(current_stem)
 

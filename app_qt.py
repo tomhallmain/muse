@@ -43,7 +43,7 @@ from lib.multi_display_qt import SmartMainWindow
 
 from muse.utils.globals import Globals, PlaylistSortType, PlaybackMasterStrategy, ProtectedActions
 from muse.core.playback_state import PlaybackStateManager
-from library_data.library_data import LibraryData
+from muse.library_data.library_data import LibraryData
 from ui_qt.app_actions import AppActions
 from ui_qt.auth.password_utils import require_password
 from ui_qt.app_style import AppStyle

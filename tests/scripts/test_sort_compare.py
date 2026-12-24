@@ -13,7 +13,7 @@ if _project_root not in sys.path:
 
 from tests.utils.project_setup import load_library_data
 
-from library_data.library_data import LibraryDataSearch
+from muse.library_data.library_data import LibraryDataSearch
 from muse.core.playback_config import PlaybackConfig
 from muse.core.playlist_descriptor import PlaylistDescriptor
 from muse.core.sort_config import SortConfig

@@ -1,4 +1,4 @@
-"""Unit tests for library_data.network_media_track.NetworkMediaTrack."""
+"""Unit tests for muse.library_data.network_media_track.NetworkMediaTrack."""
 
 import ast
 import importlib.util
@@ -29,11 +29,11 @@ def _load_nmt():
         if mod not in sys.modules:
             sys.modules[mod] = MagicMock()
 
-    # Stub library_data.media_track just enough
-    if "library_data" not in sys.modules:
-        _stub("library_data")
-    if "library_data.media_track" not in sys.modules:
-        mt = _stub("library_data.media_track")
+    # Stub muse.library_data.media_track just enough
+    if "muse.library_data" not in sys.modules:
+        _stub("muse.library_data")
+    if "muse.library_data.media_track" not in sys.modules:
+        mt = _stub("muse.library_data.media_track")
 
         class _FakeMediaTrack:
             def is_stream(self):
@@ -42,11 +42,11 @@ def _load_nmt():
         mt.MediaTrack = _FakeMediaTrack
 
     spec = importlib.util.spec_from_file_location(
-        "library_data.network_media_track",
-        _ROOT / "library_data" / "network_media_track.py",
+        "muse.library_data.network_media_track",
+        _ROOT / "muse" / "library_data" / "network_media_track.py",
     )
     mod = importlib.util.module_from_spec(spec)
-    sys.modules["library_data.network_media_track"] = mod
+    sys.modules["muse.library_data.network_media_track"] = mod
     spec.loader.exec_module(mod)
     return mod
 
@@ -173,7 +173,7 @@ def test_str_contains_name_and_url():
 # ── attributes the base constructor would have set ───────────────────────────
 
 def _media_track_init_attributes():
-    tree = ast.parse((_ROOT / "library_data" / "media_track.py").read_text(encoding="utf-8"))
+    tree = ast.parse((_ROOT / "muse" / "library_data" / "media_track.py").read_text(encoding="utf-8"))
     for node in ast.walk(tree):
         if isinstance(node, ast.ClassDef) and node.name == "MediaTrack":
             for item in node.body:

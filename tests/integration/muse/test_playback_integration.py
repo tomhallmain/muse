@@ -3,7 +3,7 @@ from pathlib import Path
 from muse.core.playback_config import PlaybackConfig
 from muse.core.playlist import Playlist
 from muse.utils.globals import PlaylistSortType
-from library_data.media_track import MediaTrack
+from muse.library_data.media_track import MediaTrack
 
 @pytest.mark.integration
 class TestPlaybackIntegration:

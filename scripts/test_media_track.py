@@ -7,7 +7,7 @@ os.chdir(root_dir)
 
 from time import sleep
 
-from library_data.media_track import MediaTrack
+from muse.library_data.media_track import MediaTrack
 
 track_location = r"F:\iTunes Music\Academy of Ancient Music & Richard Egarr\Handel_ Concerti Grossi, Sonata a 5\24 Sonata a 5, HWV 288_ I. Andante.m4a"
 

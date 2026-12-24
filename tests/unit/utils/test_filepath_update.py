@@ -419,7 +419,7 @@ class TestDbDirJsonFile:
 
 class TestLibFileCross:
     def test_same_dir_rename_updates_cache_entry(self):
-        from library_data.library_data import LibraryData
+        from muse.library_data.library_data import LibraryData
         from muse.utils.filepath_update import _lib_file
 
         LibraryData.DIRECTORIES_CACHE[P_ALBUM] = [P_TRACK]
@@ -431,7 +431,7 @@ class TestLibFileCross:
         assert P_TRACK not in files
 
     def test_cross_dir_removes_from_source_cache(self):
-        from library_data.library_data import LibraryData
+        from muse.library_data.library_data import LibraryData
         from muse.utils.filepath_update import _lib_file
 
         LibraryData.DIRECTORIES_CACHE[P_ALBUM] = [P_TRACK]
@@ -442,7 +442,7 @@ class TestLibFileCross:
         assert P_TRACK not in LibraryData.DIRECTORIES_CACHE[P_ALBUM]
 
     def test_cross_dir_appends_to_existing_dest_cache(self):
-        from library_data.library_data import LibraryData
+        from muse.library_data.library_data import LibraryData
         from muse.utils.filepath_update import _lib_file
 
         other = "/music/Artist/Album2/other.flac"
@@ -456,7 +456,7 @@ class TestLibFileCross:
         assert other in files
 
     def test_cross_dir_creates_dest_cache_entry_when_absent(self):
-        from library_data.library_data import LibraryData
+        from muse.library_data.library_data import LibraryData
         from muse.utils.filepath_update import _lib_file
 
         LibraryData.DIRECTORIES_CACHE[P_ALBUM] = [P_TRACK]
@@ -519,7 +519,7 @@ class TestDbDirJsonFileDelete:
 class TestLibFileDelete:
     def test_removes_from_media_track_cache(self):
         from types import SimpleNamespace
-        from library_data.library_data import LibraryData
+        from muse.library_data.library_data import LibraryData
         from muse.utils.filepath_update import _lib_file_delete
 
         track = SimpleNamespace(filepath=P_TRACK)
@@ -531,7 +531,7 @@ class TestLibFileDelete:
 
     def test_removes_from_all_tracks(self):
         from types import SimpleNamespace
-        from library_data.library_data import LibraryData
+        from muse.library_data.library_data import LibraryData
         from muse.utils.filepath_update import _lib_file_delete
 
         track = SimpleNamespace(filepath=P_TRACK)
@@ -542,7 +542,7 @@ class TestLibFileDelete:
         assert track not in LibraryData.all_tracks
 
     def test_removes_from_directories_cache(self):
-        from library_data.library_data import LibraryData
+        from muse.library_data.library_data import LibraryData
         from muse.utils.filepath_update import _lib_file_delete
 
         other = "/music/Artist/Album/other.flac"
@@ -554,7 +554,7 @@ class TestLibFileDelete:
         assert other in LibraryData.DIRECTORIES_CACHE[P_ALBUM]
 
     def test_absent_path_is_noop(self):
-        from library_data.library_data import LibraryData
+        from muse.library_data.library_data import LibraryData
         from muse.utils.filepath_update import _lib_file_delete
 
         LibraryData.DIRECTORIES_CACHE[P_ALBUM] = ["/other/track.flac"]
@@ -787,7 +787,7 @@ class TestDbDirectoryDelete:
 
 class TestLibDirectoryDelete:
     def test_purges_tracks_and_directory_caches(self):
-        from library_data.library_data import LibraryData
+        from muse.library_data.library_data import LibraryData
         from muse.utils.filepath_update import _lib_directory_delete
 
         class _T:

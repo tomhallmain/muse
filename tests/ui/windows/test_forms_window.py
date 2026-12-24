@@ -4,7 +4,7 @@ import pytest
 from PySide6.QtTest import QTest
 from PySide6.QtCore import Qt
 
-from library_data.form import FormsDataSearch
+from muse.library_data.form import FormsDataSearch
 from tests.utils.qt_test_helpers import process_events_for
 
 
@@ -19,7 +19,7 @@ class TestFormsWindow:
         win.close()
 
     def test_search_sonata_in_seeded_forms(self, qapp, qt_master, mock_app_actions):
-        from library_data.form import forms_data
+        from muse.library_data.form import forms_data
         from ui_qt.forms_window import FormsWindow
 
         search = FormsDataSearch(form="sonata")
@@ -49,7 +49,7 @@ class TestFormsWindow:
     def test_recent_form_searches_stored_in_app_info_cache(
         self, qapp, qt_master, mock_app_actions, isolated_singletons
     ):
-        from library_data.form import forms_data
+        from muse.library_data.form import forms_data
         from ui_qt.forms_window import FormsWindow
         from muse.utils.app_info_cache import app_info_cache
 

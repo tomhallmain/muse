@@ -1,4 +1,4 @@
-"""Unit tests for library_data/works_data.py's WorksData DAO.
+"""Unit tests for muse/library_data/works_data.py's WorksData DAO.
 
 Runs against the isolated in-memory DB provided by the autouse
 ``isolated_singletons`` fixture (tests/conftest.py) -- never the real
@@ -7,9 +7,9 @@ muse_library.db.
 
 import pytest
 
-from library_data.composer import Composer, composers_data
-from library_data.work import Work
-from library_data.works_data import works_data
+from muse.library_data.composer import Composer, composers_data
+from muse.library_data.work import Work
+from muse.library_data.works_data import works_data
 
 
 def _saved_composer(name="Test Composer for Works"):
@@ -22,7 +22,7 @@ def _saved_composer(name="Test Composer for Works"):
 def _insert_media_track(filepath):
     """matched_track_filepath is a real FK onto media_tracks(filepath) -- a
     match can only ever point at a track row that actually exists."""
-    import library_data.works_data as works_data_mod
+    import muse.library_data.works_data as works_data_mod
 
     conn = works_data_mod.get_connection()
     conn.execute(

@@ -2,8 +2,8 @@
 
 import pytest
 
-from library_data.composer import Composer, ComposersData, ComposersDataSearch
-from library_data.work import Work
+from muse.library_data.composer import Composer, ComposersData, ComposersDataSearch
+from muse.library_data.work import Work
 from tests.conftest import MockMediaTrack
 
 
@@ -71,7 +71,7 @@ class TestComposersDataSearch:
 @pytest.mark.unit
 class TestComposerWorksRoundTrip:
     """Works moved from a bare-name column on composers to their own table
-    (library_data/works_data.py) -- this covers the save/reload path staying
+    (muse/library_data/works_data.py) -- this covers the save/reload path staying
     intact through that move."""
 
     def test_saved_works_survive_a_reload(self):

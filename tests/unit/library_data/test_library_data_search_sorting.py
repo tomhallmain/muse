@@ -15,7 +15,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from library_data.library_data import LibraryDataSearch
+from muse.library_data.library_data import LibraryDataSearch
 
 
 def _track(filepath="/synthetic/track.mp3", **overrides):

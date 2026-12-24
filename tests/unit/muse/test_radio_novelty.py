@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import pytest
 
 from muse.core import radio_novelty
-from library_data.work import Work
+from muse.library_data.work import Work
 from muse.core.radio_novelty import (
     SIGNAL_AFFINITY,
     SIGNAL_ARTIST,
@@ -87,7 +87,7 @@ def cfg(monkeypatch):
         "radio_novelty_classical_tags": ["classical", "klassik"],
     }.items():
         monkeypatch.setattr(config, key, value, raising=False)
-    from library_data.blacklist import Blacklist
+    from muse.library_data.blacklist import Blacklist
     monkeypatch.setattr(Blacklist, "get_violation_item", staticmethod(lambda text, item_type=None: None))
     return config
 
@@ -122,7 +122,7 @@ class TestNonTrackFilter:
         assert not make().is_non_track("Newsboys", "Shine", STATION.name)
 
     def test_blacklisted_text_is_filtered(self, make, monkeypatch):
-        from library_data.blacklist import Blacklist
+        from muse.library_data.blacklist import Blacklist
         monkeypatch.setattr(Blacklist, "get_violation_item",
                             staticmethod(lambda text, item_type=None: object() if "Bad" in text else None))
         assert make().is_non_track("Bad Band", "Song", STATION.name)

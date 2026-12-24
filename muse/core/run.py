@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, Optional, Any
 
 from muse.utils.globals import PlaybackMasterStrategy
 
-from library_data.library_data import LibraryData
+from muse.library_data.library_data import LibraryData
 from muse.core.muse import Muse
 from muse.core.playback import Playback
 from muse.core.playback_config import PlaybackConfig

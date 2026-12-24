@@ -24,8 +24,8 @@ from lib.utils import Utils
 from lib.translations import I18N
 
 if TYPE_CHECKING:
-    from library_data.composer import Composer
-    from library_data.media_track import MediaTrack
+    from muse.library_data.composer import Composer
+    from muse.library_data.media_track import MediaTrack
 
 _ = I18N._
 
@@ -616,7 +616,7 @@ class ExtensionManager:
         return strict.strip().lower() in b.n.lower() or strict.strip().lower() in b.d.lower()
 
     def _is_blacklisted(self, b) -> bool:
-        from library_data.blacklist import Blacklist
+        from muse.library_data.blacklist import Blacklist
         item = Blacklist.get_violation_item(b.n)
         if item is not None:
             logger.warning(f"Blacklisted: {item.string} ({b.n})")

@@ -10,11 +10,11 @@ Each fix runs once, so one that was applied and later undone by hand stays undon
 
 import datetime
 import json
-import os
 import sqlite3
 from typing import Callable, List, Tuple
 
 from muse.utils.db import get_connection
+from lib.app_paths import resource_path
 from lib.logging_setup import get_logger
 from lib.translations import I18N
 
@@ -22,7 +22,7 @@ _ = I18N._
 
 logger = get_logger(__name__)
 
-FIXES_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "data_fixes.json")
+FIXES_PATH = resource_path("library_data", "data", "data_fixes.json")
 
 APPLIED = "applied"
 ALREADY_PRESENT = "already_present"

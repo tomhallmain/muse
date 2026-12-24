@@ -312,7 +312,7 @@ class TestBlacklistedSource:
 
     @staticmethod
     def _blacklisting(monkeypatch, text):
-        from library_data.blacklist import Blacklist
+        from muse.library_data.blacklist import Blacklist
         item = SimpleNamespace(string=text)
         monkeypatch.setattr(Blacklist, "get_violation_item",
                             staticmethod(lambda s, item_type=None: item if s == text else None))
@@ -330,7 +330,7 @@ class TestBlacklistedSource:
         assert not _manager()._is_blacklisted(candidate)
 
     def test_an_empty_h_is_not_checked(self, monkeypatch):
-        from library_data.blacklist import Blacklist
+        from muse.library_data.blacklist import Blacklist
         checked = []
         monkeypatch.setattr(Blacklist, "get_violation_item",
                             staticmethod(lambda s, item_type=None: checked.append(s)))

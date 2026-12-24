@@ -16,7 +16,7 @@ import pytest
 from extensions.reddit_api import RedditItem
 from extensions.social_filter import SocialSourceUnusable
 from extensions.soup_utils import WebConnectionException
-from library_data.blacklist import Blacklist, BlacklistItem
+from muse.library_data.blacklist import Blacklist, BlacklistItem
 from muse.core.content_sources import reddit_api
 from muse.utils.config import config
 

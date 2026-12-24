@@ -50,7 +50,7 @@ from lib.logging_setup import get_logger
 
 logger = get_logger(__name__)
 
-from library_data.life_dates import LifeDates
+from muse.library_data.life_dates import LifeDates
 from muse.utils.name_ops import NameOps
 from lib.utils import Utils
 
@@ -105,7 +105,7 @@ class ComposersManager:
         if composers_dict_location is not None:
             with open(composers_dict_location, "r", encoding="UTF-8") as f:
                 return json.load(f)
-        from library_data.composer import ComposersData
+        from muse.library_data.composer import ComposersData
         return {composer.name: composer.to_json()
                 for composer in ComposersData().get_all_composers()}
 
@@ -960,7 +960,7 @@ def merge_file_into_db(source, dry_run=False):
     one-directional, so DB rows edited after the file was written would be
     reverted to the file's values.
     """
-    from library_data.composer import Composer, ComposersData
+    from muse.library_data.composer import Composer, ComposersData
     from muse.utils.db import DELIM, get_connection
 
     if not os.path.isfile(source):

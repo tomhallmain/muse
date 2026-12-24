@@ -34,9 +34,9 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from extensions.imslp_souper import ImslpCompilationData
 from extensions.wiki_souper import WikiCompilationData
-from library_data.composer import composers_data
-from library_data.work import Work
-from library_data.works_data import works_data
+from muse.library_data.composer import composers_data
+from muse.library_data.work import Work
+from muse.library_data.works_data import works_data
 from lib.logging_setup import get_logger
 
 logger = get_logger(__name__)

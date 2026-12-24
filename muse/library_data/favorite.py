@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 import time
 
-from library_data.library_data import LibraryDataSearch
+from muse.library_data.library_data import LibraryDataSearch
 from muse.utils.globals import TrackAttribute, PlaylistSortType
 
 

@@ -12,7 +12,7 @@ import pytest
 
 from extensions.bluesky_api import BlueskyItem
 from extensions.social_filter import SocialSourceUnusable
-from library_data.blacklist import Blacklist
+from muse.library_data.blacklist import Blacklist
 from muse.core.content_sources import bluesky_api
 from muse.utils.config import config
 

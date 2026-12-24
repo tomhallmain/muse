@@ -2,7 +2,7 @@
 
 import pytest
 
-from library_data.favorite import Favorite
+from muse.library_data.favorite import Favorite
 from muse.utils.globals import TrackAttribute
 from tests.utils.qt_test_helpers import process_events_for
 

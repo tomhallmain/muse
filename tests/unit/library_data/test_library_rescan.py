@@ -2,8 +2,8 @@
 
 import pytest
 
-import library_data.library_data as library_data_module
-from library_data.library_data import LibraryData
+import muse.library_data.library_data as library_data_module
+from muse.library_data.library_data import LibraryData
 
 
 class _CountingTrack:

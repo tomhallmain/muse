@@ -2,7 +2,7 @@
 
 import pytest
 
-from library_data.artist import Artist, ArtistsData, ArtistsDataSearch
+from muse.library_data.artist import Artist, ArtistsData, ArtistsDataSearch
 
 
 @pytest.mark.unit

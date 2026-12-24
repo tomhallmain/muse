@@ -4,7 +4,7 @@ import pytest
 from PySide6.QtTest import QTest
 from PySide6.QtCore import Qt
 
-from library_data.instrument import InstrumentsDataSearch
+from muse.library_data.instrument import InstrumentsDataSearch
 from tests.utils.qt_test_helpers import process_events_for
 
 
@@ -19,7 +19,7 @@ class TestInstrumentsWindow:
         win.close()
 
     def test_search_accordion_in_seeded_instruments(self, qapp, qt_master, mock_app_actions):
-        from library_data.instrument import instruments_data
+        from muse.library_data.instrument import instruments_data
         from ui_qt.instruments_window import InstrumentsWindow
 
         search = InstrumentsDataSearch(instrument="accordion")
@@ -49,7 +49,7 @@ class TestInstrumentsWindow:
     def test_recent_instrument_searches_stored_in_app_info_cache(
         self, qapp, qt_master, mock_app_actions, isolated_singletons
     ):
-        from library_data.instrument import instruments_data
+        from muse.library_data.instrument import instruments_data
         from ui_qt.instruments_window import InstrumentsWindow
         from muse.utils.app_info_cache import app_info_cache
 

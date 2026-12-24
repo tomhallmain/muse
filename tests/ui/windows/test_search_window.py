@@ -4,7 +4,7 @@ import pytest
 from PySide6.QtTest import QTest
 from PySide6.QtCore import Qt
 
-from library_data.library_data import LibraryDataSearch
+from muse.library_data.library_data import LibraryDataSearch
 from tests.utils.qt_test_helpers import process_events_for
 from tests.utils.ui_window_helpers import run_search_sync
 

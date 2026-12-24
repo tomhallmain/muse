@@ -50,8 +50,8 @@ class TestTrackDetailsWindow:
     def test_reload_from_file_replaces_cached_values(
         self, qapp, qt_master, mock_app_actions, audio_library_media_tracks, monkeypatch
     ):
-        import library_data.library_data as library_data_module
-        from library_data.media_track import MediaTrack
+        import muse.library_data.library_data as library_data_module
+        from muse.library_data.media_track import MediaTrack
         from ui_qt.track_details_window import TrackDetailsWindow
 
         monkeypatch.setattr(library_data_module, "reset_store", lambda: None)
@@ -73,7 +73,7 @@ class TestTrackDetailsWindow:
     ):
         import datetime
 
-        from library_data import play_counts
+        from muse.library_data import play_counts
         from ui_qt.track_details_window import TrackDetailsWindow
 
         track = audio_library_media_tracks[0]

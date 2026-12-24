@@ -43,7 +43,7 @@ def compute_proposed_filepath(
     album_target: str = "",
 ) -> str:
     """Return the absolute path after applying *metadata* and *actions*."""
-    from library_data.media_track import MediaTrack
+    from muse.library_data.media_track import MediaTrack
 
     current_file = os.path.normpath(track.filepath)
     current_album_dir = os.path.dirname(current_file)

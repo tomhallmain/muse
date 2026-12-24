@@ -2,7 +2,7 @@
 
 import pytest
 
-from library_data.library_data import LibraryDataSearch
+from muse.library_data.library_data import LibraryDataSearch
 from tests.utils.playlist_assertions import build_expected_queue, verify_queue_order
 from tests.utils.qt_test_helpers import find_highlighted, process_events_for, read_preview_items
 from tests.utils.ui_window_helpers import (

@@ -10,8 +10,8 @@ from extensions.soup_utils import WebConnectionException
 from extensions.wiki_opensearch_api import WikiOpenSearchAPI
 from extensions.llm import LLMResponseException
 from muse.integrations.llm_adapter import LLM
-from library_data.blacklist import Blacklist, BlacklistException
-from library_data.media_track import MediaTrack
+from muse.library_data.blacklist import Blacklist, BlacklistException
+from muse.library_data.media_track import MediaTrack
 from muse.core import content_sources
 from muse.core.dj_persona import DJPersona
 from muse.core.intro_type import determine_intro_type

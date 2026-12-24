@@ -232,7 +232,7 @@ class HistoryWindow(SmartWindow):
 
     @require_password(ProtectedActions.EDIT_FAVORITES)
     def add_favorite(self, value: str, history_type: HistoryType):
-        from library_data.favorite import Favorite
+        from muse.library_data.favorite import Favorite
         favorite = Favorite.from_attribute(history_type.get_track_attribute(), value)
         self.app_actions.add_favorite(favorite)
 

@@ -2,9 +2,9 @@
 
 import pytest
 
-import library_data.library_data as library_data_module
-from library_data.library_data import LibraryData
-from library_data.media_track import MediaTrack
+import muse.library_data.library_data as library_data_module
+from muse.library_data.library_data import LibraryData
+from muse.library_data.media_track import MediaTrack
 
 
 @pytest.fixture

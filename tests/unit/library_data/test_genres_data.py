@@ -2,7 +2,7 @@
 
 import pytest
 
-from library_data.genre import Genre, GenresData, GenresDataSearch
+from muse.library_data.genre import Genre, GenresData, GenresDataSearch
 
 
 @pytest.mark.unit

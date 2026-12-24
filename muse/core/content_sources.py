@@ -13,7 +13,7 @@ from extensions.news_api import NewsAPI
 from extensions.open_weather import OpenWeatherAPI
 from extensions.reddit_api import RedditAPI
 from extensions.social_filter import SocialGates
-from library_data.blacklist import Blacklist
+from muse.library_data.blacklist import Blacklist
 from muse.utils.config import config
 from muse.utils.globals import BlacklistItemType
 

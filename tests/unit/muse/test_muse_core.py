@@ -4,7 +4,7 @@ from muse.core.muse_spot_profile import MuseSpotProfile
 from muse.core.playback_config import PlaybackConfig
 from muse.core.playlist import Playlist
 from muse.utils.globals import PlaylistSortType, TrackResult
-from library_data.media_track import MediaTrack
+from muse.library_data.media_track import MediaTrack
 from muse.core.run_context import RunContext
 
 @pytest.mark.unit

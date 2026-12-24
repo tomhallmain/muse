@@ -9,6 +9,7 @@ import pytest
 import muse.core.muse_memory as mm
 from muse.core.dj_persona import DJPersona
 from muse.core.pickle_compat import _MOVED_MODULES, load_pickle
+from muse.library_data.media_track import MediaTrack
 from muse.utils.globals import PlaylistSortType
 
 _ROOT = Path(__file__).resolve().parents[3]
@@ -31,6 +32,7 @@ def test_target_module_exists(module):
 @pytest.mark.parametrize("stored, expected", [
     (b"cmuse.dj_persona\nDJPersona\n.", DJPersona),
     (b"cutils.globals\nPlaylistSortType\n.", PlaylistSortType),
+    (b"clibrary_data.media_track\nMediaTrack\n.", MediaTrack),
 ])
 def test_class_is_found_under_its_old_path(stored, expected):
     assert load_pickle(io.BytesIO(stored)) is expected

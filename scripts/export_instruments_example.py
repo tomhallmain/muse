@@ -28,7 +28,7 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from library_data.instrument import InstrumentsData
+from muse.library_data.instrument import InstrumentsData
 
 EXAMPLE_PATH = (
     Path(__file__).resolve().parent.parent / "library_data" / "data" / "instruments_example.json"

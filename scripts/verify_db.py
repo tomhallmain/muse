@@ -116,25 +116,25 @@ print()
 # Verify reference data modules load from DB
 print("── Module load checks ───────────────────")
 try:
-    from library_data.form import forms_data
+    from muse.library_data.form import forms_data
     print(f"  forms_data: {len(forms_data.get_form_names())} forms loaded")
 except Exception as e:
     print(f"  forms_data ERROR: {e}")
 
 try:
-    from library_data.genre import genre_data
+    from muse.library_data.genre import genre_data
     print(f"  genre_data: {len(genre_data.get_genre_names())} genres loaded")
 except Exception as e:
     print(f"  genre_data ERROR: {e}")
 
 try:
-    from library_data.instrument import instruments_data
+    from muse.library_data.instrument import instruments_data
     print(f"  instruments_data: {len(instruments_data.get_instrument_names())} instruments loaded")
 except Exception as e:
     print(f"  instruments_data ERROR: {e}")
 
 try:
-    from library_data.artist import artists_data
+    from muse.library_data.artist import artists_data
     print(f"  artists_data: {len(artists_data.get_artist_names())} artists loaded")
 except Exception as e:
     print(f"  artists_data ERROR: {e}")

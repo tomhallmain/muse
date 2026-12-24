@@ -12,7 +12,7 @@ _ = I18N._
 logger = get_logger(__name__)
 
 if TYPE_CHECKING:
-    from library_data.library_data import LibraryData, LibraryDataSearch
+    from muse.library_data.library_data import LibraryData, LibraryDataSearch
 
 
 PLAYLIST_DESCRIPTORS_CACHE_KEY = "playlist_descriptors"
@@ -175,7 +175,7 @@ class PlaylistDescriptor:
         )
 
     def _resolve_search(self, library_data: 'LibraryData') -> List[str]:
-        from library_data.library_data import LibraryDataSearch
+        from muse.library_data.library_data import LibraryDataSearch
 
         query_dict = dict(self.search_query)
         # Remove UI-specific / non-query fields that shouldn't be passed to
@@ -195,7 +195,7 @@ class PlaylistDescriptor:
         return filepaths
 
     def _resolve_directories(self, library_data: 'LibraryData') -> List[str]:
-        from library_data.library_data import LibraryData as LD
+        from muse.library_data.library_data import LibraryData as LD
         from lib.utils import Utils
 
         # Validate each directory with retry logic before passing to

@@ -334,7 +334,7 @@ class WatchlistService:
     def _play_station(self, uuid: str, fallback_name: str, artist: str, title: str) -> None:
         try:
             from extensions.radio_browser import get_station_by_uuid, resolve_stream_url
-            from library_data.network_media_track import NetworkMediaTrack
+            from muse.library_data.network_media_track import NetworkMediaTrack
 
             station = get_station_by_uuid(uuid)
             if not station:

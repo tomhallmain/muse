@@ -100,7 +100,7 @@ class SmokeTest:
         from lib.utils import Utils
 
         def default_blacklist():
-            from library_data.blacklist import Blacklist
+            from muse.library_data.blacklist import Blacklist
 
             encoded = symmetric_decrypt_data_from_file(
                 Blacklist.DEFAULT_BLACKLIST_FILE_LOC,

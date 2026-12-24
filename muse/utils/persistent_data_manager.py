@@ -6,7 +6,7 @@ so that the Qt app sees recent searches, favorites, etc.
 """
 
 from muse.integrations.extension_manager import ExtensionManager
-from library_data.library_data import LibraryData
+from muse.library_data.library_data import LibraryData
 from muse.core.muse_memory import muse_memory
 from muse.core.playback_state import PlaybackStateManager
 from muse.core.playlist import Playlist

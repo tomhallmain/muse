@@ -4,7 +4,7 @@ import pytest
 from PySide6.QtTest import QTest
 from PySide6.QtCore import Qt
 
-from library_data.artist import ArtistsDataSearch
+from muse.library_data.artist import ArtistsDataSearch
 from tests.utils.qt_test_helpers import process_events_for
 
 
@@ -19,7 +19,7 @@ class TestArtistsWindow:
         win.close()
 
     def test_search_allman_in_seeded_artists(self, qapp, qt_master, mock_app_actions):
-        from library_data.artist import artists_data
+        from muse.library_data.artist import artists_data
         from ui_qt.artists_window import ArtistsWindow
 
         search = ArtistsDataSearch(artist="allman")
@@ -49,7 +49,7 @@ class TestArtistsWindow:
     def test_recent_artist_searches_stored_in_app_info_cache(
         self, qapp, qt_master, mock_app_actions, isolated_singletons
     ):
-        from library_data.artist import artists_data
+        from muse.library_data.artist import artists_data
         from ui_qt.artists_window import ArtistsWindow
         from muse.utils.app_info_cache import app_info_cache
 

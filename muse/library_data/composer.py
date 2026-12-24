@@ -4,9 +4,9 @@ import os
 import re
 import unicodedata
 
-from library_data import data_fixes
-from library_data.work import Work
-from library_data.works_data import works_data
+from muse.library_data import data_fixes
+from muse.library_data.work import Work
+from muse.library_data.works_data import works_data
 from muse.utils.db import get_connection, delim_to_list, list_to_delim
 from muse.utils.name_ops import NameOps
 from lib.app_paths import resource_path

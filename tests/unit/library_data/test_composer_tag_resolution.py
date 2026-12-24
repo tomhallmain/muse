@@ -2,7 +2,7 @@
 
 import pytest
 
-from library_data.composer import Composer, ComposersData
+from muse.library_data.composer import Composer, ComposersData
 
 BACH = "Zz Johann Testbach"
 BEETHOVEN = "Zz Ludwig van Testhoven"

@@ -11,8 +11,8 @@ import vlc
 from typing import TYPE_CHECKING, Any, Callable, Optional
 
 from lib.sleep_prevention import WakeLevel, acquire_wake, release_wake
-from library_data import play_counts
-from library_data.media_track import MediaTrack
+from muse.library_data import play_counts
+from muse.library_data.media_track import MediaTrack
 from muse.core.playback_config import PlaybackConfig
 from muse.core.run_context import RunContext
 from muse.core.schedules_manager import ScheduledShutdownException

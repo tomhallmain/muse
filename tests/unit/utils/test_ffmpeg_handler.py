@@ -18,7 +18,7 @@ def test_long_track_loudness_capped_at_20_minutes():
         None,
     )
 
-    from library_data.media_track import MediaTrack
+    from muse.library_data.media_track import MediaTrack
 
     track = MediaTrack.__new__(MediaTrack)
     track.filepath = "/fake/opera.mp3"

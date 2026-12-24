@@ -1,10 +1,10 @@
-"""Unit tests for catalogue and main-artist derivation on library_data.media_track.MediaTrack."""
+"""Unit tests for catalogue and main-artist derivation on muse.library_data.media_track.MediaTrack."""
 
 import types
 
 import pytest
 
-from library_data.media_track import MediaTrack
+from muse.library_data.media_track import MediaTrack
 from muse.utils.config import config
 
 
@@ -276,7 +276,7 @@ class _FakeMutagenFile:
 
 def _reader_track(monkeypatch, music_tag_data=None, tags=None, music_tag_available=True):
     """A MediaTrack whose two artwork readers are replaced by fakes."""
-    import library_data.media_track as media_track_mod
+    import muse.library_data.media_track as media_track_mod
     monkeypatch.setattr(media_track_mod, "MUSIC_TAG_AVAILABLE", music_tag_available)
     monkeypatch.setattr(
         media_track_mod, "music_tag",
@@ -347,8 +347,8 @@ def _cached_row(composer):
     ("Zz Nobody Known", "Zz Nobody Known"),
 ])
 def test_a_cached_composer_value_resolves_to_the_composer_name(stored, expected):
-    import library_data.media_track as media_track
-    from library_data.composer import Composer
+    import muse.library_data.media_track as media_track
+    from muse.library_data.composer import Composer
 
     success, error = media_track.composers_data.save_composer(Composer(None, "Zz Johann Testbach"))
     assert success, error

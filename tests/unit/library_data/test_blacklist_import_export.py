@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from library_data.blacklist import Blacklist, BlacklistItem
+from muse.library_data.blacklist import Blacklist, BlacklistItem
 from muse.utils.globals import BlacklistItemType
 
 

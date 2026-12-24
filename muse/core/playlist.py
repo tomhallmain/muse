@@ -2,7 +2,7 @@ import random
 import re
 from typing import Dict, List, Optional, TYPE_CHECKING
 
-from library_data.media_track import MediaTrack
+from muse.library_data.media_track import MediaTrack
 from muse.core.sort_config import SortConfig
 from muse.core.track_affinity import (
     DEFAULT_AFFINITY_WINDOW,
@@ -87,7 +87,7 @@ def _build_inclusion_chance(track_attr: str, redundancy_score: float) -> dict:
     raw_favorites = app_info_cache.get("favorites", [])
     if not raw_favorites:
         return {}
-    from library_data.favorite import Favorite
+    from muse.library_data.favorite import Favorite
     ta_enum = _TRACK_ATTR_TO_ENUM.get(track_attr)
     fav_field = _TRACK_ATTR_TO_FAV_FIELD.get(track_attr)
     implied_score = redundancy_score * _TRACK_FAVORITE_IMPLIED_FACTOR
@@ -138,7 +138,7 @@ def get_exclusion_match(filepath: str) -> Optional[str]:
     return None
 
 if TYPE_CHECKING:
-    from library_data.library_data_callbacks import LibraryDataCallbacks
+    from muse.library_data.library_data_callbacks import LibraryDataCallbacks
 
 
 class Playlist:

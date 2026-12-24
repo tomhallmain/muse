@@ -64,7 +64,7 @@ class _LibrarySnapshot:
 def _load_snapshot(library_data) -> _LibrarySnapshot:
     tracks = library_data.get_all_tracks()
     try:
-        from library_data import play_counts
+        from muse.library_data import play_counts
         plays = play_counts.get_all_play_info()
     except Exception as e:
         logger.warning(_("Could not read play counts for the library window: {0}").format(e))

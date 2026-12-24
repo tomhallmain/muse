@@ -12,7 +12,7 @@ from PySide6.QtWidgets import (
 from PySide6.QtCore import Qt
 
 from lib.multi_display_qt import SmartWindow
-from library_data.blacklist import Blacklist
+from muse.library_data.blacklist import Blacklist
 from ui_qt.app_style import AppStyle
 from lib.translations import I18N
 

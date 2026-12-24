@@ -4,7 +4,7 @@ import pytest
 from unittest.mock import MagicMock
 
 from extensions.wiki_opensearch_api import RandomWikiResponse
-from library_data.blacklist import Blacklist, BlacklistItem
+from muse.library_data.blacklist import Blacklist, BlacklistItem
 from muse.core.muse import Muse
 
 

@@ -25,7 +25,7 @@ from PySide6.QtWidgets import (
 from PySide6.QtCore import Qt, QTimer
 
 from lib.multi_display_qt import SmartWindow
-from library_data.composer import Composer, ComposersDataSearch, ComposersData
+from muse.library_data.composer import Composer, ComposersDataSearch, ComposersData
 from ui_qt.app_style import AppStyle
 from ui_qt.auth.password_utils import require_password
 from muse.utils.app_info_cache import app_info_cache

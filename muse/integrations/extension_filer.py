@@ -200,7 +200,7 @@ def read_sidecar_artwork(sidecar: str) -> bytes:
 
 
 def embed_artwork_from_sidecar(filepath: str) -> bool:
-    from library_data.media_track import MediaTrack
+    from muse.library_data.media_track import MediaTrack
     sidecar = find_artwork_sidecar(filepath)
     track = MediaTrack(filepath)
     art = track.get_album_artwork()
@@ -265,7 +265,7 @@ def file_extension(
     Directories are created as needed so the feature works even before the target
     tree exists.
     """
-    from library_data.media_track import MediaTrack
+    from muse.library_data.media_track import MediaTrack
 
     if not f or not os.path.exists(f):
         logger.warning(_("Auto-filing skipped: source file missing at {0}").format(f))

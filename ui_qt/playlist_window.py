@@ -31,7 +31,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor
 
 from lib.multi_display_qt import SmartWindow
-from library_data.library_data import LibraryDataSearch
+from muse.library_data.library_data import LibraryDataSearch
 from muse.core.playback_config import PlaybackConfig
 from muse.core.playback_config_master import PlaybackConfigMaster
 from muse.core.playlist_descriptor import PlaylistDescriptor, PlaylistDescriptorStore
@@ -1197,7 +1197,7 @@ class PlaylistModifyWindow(SmartWindow):
             QMessageBox.critical(self, _("Error"), _("Library data not available"))
             return
         from ui_qt.search_window import SearchWindow
-        from library_data.library_data import LibraryDataSearch
+        from muse.library_data.library_data import LibraryDataSearch
         search = LibraryDataSearch()
         track = SearchWindow.find_track(self.library_data, search, save_to_recent=False)
         if track and hasattr(track, "filepath"):

@@ -2,7 +2,7 @@
 
 import pytest
 
-from library_data.form import Form, FormsData, FormsDataSearch
+from muse.library_data.form import Form, FormsData, FormsDataSearch
 
 
 @pytest.mark.unit

@@ -4,7 +4,7 @@ import pytest
 from PySide6.QtTest import QTest
 from PySide6.QtCore import Qt
 
-from library_data.composer import ComposersDataSearch
+from muse.library_data.composer import ComposersDataSearch
 from tests.utils.qt_test_helpers import process_events_for
 
 
@@ -19,7 +19,7 @@ class TestComposersWindow:
         win.close()
 
     def test_search_beethoven_in_example_metadata(self, qapp, qt_master, mock_app_actions):
-        from library_data.composer import composers_data
+        from muse.library_data.composer import composers_data
         from ui_qt.composers_window import ComposersWindow
 
         search = ComposersDataSearch(composer="beethoven")
@@ -40,7 +40,7 @@ class TestComposersWindow:
         from ui_qt.composers_window import ComposersWindow
         from muse.utils.app_info_cache import app_info_cache
 
-        from library_data.composer import composers_data
+        from muse.library_data.composer import composers_data
 
         search = ComposersDataSearch(composer="bach")
         composers_data.do_search(search)
@@ -55,7 +55,7 @@ class TestComposersWindow:
         assert ComposersWindow.recent_searches[0].composer == "bach"
 
     def test_genre_search_in_example_metadata(self, qapp, qt_master, mock_app_actions):
-        from library_data.composer import composers_data
+        from muse.library_data.composer import composers_data
         from ui_qt.composers_window import ComposersWindow
 
         search = ComposersDataSearch(genre="classical")

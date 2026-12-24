@@ -67,7 +67,7 @@ def _fold(text: Optional[str]) -> str:
 
 
 def _stream_key(artist: Optional[str], title: Optional[str]) -> Optional[str]:
-    from library_data.play_counts import stream_key
+    from muse.library_data.play_counts import stream_key
     return stream_key(artist, title)
 
 
@@ -365,7 +365,7 @@ class NoveltyEvaluator:
             if folded and f" {folded} " in padded:
                 return True
         try:
-            from library_data.blacklist import Blacklist
+            from muse.library_data.blacklist import Blacklist
             if Blacklist.get_violation_item(f"{artist} - {title}") is not None:
                 return True
         except Exception as e:
@@ -555,8 +555,8 @@ class AffinityScorer:
 
 def _most_played_description(top_n: int = 5) -> str:
     """The most-played values per attribute, weighted by play count, as a description."""
-    from library_data import play_counts
-    from library_data.library_data import LibraryData
+    from muse.library_data import play_counts
+    from muse.library_data.library_data import LibraryData
     from muse.core.track_affinity import AffinityReference, reference_description
 
     totals: Dict[str, Dict[str, int]] = {}
@@ -584,9 +584,9 @@ def build_evaluator() -> NoveltyEvaluator:
     """An evaluator wired to the live library, play counts and app_info_cache."""
     from types import SimpleNamespace
 
-    from library_data import play_counts
-    from library_data.composer import composers_data
-    from library_data.library_data import LibraryData
+    from muse.library_data import play_counts
+    from muse.library_data.composer import composers_data
+    from muse.library_data.library_data import LibraryData
     from muse.utils.app_info_cache import app_info_cache
 
     from muse.core.track_affinity import affinity_enabled, cosine_similarity, embed_texts

@@ -10,8 +10,8 @@ import os
 
 import pytest
 
-from library_data.library_data import LibraryData
-from library_data.media_track import MediaTrack
+from muse.library_data.library_data import LibraryData
+from muse.library_data.media_track import MediaTrack
 from muse.utils.config import config
 
 # 4x the bytes of LARGE, so a track scored with it always wins
@@ -65,7 +65,7 @@ def library_logs(caplog, monkeypatch):
     get_logger sets propagate=False, so records never reach the root logger that
     caplog attaches its handler to; propagation is turned back on for the test.
     """
-    logger = logging.getLogger("muse.library_data.library_data")
+    logger = logging.getLogger("muse.muse.library_data.library_data")
     monkeypatch.setattr(logger, "propagate", True)
     caplog.set_level(logging.INFO, logger=logger.name)
     return caplog

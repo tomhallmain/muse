@@ -4,7 +4,7 @@ Bypasses MediaTrack.__init__'s file-loading (music_tag, MediaInfo) and
 populates attributes directly from Radio Browser API data.
 """
 
-from library_data.media_track import MediaTrack
+from muse.library_data.media_track import MediaTrack
 from lib.translations import I18N
 
 _ = I18N._

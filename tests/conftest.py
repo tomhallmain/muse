@@ -128,7 +128,7 @@ class MockArgs:
 def _reset_library_caches() -> None:
     """Drop LibraryData's session-lifetime class state: it outlives a test, so
     one test's leftovers answer the next test's read. Tests seed their own."""
-    import library_data.library_data as library_data
+    import muse.library_data.library_data as library_data
 
     library_data.LibraryData.DIRECTORIES_CACHE = {}
     library_data.LibraryData.MEDIA_TRACK_CACHE = {}
@@ -236,14 +236,14 @@ def _patch_db_connection_singleton(monkeypatch, conn) -> None:
     monkeypatch.setattr(db_mod, "_connection", conn)
 
     for module_name in (
-        "library_data.artist",
-        "library_data.composer",
-        "library_data.data_fixes",
-        "library_data.play_counts",
-        "library_data.form",
-        "library_data.genre",
-        "library_data.instrument",
-        "library_data.works_data",
+        "muse.library_data.artist",
+        "muse.library_data.composer",
+        "muse.library_data.data_fixes",
+        "muse.library_data.play_counts",
+        "muse.library_data.form",
+        "muse.library_data.genre",
+        "muse.library_data.instrument",
+        "muse.library_data.works_data",
     ):
         try:
             module = importlib.import_module(module_name)
@@ -345,17 +345,17 @@ def isolated_singletons(tmp_path, monkeypatch):
     # Rebuild composers_data (DB-backed; must use the isolated in-memory connection)
     # rather than whatever the module-level singleton loaded at import time.
     try:
-        import library_data.composer as _composer_mod
+        import muse.library_data.composer as _composer_mod
         monkeypatch.setattr(
             _composer_mod, "composers_data", _composer_mod.ComposersData()
         )
     except Exception:
         pass
     # Same for works_data (DB-backed; must use the isolated in-memory connection).
-    # composer.py holds its own `from library_data.works_data import works_data`
+    # composer.py holds its own `from muse.library_data.works_data import works_data`
     # binding, so the source module alone isn't enough -- sweep like config/cache.
     try:
-        import library_data.works_data as _works_mod
+        import muse.library_data.works_data as _works_mod
         old_works_data = _works_mod.works_data
         new_works_data = _works_mod.WorksData()
         repoint_singleton_bindings(monkeypatch, "works_data", old_works_data, new_works_data)
@@ -363,7 +363,7 @@ def isolated_singletons(tmp_path, monkeypatch):
         pass
     # Same for forms_data (DB-backed; must use the isolated in-memory connection).
     try:
-        import library_data.form as _form_mod
+        import muse.library_data.form as _form_mod
         _fresh_forms = _form_mod.FormsData()
         monkeypatch.setattr(_form_mod, "forms_data", _fresh_forms)
         try:
@@ -376,7 +376,7 @@ def isolated_singletons(tmp_path, monkeypatch):
         pass
     # Same for genre_data (DB-backed; must use the isolated in-memory connection).
     try:
-        import library_data.genre as _genre_mod
+        import muse.library_data.genre as _genre_mod
         _fresh_genres = _genre_mod.GenresData()
         monkeypatch.setattr(_genre_mod, "genre_data", _fresh_genres)
         try:
@@ -389,7 +389,7 @@ def isolated_singletons(tmp_path, monkeypatch):
         pass
     # Same for artists_data (DB-backed; must use the isolated in-memory connection).
     try:
-        import library_data.artist as _artist_mod
+        import muse.library_data.artist as _artist_mod
         _fresh_artists = _artist_mod.ArtistsData()
         monkeypatch.setattr(_artist_mod, "artists_data", _fresh_artists)
         try:
@@ -402,7 +402,7 @@ def isolated_singletons(tmp_path, monkeypatch):
         pass
     # Same for instruments_data (DB-backed; must use the isolated in-memory connection).
     try:
-        import library_data.instrument as _instrument_mod
+        import muse.library_data.instrument as _instrument_mod
         _fresh_instruments = _instrument_mod.InstrumentsData()
         monkeypatch.setattr(_instrument_mod, "instruments_data", _fresh_instruments)
         try:

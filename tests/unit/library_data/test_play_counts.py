@@ -1,4 +1,4 @@
-"""Tests for per-track play counts (library_data/play_counts.py) and their path propagation."""
+"""Tests for per-track play counts (muse/library_data/play_counts.py) and their path propagation."""
 
 import datetime
 import os
@@ -6,7 +6,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from library_data import play_counts
+from muse.library_data import play_counts
 from muse.utils import filepath_update
 
 T1 = datetime.datetime(2026, 1, 1, 12, 0)

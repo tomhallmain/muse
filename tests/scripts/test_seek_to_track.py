@@ -22,7 +22,7 @@ if _project_root not in sys.path:
 from tests.utils.project_setup import load_library_data
 from tests.utils.playlist_assertions import snapshot, build_expected_queue
 
-from library_data.library_data import LibraryDataSearch
+from muse.library_data.library_data import LibraryDataSearch
 from muse.core.playback_config import PlaybackConfig
 from muse.core.playback_config_master import PlaybackConfigMaster
 from muse.core.playlist_descriptor import PlaylistDescriptor

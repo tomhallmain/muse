@@ -5,8 +5,8 @@ script_dir = os.path.dirname(os.path.abspath(__file__))
 root_dir = os.path.dirname(script_dir)
 os.chdir(root_dir)
 
-from library_data.form import forms_data
-from library_data.library_data import LibraryData
+from muse.library_data.form import forms_data
+from muse.library_data.library_data import LibraryData
 
 if __name__ == "__main__":
     library_data = LibraryData()

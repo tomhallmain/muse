@@ -2,7 +2,7 @@ from copy import deepcopy
 from types import SimpleNamespace
 from typing import Dict, List, Optional, Any, TYPE_CHECKING
 
-from library_data.media_track import MediaTrack
+from muse.library_data.media_track import MediaTrack
 from muse.core.playlist import Playlist
 from muse.core.playlist_descriptor import PlaylistDescriptor
 from muse.core.sort_config import SortConfig
@@ -13,8 +13,8 @@ from lib.logging_setup import get_logger
 logger = get_logger(__name__)
 
 if TYPE_CHECKING:
-    from library_data.library_data import LibraryData
-    from library_data.library_data_callbacks import LibraryDataCallbacks
+    from muse.library_data.library_data import LibraryData
+    from muse.library_data.library_data_callbacks import LibraryDataCallbacks
 
 
 class PlaybackConfig:

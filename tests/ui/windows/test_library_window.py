@@ -95,7 +95,7 @@ class TestLibraryWindow:
     def test_plays_are_summed_per_group(
         self, qapp, qt_master, mock_app_actions, fixture_library_data, audio_library_media_tracks
     ):
-        from library_data import play_counts
+        from muse.library_data import play_counts
         from ui_qt.library_window import LibraryWindow
         from muse.utils.globals import TrackAttribute
 

@@ -318,7 +318,7 @@ class TrackDetailsWindow(SmartWindow):
         if getattr(track, "_is_stream", False):
             self._plays_label.setVisible(False)
             return
-        from library_data import play_counts
+        from muse.library_data import play_counts
         try:
             info = play_counts.get_play_info(track.filepath)
         except Exception as e:
@@ -361,7 +361,7 @@ class TrackDetailsWindow(SmartWindow):
         track = TrackDetailsWindow.AUDIO_TRACK
         if not track:
             return
-        from library_data.library_data import LibraryData
+        from muse.library_data.library_data import LibraryData
         try:
             LibraryData.reload_track(track)
         except FileNotFoundError:
@@ -446,7 +446,7 @@ class TrackDetailsWindow(SmartWindow):
         if not track:
             return
 
-        from library_data.media_track import MediaTrack
+        from muse.library_data.media_track import MediaTrack
         from muse.utils.track_path_preview import compute_proposed_filepath
 
         metadata, _ = self._collect_metadata()
@@ -554,7 +554,7 @@ class TrackDetailsWindow(SmartWindow):
 
         # 4. Rename the track file to match the new title if requested.
         if actions.get(TrackActionKey.RENAME_FILE):
-            from library_data.media_track import MediaTrack
+            from muse.library_data.media_track import MediaTrack
             title = metadata.get("title", "") or track.title or ""
             stem = MediaTrack.sanitize_filename_stem(title)
             if actions.get(TrackActionKey.RETAIN_IDS) and track.basename:
@@ -572,7 +572,7 @@ class TrackDetailsWindow(SmartWindow):
         self, track, level: str, action: str, target: str, new_tag_value: str
     ) -> None:
         """Perform a single directory action for the album or artist level."""
-        from library_data.media_track import MediaTrack
+        from muse.library_data.media_track import MediaTrack
 
         if level == "album":
             current_dir = os.path.dirname(track.filepath)
@@ -756,7 +756,7 @@ class TrackDetailsWindow(SmartWindow):
         IDs embedded in the current filename (e.g. [FLAC]) are appended when
         the 'Retain IDs' checkbox is checked (default on).
         """
-        from library_data.media_track import MediaTrack
+        from muse.library_data.media_track import MediaTrack
         track = TrackDetailsWindow.AUDIO_TRACK
 
         title  = self.title_edit.text().strip() or track.title or ""

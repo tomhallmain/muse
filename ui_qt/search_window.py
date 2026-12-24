@@ -21,7 +21,7 @@ from PySide6.QtWidgets import (
 from PySide6.QtCore import Qt, QTimer, Signal
 
 from lib.multi_display_qt import SmartWindow
-from library_data.library_data import LibraryDataSearch
+from muse.library_data.library_data import LibraryDataSearch
 from muse.core.playlist import get_exclusion_match
 from ui_qt.app_style import AppStyle
 from ui_qt.auth.password_utils import require_password

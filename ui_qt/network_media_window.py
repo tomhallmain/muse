@@ -1,7 +1,7 @@
 """Internet Radio / Network Media window (PySide6).
 
 Provides Radio Browser station search and a saved-stations tab.
-Uses extensions.radio_browser for API calls and library_data.network_media_track
+Uses extensions.radio_browser for API calls and muse.library_data.network_media_track
 for stream-compatible track objects that VLC can play natively via HTTP URLs.
 """
 
@@ -501,7 +501,7 @@ class NetworkMediaWindow(SmartWindow):
 
         def resolve_and_play():
             from extensions.radio_browser import resolve_stream_url
-            from library_data.network_media_track import NetworkMediaTrack
+            from muse.library_data.network_media_track import NetworkMediaTrack
             resolved = resolve_stream_url(url)
             track = NetworkMediaTrack(
                 url=resolved,
@@ -520,7 +520,7 @@ class NetworkMediaWindow(SmartWindow):
         url = self._url_entry.text().strip()
         if not url or not url.startswith("http"):
             return
-        from library_data.network_media_track import NetworkMediaTrack
+        from muse.library_data.network_media_track import NetworkMediaTrack
         track = NetworkMediaTrack(url=url, name=url)
         self.app_actions.start_play_callback(track=track)
 

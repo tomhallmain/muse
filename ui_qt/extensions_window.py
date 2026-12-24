@@ -25,7 +25,7 @@ from PySide6.QtCore import Qt
 
 from lib.multi_display_qt import SmartWindow
 from muse.integrations.extension_manager import ExtensionManager
-from library_data.library_data import LibraryDataSearch
+from muse.library_data.library_data import LibraryDataSearch
 from ui_qt.app_style import AppStyle
 from ui_qt.auth.password_utils import require_password
 from muse.utils.config import config

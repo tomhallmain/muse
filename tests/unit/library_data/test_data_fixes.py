@@ -1,12 +1,12 @@
-"""Tests for run-once reference-data corrections (library_data/data_fixes.py)."""
+"""Tests for run-once reference-data corrections (muse/library_data/data_fixes.py)."""
 
 import json
 
 import pytest
 
 import muse.utils.db as db
-from library_data import data_fixes
-from library_data.composer import ComposersData
+from muse.library_data import data_fixes
+from muse.library_data.composer import ComposersData
 
 COMPOSER = "Johann Sebastian Bach"
 
@@ -82,7 +82,7 @@ def _merge(source, target, fix_id="merge-1", **extra):
 
 
 def _add(data, name, **fields):
-    from library_data.composer import Composer
+    from muse.library_data.composer import Composer
 
     composer = Composer(None, name, **fields)
     success, error = data.save_composer(composer)

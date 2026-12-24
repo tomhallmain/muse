@@ -1,7 +1,7 @@
 """
 Scan a text file line-by-line for composer indicator matches.
 
-Uses `library_data.composer.ComposersData` and reports which lines contain
+Uses `muse.library_data.composer.ComposersData` and reports which lines contain
 one or more composer indicators. By default writes a sibling output file
 containing all lines with no composer-indicator match, in original order.
 
@@ -20,7 +20,7 @@ import sys
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, PROJECT_ROOT)
 
-from library_data.composer import ComposersData
+from muse.library_data.composer import ComposersData
 
 
 def build_indicator_rows(composers_data):

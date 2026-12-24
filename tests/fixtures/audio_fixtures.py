@@ -313,7 +313,7 @@ def load_track_specs() -> List[TrackSpec]:
 
 def load_media_tracks():
     """Return ``MediaTrack`` instances for every manifest entry."""
-    from library_data.media_track import MediaTrack
+    from muse.library_data.media_track import MediaTrack
 
     tracks = []
     for spec in load_track_specs():
@@ -324,7 +324,7 @@ def load_media_tracks():
 
 def build_fixture_callbacks():
     """``LibraryDataCallbacks``-compatible object backed by the fixture library."""
-    from library_data.library_data_callbacks import LibraryDataCallbacks
+    from muse.library_data.library_data_callbacks import LibraryDataCallbacks
 
     tracks = load_media_tracks()
     by_path = {t.filepath: t for t in tracks}

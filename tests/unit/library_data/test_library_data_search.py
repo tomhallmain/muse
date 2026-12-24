@@ -1,8 +1,8 @@
-"""Unit tests for library_data.library_data.LibraryDataSearch: the catalogue field and negative-search terms."""
+"""Unit tests for muse.library_data.library_data.LibraryDataSearch: the catalogue field and negative-search terms."""
 
 from types import SimpleNamespace
 
-from library_data.library_data import LibraryDataSearch
+from muse.library_data.library_data import LibraryDataSearch
 from muse.utils.globals import PlaylistSortType
 
 
