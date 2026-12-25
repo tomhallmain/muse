@@ -208,7 +208,7 @@ class MediaControlsOverlay(QWidget):
         self._refresh_effective_label()
 
     # ------------------------------------------------------------------
-    # Public API (called by MediaFrame / app_qt)
+    # Public API (called by MediaFrame / the main window)
     # ------------------------------------------------------------------
 
     def update_progress(self, current_ms: int, duration_ms: int):

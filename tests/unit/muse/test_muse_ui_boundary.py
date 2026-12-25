@@ -1,6 +1,6 @@
 """
 muse/core and muse/integrations are independent of the UI framework: no module in them may import
-muse.ui or PySide6 at runtime. Imports under `if TYPE_CHECKING:` are allowed,
+muse.app, muse.ui or PySide6 at runtime. Imports under `if TYPE_CHECKING:` are allowed,
 since they exist only for type hints.
 
 Checked by parsing the source, so the modules are not imported.
@@ -13,7 +13,7 @@ import pytest
 
 MUSE_DIR = Path(__file__).resolve().parents[3] / "muse"
 CHECKED_DIRS = [MUSE_DIR / "core", MUSE_DIR / "integrations"]
-FORBIDDEN = ("muse.ui", "PySide6")
+FORBIDDEN = ("muse.app", "muse.ui", "PySide6")
 
 
 def _is_type_checking_block(node: ast.AST) -> bool:

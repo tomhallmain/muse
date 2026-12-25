@@ -62,7 +62,7 @@ class TestToastCalledFromBackgroundThread:
         assert len(called_from) == 1, "toast was not called"
         assert called_from[0] is not threading.main_thread(), (
             "toast was called on the main thread — if this changes, verify that "
-            "the signal bridge in MuseAppQt.toast() is still necessary"
+            "the signal bridge in MainWindow.toast() is still necessary"
         )
 
     def test_no_toast_on_background_thread_when_count_is_zero(self, mock_data_callbacks):

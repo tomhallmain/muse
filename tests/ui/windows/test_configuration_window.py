@@ -467,7 +467,7 @@ class TestGeneralTabLanguageLearningSave:
 class TestToastSignalBridgeMainThread:
     """
     Verify that a signal-based toast implementation (the fix applied to
-    MuseAppQt.toast) delivers the _do_toast slot on the main thread even
+    MainWindow.toast) delivers the _do_toast slot on the main thread even
     when toast() is called from a background thread.
 
     Without the bridge, creating a QMessageBox directly from a background

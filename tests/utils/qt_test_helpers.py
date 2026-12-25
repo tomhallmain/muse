@@ -59,14 +59,14 @@ def find_highlighted(items: list[tuple[str, bool]]) -> int:
 # ── Application boot ───────────────────────────────────────────────────
 
 def boot_app():
-    """Create, show and return a ``MuseAppQt`` window with volume at 0.
+    """Create, show and return a ``MainWindow`` window with volume at 0.
 
     Returns the window instance.  The caller is responsible for closing it.
     """
-    from app_qt import MuseAppQt
+    from muse.ui.main_window import MainWindow
 
     print("=== Booting application ===")
-    window = MuseAppQt()
+    window = MainWindow()
     window.resize(1200, 700)
     window.restore_window_geometry()
     window.show()

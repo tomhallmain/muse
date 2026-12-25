@@ -8,7 +8,7 @@ PySide6 UI tests. See [UI test plan](../docs/UI_TEST_PLAN.md) for phasing.
 |------|---------|--------|
 | `windows/` | `muse/ui/*_window.py`, `media_frame.py` | Baseline tests in place |
 | `auth/` | `muse/ui/auth/*` | Planned |
-| (root) | `app_qt.MuseAppQt`, `app_actions.py` | Planned: `test_app_shell.py` |
+| (root) | `muse/ui/main_window.py`, `app_actions.py` | Planned: `test_app_shell.py` |
 
 ## Running
 
@@ -25,7 +25,7 @@ pytest -m "not ui"
   since pytest reads `pytestmark` only at module and class scope.
 - Inject `audio_library_callbacks`; do not depend on production pickles.
 - Volume to 0 before any playback; use `qt_test_helpers.process_events_for`.
-- Prefer constructing a single window with mocked `LibraryData` callbacks before full `MuseAppQt` boot.
+- Prefer constructing a single window with mocked `LibraryData` callbacks before full `MainWindow` boot.
 
 **Passwords:** Handled by root `tests/conftest.py` → `bypass_password` (not duplicated here). Same approach as Weidr’s `bypass_password` fixture.
 

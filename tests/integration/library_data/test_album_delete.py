@@ -1,6 +1,6 @@
 """End-to-end album deletion: real folders on disk, real DB rows, real caches.
 
-Exercises ``MuseAppQt.delete_album`` as an unbound method against a minimal
+Exercises ``MainWindow.delete_album`` as an unbound method against a minimal
 stand-in, so the whole path -- library-root guard, rmtree, cache purge and
 playlist pruning -- runs for real without booting Qt.
 """
@@ -26,13 +26,13 @@ class _StubApp:
     """Exposes only what delete_album touches on the main window."""
 
     def __init__(self, current_track=None, current_run=None):
-        from app_qt import MuseAppQt
+        from muse.ui.main_window import MainWindow
 
         self.alerts = []
         self._current_track = current_track
         self.current_run = current_run
         for name in ("_skip_playback_if_doomed", "_purge_from_active_playlist"):
-            setattr(self, name, types.MethodType(getattr(MuseAppQt, name), self))
+            setattr(self, name, types.MethodType(getattr(MainWindow, name), self))
 
     def alert(self, title, message, kind="info", **kwargs):
         self.alerts.append((title, message))
@@ -62,9 +62,9 @@ class _StubRun:
 
 
 def _delete_album(stub, album_dir):
-    from app_qt import MuseAppQt
+    from muse.ui.main_window import MainWindow
 
-    return MuseAppQt.delete_album(stub, album_dir)
+    return MainWindow.delete_album(stub, album_dir)
 
 
 def _write_album(root, name, track_names, extras=()):
@@ -137,11 +137,11 @@ def library(tmp_path, monkeypatch, app_info_cache):
         "source_directories": [doomed_dir, kept_dir],
     }})
 
-    # Patch the Config instance app_qt itself holds, so the library-root guard
+    # Patch the Config instance the main window itself holds, so the library-root guard
     # reads the temp library rather than the developer's real directories.
-    import app_qt
+    import muse.ui.main_window as main_window
 
-    monkeypatch.setattr(app_qt.config, "directories", [str(root)], raising=False)
+    monkeypatch.setattr(main_window.config, "directories", [str(root)], raising=False)
 
     return types.SimpleNamespace(
         root=str(root), artist_dir=str(artist_dir),

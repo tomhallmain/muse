@@ -366,5 +366,5 @@ class WatchlistService:
             )
 
 
-# Module-level singleton used by app_qt.py
+# Module-level singleton used by the main window
 watchlist_service = WatchlistService()

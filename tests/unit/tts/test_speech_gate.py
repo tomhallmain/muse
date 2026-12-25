@@ -135,18 +135,18 @@ class TestSpeechOrigin:
 
         # The last two frames are capture() and _call_site() themselves.
         stack = [
-            frame("app_qt.py"),
+            frame("main.py"),
             frame("muse", "core", "muse.py"),
             frame("lib", "utils.py"),
             traceback.FrameSummary(tts_runner.__file__, 1, "f"),
-        ] + [frame("app_qt.py")] * 2
+        ] + [frame("main.py")] * 2
         monkeypatch.setattr(
             speech_gate_module, "traceback", SimpleNamespace(extract_stack=lambda: stack)
         )
 
         origin = SpeechOrigin.capture("hello")
 
-        assert origin.call_site == f"app_qt.py:1 f > {os.path.join('muse', 'core', 'muse.py')}:1 f"
+        assert origin.call_site == f"main.py:1 f > {os.path.join('muse', 'core', 'muse.py')}:1 f"
 
 
 class TestReportDropped:

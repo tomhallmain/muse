@@ -64,7 +64,7 @@ class NetworkMediaTrack(MediaTrack):
         self.searchable_genre = tags.lower() if tags else None
         self._is_extended = False
         self.is_video = False
-        self._is_stream = True      # checked via getattr() in app_qt without import
+        self._is_stream = True      # checked via getattr() in the main window without import
         # Radio Browser metadata (not on MediaTrack base)
         self.station_uuid = station_uuid
         self.stream_codec = codec

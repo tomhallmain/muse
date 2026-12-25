@@ -1,7 +1,7 @@
 """Guards which of the repo's top-level packages may import which.
 
 ``lib`` imports only ``lib``, ``extensions`` only ``extensions`` and ``lib``, and
-the application nothing from ``scripts`` or ``tests``. Reads the imports from the
+``muse`` nothing from the launcher, ``scripts`` or ``tests``. Reads the imports from the
 source, so those inside functions count as well.
 """
 
@@ -11,12 +11,12 @@ from pathlib import Path
 import pytest
 
 _ROOT = Path(__file__).resolve().parents[2]
-_APPLICATION = {"app_qt", "muse"}
-_OURS = _APPLICATION | {"build_exe", "extensions", "lib", "run_tts", "scripts", "src", "tests"}
+_OURS = {"build_exe", "extensions", "lib", "main", "muse", "run_tts", "scripts", "src", "tests"}
 _ALLOWED = {
     "lib": {"lib"},
     "extensions": {"extensions", "lib"},
-    **{name: _APPLICATION | {"extensions", "lib"} for name in _APPLICATION},
+    "muse": {"muse", "extensions", "lib"},
+    "main": {"muse"},
 }
 
 

@@ -1,6 +1,6 @@
 """
 Qt (PySide6) application style for Muse.
-Dark blue theme. Used by app_qt and muse.ui widgets.
+Dark blue theme. Used by the main window and the other muse.ui widgets.
 Includes title bar styling for frameless windows.
 """
 

@@ -51,7 +51,7 @@ def install_password_bypass(monkeypatch) -> None:
 
     # Modules that bound require_password before the patch above.
     _rebind_modules = (
-        "app_qt",
+        "muse.ui.main_window",
         "muse.ui.search_window",
         "muse.ui.history_window",
         "muse.ui.favorites_window",

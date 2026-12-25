@@ -28,12 +28,12 @@ class TestAppShell:
         We block only the background thread from starting so the test stays
         deterministic; everything up to that hand-off runs for real.
         """
-        from app_qt import MuseAppQt
+        from muse.ui.main_window import MainWindow
         from lib.utils import Utils
 
         monkeypatch.setattr(Utils, "start_thread", staticmethod(lambda *a, **kw: None))
 
-        window = MuseAppQt()
+        window = MainWindow()
         window.show()
         process_events_for(0.2)
 
@@ -63,7 +63,7 @@ class TestAppShell:
         """search_query has to survive four hops (start_playback -> run ->
         the debouncer -> _run_impl -> get_args) before it lands on the
         RunConfig that PlaybackConfig actually reads."""
-        from app_qt import MuseAppQt
+        from muse.ui.main_window import MainWindow
         from lib.utils import Utils
 
         captured = {}
@@ -72,7 +72,7 @@ class TestAppShell:
             staticmethod(lambda fn, use_asyncio=False, args=None: captured.setdefault("args", args[0])),
         )
 
-        window = MuseAppQt()
+        window = MainWindow()
         window.show()
         process_events_for(0.2)
 
@@ -93,7 +93,7 @@ class TestAppShell:
         the call has to be re-delivered on the UI thread and still arrive."""
         import threading
 
-        from app_qt import MuseAppQt
+        from muse.ui.main_window import MainWindow
         from lib.utils import Utils
 
         captured = {}
@@ -102,7 +102,7 @@ class TestAppShell:
             staticmethod(lambda fn, use_asyncio=False, args=None: captured.setdefault("args", args[0])),
         )
 
-        window = MuseAppQt()
+        window = MainWindow()
         window.show()
         process_events_for(0.2)
 
@@ -149,7 +149,7 @@ class TestAppShell:
         from PySide6.QtTest import QTest
 
         import muse.core.playback as playback_mod
-        from app_qt import MuseAppQt
+        from muse.ui.main_window import MainWindow
         from muse.core.playback import Playback
         from muse.ui.playlist_window import MasterPlaylistWindow
         from muse.utils.globals import PlaybackMasterStrategy
@@ -159,7 +159,7 @@ class TestAppShell:
         monkeypatch.setattr(playback_mod, "INSTANCE", mock_vlc_inst)
         monkeypatch.setattr(Playback, "run", lambda self: None)
 
-        window = MuseAppQt()
+        window = MainWindow()
         window.show()
         process_events_for(0.2)
 
@@ -245,9 +245,9 @@ class TestAppShell:
         from PySide6.QtCore import Qt
         from PySide6.QtTest import QTest
 
-        from app_qt import MuseAppQt
+        from muse.ui.main_window import MainWindow
 
-        window = MuseAppQt()
+        window = MainWindow()
         window.show()
         window.activateWindow()
         process_events_for(0.3)
@@ -289,11 +289,11 @@ class TestAppShell:
         process_events_for(0.5)
         qapp.processEvents()
 
-    def test_muse_app_qt_constructs_and_closes(self, qapp, isolated_singletons):
-        """Boot ``MuseAppQt`` offscreen with isolated caches; no playback started."""
-        from app_qt import MuseAppQt
+    def test_main_window_constructs_and_closes(self, qapp, isolated_singletons):
+        """Boot ``MainWindow`` offscreen with isolated caches; no playback started."""
+        from muse.ui.main_window import MainWindow
 
-        window = MuseAppQt()
+        window = MainWindow()
         window.resize(800, 600)
         window.show()
         process_events_for(1.0)
@@ -319,7 +319,7 @@ class TestAppShell:
         starts. A Playlist Config left over with no master playlist falls back
         to All Music instead of raising.
         """
-        from app_qt import MuseAppQt
+        from muse.ui.main_window import MainWindow
         from muse.core.playback_session import PlaybackSession, PlaybackSessionStore
         from muse.core.playback_state import PlaybackStateManager
         from muse.utils.globals import PlaybackMasterStrategy
@@ -340,7 +340,7 @@ class TestAppShell:
 
         monkeypatch.setattr(Utils, "start_thread", staticmethod(capture_start))
 
-        window = MuseAppQt()
+        window = MainWindow()
         window.show()
         process_events_for(0.2)
         all_music = PlaybackMasterStrategy.ALL_MUSIC.get_translation()

@@ -79,7 +79,7 @@ Files that earlier versions kept in the repository (`configs/`, `library_data/da
 
 ## Usage
 
-- In your virtual environment, run `python app_qt.py` to start the application (Qt/PySide6 UI). On Windows you can use `start.bat`, which launches the Qt version.
+- In your virtual environment, run `python main.py` to start the application (Qt/PySide6 UI). On Windows you can use `start.bat`, which launches the Qt version.
 - Keyboard media keys (previous, play/pause, next) are supported when the optional `pynput` dependency is installed. With `pynput`, media keys work globally (even when the window doesn't have focus).
 
 The keys encrypting the cache are backed up automatically to an external drive
