@@ -1,5 +1,5 @@
 """
-Tests for muse/utils/track_path_preview.py (gap #6 — preview alignment).
+Tests for src/muse/utils/track_path_preview.py (gap #6 — preview alignment).
 
 All tests use a lightweight stub track (SimpleNamespace) and call
 compute_proposed_filepath directly.  No DB, Qt, or app_info_cache dependency.

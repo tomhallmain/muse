@@ -18,11 +18,12 @@ from typing import Any, List, Optional
 import pytest
 
 # ---------------------------------------------------------------------------
-# Project root on sys.path (see also pythonpath / importmode in pytest.ini)
+# Project root and src on sys.path (see also pythonpath / importmode in pytest.ini)
 # ---------------------------------------------------------------------------
 _project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-if _project_root not in sys.path:
-    sys.path.insert(0, _project_root)
+for _path in (_project_root, os.path.join(_project_root, "src")):
+    if _path not in sys.path:
+        sys.path.insert(0, _path)
 
 # ---------------------------------------------------------------------------
 # Bootstrap temp cache/config before any application singleton import
@@ -35,7 +36,7 @@ _bootstrap_mod = importlib.util.module_from_spec(_bootstrap_spec)
 _bootstrap_spec.loader.exec_module(_bootstrap_mod)
 _bootstrap_mod.apply()
 
-_config_example_src = os.path.join(_project_root, "muse", "data", "config_example.json")
+_config_example_src = os.path.join(_project_root, "src", "muse", "data", "config_example.json")
 
 from muse.utils.globals import HistoryType, PlaylistSortType
 
@@ -212,7 +213,7 @@ def _make_isolated_db_conn():
     import sqlite3
 
     # Worker threads (the library window's loader, the radio poll threads) share
-    # this connection, as they share the real one opened in muse/utils/db.py.
+    # this connection, as they share the real one opened in src/muse/utils/db.py.
     conn = sqlite3.connect(":memory:", check_same_thread=False)
     _get_db_template_conn().backup(conn)
     conn.row_factory = sqlite3.Row

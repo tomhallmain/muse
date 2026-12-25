@@ -1,4 +1,4 @@
-"""Tests for muse/ui/blacklist_preview_window.py.
+"""Tests for src/muse/ui/blacklist_preview_window.py.
 
 Isolation:
 - `Blacklist.find_blacklisted_items` is monkeypatched per-test so no real

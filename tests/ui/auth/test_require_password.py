@@ -1,4 +1,4 @@
-"""Tests for muse/ui/auth/password_utils.require_password.
+"""Tests for src/muse/ui/auth/password_utils.require_password.
 
 The root conftest replaces ``require_password`` with a no-op for every test,
 so the real decorator is taken from a fresh copy of the module.

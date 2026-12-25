@@ -1,4 +1,4 @@
-"""Tests for the bookkeeping in muse/utils/smoke_test.py (the checks themselves run
+"""Tests for the bookkeeping in src/muse/utils/smoke_test.py (the checks themselves run
 against a build, from build_exe.py)."""
 
 import logging

@@ -1,5 +1,5 @@
 """
-Tests for muse/utils/filepath_update.py.
+Tests for src/muse/utils/filepath_update.py.
 
 Covers the fixes for gaps #1, #2, and #3 from
 docs/track-metadata-path-rename-gaps.md, plus _remap_under cross-drive

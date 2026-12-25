@@ -1,4 +1,4 @@
-"""Tests for muse/utils/version.py and the smoke test's build info check. Build
+"""Tests for src/muse/utils/version.py and the smoke test's build info check. Build
 info is read from a file in tmp_path."""
 
 import json

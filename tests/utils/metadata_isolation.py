@@ -1,4 +1,4 @@
-"""Isolate library metadata JSON files from the shipped ``muse/data`` files."""
+"""Isolate library metadata JSON files from the shipped ``src/muse/data`` files."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Dict
 
 _PROJECT_ROOT = Path(__file__).resolve().parents[2]
-_EXAMPLE_DATA_DIR = _PROJECT_ROOT / "muse" / "data"
+_EXAMPLE_DATA_DIR = _PROJECT_ROOT / "src" / "muse" / "data"
 
 _METADATA_KEYS = (
     "artists_file",

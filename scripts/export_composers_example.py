@@ -1,12 +1,12 @@
 """
-Overwrite muse/data/composers_example.json with current composers
+Overwrite src/muse/data/composers_example.json with current composers
 from the DB.
 
 This script writes a seed copy with EXCLUDED_SEED_KEYS stripped: fields that
 are meaningful for the live DB (e.g. date_added, when a composer was actually
 added to this install) but meaningless -- or actively misleading -- when
 baked into a seed/example file distributed with the repo. Composer.from_json()
-and muse/utils/db.py's seeding already tolerate these keys being absent.
+and src/muse/utils/db.py's seeding already tolerate these keys being absent.
 
 Safety: if the DB composer count is significantly lower than the existing
 example file count, exit with status 1 (avoids accidentally wiping the seed
@@ -24,7 +24,8 @@ import os
 import sys
 from pathlib import Path
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+_ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [os.path.join(_ROOT_DIR, "src"), _ROOT_DIR]
 
 from muse.library_data.composer import ComposersData
 from muse.utils.data_files import data_path

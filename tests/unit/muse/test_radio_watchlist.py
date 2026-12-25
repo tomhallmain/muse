@@ -51,7 +51,7 @@ def _load_watchlist():
         config_stub.config = cfg
 
     spec = importlib.util.spec_from_file_location(
-        "muse.core.radio_watchlist", _ROOT / "muse" / "core" / "radio_watchlist.py"
+        "muse.core.radio_watchlist", _ROOT / "src" / "muse" / "core" / "radio_watchlist.py"
     )
     mod = importlib.util.module_from_spec(spec)
     sys.modules["muse.core.radio_watchlist"] = mod
@@ -280,7 +280,7 @@ def _ensure_novelty_module():
     if "muse.core.radio_novelty" in sys.modules:
         return sys.modules["muse.core.radio_novelty"]
     spec = importlib.util.spec_from_file_location(
-        "muse.core.radio_novelty", _ROOT / "muse" / "core" / "radio_novelty.py"
+        "muse.core.radio_novelty", _ROOT / "src" / "muse" / "core" / "radio_novelty.py"
     )
     mod = importlib.util.module_from_spec(spec)
     sys.modules["muse.core.radio_novelty"] = mod

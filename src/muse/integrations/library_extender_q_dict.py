@@ -1,6 +1,6 @@
 """Reading and writing the library extender's encrypted q dict.
 
-The dict ships encrypted as muse/data/library_ext_q_dict.enc. Its decrypted
+The dict ships encrypted as src/muse/data/library_ext_q_dict.enc. Its decrypted
 form is cached as JSON in the cache dir and reused while it is at least as new as
 the encrypted file, so writing a new encrypted file makes the app rebuild the
 cache on its next start.

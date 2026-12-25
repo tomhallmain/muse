@@ -1,4 +1,4 @@
-"""Tests for per-track play counts (muse/library_data/play_counts.py) and their path propagation."""
+"""Tests for per-track play counts (src/muse/library_data/play_counts.py) and their path propagation."""
 
 import datetime
 import os

@@ -25,8 +25,9 @@ for _stream in (sys.stdout, sys.stderr):
 # Before the project imports, so running the file directly works as well as -m.
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(PROJECT_ROOT)
-if PROJECT_ROOT not in sys.path:
-    sys.path.insert(0, PROJECT_ROOT)
+for _path in (PROJECT_ROOT, os.path.join(PROJECT_ROOT, "src")):
+    if _path not in sys.path:
+        sys.path.insert(0, _path)
 
 from muse.library_data.blacklist import Blacklist
 from muse.ui.blacklist_window import BlacklistWindow

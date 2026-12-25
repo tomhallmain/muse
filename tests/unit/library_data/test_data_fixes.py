@@ -1,4 +1,4 @@
-"""Tests for run-once reference-data corrections (muse/library_data/data_fixes.py)."""
+"""Tests for run-once reference-data corrections (src/muse/library_data/data_fixes.py)."""
 
 import json
 

@@ -1,4 +1,4 @@
-"""Tests for muse/ui/extensions_window.py (ExtensionsWindow / RejectedExtensionsWindow).
+"""Tests for src/muse/ui/extensions_window.py (ExtensionsWindow / RejectedExtensionsWindow).
 
 ExtensionManager's rejection state is class-level, so it's reset per test
 below. Its app_info_cache is isolated via tests/conftest.py.

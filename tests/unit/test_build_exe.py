@@ -28,7 +28,7 @@ def _coqui_checkout(path):
 def test_the_shipped_data_is_bundled():
     """data_fixes.py, for one, treats a missing file as an empty list, so a build
     without it would run and stay silent."""
-    folder = os.path.join("muse", "data")
+    folder = os.path.join("src", "muse", "data")
     assert data_path() == app_paths.resource_path(folder)
     assert folder in build_exe.DATA_DIRS
     assert os.path.isfile(data_path("data_fixes.json"))
@@ -317,9 +317,10 @@ class TestMemoryWait:
         assert build_exe._nuitka_env("C:/coqui", "12")[build_exe.MIN_FREE_MEMORY_ENV] == "12"
         assert build_exe.MIN_FREE_MEMORY_ENV not in build_exe._nuitka_env("C:/coqui", None)
 
-    def test_coqui_checkout_is_on_the_path(self, monkeypatch):
+    def test_the_package_and_the_coqui_checkout_are_on_the_path(self, monkeypatch):
         monkeypatch.setenv("PYTHONPATH", "elsewhere")
-        assert build_exe._nuitka_env("C:/coqui")["PYTHONPATH"] == os.pathsep.join(["C:/coqui", "elsewhere"])
+        assert build_exe._nuitka_env("C:/coqui")["PYTHONPATH"] == os.pathsep.join([
+            os.path.join(build_exe.REPO_ROOT, "src"), "C:/coqui", "elsewhere"])
 
     @pytest.mark.parametrize("value", ["0", "12", "2.5"])
     def test_min_free_memory_accepts_gib(self, value):

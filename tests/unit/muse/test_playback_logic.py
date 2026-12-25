@@ -1,4 +1,4 @@
-"""Unit tests for muse/core/playback.py.
+"""Unit tests for src/muse/core/playback.py.
 
 Strategy: patch the module-level `INSTANCE` so that `Playback.__init__`'s
 `INSTANCE.media_player_new()` call returns a MagicMock.  All VLC media-player

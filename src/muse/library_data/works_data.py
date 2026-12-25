@@ -13,7 +13,7 @@ logger = get_logger(__name__)
 class WorksData:
     """Persistence for Work rows, keyed by the owning composer's id.
 
-    Mirrors ComposersData's shape (muse/library_data/composer.py): a lazily
+    Mirrors ComposersData's shape (src/muse/library_data/composer.py): a lazily
     loaded, per-composer cache backed by an upsert into a dedicated table --
     works outgrew composers.works's bare delimited-name string once a
     catalogue number, date and library-match link needed to survive a

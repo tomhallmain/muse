@@ -1,4 +1,4 @@
-"""Tests for muse/utils/crash_log.py. faulthandler itself is replaced, so pytest's
+"""Tests for src/muse/utils/crash_log.py. faulthandler itself is replaced, so pytest's
 own fault handler stays in place."""
 
 import os

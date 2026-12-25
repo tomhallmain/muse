@@ -136,7 +136,7 @@ class TestSpeechOrigin:
         # The last two frames are capture() and _call_site() themselves.
         stack = [
             frame("main.py"),
-            frame("muse", "core", "muse.py"),
+            frame("src", "muse", "core", "muse.py"),
             frame("lib", "utils.py"),
             traceback.FrameSummary(tts_runner.__file__, 1, "f"),
         ] + [frame("main.py")] * 2
@@ -146,7 +146,7 @@ class TestSpeechOrigin:
 
         origin = SpeechOrigin.capture("hello")
 
-        assert origin.call_site == f"main.py:1 f > {os.path.join('muse', 'core', 'muse.py')}:1 f"
+        assert origin.call_site == f"main.py:1 f > {os.path.join('src', 'muse', 'core', 'muse.py')}:1 f"
 
 
 class TestReportDropped:

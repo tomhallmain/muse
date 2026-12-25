@@ -1,4 +1,4 @@
-"""Tests for muse/utils/unpack_cleanup.py, run as if this were a build unpacked
+"""Tests for src/muse/utils/unpack_cleanup.py, run as if this were a build unpacked
 under tmp_path. The process list is stubbed; every file operation stays in
 tmp_path."""
 

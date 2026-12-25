@@ -33,14 +33,14 @@ The root `tests/conftest.py` follows the same pattern as the Weidr project:
 **Locations:** The bootstrap creates `config` and `app_info_cache` itself and stops the run if a `MUSE_*` location is outside the system temp folder.
 3. **Reset** — `reset_app_globals` clears playlist history, library pickle caches in memory, and playback config registries.
 
-Cache file overrides use `MUSE_CACHE_DIR` via `lib/cache_paths.py`. Config overrides use `MUSE_CONFIGS_DIR` via `Config.resolve_config_path()` in `muse/utils/config.py` (same pattern as Weidr's `WEIDR_CONFIGS_DIR`).
+Cache file overrides use `MUSE_CACHE_DIR` via `lib/cache_paths.py`. Config overrides use `MUSE_CONFIGS_DIR` via `Config.resolve_config_path()` in `src/muse/utils/config.py` (same pattern as Weidr's `WEIDR_CONFIGS_DIR`).
 
 ### What pytest touches
 
 | Area | Isolated? | Notes |
 |------|-----------|--------|
 | `app_info_cache` | Yes | Per-test temp dir |
-| `config.json` | Yes | Copied from `muse/data/config_example.json` |
+| `config.json` | Yes | Copied from `src/muse/data/config_example.json` |
 | `muse_memory` | Yes | Fresh instance per test |
 | `app_media_track_cache` / `app_directories_cache` | Yes | Paths under `MUSE_CACHE_DIR`; in-memory reset |
 | Playlist recently-played lists | Yes | Reset via `HistoryType` |

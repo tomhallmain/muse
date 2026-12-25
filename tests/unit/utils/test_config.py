@@ -192,6 +192,7 @@ class TestBundledLocations:
     @pytest.mark.parametrize("saved", [
         "prompts",
         resource_path("prompts"),
+        resource_path("muse", "data", "prompts"),
         data_path("prompts"),
     ])
     def test_prompts_directory_resolves_to_the_bundled_one(self, tmp_path, saved):

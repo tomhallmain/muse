@@ -1,4 +1,4 @@
-"""Unit tests for the model-scoring tier of muse/core/track_affinity.py.
+"""Unit tests for the model-scoring tier of src/muse/core/track_affinity.py.
 
 The tier exists to buy judgement attribute overlap cannot express -- that two
 different composers are close to each other. Most of what is checked here is

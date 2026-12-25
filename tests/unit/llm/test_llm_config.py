@@ -1,4 +1,4 @@
-"""Tests for muse/utils/llm_config.py, with a stand-in config object."""
+"""Tests for src/muse/utils/llm_config.py, with a stand-in config object."""
 
 from types import SimpleNamespace
 

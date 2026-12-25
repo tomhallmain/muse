@@ -573,7 +573,7 @@ if __name__ == "__main__":
     import sys
 
     if len(sys.argv) < 2:
-        print("Usage: python -m muse.integrations.musicbrainz_api <recording-mbid>")
+        print("Usage, with src on PYTHONPATH: python -m muse.integrations.musicbrainz_api <recording-mbid>")
         sys.exit(1)
 
     client = MusicBrainzReadAPI()

@@ -22,7 +22,8 @@ _ALLOWED = {
 
 def _sources(top):
     single = _ROOT / f"{top}.py"
-    return [single] if single.is_file() else sorted((_ROOT / top).rglob("*.py"))
+    folder = _ROOT / "src" / top if top == "muse" else _ROOT / top
+    return [single] if single.is_file() else sorted(folder.rglob("*.py"))
 
 
 def _imported_modules(path):
@@ -52,6 +53,11 @@ def test_package_was_found(top):
 @pytest.mark.parametrize("top", sorted(_ALLOWED))
 def test_imports_only_what_the_rule_allows(top):
     assert sorted(_violations(top)) == []
+
+
+def test_src_holds_only_the_package():
+    """src is on the import path, so anything else in it would be importable too."""
+    assert [p.name for p in (_ROOT / "src").iterdir() if p.name != "__pycache__"] == ["muse"]
 
 
 @pytest.mark.parametrize("top", ["scripts", "tests"])

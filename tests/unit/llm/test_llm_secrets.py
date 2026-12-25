@@ -1,4 +1,4 @@
-"""Tests for muse/utils/llm_secrets.py, with a dict in place of the encrypted
+"""Tests for src/muse/utils/llm_secrets.py, with a dict in place of the encrypted
 store."""
 
 from types import SimpleNamespace

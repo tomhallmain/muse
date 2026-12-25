@@ -2,7 +2,7 @@
 
 Seeding only inserts rows a database lacks, so a correction made to a
 *_example.json file never reaches an install seeded before it. Each entry in
-muse/data/data_fixes.json is applied once per database, when the table it targets is
+src/muse/data/data_fixes.json is applied once per database, when the table it targets is
 first loaded, and its outcome is recorded in data_fixes_applied: the file's
 history says what was corrected and why, the table what each install did.
 Each fix runs once, so one that was applied and later undone by hand stays undone.

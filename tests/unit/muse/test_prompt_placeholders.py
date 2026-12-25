@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-_PROMPTS = Path(__file__).resolve().parents[3] / "muse" / "data" / "prompts"
+_PROMPTS = Path(__file__).resolve().parents[3] / "src" / "muse" / "data" / "prompts"
 _TRANSLATED = sorted(
     path for path in _PROMPTS.glob("*/*.txt")
     if path.parent.name != "en" and (_PROMPTS / "en" / path.name).is_file()

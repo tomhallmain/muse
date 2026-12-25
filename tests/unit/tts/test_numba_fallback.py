@@ -1,4 +1,4 @@
-"""Tests for muse/tts/providers/numba_fallback.py, the plain-Python stand-ins a
+"""Tests for src/muse/tts/providers/numba_fallback.py, the plain-Python stand-ins a
 compiled build uses for numba's stencil, vectorize and guvectorize.
 
 Real numba compiles in a checkout, so the stand-ins are compared against it

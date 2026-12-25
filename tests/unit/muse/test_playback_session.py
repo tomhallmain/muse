@@ -1,5 +1,5 @@
 """
-Unit tests for muse/core/playback_session.py.
+Unit tests for src/muse/core/playback_session.py.
 
 Covers PlaybackSession serialization/deserialization and PlaybackSessionStore
 save/load/recent-descriptor operations.

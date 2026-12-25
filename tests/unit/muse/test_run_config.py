@@ -1,4 +1,4 @@
-"""Unit tests for muse/core/run_config.py."""
+"""Unit tests for src/muse/core/run_config.py."""
 
 from types import SimpleNamespace
 

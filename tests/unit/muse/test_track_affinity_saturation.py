@@ -1,4 +1,4 @@
-"""Unit tests for saturation in muse/core/track_affinity.py.
+"""Unit tests for saturation in src/muse/core/track_affinity.py.
 
 Saturation answers "what has the listener had enough of", measured in listening
 time. The log is process-wide, so every test here clears it first.

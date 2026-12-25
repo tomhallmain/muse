@@ -1,4 +1,4 @@
-"""Tests for muse/ui/weather_window.py.
+"""Tests for src/muse/ui/weather_window.py.
 
 Isolation:
 - `Utils.start_thread` is patched to a no-op for every test so the background

@@ -1,4 +1,4 @@
-"""Unit tests for muse/library_data/work.py's Work value object."""
+"""Unit tests for src/muse/library_data/work.py's Work value object."""
 
 import pytest
 

@@ -1,4 +1,4 @@
-"""Unit tests for the embedding tier of muse/core/track_affinity.py.
+"""Unit tests for the embedding tier of src/muse/core/track_affinity.py.
 
 Vectors are supplied directly rather than computed, so the similarity arithmetic
 and the decline paths are what is under test -- not the model. The stub replaces

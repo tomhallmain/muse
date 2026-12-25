@@ -1,7 +1,7 @@
 """
 Collect the life dates that the library's composer tags carry in a trailing
 parenthesis -- "Bach, Johann Sebastian (1685-1750)" -- and propose them for the
-composer seed (muse/data/composers_example.json).
+composer seed (src/muse/data/composers_example.json).
 
 The name before the parenthesis is resolved with ComposersData.resolve_composer_tag.
 The proposal is written as JSON in groups:
@@ -36,7 +36,7 @@ for _stream in (sys.stdout, sys.stderr):
         pass
 
 _ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, _ROOT_DIR)
+sys.path[:0] = [os.path.join(_ROOT_DIR, "src"), _ROOT_DIR]
 
 import sqlite3
 

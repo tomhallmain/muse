@@ -71,7 +71,7 @@ class TestComposersDataSearch:
 @pytest.mark.unit
 class TestComposerWorksRoundTrip:
     """Works moved from a bare-name column on composers to their own table
-    (muse/library_data/works_data.py) -- this covers the save/reload path staying
+    (src/muse/library_data/works_data.py) -- this covers the save/reload path staying
     intact through that move."""
 
     def test_saved_works_survive_a_reload(self):

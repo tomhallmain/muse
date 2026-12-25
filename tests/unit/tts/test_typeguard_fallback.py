@@ -1,4 +1,4 @@
-"""Tests for muse/tts/providers/typeguard_fallback.py, the pass-through
+"""Tests for src/muse/tts/providers/typeguard_fallback.py, the pass-through
 ``typechecked`` a compiled build uses."""
 
 import pytest

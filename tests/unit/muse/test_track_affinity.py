@@ -1,4 +1,4 @@
-"""Unit tests for muse/core/track_affinity.py.
+"""Unit tests for src/muse/core/track_affinity.py.
 
 Scores are checked against the default attribute weights, so the expected values
 below are derived rather than magic: a reference is normalised by the weight of

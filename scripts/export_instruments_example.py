@@ -1,5 +1,5 @@
 """
-Overwrite muse/data/instruments_example.json with current instruments
+Overwrite src/muse/data/instruments_example.json with current instruments
 from the DB.
 
 Safety: if the DB instrument count is significantly lower than the existing
@@ -7,7 +7,7 @@ example file count, exit with status 1 (avoids accidentally wiping the seed
 dataset).
 
 Note: instruments_example.json has historically been a flat JSON array of
-names (no transliterations/notes) -- muse/utils/db.py's seeding still reads that
+names (no transliterations/notes) -- src/muse/utils/db.py's seeding still reads that
 format. Running this script switches it to the name-keyed object format
 Form/Genre/Artist already use, so future edits (transliterations/notes) made
 via the Instruments window are preserved on the next export. Both formats are
@@ -26,7 +26,8 @@ import os
 import sys
 from pathlib import Path
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+_ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [os.path.join(_ROOT_DIR, "src"), _ROOT_DIR]
 
 from muse.library_data.instrument import InstrumentsData
 from muse.utils.data_files import data_path

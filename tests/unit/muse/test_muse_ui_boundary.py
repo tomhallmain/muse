@@ -1,5 +1,5 @@
 """
-muse/core and muse/integrations are independent of the UI framework: no module in them may import
+src/muse/core and src/muse/integrations are independent of the UI framework: no module in them may import
 muse.app, muse.ui or PySide6 at runtime. Imports under `if TYPE_CHECKING:` are allowed,
 since they exist only for type hints.
 
@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-MUSE_DIR = Path(__file__).resolve().parents[3] / "muse"
+MUSE_DIR = Path(__file__).resolve().parents[3] / "src" / "muse"
 CHECKED_DIRS = [MUSE_DIR / "core", MUSE_DIR / "integrations"]
 FORBIDDEN = ("muse.app", "muse.ui", "PySide6")
 

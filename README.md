@@ -12,7 +12,7 @@ Muse is a media player with an integrated voice synthesizer attached to an LLM. 
 - Ensure Ollama is operational and serving with `ollama serve`
 - Install [FFmpeg](https://ffmpeg.org/download.html) and make sure `ffmpeg` (and ideally `ffprobe`) is on your PATH; Muse needs it to play tracks. On Windows: `winget install Gyan.FFmpeg`; on macOS: `brew install ffmpeg`; on Linux, your package manager's `ffmpeg` package.
 - In a virtual environment, run `pip install -r requirements.txt` on this directory.
-- Optional (platform-specific): `pip install -r requirements-optional.txt` installs extras for your OS only (e.g. on macOS, Foundation/Cocoa for keychain integration). Note: For keyboard media key support (previous, play/pause, next), install `pynput` via the optional requirements (required for PySide6 on macOS/Linux; Windows has native Qt fallback without `pynput`). The F5-TTS, MaskGCT (Amphion) and Zonos TTS providers are commented out there: F5-TTS and Zonos conflict with versions pinned in `requirements.txt`, and Amphion cannot be installed with pip. See the comments in that file and in `muse/tts/providers/`.
+- Optional (platform-specific): `pip install -r requirements-optional.txt` installs extras for your OS only (e.g. on macOS, Foundation/Cocoa for keychain integration). Note: For keyboard media key support (previous, play/pause, next), install `pynput` via the optional requirements (required for PySide6 on macOS/Linux; Windows has native Qt fallback without `pynput`). The F5-TTS, MaskGCT (Amphion) and Zonos TTS providers are commented out there: F5-TTS and Zonos conflict with versions pinned in `requirements.txt`, and Amphion cannot be installed with pip. See the comments in that file and in `src/muse/tts/providers/`.
 - For development, `pip install -r requirements-dev.txt` adds pytest for running the test suite (`pytest`).
 - Note: To run TTS by itself, run the run_tts.py file with a text file.
 
@@ -37,7 +37,7 @@ Muse is a media player with an integrated voice synthesizer attached to an LLM. 
     - `min_seconds_between_spots` - Minimum time between DJ spots to prevent too frequent interruptions.
 - `save_tts_output_topics` - Set the topics to retain MP3 files for in the `tts_output` directory (see [User data](#user-data)).
 - `news_api_source_trustworthiness` - Set the trustworthiness of news sources from News API.
-- `artists_file`, `composers_file`, `forms_file`, `genres_file`, `instruments_file` - Modify these and place your desired file in the `library_data` folder of your configs directory (see [User data](#user-data)), following the formats in the example files in `muse/data` in this repository.
+- `artists_file`, `composers_file`, `forms_file`, `genres_file`, `instruments_file` - Modify these and place your desired file in the `library_data` folder of your configs directory (see [User data](#user-data)), following the formats in the example files in `src/muse/data` in this repository.
 - `enable_dynamic_volume` - Attempts to normalize track loudness by reducing or increasing the master volume above the base volume level.
 - `play_videos_in_separate_window` - If the track is a video, play it in a separate window from the main window
 - `playlist_recently_played_check_count` - As each track is played, the attributes are stored in lists of recently-played attributes. Set this to a higher value to reduce the chance that you hear recently-played tracks after a random sort has been applied.
@@ -62,14 +62,14 @@ Muse is a media player with an integrated voice synthesizer attached to an LLM. 
   - System prompts in root directory
   - Language-specific prompts in subdirectories (e.g., 'en/', 'de/')
   - Automatic translation fallback when language-specific prompts aren't available
-- `dj_personas` - Configure different DJ personas with unique voices, tones, and characteristics. Each persona can have its own language settings, plus `can_teach_languages` (which of `muse_language_learning_languages` this persona is allowed to teach -- `"*"` for any, or specific codes) and `prompt_overrides` (persona-specific text for a given topic, replacing the shared `muse/data/prompts/<lang>/<topic>.txt` file). The "voice_name" must match one of the Coqui speakers, see `muse/tts/speakers.py` for the full list.
+- `dj_personas` - Configure different DJ personas with unique voices, tones, and characteristics. Each persona can have its own language settings, plus `can_teach_languages` (which of `muse_language_learning_languages` this persona is allowed to teach -- `"*"` for any, or specific codes) and `prompt_overrides` (persona-specific text for a given topic, replacing the shared `src/muse/data/prompts/<lang>/<topic>.txt` file). The "voice_name" must match one of the Coqui speakers, see `src/muse/tts/speakers.py` for the full list.
 
 
 ## User data
 
 Muse keeps its settings, data and logs outside the source tree, in one folder: `%APPDATA%\muse\` on Windows and `~/.local/share/muse/` elsewhere, where Muse has always written its logs (set `MUSE_APP_DATA_DIR` to use another folder):
 
-- `configs/`: `config.json`, the library database, and your own library data files under `configs/library_data/`. A new install starts from `muse/data/config_example.json`.
+- `configs/`: `config.json`, the library database, and your own library data files under `configs/library_data/`. A new install starts from `src/muse/data/config_example.json`.
 - `cache/`: caches Muse can rebuild, such as the media track caches, DJ memory and downloaded wiki articles.
 - `tts_output/`: generated speech, including the recordings kept for `save_tts_output_topics`.
 - `logs/`: log files.
@@ -137,7 +137,7 @@ Releases are made with [app-release](https://github.com/tomhallmain/release-tool
 
 ## Directory Structure
 
-In the absence of track details found on the music file itself, Muse will attempt to infer track details from the file path. If artists or composers are predefined in the `muse/data` folder, the `indicators` list on each will test the track name and path for a string match, and assign the appropriate attribute if a match is found. If no matches are found, the basic logic assumes the following directory structure:
+In the absence of track details found on the music file itself, Muse will attempt to infer track details from the file path. If artists or composers are predefined in the `src/muse/data` folder, the `indicators` list on each will test the track name and path for a string match, and assign the appropriate attribute if a match is found. If no matches are found, the basic logic assumes the following directory structure:
 - Root folder
     - Artist
         - Album

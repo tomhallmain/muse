@@ -1,4 +1,4 @@
-"""Tests for muse/utils/runner_app_config.py."""
+"""Tests for src/muse/utils/runner_app_config.py."""
 
 import pytest
 

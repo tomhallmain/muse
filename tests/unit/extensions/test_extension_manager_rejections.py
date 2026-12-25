@@ -1,4 +1,4 @@
-"""Tests for extension rejection feedback (muse/integrations/extension_manager.py)."""
+"""Tests for extension rejection feedback (src/muse/integrations/extension_manager.py)."""
 
 import pytest
 

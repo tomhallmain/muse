@@ -69,7 +69,7 @@ CREATE TABLE IF NOT EXISTS composers (
 CREATE INDEX IF NOT EXISTS idx_composers_name ON composers(name);
 
 -- composers.works above is superseded by this table and no longer written to
--- (kept in place rather than dropped -- see muse/library_data/works_data.py).
+-- (kept in place rather than dropped -- see src/muse/library_data/works_data.py).
 CREATE TABLE IF NOT EXISTS works (
     id                     INTEGER PRIMARY KEY AUTOINCREMENT,
     composer_id            INTEGER NOT NULL REFERENCES composers(id) ON DELETE CASCADE,
@@ -116,7 +116,7 @@ CREATE TABLE IF NOT EXISTS instruments (
 );
 
 -- ─── Reference-data corrections ──────────────────────────────────────────────
--- One row per entry of muse/data/data_fixes.json this database has run.
+-- One row per entry of src/muse/data/data_fixes.json this database has run.
 
 -- The example-file entries a database last received, per kind ('composers',
 -- 'genres'): the base _sync_seed compares a changed example file against, so a
@@ -136,7 +136,7 @@ CREATE TABLE IF NOT EXISTS data_fixes_applied (
 );
 
 -- ─── Play counts ────────────────────────────────────────────────────────────
--- Written only by muse/library_data/play_counts.py, so rewriting media_tracks from
+-- Written only by src/muse/library_data/play_counts.py, so rewriting media_tracks from
 -- the in-memory tracks never touches it. kind 'file' is keyed by filepath; the
 -- tag snapshot from the latest play lets a row be re-attached by tags after its
 -- path is lost.
@@ -519,7 +519,7 @@ def _sync_seed(conn: sqlite3.Connection, merge: bool = True) -> None:
     has none, so it gets every entry and value it lacks, once.
 
     With merge=False (a database seeded just now) only the record is written.
-    Renames and merged duplicates are data fixes (muse/library_data/data_fixes.py).
+    Renames and merged duplicates are data fixes (src/muse/library_data/data_fixes.py).
     """
     for kind, filename in _SEED_SYNC_FILES:
         path = _EXAMPLE_DATA_DIR / filename

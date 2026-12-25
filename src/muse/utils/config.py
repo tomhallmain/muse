@@ -20,6 +20,7 @@ CONFIG_EXAMPLE_PATH = data_path("config_example.json")
 _FORMER_DATA_DIRS = (
     (resource_path("prompts"), data_path("prompts")),
     (resource_path("library_data", "data"), data_path()),
+    (resource_path("muse", "data"), data_path()),
 )
 
 
@@ -77,7 +78,7 @@ class Config:
             Globals.ConfigKeys.MIN_SECONDS_BETWEEN_SPOTS: 500,
         }
         # DJ speech refused by the speech gate because a track was playing: show a
-        # toast, and "drop", "keep_copy" or "defer" it (see muse/tts/speech_gate.py).
+        # toast, and "drop", "keep_copy" or "defer" it (see src/muse/tts/speech_gate.py).
         self.muse_dropped_speech_toast = True
         self.muse_dropped_speech_handling = "drop"
         self.save_tts_output_topics = [Topic.LANGUAGE_LEARNING.value, Topic.POEM.value, Topic.RANDOM_WIKI_ARTICLE.value, Topic.APHORISM.value]
@@ -141,7 +142,7 @@ class Config:
         # hosted APIs) or "anthropic". An empty URL is the backend's default.
         self.llm_backend = "ollama"
         self.llm_base_url = ""
-        # Only a way in: muse/utils/llm_secrets.py moves a key entered here into
+        # Only a way in: src/muse/utils/llm_secrets.py moves a key entered here into
         # encrypted storage.
         self.llm_api_key = ""
         # Empty: the first model the server lists.

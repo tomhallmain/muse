@@ -1,4 +1,4 @@
-"""Tests for muse/utils/media_file_tools.py.
+"""Tests for src/muse/utils/media_file_tools.py.
 
 Everything runs on files under tmp_path or on stand-in tag objects; no test reads
 the configured library directories.

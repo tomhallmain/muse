@@ -1,4 +1,4 @@
-"""Tests for muse/core/pickle_compat.py: files written under the old module paths."""
+"""Tests for src/muse/core/pickle_compat.py: files written under the old module paths."""
 
 import io
 import pickle
@@ -25,7 +25,7 @@ def _pickled_under_old_paths(obj) -> bytes:
 @pytest.mark.unit
 @pytest.mark.parametrize("module", sorted(_MOVED_MODULES.values()))
 def test_target_module_exists(module):
-    path = _ROOT / module.replace(".", "/")
+    path = _ROOT / ("src" if module.startswith("muse.") else "") / module.replace(".", "/")
     assert path.with_suffix(".py").is_file() or (path / "__init__.py").is_file()
 
 

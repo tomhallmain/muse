@@ -1,5 +1,5 @@
 """Unit tests for InstrumentsData save/delete against the DB, and for the
-transliterations/notes column migration in muse/utils/db.py.
+transliterations/notes column migration in src/muse/utils/db.py.
 """
 
 import sqlite3

@@ -1,5 +1,5 @@
 """Tests for ExtensionManager's post-download output resolution fallback
-(muse/integrations/extension_manager.py: check_dir_for_close_match, _exists_with_retry).
+(src/muse/integrations/extension_manager.py: check_dir_for_close_match, _exists_with_retry).
 
 Regression coverage for a stray, never-embedded thumbnail jpg with a
 near-identical filename to the just downloaded audio file being matched by

@@ -1,4 +1,4 @@
-"""Unit tests for muse/core/sort_config.py."""
+"""Unit tests for src/muse/core/sort_config.py."""
 
 import pytest
 

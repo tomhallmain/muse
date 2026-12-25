@@ -19,9 +19,10 @@ _PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".
 
 
 def ensure_project_root():
-    """Insert the project root into ``sys.path`` if it is not already there."""
-    if _PROJECT_ROOT not in sys.path:
-        sys.path.insert(0, _PROJECT_ROOT)
+    """Insert the project root and ``src`` into ``sys.path`` if they are not already there."""
+    for path in (_PROJECT_ROOT, os.path.join(_PROJECT_ROOT, "src")):
+        if path not in sys.path:
+            sys.path.insert(0, path)
 
 
 def get_project_root() -> str:

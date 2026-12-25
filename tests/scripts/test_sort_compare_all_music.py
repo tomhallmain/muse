@@ -16,8 +16,9 @@ import sys
 from types import SimpleNamespace
 
 _project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-if _project_root not in sys.path:
-    sys.path.insert(0, _project_root)
+for _path in (_project_root, os.path.join(_project_root, "src")):
+    if _path not in sys.path:
+        sys.path.insert(0, _path)
 
 from tests.utils.project_setup import load_library_data
 

@@ -44,7 +44,8 @@ import json
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+_ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [os.path.join(_ROOT_DIR, "src"), _ROOT_DIR]
 
 from lib.logging_setup import get_logger
 
@@ -217,7 +218,7 @@ class ComposersManager:
 
         shared_ids = ComposersManager.get_shared_indexes(composers_dict)
         if len(shared_ids) > 0:
-            # A duplicate id makes seeding drop a record: muse/utils/db.py seeds with
+            # A duplicate id makes seeding drop a record: src/muse/utils/db.py seeds with
             # INSERT OR IGNORE and the composers table has id as its primary key.
             print(f"\nDuplicate ids found ({len(shared_ids)}) -- these records are "
                   f"silently dropped when seeding a fresh database:")

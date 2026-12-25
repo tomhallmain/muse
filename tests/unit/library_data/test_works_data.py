@@ -1,4 +1,4 @@
-"""Unit tests for muse/library_data/works_data.py's WorksData DAO.
+"""Unit tests for src/muse/library_data/works_data.py's WorksData DAO.
 
 Runs against the isolated in-memory DB provided by the autouse
 ``isolated_singletons`` fixture (tests/conftest.py) -- never the real

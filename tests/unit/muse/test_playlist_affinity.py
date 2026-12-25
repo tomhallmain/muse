@@ -1,4 +1,4 @@
-"""Unit tests for affinity ordering of the upcoming window in muse/core/playlist.py.
+"""Unit tests for affinity ordering of the upcoming window in src/muse/core/playlist.py.
 
 The tracks are assigned to ``sorted_tracks`` directly rather than sorted into
 place, so that the group layout each case needs is exact and the assertions are

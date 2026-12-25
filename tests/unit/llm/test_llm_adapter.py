@@ -1,4 +1,4 @@
-"""Tests for muse/integrations/llm_adapter.py, against a scripted fake backend."""
+"""Tests for src/muse/integrations/llm_adapter.py, against a scripted fake backend."""
 
 import threading
 import time

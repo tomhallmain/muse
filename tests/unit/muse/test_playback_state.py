@@ -1,4 +1,4 @@
-"""Unit tests for muse/core/playback_state.py."""
+"""Unit tests for src/muse/core/playback_state.py."""
 
 import pytest
 

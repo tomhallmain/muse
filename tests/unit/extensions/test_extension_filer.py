@@ -1,5 +1,5 @@
 """
-Tests for muse/integrations/extension_filer.py.
+Tests for src/muse/integrations/extension_filer.py.
 
 Filesystem operations use tmp_path.  Config is patched via monkeypatch on the
 module-level reference so the real config singleton is never touched.

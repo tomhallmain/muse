@@ -1,4 +1,4 @@
-"""Tests for cross-sort completion exemption in muse/core/playlist.py.
+"""Tests for cross-sort completion exemption in src/muse/core/playlist.py.
 
 One track played marks its album, composer and genre as recently played whatever
 grouping was in force, so the next sort demotes a group the listener has barely

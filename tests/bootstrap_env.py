@@ -65,8 +65,9 @@ def _install_fake_keyring() -> None:
     if _fake_keyring is not None:
         return
     root = project_root()
-    if root not in sys.path:
-        sys.path.insert(0, root)
+    for path in (root, os.path.join(root, "src")):
+        if path not in sys.path:
+            sys.path.insert(0, path)
     try:
         import lib.encryptor as encryptor_module
     except ModuleNotFoundError as e:
@@ -171,7 +172,7 @@ def _redirect_user_data() -> None:
     os.makedirs(os.environ["MUSE_CACHE_DIR"], exist_ok=True)
     os.makedirs(os.environ["MUSE_CONFIGS_DIR"], exist_ok=True)
     config_path = os.path.join(os.environ["MUSE_CONFIGS_DIR"], "config.json")
-    config_example = Path(project_root()) / "muse" / "data" / "config_example.json"
+    config_example = Path(project_root()) / "src" / "muse" / "data" / "config_example.json"
     if not os.path.exists(config_path):
         shutil.copy(config_example, config_path)
 

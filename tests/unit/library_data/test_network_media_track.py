@@ -43,7 +43,7 @@ def _load_nmt():
 
     spec = importlib.util.spec_from_file_location(
         "muse.library_data.network_media_track",
-        _ROOT / "muse" / "library_data" / "network_media_track.py",
+        _ROOT / "src" / "muse" / "library_data" / "network_media_track.py",
     )
     mod = importlib.util.module_from_spec(spec)
     sys.modules["muse.library_data.network_media_track"] = mod
@@ -173,7 +173,7 @@ def test_str_contains_name_and_url():
 # ── attributes the base constructor would have set ───────────────────────────
 
 def _media_track_init_attributes():
-    tree = ast.parse((_ROOT / "muse" / "library_data" / "media_track.py").read_text(encoding="utf-8"))
+    tree = ast.parse((_ROOT / "src" / "muse" / "library_data" / "media_track.py").read_text(encoding="utf-8"))
     for node in ast.walk(tree):
         if isinstance(node, ast.ClassDef) and node.name == "MediaTrack":
             for item in node.body:

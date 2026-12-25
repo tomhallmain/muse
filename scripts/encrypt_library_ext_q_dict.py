@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Encrypt an edited library extender q dict into muse/data/library_ext_q_dict.enc.
+"""Encrypt an edited library extender q dict into src/muse/data/library_ext_q_dict.enc.
 
 The source defaults to the app's decrypted cache. The previous encrypted file is
 backed up, and restored if what was written does not decrypt back to the source.
@@ -13,8 +13,9 @@ import sys
 
 _ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(_ROOT_DIR)
-if _ROOT_DIR not in sys.path:
-    sys.path.insert(0, _ROOT_DIR)
+for _path in (_ROOT_DIR, os.path.join(_ROOT_DIR, "src")):
+    if _path not in sys.path:
+        sys.path.insert(0, _path)
 
 import argparse
 import json

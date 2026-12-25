@@ -1,5 +1,5 @@
 """
-Overwrite muse/data/forms_example.json with current forms from the DB.
+Overwrite src/muse/data/forms_example.json with current forms from the DB.
 
 Safety: if the DB form count is significantly lower than the existing example
 file count, exit with status 1 (avoids accidentally wiping the seed dataset).
@@ -16,7 +16,8 @@ import os
 import sys
 from pathlib import Path
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+_ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [os.path.join(_ROOT_DIR, "src"), _ROOT_DIR]
 
 from muse.library_data.form import FormsData
 from muse.utils.data_files import data_path

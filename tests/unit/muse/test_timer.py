@@ -1,4 +1,4 @@
-"""Unit tests for muse/core/timer.py.
+"""Unit tests for src/muse/core/timer.py.
 
 Timer is a singleton that manages a countdown and optional playback volume
 reduction.  All threading is either mocked out or driven by direct method calls

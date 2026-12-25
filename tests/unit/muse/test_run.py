@@ -1,5 +1,5 @@
 """
-Unit tests for Run.run() in muse/core/run.py.
+Unit tests for Run.run() in src/muse/core/run.py.
 
 Covers the end-of-playback cleanup (FFmpeg cache and temp dir) on every way
 Playback.run() can end: normally, on a scheduled shutdown, on an error, and on

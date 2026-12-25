@@ -13,6 +13,7 @@ Usage:
 
 import argparse
 import os
+import sys
 import pickle
 import time
 from datetime import datetime
@@ -20,6 +21,7 @@ from datetime import datetime
 script_dir = os.path.dirname(os.path.abspath(__file__))
 root_dir = os.path.dirname(script_dir)
 os.chdir(root_dir)
+sys.path[:0] = [os.path.join(root_dir, "src"), root_dir]
 
 from muse.core.pickle_compat import load_pickle
 from muse.core.schedules_manager import SchedulesManager

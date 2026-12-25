@@ -153,7 +153,7 @@ def get_play_counts() -> Dict[str, int]:
     return {row["key"]: row["play_count"] for row in rows}
 
 
-# ── Path changes (called from muse/utils/filepath_update.py) ────────────────────────
+# ── Path changes (called from src/muse/utils/filepath_update.py) ────────────────────────
 
 def file_keys() -> List[str]:
     rows = get_connection().execute("SELECT key FROM track_plays WHERE kind = ?", (FILE,)).fetchall()

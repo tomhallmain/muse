@@ -1,4 +1,4 @@
-"""Unit tests for muse/ui/preset.py."""
+"""Unit tests for src/muse/ui/preset.py."""
 
 import pytest
 

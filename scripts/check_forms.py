@@ -1,9 +1,11 @@
 import os
+import sys
 
 # Change to the root directory
 script_dir = os.path.dirname(os.path.abspath(__file__))
 root_dir = os.path.dirname(script_dir)
 os.chdir(root_dir)
+sys.path[:0] = [os.path.join(root_dir, "src"), root_dir]
 
 from muse.library_data.form import forms_data
 from muse.library_data.library_data import LibraryData

@@ -1,4 +1,4 @@
-"""Tests for LLM- and embedding-assisted search-result scoring (muse/integrations/extension_manager.py)."""
+"""Tests for LLM- and embedding-assisted search-result scoring (src/muse/integrations/extension_manager.py)."""
 
 from types import SimpleNamespace
 from unittest.mock import MagicMock

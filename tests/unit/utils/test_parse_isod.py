@@ -6,7 +6,7 @@ a date-only (or entirely unit-less) ISO8601 duration, e.g. "P0D" or "P0",
 with no "T" time-of-day portion at all. parse_isod used to require a
 literal "PT" substring and raised ValueError("Missing PT prefix: ...") on
 these, aborting the whole library-extension attempt for the affected
-artist/track (see muse/integrations/library_extender.py, muse/integrations/
+artist/track (see src/muse/integrations/library_extender.py, src/muse/integrations/
 extension_manager.py ExtensionManager._extend).
 """
 import pytest
