@@ -7,14 +7,14 @@ root_dir = os.path.dirname(script_dir)
 os.chdir(root_dir)
 sys.path[:0] = [os.path.join(root_dir, "src"), root_dir]
 
-from muse.core.muse import Muse, MuseSpotProfile
+from muse.core.muse_spot_profile import MuseSpotProfile
 from muse.core.run import Run
 from muse.core.run_config import RunConfig
 from muse.utils.config import config
 
 if __name__ == "__main__":
     config.directories = ["C:\\Users\\tehal\\audio\\Classical"]
-    MuseSpotProfile.chance_speak_about_other_topics = 1
+    MuseSpotProfile.topic_discussion_chance_factor = 1
     MuseSpotProfile.chance_speak_before_track = 0
     run_config = RunConfig()
     run_config.directories = list(config.get_subdirectories().keys())

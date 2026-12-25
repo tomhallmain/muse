@@ -1,17 +1,8 @@
-"""Sanity checks for the generated audio fixture library.
-
-NOT COLLECTED. ``norecursedirs`` in pytest.ini excludes every directory whose
-basename is ``fixtures``, at any depth, so nothing in here runs. The pattern
-cannot be narrowed -- ``tests/fixtures/`` (generated MP3s, not tests) has to
-stay excluded -- so collecting these would mean renaming this directory.
-Adding tests here will not get them run.
-"""
+"""Sanity checks for the generated audio library in ``tests/fixtures/``."""
 
 import pytest
 from tests.fixtures.audio_fixtures import (
-    AUDIO_LIBRARY_DIR,
     MIN_TRACK_COUNT,
-    load_media_tracks,
     load_track_specs,
     manifest_track_count,
 )
@@ -37,7 +28,7 @@ class TestAudioFixtures:
         assert sample.composer
         assert sample.get_track_length() > 0
 
-    def test_varied_durations_and_albums(self):
+    def test_varied_durations_and_albums(self, audio_library_dir):
         specs = load_track_specs()
         durations = {s.duration_seconds for s in specs}
         albums = {s.album for s in specs}
