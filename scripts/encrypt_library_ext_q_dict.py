@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Encrypt an edited library extender q dict into extensions/library_ext_q_dict.enc.
+"""Encrypt an edited library extender q dict into muse/data/library_ext_q_dict.enc.
 
 The source defaults to the app's decrypted cache. The previous encrypted file is
 backed up, and restored if what was written does not decrypt back to the source.

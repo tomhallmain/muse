@@ -10,11 +10,11 @@ sys.path.insert(0, str(project_root))
 
 from muse.tts.chunker import BracketLinePolicy, Chunker, ChunkingOptions, SplitStrategy
 from muse.tts.text_cleaner_ruleset import TextModifierRule
-from lib.app_paths import resource_path
+from muse.utils.data_files import data_path
 
 
 def _example_profile(name):
-    path = resource_path("library_data", "data", "config_example.json")
+    path = data_path("config_example.json")
     with open(path, encoding="utf-8") as f:
         return [TextModifierRule(**rule) for rule in json.load(f)["text_cleaner_profiles"][name]]
 

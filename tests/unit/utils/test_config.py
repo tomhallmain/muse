@@ -13,7 +13,9 @@ import sys
 
 import pytest
 
+from lib.app_paths import resource_path
 from muse.utils.config import Config
+from muse.utils.data_files import data_path
 
 
 @pytest.mark.unit
@@ -183,6 +185,34 @@ class TestFillMissingDefaults:
         config_text = (tmp_path / "config.json").read_text(encoding="utf-8")
         assert "München" in config_text
         assert cfg.config_path == str(tmp_path / "config.json")
+
+
+@pytest.mark.unit
+class TestBundledLocations:
+    @pytest.mark.parametrize("saved", [
+        "prompts",
+        resource_path("prompts"),
+        data_path("prompts"),
+    ])
+    def test_prompts_directory_resolves_to_the_bundled_one(self, tmp_path, saved):
+        config_path = tmp_path / "config.json"
+        config_path.write_text(json.dumps({"prompts_directory": saved}))
+        assert os.path.normpath(Config(config_path=str(config_path)).validate_and_set_directory(
+            "prompts_directory")) == os.path.normpath(data_path("prompts"))
+
+    @pytest.mark.parametrize("saved", [
+        "genres_example.json",
+        resource_path("library_data", "data", "genres_example.json"),
+    ])
+    def test_example_file_resolves_to_the_bundled_one(self, tmp_path, saved):
+        config_path = tmp_path / "config.json"
+        config_path.write_text(json.dumps({"genres_file": saved}))
+        assert Config(config_path=str(config_path)).genres_file == data_path("genres_example.json")
+
+    def test_a_missing_folder_elsewhere_is_not_replaced(self, tmp_path):
+        config_path = tmp_path / "config.json"
+        config_path.write_text(json.dumps({"tongue_twisters_dir": str(tmp_path / "prompts")}))
+        assert Config(config_path=str(config_path)).tongue_twisters_dir is None
 
 
 def _home_expanduser(home):

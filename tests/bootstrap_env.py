@@ -171,8 +171,8 @@ def _redirect_user_data() -> None:
     os.makedirs(os.environ["MUSE_CACHE_DIR"], exist_ok=True)
     os.makedirs(os.environ["MUSE_CONFIGS_DIR"], exist_ok=True)
     config_path = os.path.join(os.environ["MUSE_CONFIGS_DIR"], "config.json")
-    config_example = Path(project_root()) / "library_data" / "data" / "config_example.json"
-    if config_example.is_file() and not os.path.exists(config_path):
+    config_example = Path(project_root()) / "muse" / "data" / "config_example.json"
+    if not os.path.exists(config_path):
         shutil.copy(config_example, config_path)
 
 

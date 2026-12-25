@@ -11,12 +11,13 @@ import os
 import traceback
 
 from lib.app_paths import resource_path
+from muse.utils.data_files import data_path
 from muse.utils.crash_log import enable_fault_log
 from lib.logging_setup import get_logger
 
 logger = get_logger("smoke_test")
 
-_LIBRARY_DATA_FILES = (
+_DATA_FILES = (
     "config_example.json",
     "artists_example.json",
     "composers_example.json",
@@ -24,6 +25,7 @@ _LIBRARY_DATA_FILES = (
     "forms_example.json",
     "genres_example.json",
     "instruments_example.json",
+    "library_ext_q_dict.enc",
 )
 
 
@@ -88,9 +90,9 @@ class SmokeTest:
         )
         self.check("app icon", os.path.isfile(resource_path("assets", "icon.png")))
         self.check("sounds", os.path.isfile(resource_path("lib", "sounds", "success.wav")))
-        self.check("English dictionary", os.path.isfile(resource_path("tts", "dictionary_en.txt")))
-        for name in _LIBRARY_DATA_FILES:
-            self.check(name, os.path.isfile(resource_path("library_data", "data", name)))
+        self.check("English dictionary", os.path.isfile(data_path("dictionaries", "dictionary_en.txt")))
+        for name in _DATA_FILES:
+            self.check(name, os.path.isfile(data_path(name)))
         self.check_call("fault log", enable_fault_log)
         self.check_call("build info", _check_build_info)
 

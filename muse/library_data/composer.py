@@ -9,7 +9,7 @@ from muse.library_data.work import Work
 from muse.library_data.works_data import works_data
 from muse.utils.db import get_connection, delim_to_list, list_to_delim
 from muse.utils.name_ops import NameOps
-from lib.app_paths import resource_path
+from muse.utils.data_files import data_path
 from lib.logging_setup import get_logger
 from lib.translations import I18N
 
@@ -28,7 +28,7 @@ _en_dictionary = None
 def _get_en_dictionary():
     global _en_dictionary
     if _en_dictionary is None:
-        dict_path = resource_path('tts', 'dictionary_en.txt')
+        dict_path = data_path('dictionaries', 'dictionary_en.txt')
         try:
             with open(dict_path, 'r', encoding='utf-8') as f:
                 _en_dictionary = {line.strip().lower() for line in f if line.strip()}

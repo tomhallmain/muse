@@ -879,6 +879,7 @@ class ComposersManager:
 
         composers_swap_file = SWAP_FILE
 
+        os.makedirs(os.path.dirname(composers_swap_file), exist_ok=True)
         with open(composers_swap_file, "w", encoding="utf-8") as f:
             json.dump(new_composers_dict, f, indent=4)
 

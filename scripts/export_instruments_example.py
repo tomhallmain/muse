@@ -1,5 +1,5 @@
 """
-Overwrite library_data/data/instruments_example.json with current instruments
+Overwrite muse/data/instruments_example.json with current instruments
 from the DB.
 
 Safety: if the DB instrument count is significantly lower than the existing
@@ -29,10 +29,9 @@ from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from muse.library_data.instrument import InstrumentsData
+from muse.utils.data_files import data_path
 
-EXAMPLE_PATH = (
-    Path(__file__).resolve().parent.parent / "library_data" / "data" / "instruments_example.json"
-)
+EXAMPLE_PATH = Path(data_path("instruments_example.json"))
 DEFAULT_MIN_RATIO = 0.5
 
 

@@ -1,7 +1,7 @@
 """
 Generate a JSON file containing the diff between two encoded blacklist files.
 
-One blacklist is the repo default at library_data/data/blacklist_default.enc
+One blacklist is the repo default at muse/data/blacklist_default.enc
 (always decrypted with muse_blacklist). The other is a path set below or
 passed as the first command-line argument; its passphrase is configurable
 (variable below or second CLI argument).
@@ -25,15 +25,15 @@ import sys
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, PROJECT_ROOT)
 
+from muse.utils.data_files import data_path
+
 # Path to the other encoded blacklist (override via CLI)
 OTHER_BLACKLIST_ENC_PATH = os.path.join(PROJECT_ROOT, "library_data", "data", "blacklist_other.enc")
 
 # Output path for the diff JSON
 OUTPUT_DIFF_JSON_PATH = os.path.join(PROJECT_ROOT, "blacklist_diff.json")
 
-REPO_BLACKLIST_ENC_PATH = os.path.join(
-    PROJECT_ROOT, "library_data", "data", "blacklist_default.enc"
-)
+REPO_BLACKLIST_ENC_PATH = data_path("blacklist_default.enc")
 
 MUSE_BLACKLIST_PASSPHRASE = b"muse_blacklist"
 

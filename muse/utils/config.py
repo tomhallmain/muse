@@ -4,6 +4,7 @@ import sys
 import time
 
 from lib.app_paths import configs_dir, resource_path, user_library_data_dir
+from muse.utils.data_files import data_path
 from muse.utils.globals import Globals, Topic
 from lib.translations import I18N
 from lib.utils import Utils
@@ -12,7 +13,30 @@ from lib.logging_setup import get_logger
 # Get logger for this module
 logger = get_logger(__name__)
 
-CONFIG_EXAMPLE_PATH = resource_path("library_data", "data", "config_example.json")
+CONFIG_EXAMPLE_PATH = data_path("config_example.json")
+
+# Saving the settings stores bundled files and folders by absolute path, so a
+# config.json can name them where an earlier version had them.
+_FORMER_DATA_DIRS = (
+    (resource_path("prompts"), data_path("prompts")),
+    (resource_path("library_data", "data"), data_path()),
+)
+
+
+def _bundled_location(loc, exists):
+    """*loc* if *exists* accepts it, else the bundled file or folder it names, else *loc*."""
+    if exists(loc):
+        return loc
+    if not os.path.isabs(loc):
+        candidates = [data_path(loc), resource_path(loc)]
+    else:
+        candidates = []
+        path = os.path.realpath(loc)
+        for former, current in _FORMER_DATA_DIRS:
+            former = os.path.realpath(former)
+            if os.path.normcase(os.path.join(path, "")).startswith(os.path.normcase(os.path.join(former, ""))):
+                candidates.append(os.path.normpath(os.path.join(current, os.path.relpath(path, former))))
+    return next((c for c in candidates if exists(c)), loc)
 
 
 class Config:
@@ -57,7 +81,7 @@ class Config:
         self.muse_dropped_speech_toast = True
         self.muse_dropped_speech_handling = "drop"
         self.save_tts_output_topics = [Topic.LANGUAGE_LEARNING.value, Topic.POEM.value, Topic.RANDOM_WIKI_ARTICLE.value, Topic.APHORISM.value]
-        self.prompts_directory = resource_path(Globals.DEFAULT_PROMPTS_DIRECTORY)
+        self.prompts_directory = data_path(Globals.DEFAULT_PROMPTS_DIRECTORY)
         self.tongue_twisters_dir = None
         self.artists_file = "artists.json"
         self.forms_file = "forms.json"
@@ -613,9 +637,8 @@ class Config:
         loc = key if override else self.dict[key]
         if loc and str(loc).strip() != "":
             loc = Config.expand_config_location(loc)
-            if not os.path.isdir(loc) and not os.path.isabs(loc) and os.path.isdir(resource_path(loc)):
-                # A relative default such as "prompts" names a bundled dir.
-                loc = resource_path(loc)
+            # A relative default such as "prompts" names a bundled dir.
+            loc = _bundled_location(loc, os.path.isdir)
             if not os.path.isdir(loc):
                 raise Exception(f"Invalid location provided for {key}: {loc}")
             return loc
@@ -626,12 +649,13 @@ class Config:
         if filepath and str(filepath).strip() != "":
             filepath = Config.expand_config_location(filepath)
             if not os.path.isfile(filepath) and not os.path.isabs(filepath):
-                # User files first, then the bundled templates (*_example.json).
-                for base in (configs_dir(), user_library_data_dir(), resource_path("library_data", "data")):
+                # User files first; the bundled templates (*_example.json) follow below.
+                for base in (configs_dir(), user_library_data_dir()):
                     try_path = os.path.join(base, filepath)
                     if os.path.isfile(try_path):
                         filepath = try_path
                         break
+            filepath = _bundled_location(filepath, os.path.isfile)
             if not os.path.isfile(filepath):
                 raise Exception(f"Invalid location provided for {key}: {filepath}")
             return filepath
@@ -654,8 +678,7 @@ class Config:
         if key in file_keys:
             exists = os.path.isfile(loc)
         else:
-            if not os.path.isdir(loc) and not os.path.isabs(loc) and os.path.isdir(resource_path(loc)):
-                loc = resource_path(loc)
+            loc = _bundled_location(loc, os.path.isdir)
             exists = os.path.isdir(loc)
         if not exists:
             return value

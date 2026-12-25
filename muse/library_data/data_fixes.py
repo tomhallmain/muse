@@ -2,7 +2,7 @@
 
 Seeding only inserts rows a database lacks, so a correction made to a
 *_example.json file never reaches an install seeded before it. Each entry in
-data/data_fixes.json is applied once per database, when the table it targets is
+muse/data/data_fixes.json is applied once per database, when the table it targets is
 first loaded, and its outcome is recorded in data_fixes_applied: the file's
 history says what was corrected and why, the table what each install did.
 Each fix runs once, so one that was applied and later undone by hand stays undone.
@@ -14,7 +14,7 @@ import sqlite3
 from typing import Callable, List, Tuple
 
 from muse.utils.db import get_connection
-from lib.app_paths import resource_path
+from muse.utils.data_files import data_path
 from lib.logging_setup import get_logger
 from lib.translations import I18N
 
@@ -22,7 +22,7 @@ _ = I18N._
 
 logger = get_logger(__name__)
 
-FIXES_PATH = resource_path("library_data", "data", "data_fixes.json")
+FIXES_PATH = data_path("data_fixes.json")
 
 APPLIED = "applied"
 ALREADY_PRESENT = "already_present"

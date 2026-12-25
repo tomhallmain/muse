@@ -1,7 +1,7 @@
 """
 Scan a text file line-by-line for English dictionary word coverage.
 
-Uses `tts/dictionary_en.txt`. A line is a match when at least 80% of its
+Uses `muse/data/dictionaries/dictionary_en.txt`. A line is a match when at least 80% of its
 space-separated tokens appear in the dictionary (case-insensitive lookup).
 Lines between 60% and 80% are
 reported as possible matches but are still written to the output file.
@@ -19,7 +19,9 @@ import sys
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, PROJECT_ROOT)
 
-DICTIONARY_PATH = os.path.join(PROJECT_ROOT, "tts", "dictionary_en.txt")
+from muse.utils.data_files import data_path
+
+DICTIONARY_PATH = data_path("dictionaries", "dictionary_en.txt")
 MATCH_RATIO = 0.80
 POSSIBLE_RATIO = 0.60
 MAX_UNKNOWN_IN_LINE = 12

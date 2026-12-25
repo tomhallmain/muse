@@ -31,7 +31,8 @@ IS_BUILD = "__compiled__" in globals()
 
 _OVERRIDE_VARS = ("MUSE_APP_DATA_DIR", "MUSE_CONFIGS_DIR", "MUSE_CACHE_DIR")
 
-# Files in library_data/data that stay there; every other file is user data.
+# Files earlier versions shipped in library_data/data, not to be moved if a copy
+# is still there; every other file is user data.
 _SHIPPED_LIBRARY_DATA = ("*_example.json", "blacklist_default.enc", "data_fixes.json")
 
 # (pattern relative to REPO_ROOT, subdir of the cache dir or "" for its root)

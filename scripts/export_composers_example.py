@@ -1,5 +1,5 @@
 """
-Overwrite library_data/data/composers_example.json with current composers
+Overwrite muse/data/composers_example.json with current composers
 from the DB.
 
 This script writes a seed copy with EXCLUDED_SEED_KEYS stripped: fields that
@@ -27,10 +27,9 @@ from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from muse.library_data.composer import ComposersData
+from muse.utils.data_files import data_path
 
-EXAMPLE_PATH = (
-    Path(__file__).resolve().parent.parent / "library_data" / "data" / "composers_example.json"
-)
+EXAMPLE_PATH = Path(data_path("composers_example.json"))
 DEFAULT_MIN_RATIO = 0.5
 EXCLUDED_SEED_KEYS = ("date_added",)
 

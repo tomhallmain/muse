@@ -28,12 +28,13 @@ import threading
 from pathlib import Path
 from typing import List, Optional
 
-from lib.app_paths import configs_dir, resource_path, user_library_data_dir
+from lib.app_paths import configs_dir, user_library_data_dir
+from muse.utils.data_files import data_path
 
 logger = logging.getLogger(__name__)
 
 DB_PATH = Path(configs_dir()) / "muse_library.db"
-_EXAMPLE_DATA_DIR = Path(resource_path("library_data", "data"))
+_EXAMPLE_DATA_DIR = Path(data_path())
 _USER_DATA_DIR = Path(user_library_data_dir())
 _GZIP_LFM = Path(configs_dir()) / "lastfm_cache.json.gz"
 _GZIP_MB = Path(configs_dir()) / "musicbrainz_cache.json.gz"
@@ -115,7 +116,7 @@ CREATE TABLE IF NOT EXISTS instruments (
 );
 
 -- ─── Reference-data corrections ──────────────────────────────────────────────
--- One row per entry of library_data/data/data_fixes.json this database has run.
+-- One row per entry of muse/data/data_fixes.json this database has run.
 
 -- The example-file entries a database last received, per kind ('composers',
 -- 'genres'): the base _sync_seed compares a changed example file against, so a

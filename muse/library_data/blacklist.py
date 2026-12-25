@@ -7,7 +7,7 @@ from typing import Optional
 from lib.app_info import AppInfo
 from muse.utils.globals import BlacklistItemType, BlacklistMode
 from lib.encryptor import symmetric_encrypt_data_to_file, symmetric_decrypt_data_from_file
-from lib.app_paths import resource_path
+from muse.utils.data_files import data_path
 from lib.logging_setup import get_logger
 from lib.translations import I18N
 from lib.utils import Utils
@@ -380,7 +380,7 @@ class BlacklistItem:
 
 class Blacklist:
     TAG_BLACKLIST: list[BlacklistItem] = []
-    DEFAULT_BLACKLIST_FILE_LOC = resource_path("library_data", "data", "blacklist_default.enc")
+    DEFAULT_BLACKLIST_FILE_LOC = data_path("blacklist_default.enc")
     _version_cache = None  # In-memory cache for get_version(); invalidated when blacklist changes
 
     blacklist_mode = BlacklistMode.REMOVE_ENTIRE_TAG

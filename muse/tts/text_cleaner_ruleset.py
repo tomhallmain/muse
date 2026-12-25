@@ -3,7 +3,7 @@ import os
 import re
 
 from muse.utils.config import config
-from lib.app_paths import resource_path
+from muse.utils.data_files import data_path
 from lib.logging_setup import get_logger
 from lib.translations import I18N
 
@@ -520,9 +520,9 @@ class TextCleanerRuleset:
         if hasattr(config, 'number_words') and config.number_words:
             self._load_number_words_from_config(config.number_words)
         
-        # Load English detection words from tts/dictionary_en.txt
+        # Load English detection words from dictionary_en.txt
         self.english_detection_words = set()
-        dictionary_path = resource_path('tts', 'dictionary_en.txt')
+        dictionary_path = data_path('dictionaries', 'dictionary_en.txt')
         try:
             with open(dictionary_path, 'r', encoding='utf-8') as f:
                 self.english_detection_words = set(line.strip().lower() for line in f if line.strip())

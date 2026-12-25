@@ -1,6 +1,6 @@
 """Reading and writing the library extender's encrypted q dict.
 
-The dict ships encrypted as extensions/library_ext_q_dict.enc. Its decrypted
+The dict ships encrypted as muse/data/library_ext_q_dict.enc. Its decrypted
 form is cached as JSON in the cache dir and reused while it is at least as new as
 the encrypted file, so writing a new encrypted file makes the app rebuild the
 cache on its next start.
@@ -10,7 +10,8 @@ import json
 import os
 from typing import Optional
 
-from lib.app_paths import cache_dir, resource_path
+from lib.app_paths import cache_dir
+from muse.utils.data_files import data_path
 from lib.encryptor import symmetric_decrypt_data_from_file, symmetric_encrypt_data_to_file
 from lib.app_info import AppInfo
 from lib.logging_setup import get_logger
@@ -23,7 +24,7 @@ logger = get_logger(__name__)
 
 
 def encrypted_path() -> str:
-    return resource_path("extensions", "library_ext_q_dict.enc")
+    return data_path("library_ext_q_dict.enc")
 
 
 def cache_path() -> str:

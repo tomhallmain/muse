@@ -1,5 +1,5 @@
 """
-Overwrite library_data/data/artists_example.json with current artists from the DB.
+Overwrite muse/data/artists_example.json with current artists from the DB.
 
 Safety: if the DB artist count is significantly lower than the existing example
 file count, exit with status 1 (avoids accidentally wiping the seed dataset).
@@ -25,10 +25,9 @@ from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from muse.library_data.artist import ArtistsData
+from muse.utils.data_files import data_path
 
-EXAMPLE_PATH = (
-    Path(__file__).resolve().parent.parent / "library_data" / "data" / "artists_example.json"
-)
+EXAMPLE_PATH = Path(data_path("artists_example.json"))
 DEFAULT_MIN_RATIO = 0.5
 
 

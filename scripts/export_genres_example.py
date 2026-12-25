@@ -1,5 +1,5 @@
 """
-Overwrite library_data/data/genres_example.json with current genres from the DB.
+Overwrite muse/data/genres_example.json with current genres from the DB.
 
 Safety: if the DB genre count is significantly lower than the existing example
 file count, exit with status 1 (avoids accidentally wiping the seed dataset).
@@ -19,10 +19,9 @@ from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from muse.library_data.genre import GenresData
+from muse.utils.data_files import data_path
 
-EXAMPLE_PATH = (
-    Path(__file__).resolve().parent.parent / "library_data" / "data" / "genres_example.json"
-)
+EXAMPLE_PATH = Path(data_path("genres_example.json"))
 DEFAULT_MIN_RATIO = 0.5
 
 
