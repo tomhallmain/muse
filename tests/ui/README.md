@@ -7,8 +7,8 @@ PySide6 UI tests. See [UI test plan](../docs/UI_TEST_PLAN.md) for phasing.
 | Path | Maps to | Status |
 |------|---------|--------|
 | `windows/` | `src/muse/ui/*_window.py`, `media_frame.py` | Baseline tests in place |
-| `auth/` | `src/muse/ui/auth/*` | Planned |
-| (root) | `src/muse/ui/main_window.py`, `app_actions.py` | Planned: `test_app_shell.py` |
+| `auth/` | `src/muse/ui/auth/*` | Session and decorator tests in place |
+| (root) | `src/muse/ui/main_window.py`, `app_actions.py` | `test_app_shell.py` |
 
 ## Running
 

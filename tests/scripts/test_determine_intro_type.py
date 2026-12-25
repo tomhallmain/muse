@@ -2,7 +2,7 @@
 Manual exploration script for introduction-type timing (not collected by pytest).
 
 Runs against your real environment by default (muse_memory, config, caches).
-For the isolated regression suite, use: pytest tests/unit/test_determine_intro_type.py
+For the isolated regression suite, use: pytest tests/unit/muse/core/test_determine_intro_type.py
 
 Usage:
     python tests/scripts/test_determine_intro_type.py

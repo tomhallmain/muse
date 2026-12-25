@@ -6,8 +6,8 @@ See [tests/docs/TEST_STRUCTURE.md](docs/TEST_STRUCTURE.md) for the directory map
 
 | Layer | Path | Notes |
 |-------|------|--------|
-| Unit | `tests/unit/{muse,library_data,tts,utils,fixtures}/` | Domain-aligned; see per-dir `README.md` |
-| Integration | `tests/integration/{muse,library_data}/` | Real MP3s where needed |
+| Unit | `tests/unit/{muse,extensions,lib}/` | Mirrors `src/muse/`, `extensions/` and `lib/` |
+| Integration | `tests/integration/muse/` | Real MP3s where needed |
 | UI | `tests/ui/{windows,auth}/` | Per-window tests — [UI plan](docs/UI_TEST_PLAN.md), [cache isolation](docs/DATA_CACHE_ISOLATION.md) |
 | Manual | `tests/scripts/` | Not collected by pytest |
 
@@ -19,7 +19,7 @@ pytest -m "not ui"    # skip UI when implemented
 
 ## Isolation (pytest)
 
-**Import paths:** `pytest.ini` sets `--import-mode=importlib` and `pythonpath = .` so folders like `tests/unit/muse/` do not shadow the real `muse` package (see [TEST_STRUCTURE.md](docs/TEST_STRUCTURE.md)).
+**Import paths:** `pytest.ini` sets `--import-mode=importlib` and `pythonpath = . src` so folders like `tests/unit/muse/` do not shadow the real `muse` package (see [TEST_STRUCTURE.md](docs/TEST_STRUCTURE.md)).
 
 **Env vars:** `tests/bootstrap_env.py` is applied from `tests/conftest.py` before any app import. `tests/unit/conftest.py` calls the same helper only if `MUSE_CACHE_DIR` is not set yet (edge case). `tests/integration/conftest.py` and `tests/ui/conftest.py` do **not** duplicate env setup — they rely on the root conftest.
 
@@ -45,12 +45,12 @@ Cache file overrides use `MUSE_CACHE_DIR` via `lib/cache_paths.py`. Config overr
 | `app_media_track_cache` / `app_directories_cache` | Yes | Paths under `MUSE_CACHE_DIR`; in-memory reset |
 | Playlist recently-played lists | Yes | Reset via `HistoryType` |
 | `tests/unit/**` | Yes | Pure or mocked; see `tests/unit/conftest.py` |
-| `tests/integration/muse/test_playback_integration.py` | Yes | Uses `mock_data_callbacks` + fixtures only |
+| `tests/integration/muse/core/test_playback_integration.py` | Yes | Uses `mock_data_callbacks` + fixtures only |
 | `tests/ui/**` | Yes | Same isolation + `qapp` session fixture |
 
 ### Intro type tests
 
-- **Pytest:** `tests/unit/test_determine_intro_type.py` — calls `muse.core.intro_type.determine_intro_type` only (no `Muse`, no `muse_memory`).
+- **Pytest:** `tests/unit/muse/core/test_determine_intro_type.py` — calls `muse.core.intro_type.determine_intro_type` only (no `Muse`, no `muse_memory`).
 - **Manual script:** `tests/scripts/test_determine_intro_type.py` — heatmaps and printed cases; not collected (`pytest.ini` → `norecursedirs = scripts`).
 
 The former `tests/integration/test_intro_type.py` was removed; it depended on the global `muse_memory` singleton and full `Muse` construction without isolation.
@@ -106,7 +106,7 @@ Tests that need the library should request `audio_library_callbacks` or `audio_l
 ## Running tests
 
 ```bash
-pytest tests/unit/muse/test_determine_intro_type.py
+pytest tests/unit/muse/core/test_determine_intro_type.py
 pytest tests/unit -m unit
 pytest tests/integration -m integration
 pytest tests
