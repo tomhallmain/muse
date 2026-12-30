@@ -130,3 +130,29 @@ class TestSerializationRoundTrip:
         assert restored.can_teach_languages == ["*"]
         assert restored.prompt_overrides == {}
         assert restored.teachable_language_codes(["fr"]) == ["fr"]
+
+
+@pytest.mark.unit
+class TestAddress:
+    def test_default_is_formal(self):
+        assert _make_persona().address == "formal"
+
+    def test_round_trip(self):
+        persona = _make_persona(address="informal")
+        assert DJPersona.from_dict(persona.to_dict()).address == "informal"
+
+    def test_stored_data_without_the_field_is_formal(self):
+        data = _make_persona().to_dict()
+        del data["address"]
+        assert DJPersona.from_dict(data).address == "formal"
+
+    @pytest.mark.parametrize("value", ["polite", "", None])
+    def test_unusable_value_becomes_formal(self, value):
+        assert _make_persona(address=value).address == "formal"
+
+    def test_pickle_without_the_field_is_formal(self):
+        state = dict(_make_persona().__dict__)
+        del state["address"]
+        persona = DJPersona.__new__(DJPersona)
+        persona.__setstate__(state)
+        assert persona.address == "formal"

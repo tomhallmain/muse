@@ -350,3 +350,11 @@ class Prompter:
         """Get a prompt for a persona initialization."""
         return self.get_prompt(Prompter.PERSONA_INIT_PROMPT_NAME, language_code)
 
+    def get_address_prompt(self, address: str, language_code: str) -> str:
+        """The instruction on how to address the listener, for a PersonaAddress
+        value. Empty for a language without such a file, such as English, which
+        has no formal and informal form."""
+        try:
+            return self.get_prompt(f"address_{address}", language_code, skip_fallback=True).strip()
+        except FileNotFoundError:
+            return ""

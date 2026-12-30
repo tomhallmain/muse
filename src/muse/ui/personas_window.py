@@ -28,7 +28,7 @@ from muse.ui.app_style import AppStyle
 from muse.ui.auth.password_utils import require_password
 from muse.core.dj_persona import DJPersona, DJPersonaManager
 from muse.tts.speakers import speakers
-from muse.utils.globals import ProtectedActions, PersonaSex, Topic
+from muse.utils.globals import ProtectedActions, PersonaAddress, PersonaSex, Topic
 from lib.logging_setup import get_logger
 from lib.translations import I18N, SUPPORTED_LANGUAGE_CODES
 from lib.utils import Utils
@@ -174,6 +174,22 @@ class PersonasWindow(SmartWindow):
         self.tone_edit = QLineEdit(self.basic_tab)
         self.tone_edit.setMinimumWidth(320)
         layout.addWidget(self.tone_edit, row, 1)
+        row += 1
+
+        layout.addWidget(QLabel(_("Form of Address:"), self.basic_tab), row, 0)
+        self.address_combo = QComboBox(self.basic_tab)
+        for address in PersonaAddress:
+            self.address_combo.addItem(address.get_translation(), address.value)
+        layout.addWidget(self.address_combo, row, 1)
+        row += 1
+        address_help = QLabel(
+            _("How this persona addresses the listener, in languages that have a "
+              "formal and an informal form. Characters in jokes and stories may "
+              "speak differently."),
+            self.basic_tab,
+        )
+        address_help.setWordWrap(True)
+        layout.addWidget(address_help, row, 0, 1, 2)
         row += 1
 
         layout.addWidget(QLabel(_("Language:"), self.basic_tab), row, 0)
@@ -336,6 +352,7 @@ class PersonasWindow(SmartWindow):
         idx = self.sex_combo.findText(PersonaSex.MALE.get_translation())
         if idx >= 0:
             self.sex_combo.setCurrentIndex(idx)
+        self._select_address(PersonaAddress.FORMAL.value)
         self.can_teach_languages_edit.setText("*")
         self._prompt_overrides = {}
         self.override_text.clear()
@@ -352,6 +369,11 @@ class PersonasWindow(SmartWindow):
         )
         self.prompt_text.setPlainText(default_prompt)
 
+    def _select_address(self, address):
+        idx = self.address_combo.findData(address)
+        if idx >= 0:
+            self.address_combo.setCurrentIndex(idx)
+
     def load_persona(self, voice_name):
         persona = self.persona_manager.get_persona(voice_name)
         if persona:
@@ -363,6 +385,7 @@ class PersonasWindow(SmartWindow):
             idx = self.sex_combo.findText(PersonaSex.to_translated_display(persona.s))
             if idx >= 0:
                 self.sex_combo.setCurrentIndex(idx)
+            self._select_address(persona.address)
             self.tone_edit.setText(persona.tone)
             self.language_edit.setText(persona.language)
             idx = self.language_code_combo.findText(persona.language_code)
@@ -489,6 +512,7 @@ class PersonasWindow(SmartWindow):
                 "language_code": self.language_code_combo.currentText(),
                 "can_teach_languages": self._parse_can_teach_languages(self.can_teach_languages_edit.text()),
                 "prompt_overrides": dict(self._prompt_overrides),
+                "address": self.address_combo.currentData(),
             }
             try:
                 persona = DJPersona.from_dict(persona_data)

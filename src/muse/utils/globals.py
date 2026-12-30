@@ -795,6 +795,22 @@ class PersonaSex(Enum):
         return PersonaSex.from_legacy_value(legacy_value).get_translation()
 
 
+class PersonaAddress(Enum):
+    """How a persona addresses the listener in languages that have a formal
+    and an informal form, such as Sie and du. The values are stored in the
+    persona data."""
+    FORMAL = "formal"
+    INFORMAL = "informal"
+
+    def get_translation(self):
+        if self == PersonaAddress.FORMAL:
+            return _("Formal")
+        elif self == PersonaAddress.INFORMAL:
+            return _("Informal")
+        else:
+            raise Exception(f"Unhandled persona address: {self}")
+
+
 class IntroType(Enum):
     """Enumeration of introduction types for DJ personas."""
     INTRO = "intro"

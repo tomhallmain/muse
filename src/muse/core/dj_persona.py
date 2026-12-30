@@ -8,6 +8,7 @@ from pathlib import Path
 import time
 
 from muse.utils.config import config
+from muse.utils.globals import PersonaAddress
 from lib.logging_setup import get_logger
 from lib.utils import Utils
 from lib.translations import I18N, SUPPORTED_LANGUAGE_CODES
@@ -123,6 +124,8 @@ class DJPersona:
     # Per-topic prompt text overriding the shared prompts/<lang>/<topic>.txt file
     # for this persona only. Keyed by Topic.get_prompt_topic_value().
     prompt_overrides: Dict[str, str] = field(default_factory=dict)
+    # A PersonaAddress value: whether the listener is addressed formally.
+    address: str = PersonaAddress.FORMAL.value
 
     def __post_init__(self):
         if self.characteristics is None:
@@ -133,6 +136,12 @@ class DJPersona:
             self.can_teach_languages = ["*"]
         if self.prompt_overrides is None:
             self.prompt_overrides = {}
+
+        # The config file can be edited by hand. An unusable value is replaced,
+        # since raising would keep the personas after this one from loading.
+        if self.address not in [a.value for a in PersonaAddress]:
+            logger.warning(_("Unknown form of address \"{0}\" for persona \"{1}\", using the formal one").format(self.address, self.name))
+            self.address = PersonaAddress.FORMAL.value
 
         # Validate language code
         if self.language_code not in SUPPORTED_LANGUAGE_CODES:
@@ -276,6 +285,7 @@ class DJPersona:
             "last_signoff_time": self.last_signoff_time,
             "can_teach_languages": self.can_teach_languages,
             "prompt_overrides": self.prompt_overrides,
+            "address": self.address,
         }
 
     @classmethod
@@ -296,6 +306,7 @@ class DJPersona:
             last_signoff_time=data.get("last_signoff_time"),
             can_teach_languages=data.get("can_teach_languages", ["*"]),
             prompt_overrides=data.get("prompt_overrides", {}),
+            address=data.get("address", PersonaAddress.FORMAL.value),
         )
 
 class DJPersonaManager:

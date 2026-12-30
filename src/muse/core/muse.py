@@ -930,6 +930,10 @@ class Muse:
                 date=now.strftime("%B %d, %Y")
             )
             prompt = prompt + "\n" + time_context
+
+        # A JSON answer is data for the program and addresses nobody.
+        if json_key is None:
+            prompt = self._with_address(prompt, self.get_current_persona(), language_code)
         
         prompt_text_to_test = prompt
         variant_part_marker = "----"
@@ -988,6 +992,15 @@ class Muse:
                     filtered=set(all_violations.values()),
                 )
         return text
+
+    def _with_address(self, prompt: str, persona: DJPersona, language_code: str) -> str:
+        """Append the persona's form of address to *prompt*.
+
+        It belongs in the prompt because LLM.ask() leaves the system prompt out
+        of most requests.
+        """
+        address_prompt = self.prompter.get_address_prompt(persona.address, language_code)
+        return prompt + "\n" + address_prompt if address_prompt else prompt
 
     def _wrap_function(self, spot_profile, topic, func, _args=[], _kwargs={}):
         try:
@@ -1103,6 +1116,7 @@ class Muse:
             last_tuned_in_str = persona.get_last_tuned_in_str()
             format_args["last_tuned_in_str"] = last_tuned_in_str
         intro_prompt = intro_prompt.format(**format_args)
+        intro_prompt = self._with_address(intro_prompt, persona, language_code)
         return persona_init_prompt, intro_prompt
 
     def _determine_intro_type(self, now_time: float, persona: DJPersona) -> IntroType:

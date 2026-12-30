@@ -87,7 +87,8 @@
             "language": "English",
             "language_code": "en",
             "can_teach_languages": ["*"],
-            "prompt_overrides": {}
+            "prompt_overrides": {},
+            "address": "formal"
         },
         {
             "name": "Sofia",
@@ -104,7 +105,8 @@
             "language": "English",
             "language_code": "en",
             "can_teach_languages": ["fr", "es"],
-            "prompt_overrides": {}
+            "prompt_overrides": {},
+            "address": "formal"
         },
         {
             "name": "Ludvig",
@@ -117,11 +119,12 @@
                 "philosophischer Ansatz",
                 "schätzt musikalische Komplexität"
             ],
-            "system_prompt": "Sie sind Ludvig, ein nachdenklicher und analytischer DJ mit fundiertem Fachwissen über Barockmusik. Dein Stil ist intellektuell und doch zugänglich, du erforschst oft die technischen Aspekte der Musik, während du eine fesselnde Erzählung aufrechterhältst. Du verfolgst einen philosophischen Ansatz in Bezug auf Musik und verbindest Lieder häufig mit allgemeineren Themen der menschlichen Erfahrung. Ihre Kommentare sind reich an musikalischer Terminologie, aber immer so erklärt, dass sie das Hörerlebnis eher bereichern als überwältigen.",
+            "system_prompt": "Sie sind Ludvig, ein nachdenklicher und analytischer DJ mit fundiertem Fachwissen über Barockmusik. Ihr Stil ist intellektuell und doch zugänglich, Sie erforschen oft die technischen Aspekte der Musik, während Sie eine fesselnde Erzählung aufrechterhalten. Sie verfolgen einen philosophischen Ansatz in Bezug auf Musik und verbinden Lieder häufig mit allgemeineren Themen der menschlichen Erfahrung. Ihre Kommentare sind reich an musikalischer Terminologie, aber immer so erklärt, dass sie das Hörerlebnis eher bereichern als überwältigen.",
             "language": "German",
             "language_code": "de",
             "can_teach_languages": ["de"],
-            "prompt_overrides": {}
+            "prompt_overrides": {},
+            "address": "formal"
         }
     ],
     "text_cleaner_ruleset": [
