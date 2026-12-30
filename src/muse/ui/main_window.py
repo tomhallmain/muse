@@ -1406,7 +1406,11 @@ class MainWindow(FramelessWindowMixin, SmartMainWindow):
         try:
             self.media_frame.set_video_paused(paused)
         except Exception as e:
-            logger.warning(_("Could not {0} the artwork video: {1}").format('pause' if paused else 'resume', e))
+            message = (
+                _("Could not pause the artwork video: {0}") if paused
+                else _("Could not resume the artwork video: {0}")
+            )
+            logger.warning(message.format(e))
 
     def _cache_media_frame_handle(self):
         """Update cached window handle for VLC (must run on main thread)."""

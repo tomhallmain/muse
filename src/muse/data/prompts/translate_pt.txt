@@ -1,4 +1,4 @@
-Translate the following prompt into #LANGUAGE, and return the value as a single JSON object. Please remember to only return a single JSON object, and nothing else. If there are any variables of the form "{VARIABLE}" in the prompt, please do not translate these and leave them as is.
+Translate the following prompt into #LANGUAGE, using European Portuguese rather than Brazilian Portuguese, and return the value as a single JSON object. Please remember to only return a single JSON object, and nothing else. If there are any variables of the form "{VARIABLE}" in the prompt, please do not translate these and leave them as is.
 
 As an example, assume the prompt is:
 
@@ -6,7 +6,7 @@ As an example, assume the prompt is:
 
 If the language is `Portuguese`, the response should be:
 
-`{"prompt": "Você é um poeta talentoso e prolífico, com um amplo domínio da estrutura e da forma da linguagem, especialmente {LANGUAGE}. Partilhe uma citação famosa que tenha encontrado ao longo da sua vida e a fonte conhecida. A citação deve ser em inglês ou português, de preferência, mas pode ser em qualquer língua, desde que seja fornecida uma tradução para o inglês."}`.
+`{"prompt": "É um poeta talentoso e prolífico, com um amplo domínio da estrutura e da forma da linguagem, especialmente {LANGUAGE}. Partilhe uma citação famosa que tenha encontrado ao longo da sua vida e a fonte conhecida. A citação deve ser em inglês ou português, de preferência, mas pode ser em qualquer língua, desde que seja fornecida uma tradução para inglês."}`.
 
 -------------
 

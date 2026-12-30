@@ -23,7 +23,7 @@ msgstr "File"
 
 #: src/muse/ui/main_window.py:243
 msgid "Open Library"
-msgstr "Biblioteca aperta"
+msgstr "Apri biblioteca"
 
 #: src/muse/ui/main_window.py:244
 msgid "Current Track Text"
@@ -31,7 +31,7 @@ msgstr "Testo della traccia corrente"
 
 #: src/muse/ui/main_window.py:246
 msgid "Exit"
-msgstr "Uscita"
+msgstr "Esci"
 
 #: src/muse/ui/main_window.py:248
 msgid "View"
@@ -39,7 +39,7 @@ msgstr "Vista"
 
 #: src/muse/ui/main_window.py:249
 msgid "Toggle Fullscreen"
-msgstr "Mostra schermo intero"
+msgstr "Attiva/disattiva schermo intero"
 
 #: src/muse/ui/main_window.py:250
 msgid "Toggle Theme"
@@ -48,7 +48,7 @@ msgstr "Modifica tema"
 #: src/muse/ui/main_window.py:252 src/muse/ui/main_window.py:410
 #: src/muse/ui/playlist_window.py:67
 msgid "Playlists"
-msgstr "Elenchi di brani"
+msgstr "Liste di riproduzione"
 
 #: src/muse/ui/favorites_window.py:242 src/muse/ui/favorites_window.py:548
 #: src/muse/ui/main_window.py:253 src/muse/ui/main_window.py:476
@@ -58,7 +58,7 @@ msgstr "Preferiti"
 #: src/muse/ui/history_window.py:87 src/muse/ui/history_window.py:314
 #: src/muse/ui/main_window.py:254
 msgid "History"
-msgstr "Storia"
+msgstr "Cronologia"
 
 #: src/muse/ui/main_window.py:255 src/muse/utils/globals.py:627
 msgid "Composers"
@@ -130,16 +130,16 @@ msgstr "Lista nera"
 #: src/muse/ui/main_window.py:270 src/muse/ui/weather_window.py:42
 #: src/muse/ui/weather_window.py:59 src/muse/ui/weather_window.py:97
 msgid "Weather"
-msgstr "Il tempo"
+msgstr "Meteo"
 
 #: src/muse/ui/main_window.py:271 src/muse/ui/tts_window.py:60
 #: src/muse/ui/tts_window.py:68
 msgid "Text to Speech"
-msgstr "Testo in voce"
+msgstr "Sintesi vocale"
 
 #: src/muse/ui/main_window.py:272 src/muse/ui/timer_window.py:37
 msgid "Timer"
-msgstr "Contaminuti"
+msgstr "Timer"
 
 #: src/muse/ui/main_window.py:273
 msgid "Audio Devices"
@@ -196,7 +196,7 @@ msgstr "Gruppo attuale"
 
 #: src/muse/ui/main_window.py:357
 msgid "Next Up"
-msgstr "Prossimamente"
+msgstr "A seguire"
 
 #: src/muse/ui/main_window.py:358
 msgid "Prior Track"
@@ -208,7 +208,7 @@ msgstr "Prossimo gruppo"
 
 #: src/muse/ui/main_window.py:360
 msgid "Spot Details"
-msgstr "Dettagli del spot"
+msgstr "Dettagli dell'intervento"
 
 #: src/muse/ui/main_window.py:361
 msgid "Extension Status"
@@ -223,9 +223,9 @@ msgid ""
 "Base volume input. Actual output may vary per track due to normalization; "
 "see the media overlay number for resolved output volume."
 msgstr ""
-"Input di base del volume. L'output effettivo può variare per traccia a causa"
-" della normalizzazione; vedi il numero dell'overlay del media per l'uscita "
-"di volume risolta."
+"Volume di base in ingresso. Il volume effettivo può variare da una "
+"traccia all'altra a causa della normalizzazione; il numero sovrapposto al "
+"lettore indica il volume di uscita risultante."
 
 #: src/muse/ui/extensions_window.py:283 src/muse/ui/favorites_window.py:410
 #: src/muse/ui/main_window.py:393 src/muse/ui/main_window.py:1509
@@ -233,7 +233,7 @@ msgstr ""
 #: src/muse/ui/network_media_window.py:391 src/muse/ui/search_window.py:399
 #: src/muse/ui/search_window.py:757
 msgid "Play"
-msgstr "Gioco"
+msgstr "Riproduci"
 
 #: src/muse/ui/main_window.py:398 src/muse/ui/timer_window.py:130
 msgid "Stop"
@@ -257,14 +257,14 @@ msgstr "Brano precedente"
 
 #: src/muse/ui/main_window.py:424
 msgid "Sorting Options"
-msgstr "Ordinamento Opzioni"
+msgstr "Opzioni di ordinamento"
 
 #: src/muse/ui/main_window.py:428 src/muse/ui/main_window.py:831
 #: src/muse/ui/playlist_window.py:186 src/muse/ui/playlist_window.py:243
 #: src/muse/ui/playlist_window.py:443 src/muse/ui/playlist_window.py:1042
 #: src/muse/ui/playlist_window.py:1328
 msgid "(custom)"
-msgstr "(personnalizzato)"
+msgstr "(personalizzato)"
 
 #: src/muse/ui/main_window.py:428 src/muse/ui/main_window.py:831
 #: src/muse/ui/playlist_window.py:186 src/muse/ui/playlist_window.py:443
@@ -279,23 +279,23 @@ msgstr "Spegnimento dopo la traccia corrente"
 
 #: src/muse/ui/main_window.py:442
 msgid "Delay Seconds"
-msgstr "Ritardo secondi"
+msgstr "Secondi di ritardo"
 
 #: src/muse/ui/main_window.py:451
 msgid "Playlist"
-msgstr "Playlist"
+msgstr "Lista di riproduzione"
 
 #: src/muse/ui/main_window.py:460 src/muse/ui/search_window.py:292
 msgid "Playlist Sort"
-msgstr "Ordinamento della playlist"
+msgstr "Ordinamento della lista di riproduzione"
 
 #: src/muse/ui/main_window.py:473
 msgid "Favorite"
-msgstr "Il preferito"
+msgstr "Preferito"
 
 #: src/muse/ui/main_window.py:481 src/muse/ui/search_window.py:289
 msgid "Rescan Library"
-msgstr "Riscansiona la libreria"
+msgstr "Riscansiona la biblioteca"
 
 #: src/muse/ui/configuration_window.py:223 src/muse/ui/main_window.py:486
 msgid "Muse"
@@ -311,7 +311,7 @@ msgstr "Abilita la suddivisione dei brani"
 
 #: src/muse/ui/main_window.py:504
 msgid "Use system language for all topics"
-msgstr "Utilizzare il linguaggio di sistema"
+msgstr "Usa la lingua di sistema per tutti gli argomenti"
 
 #: src/muse/ui/main_window.py:663
 msgid "No Session"
@@ -327,11 +327,11 @@ msgstr "Ultima Sessione"
 
 #: src/muse/ui/main_window.py:695
 msgid "Confirm Quit"
-msgstr "Confermare l'uscita"
+msgstr "Conferma uscita"
 
 #: src/muse/ui/main_window.py:695
 msgid "Would you like to quit the application?"
-msgstr "Volete abbandonare l'applicazione?"
+msgstr "Vuoi uscire dall'applicazione?"
 
 #: src/muse/ui/main_window.py:696
 msgid "Exiting application"
@@ -380,11 +380,11 @@ msgstr "Errore"
 
 #: src/muse/ui/main_window.py:793
 msgid "(no playlist configured)"
-msgstr "(nessuna playlist configurata)"
+msgstr "(nessuna lista di riproduzione configurata)"
 
 #: src/muse/ui/main_window.py:797
 msgid "(see playlist window)"
-msgstr "(vedere finestra del playlist)"
+msgstr "(vedere finestra della lista di riproduzione)"
 
 #: src/muse/ui/main_window.py:973
 msgid "Error checking audio device settings: {0}"
@@ -396,7 +396,7 @@ msgstr "Confermare l'esecuzione"
 
 #: src/muse/ui/main_window.py:977
 msgid "Are you sure you want to proceed?"
-msgstr "È sicuro di voler procedere?"
+msgstr "Sei sicuro di voler procedere?"
 
 #: src/muse/ui/main_window.py:1142 src/muse/ui/main_window.py:1166
 #: src/muse/ui/main_window.py:1181
@@ -408,8 +408,8 @@ msgid ""
 "This folder is a library directory, or contains one, so it cannot be deleted"
 " here."
 msgstr ""
-"Questa cartella è una directory di libreria o ne contiene una, quindi non "
-"può essere eliminata qui."
+"Questa cartella è una directory di biblioteca o ne contiene una, quindi "
+"non può essere eliminata qui."
 
 #: src/muse/ui/main_window.py:1211
 msgid "Previous track file no longer exists."
@@ -425,7 +425,7 @@ msgstr "Sei sicuro di voler spegnere dopo che il brano corrente terminerà?"
 
 #: src/muse/ui/main_window.py:1241
 msgid "Cancel Scheduled Shutdown"
-msgstr "Annullare Arresto Programmato"
+msgstr "Annulla spegnimento programmato"
 
 #: src/muse/core/muse_spot_profile.py:298 src/muse/ui/main_window.py:1250
 msgid "Track: "
@@ -449,7 +449,7 @@ msgstr "Anno: "
 
 #: src/muse/ui/main_window.py:1276
 msgid "Next Up: "
-msgstr "Prossimamente: "
+msgstr "A seguire: "
 
 #: src/muse/core/muse_spot_profile.py:299 src/muse/ui/main_window.py:1289
 msgid "Previous Track: "
@@ -477,7 +477,7 @@ msgstr "{0}: {1} ({2}/{3})"
 
 #: src/muse/ui/main_window.py:1367 src/muse/ui/main_window.py:1371
 msgid "Directories: {0}"
-msgstr "Elenchi: {0}"
+msgstr "Cartelle: {0}"
 
 #: src/muse/ui/main_window.py:1381
 msgid "DJ: "
@@ -487,13 +487,17 @@ msgstr "DJ: "
 msgid "Could not play spinning record video {0}: {1}"
 msgstr "Impossibile riprodurre il video del disco girante {0}: {1}"
 
-#: src/muse/ui/main_window.py:1409
-msgid "Could not {0} the artwork video: {1}"
-msgstr "Impossibile {0} il video dell'opera d'arte: {1}"
+#: src/muse/ui/main_window.py:1410
+msgid "Could not pause the artwork video: {0}"
+msgstr "Impossibile mettere in pausa il video della copertina: {0}"
+
+#: src/muse/ui/main_window.py:1411
+msgid "Could not resume the artwork video: {0}"
+msgstr "Impossibile riprendere il video della copertina: {0}"
 
 #: src/muse/ui/main_window.py:1423
 msgid "VLC plugin cache"
-msgstr "VLC modulo caché"
+msgstr "Cache dei plugin VLC"
 
 #: src/muse/ui/main_window.py:1425
 msgid ""
@@ -516,11 +520,11 @@ msgstr "Pausa"
 
 #: src/muse/ui/main_window.py:1538
 msgid "Staged Playlist: "
-msgstr "Elenco programmato: "
+msgstr "Lista di riproduzione in attesa: "
 
 #: src/muse/ui/main_window.py:1573
 msgid "Track not found in library for query: "
-msgstr "Traccia non trovata nella libreria per la richiesta: "
+msgstr "Traccia non trovata nella biblioteca per la richiesta: "
 
 #: src/muse/ui/main_window.py:1621
 msgid "Theme switched to {0}."
@@ -532,17 +536,19 @@ msgstr "Modalità debug invertita."
 
 #: src/muse/ui/main_window.py:1790
 msgid "Password Admin Window Error"
-msgstr "Password - Errore nella finestra amministrativa"
+msgstr "Errore nella finestra di amministrazione della password"
 
 #: src/muse/app.py:62
 msgid "Could not compare this build with its source checkout: {0}"
-msgstr "Impossibile confrontare questa build con il checkout di origine: {0}"
+msgstr ""
+"Impossibile confrontare questa versione compilata con il suo codice "
+"sorgente: {0}"
 
 #: src/muse/app.py:68
 msgid "This build no longer matches its source code. See the log for details."
 msgstr ""
-"Questa build non corrisponde più al codice sorgente. Consulta il registro "
-"per i dettagli."
+"Questa versione compilata non corrisponde più al codice sorgente. "
+"Consulta il registro per i dettagli."
 
 #: src/muse/app.py:104
 msgid "Could not open the fault log: {0}"
@@ -563,7 +569,7 @@ msgstr ""
 
 #: src/muse/app.py:131
 msgid "Caught signal, shutting down gracefully..."
-msgstr "Segnale ricevuto, spegnimento pulito..."
+msgstr "Segnale ricevuto, chiusura regolare in corso..."
 
 #: extensions/bluesky_api.py:251
 msgid "Skipping Bluesky feed {0}: {1}"
@@ -607,7 +613,7 @@ msgstr "Impossibile eliminare il file di estensione {0}: {1}"
 
 #: src/muse/integrations/extension_filer.py:271
 msgid "Auto-filing skipped: source file missing at {0}"
-msgstr "Salvataggio automatico saltato: file sorgente mancante in {0}"
+msgstr "Archiviazione automatica saltata: file sorgente mancante in {0}"
 
 #: src/muse/integrations/extension_filer.py:275
 msgid "Auto-filing skipped: no directories configured"
@@ -619,7 +625,7 @@ msgstr "La directory di base per l'auto‑archiviazione non esiste: {0}"
 
 #: src/muse/integrations/extension_filer.py:306
 msgid "Auto-filed extension: {0} -> {1}"
-msgstr "Estensione auto‑registrata: {0} -> {1}"
+msgstr "Estensione archiviata automaticamente: {0} -> {1}"
 
 #: src/muse/integrations/extension_filer.py:309
 msgid "Auto-filing move failed ({0} -> {1}): {2}"
@@ -641,7 +647,7 @@ msgstr "Thread di estensione ancora bloccato dopo {0}s"
 
 #: src/muse/integrations/extension_manager.py:294
 msgid "Delayed thread still blocked after {0}s"
-msgstr "Thread ritardato, dopo {0}s ancora bloccato"
+msgstr "Thread ritardato ancora bloccato dopo {0}s"
 
 #: src/muse/integrations/extension_manager.py:303
 msgid "Error during extension reset: {0}"
@@ -658,7 +664,7 @@ msgstr "Thread di estensione in chiusura"
 
 #: src/muse/integrations/extension_manager.py:389
 msgid "Coming up soon, we'll be listening to a new track from the {0} {1}."
-msgstr "Tra poco ascolteremo un nuovo brano dei {0} {1}."
+msgstr "Tra poco ascolteremo un nuovo brano: {0} {1}."
 
 #: src/muse/integrations/extension_manager.py:409
 msgid "Extension failed for {0} with value '{1}': {2}"
@@ -693,7 +699,7 @@ msgstr "Estensione '{0}' rifiutata"
 
 #: src/muse/integrations/extension_manager.py:728
 msgid "Fetching extension \"{0}\""
-msgstr "Ottenero estensione {0}"
+msgstr "Recupero dell'estensione \"{0}\""
 
 #: src/muse/integrations/extension_manager.py:757
 msgid "Failed to rename: {0}"
@@ -730,8 +736,8 @@ msgid ""
 "Embedding scoring of search results failed, falling back to mechanical "
 "quality only: {0}"
 msgstr ""
-"Punteggio di incorporamento dei risultati di ricerca fallito, utilizzo solo "
-"della qualità meccanica: {0}"
+"Valutazione dei risultati di ricerca tramite rappresentazioni vettoriali "
+"non riuscita, si usa solo la qualità meccanica: {0}"
 
 #: src/muse/integrations/extension_manager.py:1070
 msgid "Error getting extension details for {0}: {1}"
@@ -743,11 +749,11 @@ msgstr "Nessun dettaglio dell'estensione trovato per {0}"
 
 #: extensions/hacker_news_souper.py:16
 msgid "Unexpected number of title line links found: {0}"
-msgstr "Numero imprevisto di collegamenti alla riga del titolo trovato: {0}"
+msgstr "Numero imprevisto di collegamenti alla riga del titolo trovati: {0}"
 
 #: extensions/hacker_news_souper.py:91
 msgid "Failed to get titleline_el for Hacker New items"
-msgstr "Impossibile ottenere titleline_el per gli elementi Hacker New"
+msgstr "Impossibile ottenere titleline_el per gli elementi Hacker News"
 
 #: extensions/hacker_news_souper.py:96
 msgid "Failed to create Hacker News Item: {0}"
@@ -759,7 +765,7 @@ msgstr "Impossibile estrarre i dati per gli elementi Hacker News: {0}"
 
 #: extensions/icy_metadata.py:146
 msgid "on_title_change callback raised"
-msgstr "callback on_title_change attivato"
+msgstr "La funzione di callback on_title_change ha sollevato un'eccezione"
 
 #: extensions/icy_metadata.py:156
 msgid "ICY connection error ({0}); reconnecting in {1:.0f}s"
@@ -771,7 +777,7 @@ msgstr "URL dei dati non validi:"
 
 #: extensions/imslp_souper.py:317 extensions/wiki_souper.py:361
 msgid "Failed urls: "
-msgstr "URL fallite: "
+msgstr "URL non riusciti: "
 
 #: src/muse/integrations/lastfm_api.py:229
 msgid "Last.fm request failed for {0}: {1}"
@@ -787,7 +793,7 @@ msgstr "Impossibile recuperare la registrazione {0}: {1}"
 
 #: src/muse/integrations/musicbrainz_api.py:411
 msgid "Could not fetch work {0}: {1}"
-msgstr "Impossibile recuperare il lavoro {0}: {1}"
+msgstr "Impossibile recuperare l'opera {0}: {1}"
 
 #: src/muse/integrations/musicbrainz_api.py:495
 msgid "Skipping recording {0} during enrichment: {1}"
@@ -795,7 +801,8 @@ msgstr "Salto della registrazione {0} durante l'arricchimento: {1}"
 
 #: extensions/radio_browser.py:37
 msgid "Radio Browser DNS discovery failed, using fallback: {0}"
-msgstr "Rilevamento DNS di Radio Browser non riuscito, uso del fallback: {0}"
+msgstr ""
+"Rilevamento DNS di Radio Browser non riuscito, uso dell'alternativa: {0}"
 
 #: extensions/radio_browser.py:93
 msgid "Failed to fetch station by UUID {0}: {1}"
@@ -803,7 +810,7 @@ msgstr "Impossibile recuperare la stazione per UUID {0}: {1}"
 
 #: extensions/radio_browser.py:116
 msgid "Failed to resolve playlist URL {0}: {1}"
-msgstr "Impossibile risolvere l'URL della playlist {0}: {1}"
+msgstr "Impossibile risolvere l'URL della lista di riproduzione {0}: {1}"
 
 #: extensions/reddit_api.py:80
 msgid "Unreadable Reddit timestamp: {0}"
@@ -844,7 +851,7 @@ msgstr "Il nome dell'artista non può essere vuoto"
 #: src/muse/library_data/artist.py:82 src/muse/library_data/composer.py:119
 #: src/muse/ui/artists_window.py:235
 msgid "Dates must be valid integers"
-msgstr "I dati devono essere validi interi"
+msgstr "Le date devono essere interi validi"
 
 #: src/muse/library_data/artist.py:86 src/muse/library_data/composer.py:123
 msgid "Start date cannot be in the future"
@@ -933,7 +940,7 @@ msgstr "Tipo di elemento della lista nera non valido: {0}"
 #: src/muse/library_data/blacklist.py:712
 msgid "Invalid item type in JSON blacklist import: {0}"
 msgstr ""
-"Tipo di elemento non valido nell'importazione della blacklist JSON: {0}"
+"Tipo di elemento non valido nell'importazione della lista nera JSON: {0}"
 
 #: src/muse/library_data/composer.py:67
 msgid "Composer name cannot be empty"
@@ -945,11 +952,11 @@ msgstr "Compositore: {0}"
 
 #: src/muse/library_data/composer.py:269
 msgid "Start after {0}"
-msgstr "Iniziare dopo {0}"
+msgstr "Inizio dopo {0}"
 
 #: src/muse/library_data/composer.py:271
 msgid "Start before {0}"
-msgstr "Iniziare prima {0}"
+msgstr "Inizio prima di {0}"
 
 #: src/muse/library_data/composer.py:273
 msgid "End after {0}"
@@ -965,7 +972,7 @@ msgstr "Date: {0}"
 
 #: src/muse/library_data/composer.py:281
 msgid "Added after {0}"
-msgstr "Aggiunto dopo {0}"
+msgstr "Aggiunto dopo il {0}"
 
 #: src/muse/library_data/composer.py:283
 msgid "Added before {0}"
@@ -981,7 +988,7 @@ msgstr "Errore durante il salvataggio dei compositori: {0}"
 
 #: src/muse/library_data/composer.py:697 src/muse/library_data/composer.py:738
 msgid "Invalid composer data"
-msgstr "Dati del compositore non valido"
+msgstr "Dati del compositore non validi"
 
 #: src/muse/library_data/composer.py:721 src/muse/library_data/composer.py:745
 msgid "Composer not found"
@@ -1015,35 +1022,35 @@ msgstr "Correzione dati {0}: {1} ({2})"
 
 #: src/muse/library_data/form.py:37
 msgid "Form name cannot be empty"
-msgstr "Il nome del modulo non può essere vuoto"
+msgstr "Il nome della forma non può essere vuoto"
 
 #: src/muse/library_data/form.py:97
 msgid "Form: {0}"
-msgstr "Modulo: {0}"
+msgstr "Forma: {0}"
 
 #: src/muse/library_data/form.py:98
 msgid "All Forms"
-msgstr "Tutti i moduli"
+msgstr "Tutte le forme"
 
 #: src/muse/library_data/form.py:197 src/muse/library_data/form.py:248
 msgid "Invalid form data"
-msgstr "Dati del modulo non validi"
+msgstr "Dati della forma non validi"
 
 #: src/muse/library_data/form.py:210 src/muse/ui/forms_window.py:214
 msgid "A form named \"{0}\" already exists"
-msgstr "Esiste già un modulo chiamato \"{0}\""
+msgstr "Esiste già una forma chiamata \"{0}\""
 
 #: src/muse/library_data/form.py:234
 msgid "Error saving form: {0}"
-msgstr "Errore durante il salvataggio del modulo: {0}"
+msgstr "Errore durante il salvataggio della forma: {0}"
 
 #: src/muse/library_data/form.py:255
 msgid "Form not found"
-msgstr "Modulo non trovato"
+msgstr "Forma non trovata"
 
 #: src/muse/library_data/form.py:260
 msgid "Error deleting form: {0}"
-msgstr "Errore durante l'eliminazione del modulo: {0}"
+msgstr "Errore durante l'eliminazione della forma: {0}"
 
 #: src/muse/library_data/genre.py:37
 msgid "Genre name cannot be empty"
@@ -1111,8 +1118,8 @@ msgstr "Errore durante l'eliminazione dello strumento: {0}"
 msgid ""
 "Embedding ranking of search results failed, keeping the lexical order: {0}"
 msgstr ""
-"Ordinamento incorporato dei risultati di ricerca fallito, si mantiene "
-"l'ordine lessicale: {0}"
+"Ordinamento dei risultati di ricerca tramite rappresentazioni vettoriali "
+"non riuscito, si mantiene l'ordine lessicale: {0}"
 
 #: src/muse/library_data/library_data.py:585
 msgid "Error storing directories cache to DB: {0}"
@@ -1120,7 +1127,7 @@ msgstr "Errore durante il salvataggio della cache delle directory nel DB: {0}"
 
 #: src/muse/library_data/library_data.py:597
 msgid "Skipping track {0} for DB store: {1}"
-msgstr "Ignorando traccia {0} per l'archivio DB: {1}"
+msgstr "Traccia {0} saltata durante il salvataggio nel DB: {1}"
 
 #: src/muse/library_data/library_data.py:608
 msgid "Error storing media track cache to DB: {0}"
@@ -1158,11 +1165,11 @@ msgstr "Impossibile caricare la cache della traccia multimediale dal DB: {0}"
 
 #: src/muse/library_data/library_data.py:736
 msgid "No media track cache found, creating new one"
-msgstr "Nessuna cache traccia media trovata, ne creo una nuova"
+msgstr "Nessuna cache della traccia multimediale trovata, ne creo una nuova"
 
 #: src/muse/library_data/library_data.py:747
 msgid "Error parsing library refresh time: {0}"
-msgstr "Errore nell'analisi dell'ora di aggiornamento della libreria: {0}"
+msgstr "Errore nell'analisi dell'ora di aggiornamento della biblioteca: {0}"
 
 #: src/muse/library_data/library_data.py:756
 msgid "Error getting cache file modification time: {0}"
@@ -1171,7 +1178,8 @@ msgstr "Errore nel recuperare la data di modifica del file cache: {0}"
 #: src/muse/library_data/library_data.py:767
 msgid "Error recording library refresh time: {0}"
 msgstr ""
-"Errore nella registrazione del tempo di aggiornamento della libreria: {0}"
+"Errore nella registrazione del tempo di aggiornamento della biblioteca: "
+"{0}"
 
 #: src/muse/library_data/library_data.py:779
 msgid ""
@@ -1191,16 +1199,16 @@ msgstr "Aggiornamento della cache... ({0}/{1} file)"
 #: src/muse/library_data/library_data.py:840
 #: src/muse/library_data/library_data.py:916
 msgid "Error in status callback: {0}"
-msgstr "Errore nella callback di stato: {0}"
+msgstr "Errore nella funzione di callback di stato: {0}"
 
 #: src/muse/library_data/library_data.py:914
 msgid ""
 "Searching for tracks... ({0} files searched, {1} files may be remaining)"
-msgstr "Ricerca di tracce... ({0} file cercati, {1} file rimanenti)"
+msgstr "Ricerca di tracce... ({0} file esaminati, potrebbero restarne {1})"
 
 #: src/muse/library_data/library_data.py:936
 msgid "Error in search callback: {0}"
-msgstr "Errore nella callback di ricerca: {0}"
+msgstr "Errore nella funzione di callback di ricerca: {0}"
 
 #: src/muse/library_data/library_data.py:991
 msgid "Semantic recall failed, the search stays literal: {0}"
@@ -1212,7 +1220,7 @@ msgstr "Errore nell'elaborazione della compilazione per la traccia {0}: {1}"
 
 #: src/muse/library_data/library_data.py:1292
 msgid "Failed to update artwork for {0}: {1}"
-msgstr "Impossibile aggiornare l'artwork per {0}: {1}"
+msgstr "Impossibile aggiornare la copertina per {0}: {1}"
 
 #: src/muse/library_data/library_data.py:1303
 msgid "Album artwork could not be written to {0} track(s): {1}"
@@ -1280,7 +1288,7 @@ msgstr "Troppi errori di tag ({0}) per {1}, utilizzo MediaInfo"
 
 #: src/muse/library_data/media_track.py:322
 msgid "Failed to load length for {0}: {1}"
-msgstr "Impossibile caricare la lunghezza per {0}: {1}"
+msgstr "Impossibile caricare la durata per {0}: {1}"
 
 #: src/muse/library_data/media_track.py:512
 msgid "Unknown title"
@@ -1314,7 +1322,7 @@ msgstr " Numero \\1"
 
 #: src/muse/library_data/media_track.py:871
 msgid "\\1text to speech\\2"
-msgstr "\\1testo a voce\\2"
+msgstr "\\1sintesi vocale\\2"
 
 #: src/muse/library_data/media_track.py:872
 msgid " Opus \\2"
@@ -1346,7 +1354,7 @@ msgstr "Formato numero di traccia non valido: {0}"
 
 #: src/muse/library_data/media_track.py:986
 msgid "Failed to update artwork: {0}"
-msgstr "Impossibile aggiornare l'illustrazione: {0}"
+msgstr "Impossibile aggiornare la copertina: {0}"
 
 #: src/muse/library_data/media_track.py:1015
 msgid "Failed to update {0}: {1}"
@@ -1391,7 +1399,7 @@ msgstr "Cartella artista rinominata: {0} → {1}"
 
 #: src/muse/library_data/network_media_track.py:127
 msgid "Live Stream"
-msgstr "Stream diretto"
+msgstr "Trasmissione in diretta"
 
 #: src/muse/library_data/track_embedding_store.py:46
 msgid "Semantic search recall is unavailable without numpy: {0}"
@@ -1425,7 +1433,7 @@ msgstr "Creazione dell'indice di ricerca... ({0}/{1})"
 
 #: src/muse/library_data/track_embedding_store.py:304
 msgid "Error in search index status callback: {0}"
-msgstr "Errore nel callback dello stato dell’indice di ricerca: {0}"
+msgstr "Errore nella funzione di callback di stato dell'indice di ricerca: {0}"
 
 #: src/muse/library_data/track_embedding_store.py:313
 msgid "Could not build the {0} search index, searches stay literal: {1}"
@@ -1453,18 +1461,17 @@ msgstr "Errore nel salvare le opere del compositore {0}: {1}"
 
 #: src/muse/library_data/works_data.py:121
 msgid "Error setting matched track for work {0}: {1}"
-msgstr ""
-"Errore nell'impostare la traccia corrispondente per il lavoro {0}: {1}"
+msgstr "Errore nell'assegnare la traccia corrispondente all'opera {0}: {1}"
 
 #: src/muse/core/dj_persona.py:157
 msgid "Artwork path \"{0}\" does not exist, removing it"
-msgstr "Il percorso dell'artwork \"{0}\" non esiste, verrà rimosso"
+msgstr "Il percorso dell'immagine \"{0}\" non esiste, verrà rimosso"
 
 #: src/muse/core/dj_persona.py:159
 msgid "No valid artwork paths found for persona \"{0}\", using default artwork"
 msgstr ""
-"Nessun percorso artwork valido trovato per la persona \"{0}\", verrà usata "
-"l’artwork predefinita"
+"Nessun percorso immagine valido trovato per il personaggio \"{0}\", verrà "
+"usata l'immagine predefinita"
 
 #: src/muse/core/dj_persona.py:193
 msgid "a man"
@@ -1484,71 +1491,71 @@ msgstr "L'ascoltatore si è sintonizzato di recente"
 
 #: src/muse/core/dj_persona.py:319
 msgid "Persona already exists, skipping: {0}"
-msgstr "Persona esiste già, salto: {0}"
+msgstr "Il personaggio esiste già, viene saltato: {0}"
 
 #: src/muse/core/dj_persona.py:321
 msgid "Error loading personas: {0}"
-msgstr "Errore nel caricamento delle personas: {0}"
+msgstr "Errore nel caricamento dei personaggi: {0}"
 
 #: src/muse/core/dj_persona.py:341
 msgid "Removing mock persona: {0}"
-msgstr "Rimozione della persona simulata: {0}"
+msgstr "Rimozione del personaggio di prova: {0}"
 
 #: src/muse/core/dj_persona.py:344 src/muse/ui/personas_window.py:571
 msgid "Error reloading personas: {0}"
-msgstr "Errore durante il ricaricamento delle personas: {0}"
+msgstr "Errore durante il ricaricamento dei personaggi: {0}"
 
 #: src/muse/core/dj_persona.py:410
 msgid "Mock persona not found, creating new: {0}"
-msgstr "Mock persona non trovata, creazione di una nuova: {0}"
+msgstr "Personaggio di prova non trovato, creazione di uno nuovo: {0}"
 
 #: src/muse/core/dj_persona.py:424
 msgid "Persona not found: {0}"
-msgstr "Persona non trovata: {0}"
+msgstr "Personaggio non trovato: {0}"
 
 #: src/muse/core/dj_persona.py:460
 msgid "Successfully saved {0} personas to configuration"
-msgstr "Salvataggio riuscito di {0} personas nella configurazione"
+msgstr "{0} personaggi salvati correttamente nella configurazione"
 
 #: src/muse/core/dj_persona.py:462
 msgid "Failed to save personas to configuration"
-msgstr "Impossibile salvare le personas nella configurazione"
+msgstr "Impossibile salvare i personaggi nella configurazione"
 
 #: src/muse/core/dj_persona.py:467 src/muse/ui/personas_window.py:537
 msgid "Error saving personas to config: {0}"
-msgstr "Errore nel salvare le personas nella configurazione: {0}"
+msgstr "Errore nel salvare i personaggi nella configurazione: {0}"
 
 #: src/muse/core/dj_persona.py:474
 msgid "Added persona: {0} ({1})"
-msgstr "Persona aggiunta: {0} ({1})"
+msgstr "Personaggio aggiunto: {0} ({1})"
 
 #: src/muse/core/dj_persona.py:477
 msgid "Error adding persona: {0}"
-msgstr "Errore durante l'aggiunta della persona: {0}"
+msgstr "Errore durante l'aggiunta del personaggio: {0}"
 
 #: src/muse/core/dj_persona.py:486
 msgid "Removed persona: {0} ({1})"
-msgstr "Persona rimossa: {0} ({1})"
+msgstr "Personaggio rimosso: {0} ({1})"
 
 #: src/muse/core/dj_persona.py:489
 msgid "Persona not found for removal: {0}"
-msgstr "Persona non trovata per rimozione: {0}"
+msgstr "Personaggio da rimuovere non trovato: {0}"
 
 #: src/muse/core/dj_persona.py:492
 msgid "Error removing persona: {0}"
-msgstr "Errore durante la rimozione della persona: {0}"
+msgstr "Errore durante la rimozione del personaggio: {0}"
 
 #: src/muse/core/dj_persona.py:500
 msgid "Updated persona: {0} ({1})"
-msgstr "Persona aggiornata: {0} ({1})"
+msgstr "Personaggio aggiornato: {0} ({1})"
 
 #: src/muse/core/dj_persona.py:503
 msgid "Persona not found for update: {0}"
-msgstr "Persona non trovata per l'aggiornamento: {0}"
+msgstr "Personaggio da aggiornare non trovato: {0}"
 
 #: src/muse/core/dj_persona.py:506
 msgid "Error updating persona: {0}"
-msgstr "Errore durante l'aggiornamento della persona: {0}"
+msgstr "Errore durante l'aggiornamento del personaggio: {0}"
 
 #: src/muse/core/muse.py:108
 msgid "Detected {0} unresolved topic failure(s) from history:"
@@ -1564,11 +1571,11 @@ msgstr ""
 
 #: src/muse/core/muse.py:231
 msgid "Starting with DJ {0} - until {1}"
-msgstr "A partire da DJ {0} - fino a {1}"
+msgstr "Si inizia con DJ {0} - fino a {1}"
 
 #: src/muse/core/muse.py:233
 msgid "Switching DJ to {0} from {1} - until {2}"
-msgstr "Passaggio DJ a {0} da {1} - fino a {2}"
+msgstr "Cambio di DJ: da {1} a {0} - fino a {2}"
 
 #: src/muse/core/muse.py:252
 msgid "Hello, I'm {0}"
@@ -1585,12 +1592,13 @@ msgstr "Traceback: {0}"
 #: src/muse/core/muse.py:257 src/muse/core/muse.py:294
 #: tests/unit/muse/core/test_introduction_request.py:79
 msgid "Hello, I'm your DJ"
-msgstr "Ciao, sono il tuo DJ"
+msgstr "Ciao, qui è il DJ"
 
 #: src/muse/core/muse.py:290
 msgid "No persona found for voice {0}, using default voice"
 msgstr ""
-"Nessun persona trovato per la voce {0}, verrà usata la voce predefinita"
+"Nessun personaggio trovato per la voce {0}, verrà usata la voce "
+"predefinita"
 
 #: src/muse/core/muse.py:297
 msgid "Failed to change voice to {0}: {1}"
@@ -1618,7 +1626,7 @@ msgstr "Sarò di nuovo in linea domani."
 
 #: src/muse/core/muse.py:326
 msgid "Tomorrow you'll hear from {0}."
-msgstr "Domani avrete notizie di {0}."
+msgstr "Domani in onda ci sarà {0}."
 
 #: src/muse/core/muse.py:330
 msgid "The next time I'll be on is next week, at the same time."
@@ -1636,7 +1644,7 @@ msgstr "Buongiorno"
 
 #: src/muse/core/muse.py:345
 msgid "Good day"
-msgstr "Buona giornata"
+msgstr "Buongiorno"
 
 #: src/muse/core/muse.py:347
 msgid "Good afternoon"
@@ -1656,19 +1664,19 @@ msgstr " da “{0}”."
 
 #: src/muse/core/muse.py:371
 msgid "That was a new track. How'd you like that?"
-msgstr "Era un brano nuovo. Ti è piaciuto?"
+msgstr "Era un brano nuovo. Com'era?"
 
 #: src/muse/core/muse.py:373
 msgid "That was a new one. How'd you like it?"
-msgstr "Questo era nuovo. Ti è piaciuta?"
+msgstr "Questo era nuovo. Com'era?"
 
 #: src/muse/core/muse.py:408
 msgid "To start, we'll be playing: \"{0}\" from \"{1}\""
-msgstr "Per iniziare, giocheremo: “{0}” da “{1}”."
+msgstr "Per iniziare ascolteremo: “{0}” da “{1}”."
 
 #: src/muse/core/muse.py:410
 msgid "Next up, we'll be playing: \"{0}\" from \"{1}\""
-msgstr "Il prossimo appuntamento è con il gioco: \"{0}\" from \"{1}\""
+msgstr "Il prossimo brano è: “{0}” da “{1}”"
 
 #: src/muse/core/muse.py:417
 msgid "This one is a new track."
@@ -1676,7 +1684,9 @@ msgstr "Questo è un brano nuovo."
 
 #: src/muse/core/muse.py:429
 msgid "After that short interlude, we're back to our {0} shuffle."
-msgstr "Dopo questa breve parentesi, torniamo al nostro shuffle {0}."
+msgstr ""
+"Dopo questa breve parentesi, torniamo alla nostra riproduzione "
+"casuale per {0}."
 
 #: src/muse/core/muse.py:432
 msgid "We've been listening to a group of tracks from the {0} {1}"
@@ -1688,7 +1698,7 @@ msgstr "Stiamo ascoltando un gruppo di brani del {0} {1}."
 
 #: src/muse/core/muse.py:445
 msgid "We're going to start a new group of tracks from the {0} {1}."
-msgstr "Inizieremo un nuovo gruppo di tracce dal punto {0} {1}."
+msgstr "Inizieremo un nuovo gruppo di brani del {0} {1}."
 
 #: src/muse/core/muse.py:452
 msgid "This {0} has {1} tracks in total."
@@ -1708,7 +1718,7 @@ msgstr "Questo {0} contiene {1} tracce."
 
 #: src/muse/core/muse.py:503
 msgid "get_topic: all topics excluded, returning None"
-msgstr "get_topic: tutti i topic esclusi, restituisce None"
+msgstr "get_topic: tutti gli argomenti esclusi, restituisce None"
 
 #: src/muse/core/muse.py:538
 msgid "First let's hear about {0}"
@@ -1734,8 +1744,8 @@ msgstr "L'ascoltatore tende a inclinarsi verso:"
 #: src/muse/core/muse.py:818
 msgid "Could not load dictionary for language learning prompt: {0}"
 msgstr ""
-"Impossibile caricare il dizionario per il prompt di apprendimento lingua: "
-"{0}"
+"Impossibile caricare il dizionario per l'istruzione di apprendimento "
+"linguistico: {0}"
 
 #: src/muse/core/muse.py:894
 msgid "No translation available for language {0} topic {1}, using English"
@@ -1747,12 +1757,14 @@ msgstr ""
 msgid ""
 "Failed to translate prompt for topic {0} into language {1} with error: {2}"
 msgstr ""
-"Impossibile tradurre il prompt per l'argomento {0} nella lingua {1} con "
-"errore: {2}"
+"Impossibile tradurre l'istruzione per l'argomento {0} nella lingua "
+"{1}: {2}"
 
 #: src/muse/core/muse.py:918
 msgid "No system prompt available, using default prompt"
-msgstr "Nessun prompt di sistema disponibile, utilizzo del prompt predefinito"
+msgstr ""
+"Nessuna istruzione di sistema disponibile, utilizzo di quella "
+"predefinita"
 
 #: src/muse/core/muse.py:998
 msgid ""
@@ -1774,8 +1786,8 @@ msgstr ""
 msgid ""
 "We've found problems with all of our {0} ideas. Please try again later."
 msgstr ""
-"Abbiamo riscontrato problemi con tutte le nostre idee {0}. Si prega di "
-"riprovare più tardi."
+"Abbiamo riscontrato problemi con tutte le nostre idee per {0}. "
+"Riproveremo più tardi."
 
 #: src/muse/core/muse.py:1028
 msgid "Something went wrong. We'll try to fix it soon."
@@ -1800,15 +1812,15 @@ msgstr "Errore durante il salvataggio della memoria Muse: {0}"
 
 #: src/muse/core/muse_memory.py:162
 msgid "✗ Attribute '{0}' failed to pickle: {1}"
-msgstr "✗ Attributo '{0}' non ha potuto picklare: {1}"
+msgstr "✗ L'attributo '{0}' non può essere serializzato: {1}"
 
 #: src/muse/core/muse_memory.py:179
 msgid "    ✗ Item [{0}] failed to pickle: {1}"
-msgstr "    ✗ Elemento [{0}] non è stato possibile picklare: {1}"
+msgstr "    ✗ L'elemento [{0}] non può essere serializzato: {1}"
 
 #: src/muse/core/muse_memory.py:198
 msgid "    ✗ Key '{0}' failed to pickle: {1}"
-msgstr "    ✗ Chiave '{0}' non è stata picklata: {1}"
+msgstr "    ✗ La chiave '{0}' non può essere serializzata: {1}"
 
 #: src/muse/core/muse_memory.py:202
 msgid "Found {0} problematic attributes:"
@@ -1832,19 +1844,19 @@ msgstr "Nessuna traccia precedente"
 
 #: src/muse/core/muse_spot_profile.py:301
 msgid "Speaking about prior track"
-msgstr "Parlando della pista precedente"
+msgstr "Parlando della traccia precedente"
 
 #: src/muse/core/muse_spot_profile.py:303
 msgid "Speaking about upcoming track"
-msgstr "Parlando del brano in uscita"
+msgstr "Parlando della prossima traccia"
 
 #: src/muse/core/muse_spot_profile.py:305
 msgid "Talking about something"
-msgstr "Parlare di qualcosa"
+msgstr "Parlando di qualcosa"
 
 #: src/muse/core/playback.py:120
 msgid "{0} track(s) excluded from playlist by filters"
-msgstr "{0} tracce escluse dalla playlist attraverso i filtri"
+msgstr "{0} tracce escluse dalla lista di riproduzione dai filtri"
 
 #: src/muse/core/playback.py:157
 msgid "Could not resort upcoming tracks, keeping the existing order: {0}"
@@ -1853,7 +1865,7 @@ msgstr ""
 
 #: src/muse/core/playback.py:177
 msgid "An affinity signal failed and was skipped: {0}"
-msgstr "Un segnale di affinità è fallito e è stato saltato: {0}"
+msgstr "Un segnale di affinità non è riuscito ed è stato saltato: {0}"
 
 #: src/muse/core/playback.py:181
 msgid "Model affinity scoring failed, keeping the existing order: {0}"
@@ -1871,7 +1883,7 @@ msgstr "Impossibile registrare il titolo del flusso ascoltato: {0}"
 
 #: src/muse/core/playback.py:388
 msgid "Shutdown after track requested - initiating shutdown"
-msgstr "Spegnimento dopo richiesta di traccia – avvio spegnimento"
+msgstr "Spegnimento dopo la traccia richiesto – avvio dello spegnimento"
 
 #: src/muse/core/playback.py:431
 msgid "No voice available due to import failure, skipping Muse."
@@ -1893,16 +1905,17 @@ msgstr "Errore durante la divisione della traccia: {0}"
 
 #: src/muse/core/playback.py:589
 msgid "Failed to set track length: {0}"
-msgstr "Impossibile impostare la lunghezza della traccia: {0}"
+msgstr "Impossibile impostare la durata della traccia: {0}"
 
 #: src/muse/core/playback.py:631
 msgid "ICY polling thread raised unexpectedly"
-msgstr "Thread di polling ICY attivato inaspettatamente"
+msgstr "Il thread di interrogazione ICY ha sollevato un'eccezione imprevista"
 
 #: src/muse/core/playback.py:675
 msgid "No main window handle to render the video track into."
 msgstr ""
-"Nessun handle della finestra principale per renderizzare la traccia video."
+"Nessun identificatore della finestra principale per visualizzare la "
+"traccia video."
 
 #: src/muse/core/playback.py:775
 msgid "Album artwork consistency check failed for {0}: {1}"
@@ -1918,15 +1931,15 @@ msgstr ""
 
 #: src/muse/core/playback.py:807
 msgid "Could not announce spinning record encoding: {0}"
-msgstr "Impossibile annunciare la codifica del record in rotazione: {0}"
+msgstr "Impossibile annunciare la codifica del disco rotante: {0}"
 
 #: src/muse/core/playback.py:820
 msgid "No image asset matched {0}"
-msgstr "Nessun asset immagine corrisponde a {0}"
+msgstr "Nessuna immagine corrisponde a {0}"
 
 #: src/muse/core/playback.py:832
 msgid "Sleeping for seconds"
-msgstr "Dormire per secondi"
+msgstr "Attesa in secondi"
 
 #: src/muse/core/playback_config_master.py:305
 msgid "seek_to_track: target not found: {0}"
@@ -1941,8 +1954,8 @@ msgstr ""
 msgid ""
 "Could not find the end of the playing group, keeping the existing order: {0}"
 msgstr ""
-"Impossibile trovare la fine del gruppo di riproduzione, l'ordine esistente "
-"viene mantenuto: {0}"
+"Impossibile trovare la fine del gruppo in riproduzione, l'ordine "
+"esistente viene mantenuto: {0}"
 
 #: src/muse/core/playlist.py:758
 msgid "Could not read the upcoming group values: {0}"
@@ -1951,7 +1964,7 @@ msgstr "Impossibile leggere i valori di gruppo in arrivo: {0}"
 #: src/muse/core/playlist.py:903
 msgid "Could not read library group sizes for {0}: {1}"
 msgstr ""
-"Impossibile leggere le dimensioni dei gruppi della libreria per {0}: {1}"
+"Impossibile leggere le dimensioni dei gruppi della biblioteca per {0}: {1}"
 
 #: src/muse/core/playlist.py:951
 msgid "Could not apply completion exemptions for {0}: {1}"
@@ -1981,15 +1994,19 @@ msgstr ""
 #: src/muse/core/playlist_descriptor.py:364
 #: src/muse/core/playlist_descriptor.py:394
 msgid "Failed to load playlist descriptor '{0}'"
-msgstr "Impossibile caricare il descrittore della playlist '{0}'"
+msgstr "Impossibile caricare il descrittore della lista di riproduzione '{0}'"
 
 #: src/muse/core/playlist_descriptor.py:402
 msgid "Cannot rename: playlist descriptor '{0}' not found"
-msgstr "Impossibile rinominare: descrittore della playlist '{0}' non trovato"
+msgstr ""
+"Impossibile rinominare: descrittore della lista di riproduzione '{0}' "
+"non trovato"
 
 #: src/muse/core/playlist_descriptor.py:406
 msgid "Cannot rename: playlist descriptor '{0}' already exists"
-msgstr "Impossibile rinominare: descrittore della playlist '{0}' esiste già"
+msgstr ""
+"Impossibile rinominare: il descrittore della lista di riproduzione '{0}' "
+"esiste già"
 
 #: src/muse/core/radio_novelty.py:195
 msgid "Could not read works for {0}: {1}"
@@ -1997,15 +2014,16 @@ msgstr "Impossibile leggere le opere di {0}: {1}"
 
 #: src/muse/core/radio_novelty.py:213
 msgid "Composer inference failed for '{0} - {1}': {2}"
-msgstr "Inferenza di Composer non riuscita per '{0} - {1}': {2}"
+msgstr "Impossibile dedurre il compositore di '{0} - {1}': {2}"
 
 #: src/muse/core/radio_novelty.py:290
 msgid "Skipping malformed seen-titles record for station {0}: {1}"
-msgstr "Ignoro il record di seen‑titles malformato per la stazione {0}: {1}"
+msgstr ""
+"Record non valido dei titoli già visti ignorato per la stazione {0}: {1}"
 
 #: src/muse/core/radio_novelty.py:372
 msgid "Blacklist check skipped for radio title: {0}"
-msgstr "Controllo blacklist saltato per il titolo radio: {0}"
+msgstr "Controllo lista nera saltato per il titolo radio: {0}"
 
 #: src/muse/core/radio_novelty.py:382
 msgid "Novelty evaluation failed for '{0} - {1}': {2}"
@@ -2017,47 +2035,49 @@ msgstr "Calcolo dell'affinità del titolo radio non riuscito: {0}"
 
 #: src/muse/core/radio_watchlist.py:96
 msgid "Skipping malformed watchlist entry: {0}"
-msgstr "Ignorando voce della watchlist malformata: {0}"
+msgstr "Voce non valida dell'elenco di monitoraggio ignorata: {0}"
 
 #: src/muse/core/radio_watchlist.py:174
 msgid ""
 "Cannot resolve stream URL for watchlist station {0}; this poll thread will "
 "not start"
 msgstr ""
-"Impossibile risolvere l'URL dello stream per la stazione della lista di "
-"osservazione {0}; questo thread di polling non verrà avviato"
+"Impossibile risolvere l'URL dello stream per la stazione dell'elenco di "
+"monitoraggio {0}; questo thread di polling non verrà avviato"
 
 #: src/muse/core/radio_watchlist.py:188
 msgid "Watchlist ICY poll thread failed for station {0}"
 msgstr ""
-"Il thread di polling ICY della Watchlist non è riuscito per la stazione {0}"
+"Il thread di interrogazione ICY dell'elenco di monitoraggio non è "
+"riuscito per la stazione {0}"
 
 #: src/muse/core/radio_watchlist.py:204
 msgid "Could not look up watchlist station {0}: {1}"
-msgstr "Impossibile trovare la stazione {0} nella lista di controllo: {1}"
+msgstr "Impossibile trovare la stazione {0} dell'elenco di monitoraggio: {1}"
 
 #: src/muse/core/radio_watchlist.py:216
 msgid "Could not resolve URL for watchlist station: {0}"
 msgstr ""
-"Impossibile risolvere l'URL della stazione della lista di osservazione: {0}"
+"Impossibile risolvere l'URL della stazione dell'elenco di monitoraggio: "
+"{0}"
 
 #: src/muse/core/radio_watchlist.py:289
 msgid "Novelty check failed for watchlist station {0}"
 msgstr ""
-"Verifica di novità non riuscita per la stazione della lista di osservazione "
-"{0}"
+"Verifica di novità non riuscita per la stazione dell'elenco di "
+"monitoraggio {0}"
 
 #: src/muse/core/radio_watchlist.py:342
 msgid "No station data returned for watchlist UUID {0}; cannot switch"
 msgstr ""
-"Nessun dato di stazione restituito per UUID della watchlist {0}; impossibile"
-" cambiare"
+"Nessun dato della stazione restituito per l'UUID {0} dell'elenco di "
+"monitoraggio; impossibile cambiare"
 
 #: src/muse/core/radio_watchlist.py:365
 msgid "Failed to switch playback to watchlist station {0}"
 msgstr ""
-"Impossibile passare la riproduzione alla stazione della lista di "
-"osservazione {0}"
+"Impossibile passare la riproduzione alla stazione dell'elenco di "
+"monitoraggio {0}"
 
 #: src/muse/core/run.py:115
 msgid ""
@@ -2075,11 +2095,7 @@ msgid ""
 "{0}\n"
 "SCHEDULED SHUTDOWN: {1}\n"
 "{2}\n"
-msgstr ""
-"\n"
-"{0}\n"
-"ARRESTO PROGRAMMATO: {1}\n"
-"{2}\n"
+msgstr "\n{0}\nSPEGNIMENTO PROGRAMMATO: {1}\n{2}\n"
 
 #: src/muse/core/run.py:150
 msgid ""
@@ -2098,7 +2114,7 @@ msgstr "Spegnimento programmato al termine della traccia corrente."
 
 #: src/muse/core/run_context.py:107
 msgid "Scheduled shutdown after track cancelled"
-msgstr "Spegnimento programmato dopo l'annullamento della pista"
+msgstr "Spegnimento programmato dopo la traccia annullato"
 
 #: src/muse/core/schedule.py:8 src/muse/ui/schedules_window.py:64
 msgid "New Schedule"
@@ -2118,11 +2134,11 @@ msgstr "{0} - DJ: {1} - Giorni: {2} - Orari: {3}-{4} - Spegnimento: {5}"
 
 #: src/muse/core/schedules_manager.py:54
 msgid "Limiting schedules from {0} to {1}"
-msgstr "Limitare gli orari da {0} a {1}"
+msgstr "Riduzione del numero di programmi da {0} a {1}"
 
 #: src/muse/core/schedules_manager.py:69
 msgid "Limiting stored schedules from {0} to {1}"
-msgstr "Limite dei programmi salvati da {0} a {1}"
+msgstr "Riduzione del numero di programmi salvati da {0} a {1}"
 
 #: src/muse/core/schedules_manager.py:105
 msgid "Not enough schedules found."
@@ -2143,14 +2159,14 @@ msgstr "Timer scaduto"
 #: src/muse/core/timer.py:154
 msgid "Playback instance does not have timer volume override method"
 msgstr ""
-"L'istanza di riproduzione non dispone di un metodo di override del volume "
-"del timer"
+"L'istanza di riproduzione non dispone di un metodo per sostituire il "
+"volume del timer"
 
 #: src/muse/core/track_affinity.py:262
 msgid "Could not read the playlist descriptor, leaving saturation off: {0}"
 msgstr ""
-"Impossibile leggere il descrittore della playlist, la saturazione rimane "
-"disattivata: {0}"
+"Impossibile leggere il descrittore della lista di riproduzione, la "
+"saturazione rimane disattivata: {0}"
 
 #: src/muse/core/track_affinity.py:314
 msgid "Could not record listening time: {0}"
@@ -2158,12 +2174,14 @@ msgstr "Impossibile registrare il tempo di ascolto: {0}"
 
 #: src/muse/core/track_affinity.py:464
 msgid "Skipping affinity scoring, the model has been failing"
-msgstr "Saltando il punteggio di affinità, il modello sta fallendo"
+msgstr ""
+"Valutazione di affinità saltata, perché il modello continua a non "
+"rispondere correttamente"
 
 #: src/muse/core/track_affinity.py:474
 msgid "Affinity scoring call failed, using attribute overlap alone: {0}"
 msgstr ""
-"Chiamata di scoring di affinità non riuscita, verrà usata solo la "
+"Richiesta di valutazione dell'affinità non riuscita, verrà usata solo la "
 "sovrapposizione degli attributi: {0}"
 
 #: src/muse/core/track_affinity.py:490
@@ -2174,26 +2192,26 @@ msgstr ""
 #: src/muse/core/track_affinity.py:517
 msgid "Embedding affinity is unavailable, the other signals still apply: {0}"
 msgstr ""
-"L'affinità di embedding non è disponibile, gli altri segnali sono comunque "
-"applicabili: {0}"
+"L'affinità tramite rappresentazioni vettoriali non è disponibile, gli "
+"altri segnali restano validi: {0}"
 
 #: src/muse/core/track_affinity.py:538
 msgid "Embedding failed: {0}"
-msgstr "Integrazione fallita: {0}"
+msgstr "Calcolo delle rappresentazioni vettoriali non riuscito: {0}"
 
 #: src/muse/core/track_affinity.py:588
 msgid ""
 "Embedding scoring failed, leaving the ordering to the other signals: {0}"
 msgstr ""
-"La valutazione dell'embedding è fallita, lasciando l'ordinamento agli altri "
-"segnali: {0}"
+"La valutazione tramite rappresentazioni vettoriali non è riuscita, "
+"l'ordinamento è affidato agli altri segnali: {0}"
 
 #: src/muse/core/track_affinity.py:636
 msgid ""
 "Could not build an affinity reference, leaving playlist order alone: {0}"
 msgstr ""
-"Impossibile creare un riferimento di affinità, l'ordine della playlist "
-"rimane invariato: {0}"
+"Impossibile creare un riferimento di affinità, l'ordine della lista "
+"di riproduzione rimane invariato: {0}"
 
 #: src/muse/core/track_affinity.py:661
 msgid "Could not read favorites: {0}"
@@ -2209,7 +2227,7 @@ msgstr "tts_provider '{0}' sconosciuto, ritorno a Coqui."
 
 #: src/muse/core/voice.py:67
 msgid "Failed to initialise TTS runner: {0}"
-msgstr "Impossibile inizializzare il runner TTS: {0}"
+msgstr "Impossibile inizializzare il motore TTS: {0}"
 
 #: src/muse/core/voice.py:68
 msgid "Voice synthesis disabled."
@@ -2224,13 +2242,15 @@ msgstr "Impossibile parlare."
 #: src/muse/ui/blacklist_preview_window.py:85
 #: tests/ui/windows/test_blacklist_preview_window.py:57
 msgid "Enter some text above, then click Test."
-msgstr "Inserisci qualche testo sopra, quindi fai clic su Test."
+msgstr ""
+"Inserisci del testo sopra, quindi fai clic su \"Verifica con la lista "
+"nera\"."
 
 #: src/muse/ui/configuration_window.py:109
 #: tests/ui/windows/test_configuration_window.py:42
 #: tests/ui/windows/test_configuration_window.py:77
 msgid "Playlist Options"
-msgstr "Opzioni playlist"
+msgstr "Opzioni lista di riproduzione"
 
 #: src/muse/ui/configuration_window.py:104 src/muse/utils/globals.py:721
 #: tests/ui/windows/test_configuration_window.py:52
@@ -2273,17 +2293,17 @@ msgstr "nuovo compositore"
 #: src/muse/ui/radio_suggestion_window.py:42
 #: tests/ui/windows/test_radio_suggestion_window.py:48
 msgid "new to this station"
-msgstr "Nuovo in questa stazione"
+msgstr "nuovo in questa stazione"
 
 #: src/muse/ui/radio_suggestion_window.py:37
 #: tests/ui/windows/test_radio_suggestion_window.py:110
 msgid "new work: {0}"
-msgstr "nuovo lavoro: {0}"
+msgstr "nuova opera: {0}"
 
 #: src/muse/ui/radio_suggestion_window.py:44
 #: tests/ui/windows/test_radio_suggestion_window.py:111
 msgid "close to your taste"
-msgstr "Vicino ai tuoi gusti"
+msgstr "vicino ai tuoi gusti"
 
 #: src/muse/ui/artists_window.py:579 src/muse/ui/composers_window.py:875
 #: src/muse/ui/extensions_window.py:275 src/muse/ui/favorites_window.py:416
@@ -2503,7 +2523,7 @@ msgstr "Data di fine"
 #: src/muse/ui/artists_window.py:118 src/muse/ui/artists_window.py:120
 #: src/muse/ui/composers_window.py:131 src/muse/ui/composers_window.py:133
 msgid "Dates are lifespan"
-msgstr "Le date sono a vita"
+msgstr "Le date indicano gli anni di vita"
 
 #: src/muse/ui/artists_window.py:128 src/muse/ui/composers_window.py:141
 msgid "Dates uncertain"
@@ -2548,7 +2568,7 @@ msgstr "Salva"
 #: src/muse/ui/personas_window.py:110 src/muse/ui/playlist_window.py:120
 #: src/muse/ui/playlist_window.py:346 src/muse/ui/schedules_window.py:270
 msgid "Delete"
-msgstr "Cancellare"
+msgstr "Elimina"
 
 #: src/muse/ui/artists_window.py:219 src/muse/ui/composers_window.py:222
 #: src/muse/ui/forms_window.py:165 src/muse/ui/genres_window.py:165
@@ -2598,12 +2618,12 @@ msgstr "Cerca artisti"
 
 #: src/muse/ui/artists_window.py:420 src/muse/ui/search_window.py:234
 msgid "Search Artist"
-msgstr "Ricerca Artista"
+msgstr "Cerca artista"
 
 #: src/muse/ui/artists_window.py:428 src/muse/ui/composers_window.py:618
 #: src/muse/ui/genres_window.py:337 src/muse/ui/search_window.py:256
 msgid "Search Genre"
-msgstr "Ricerca Genere"
+msgstr "Cerca genere"
 
 #: src/muse/ui/artists_window.py:442 src/muse/ui/forms_window.py:350
 #: src/muse/ui/genres_window.py:352 src/muse/ui/instruments_window.py:354
@@ -2638,7 +2658,7 @@ msgstr "Mostra tutti i dispositivi (compresi quelli virtuali)"
 
 #: src/muse/ui/audio_device_window.py:103
 msgid "Verbose device logging (for troubleshooting)"
-msgstr "Log verboso del dispositivo (per debug)"
+msgstr "Registro dettagliato dei dispositivi (per la risoluzione dei problemi)"
 
 #: src/muse/ui/audio_device_window.py:119
 msgid "Day/Night Device Switching"
@@ -2658,7 +2678,7 @@ msgstr "Inizio giornata:"
 
 #: src/muse/ui/audio_device_window.py:148
 msgid "Night Start:"
-msgstr "Inizio notturno:"
+msgstr "Inizio notte:"
 
 #: src/muse/ui/audio_device_window.py:159
 msgid "Enable automatic day/night switching"
@@ -2670,7 +2690,7 @@ msgstr "Applica impostazioni"
 
 #: src/muse/ui/audio_device_window.py:174
 msgid "Test Day/Night Switch"
-msgstr "Prova l'interruttore giorno/notte"
+msgstr "Prova commutazione giorno/notte"
 
 #: src/muse/ui/audio_device_window.py:179
 #: src/muse/ui/auth/password_admin_window.py:355
@@ -2727,7 +2747,7 @@ msgstr "Monitoraggio dispositivo audio interrotto"
 #: src/muse/ui/audio_device_window.py:351
 #: src/muse/ui/audio_device_window.py:391
 msgid "Please select both day and night devices"
-msgstr "Selezionare sia i dispositivi diurni che quelli notturni."
+msgstr "Seleziona un dispositivo diurno e uno notturno"
 
 #: src/muse/ui/audio_device_window.py:370
 msgid "Audio device settings applied successfully"
@@ -2739,7 +2759,7 @@ msgstr "Impossibile applicare le impostazioni del dispositivo audio"
 
 #: src/muse/ui/audio_device_window.py:412
 msgid "Switched to {} device for {} time"
-msgstr "Passato al dispositivo {} per {} tempo"
+msgstr "Passato al dispositivo {} (periodo: {})"
 
 #: src/muse/ui/audio_device_window.py:414
 msgid "Failed to switch audio device"
@@ -2747,33 +2767,33 @@ msgstr "Impossibile cambiare dispositivo audio"
 
 #: src/muse/ui/blacklist_preview_window.py:39
 msgid "Blacklist Preview"
-msgstr "Anteprima della blacklist"
+msgstr "Anteprima della lista nera"
 
 #: src/muse/ui/blacklist_preview_window.py:56
 msgid "Enter text to test (tags can be comma- or dot-separated):"
 msgstr ""
-"Inserisci il testo da testare (gli tag possono essere separati da virgole o "
+"Inserisci il testo da testare (i tag possono essere separati da virgole o "
 "punti):"
 
 #: src/muse/ui/blacklist_preview_window.py:67
 msgid "Test against blacklist"
-msgstr "Test contro lista nera"
+msgstr "Verifica con la lista nera"
 
 #: src/muse/ui/blacklist_preview_window.py:71
 msgid "Result:"
-msgstr "Risultato"
+msgstr "Risultato:"
 
 #: src/muse/ui/blacklist_preview_window.py:90
 msgid "No blacklist items matched."
-msgstr "Nessun elemento della lista nera è stato trovato."
+msgstr "Nessun elemento della lista nera corrisponde."
 
 #: src/muse/ui/blacklist_preview_window.py:93
 msgid "Matched {0} item(s):"
-msgstr "Corrispondono {0} oggetto/i :"
+msgstr "Elementi corrispondenti ({0}):"
 
 #: src/muse/ui/blacklist_preview_window.py:95
 msgid "  \"{0}\" → rule \"{1}\""
-msgstr "  {0} → regola {1}"
+msgstr "  \"{0}\" → regola \"{1}\""
 
 #: src/muse/ui/blacklist_window.py:62
 msgid "New Blacklist Item"
@@ -2805,7 +2825,7 @@ msgstr ""
 
 #: src/muse/ui/blacklist_window.py:127
 msgid "Use glob-based regex"
-msgstr "Utilizza espressioni regolari basate su glob"
+msgstr "Usa espressioni regolari basate su glob"
 
 #: src/muse/ui/blacklist_window.py:132
 msgid "Use word boundary matching"
@@ -2878,11 +2898,11 @@ msgstr ""
 
 #: src/muse/ui/blacklist_window.py:403
 msgid "Import"
-msgstr "Importazione"
+msgstr "Importa"
 
 #: src/muse/ui/blacklist_window.py:406
 msgid "Export"
-msgstr "Esportazione"
+msgstr "Esporta"
 
 #: src/muse/ui/blacklist_window.py:409
 msgid "Load Default"
@@ -2898,7 +2918,7 @@ msgstr "Aggiungi alla lista nera"
 
 #: src/muse/ui/blacklist_window.py:422
 msgid "Clear items"
-msgstr "Cancella articoli"
+msgstr "Svuota elementi"
 
 #: src/muse/ui/blacklist_window.py:455
 msgid ""
@@ -2926,7 +2946,7 @@ msgstr ""
 
 #: src/muse/ui/blacklist_window.py:469
 msgid "Reveal Concepts"
-msgstr "Rivelare concetti"
+msgstr "Rivela concetti"
 
 #: src/muse/ui/blacklist_window.py:477
 msgid "Item"
@@ -2938,7 +2958,7 @@ msgstr "Non abilitato"
 
 #: src/muse/ui/blacklist_window.py:496 src/muse/ui/schedules_window.py:264
 msgid "Modify"
-msgstr "Modificare"
+msgstr "Modifica"
 
 #: src/muse/ui/blacklist_window.py:499 src/muse/ui/favorites_window.py:422
 #: src/muse/ui/playlist_window.py:1176 src/muse/ui/search_window.py:426
@@ -2952,7 +2972,7 @@ msgstr "Attiva/Disattiva"
 #: src/muse/ui/blacklist_window.py:514 src/muse/ui/blacklist_window.py:521
 #: src/muse/ui/blacklist_window.py:528
 msgid "Select an item first"
-msgstr "Seleziona un elemento per primo"
+msgstr "Seleziona prima un elemento"
 
 #: src/muse/ui/blacklist_window.py:552
 msgid "Preview window not yet available."
@@ -2968,7 +2988,7 @@ msgstr "Voce della lista nera modificata: {0}"
 
 #: src/muse/ui/blacklist_window.py:603
 msgid "Remove blacklist item"
-msgstr "Elimina elemento della blacklist"
+msgstr "Elimina elemento della lista nera"
 
 #: src/muse/ui/blacklist_window.py:604
 msgid ""
@@ -3018,7 +3038,7 @@ msgstr ""
 
 #: src/muse/ui/blacklist_window.py:739
 msgid "Cleared item blacklist"
-msgstr "Elenco nero degli articoli cancellati"
+msgstr "Lista nera svuotata"
 
 #: src/muse/ui/blacklist_window.py:766
 msgid "Item \"{0}\" is now {1}"
@@ -3038,7 +3058,7 @@ msgstr "Concetti rivelati"
 
 #: src/muse/ui/blacklist_window.py:787
 msgid "Confirm Load Default Blacklist"
-msgstr "Conferma caricamento blacklist predefinita"
+msgstr "Conferma caricamento lista nera predefinita"
 
 #: src/muse/ui/blacklist_window.py:789
 msgid ""
@@ -3080,11 +3100,11 @@ msgstr "Errore di importazione"
 
 #: src/muse/ui/blacklist_window.py:840
 msgid "Export Blacklist"
-msgstr "Elenco nero delle esportazioni"
+msgstr "Esporta lista nera"
 
 #: src/muse/ui/blacklist_window.py:854
 msgid "Successfully exported blacklist"
-msgstr "Esecuzione riuscita dell'esportazione della lista nera"
+msgstr "Lista nera esportata con successo"
 
 #: src/muse/ui/blacklist_window.py:857
 msgid "Export Error"
@@ -3092,7 +3112,7 @@ msgstr "Errore di esportazione"
 
 #: src/muse/ui/blacklist_window.py:868
 msgid "Blacklist mode set to: {0}"
-msgstr "Modalità blacklist impostata su: {0}"
+msgstr "Modalità lista nera impostata su: {0}"
 
 #: src/muse/ui/blacklist_window.py:875
 msgid "Silent removal set to: {0}"
@@ -3105,19 +3125,19 @@ msgstr "Nuovo compositore"
 
 #: src/muse/ui/composers_window.py:59
 msgid "Modify Composer: {0}"
-msgstr "Modifica del compositore: {0}"
+msgstr "Modifica compositore: {0}"
 
 #: src/muse/ui/composers_window.py:89
 msgid "Modify Composer"
-msgstr "Modificare il Compositore"
+msgstr "Modifica compositore"
 
 #: src/muse/ui/composers_window.py:290
 msgid "Fixes applied"
-msgstr "Riparazioni applicate"
+msgstr "Correzioni applicate"
 
 #: src/muse/ui/composers_window.py:306 src/muse/ui/composers_window.py:460
 msgid "Failed to save composer:"
-msgstr "Non riuscì a salvare il compositore:"
+msgstr "Impossibile salvare il compositore:"
 
 #: src/muse/ui/composers_window.py:314
 msgid "Delete composer"
@@ -3125,7 +3145,7 @@ msgstr "Elimina compositore"
 
 #: src/muse/ui/composers_window.py:331
 msgid "Failed to delete composer:"
-msgstr "Non è riuscito a cancellare il compositore:"
+msgstr "Impossibile cancellare il compositore:"
 
 #: src/muse/ui/composers_window.py:346
 msgid "Mass Import Results"
@@ -3145,7 +3165,7 @@ msgstr "{0} da revisionare (non importato)."
 
 #: src/muse/ui/composers_window.py:378
 msgid "{0} duplicate indicator(s) found across library (see below)."
-msgstr "{0} indicatori duplicati rilevati nella libreria (vedi sotto)."
+msgstr "{0} indicatori duplicati rilevati nella biblioteca (vedi sotto)."
 
 #: src/muse/ui/composers_window.py:386
 msgid "Needs review — similar to an existing composer, not imported:"
@@ -3161,15 +3181,15 @@ msgstr "Rimuovi dalla revisione"
 
 #: src/muse/ui/composers_window.py:406
 msgid "Auto-merged — treated as existing composer:"
-msgstr "Unione automatica — considerato come autore esistente:"
+msgstr "Unione automatica — considerato come compositore esistente:"
 
 #: src/muse/ui/composers_window.py:418
 msgid "Skipped — already existing in library:"
-msgstr "Saltato — già presente nella libreria:"
+msgstr "Saltato — già presente nella biblioteca:"
 
 #: src/muse/ui/composers_window.py:428
 msgid "Duplicate indicators (across full library):"
-msgstr "Indicatori duplicati (in tutta la libreria):"
+msgstr "Indicatori duplicati (in tutta la biblioteca):"
 
 #: src/muse/ui/composers_window.py:438
 msgid "No quality issues detected."
@@ -3189,7 +3209,7 @@ msgstr "Impossibile salvare il report:"
 
 #: src/muse/ui/composers_window.py:560
 msgid "Skipped {0} duplicate composer searches"
-msgstr "Saltate {0} ricerche duplicate di composer"
+msgstr "Saltate {0} ricerche di compositore duplicate"
 
 #: src/muse/ui/composers_window.py:584 src/muse/ui/composers_window.py:948
 msgid "Composer Search"
@@ -3197,11 +3217,11 @@ msgstr "Ricerca del compositore"
 
 #: src/muse/ui/composers_window.py:584
 msgid "Search Composers"
-msgstr "Ricerca compositori"
+msgstr "Cerca compositori"
 
 #: src/muse/ui/composers_window.py:610 src/muse/ui/search_window.py:245
 msgid "Search Composer"
-msgstr "Ricerca Composer"
+msgstr "Cerca compositore"
 
 #: src/muse/ui/composers_window.py:625
 msgid "Start Date After"
@@ -3213,7 +3233,7 @@ msgstr "Data di inizio prima"
 
 #: src/muse/ui/composers_window.py:639
 msgid "End Date After"
-msgstr "Data finale dopo"
+msgstr "Data di fine dopo"
 
 #: src/muse/ui/composers_window.py:646
 msgid "End Date Before"
@@ -3221,15 +3241,15 @@ msgstr "Data di fine prima"
 
 #: src/muse/ui/composers_window.py:653
 msgid "Date Added After"
-msgstr "Data Aggiunto Dopo"
+msgstr "Data di aggiunta dopo"
 
 #: src/muse/ui/composers_window.py:661
 msgid "Date Added Before"
-msgstr "Data Aggiunto Prima"
+msgstr "Data di aggiunta prima"
 
 #: src/muse/ui/composers_window.py:674
 msgid "Mass Import"
-msgstr "Importazione di massa"
+msgstr "Importazione in blocco"
 
 #: src/muse/ui/composers_window.py:678
 msgid "Quality Check"
@@ -3237,11 +3257,11 @@ msgstr "Verifica della Qualità"
 
 #: src/muse/ui/composers_window.py:908
 msgid "Quality Check Results"
-msgstr "Controllo Di Qualità Risultati"
+msgstr "Risultati della verifica della qualità"
 
 #: src/muse/ui/composers_window.py:915
 msgid "Select composers list"
-msgstr "Selezionare elenco di compositori"
+msgstr "Seleziona elenco di compositori"
 
 #: src/muse/ui/configuration_window.py:73
 msgid "Configuration Settings"
@@ -3253,11 +3273,11 @@ msgstr "Audio"
 
 #: src/muse/ui/configuration_window.py:106
 msgid "API Keys"
-msgstr "Chiavi di API"
+msgstr "Chiavi API"
 
 #: src/muse/ui/configuration_window.py:108
 msgid "TTS Settings"
-msgstr "Impostazioni di testo in voce"
+msgstr "Impostazioni della sintesi vocale"
 
 #: src/muse/ui/configuration_window.py:120
 msgid "Save Configuration"
@@ -3265,7 +3285,7 @@ msgstr "Salva configurazione"
 
 #: src/muse/ui/configuration_window.py:129 src/muse/ui/personas_window.py:332
 msgid "English"
-msgstr "italiano"
+msgstr "Inglese"
 
 #: src/muse/ui/configuration_window.py:130
 msgid "German"
@@ -3321,11 +3341,11 @@ msgstr "Scrivere log di debug"
 
 #: src/muse/ui/configuration_window.py:167
 msgid "Repair the VLC Plugin Cache When It Is Out of Date"
-msgstr "Riparare la cache del plugin VLC quando è obsoleta"
+msgstr "Ripara la cache dei plugin VLC quando è obsoleta"
 
 #: src/muse/ui/configuration_window.py:169
 msgid "Enable Dynamic Volume"
-msgstr "Abilitare il volume dinamico"
+msgstr "Abilita volume dinamico"
 
 #: src/muse/ui/configuration_window.py:172
 msgid "Enable Long Track Splitting"
@@ -3333,7 +3353,7 @@ msgstr "Abilita la suddivisione delle tracce lunghe"
 
 #: src/muse/ui/configuration_window.py:176
 msgid "Long Track Cutoff (minutes)"
-msgstr "Taglio per tracce lunghe (minuti)"
+msgstr "Soglia per tracce lunghe (minuti)"
 
 #: src/muse/ui/configuration_window.py:187
 msgid "Library Directories"
@@ -3341,7 +3361,7 @@ msgstr "Directory della biblioteca"
 
 #: src/muse/ui/configuration_window.py:189
 msgid "Folders scanned into the music library."
-msgstr "Cartelle scansionate nella libreria musicale."
+msgstr "Cartelle scansionate nella biblioteca musicale."
 
 #: src/muse/ui/configuration_window.py:195
 msgid "Directory path"
@@ -3353,11 +3373,11 @@ msgstr "File dei dati della biblioteca"
 
 #: src/muse/ui/configuration_window.py:203
 msgid "Prompts Directory"
-msgstr "Cartella dei prompt"
+msgstr "Cartella delle istruzioni"
 
 #: src/muse/ui/configuration_window.py:205
 msgid "Tongue Twisters Directory"
-msgstr "Elenco degli scioglilingua"
+msgstr "Cartella degli scioglilingua"
 
 #: src/muse/ui/configuration_window.py:208
 msgid "Artists File"
@@ -3368,11 +3388,11 @@ msgstr "File Artisti"
 #: src/muse/ui/configuration_window.py:214
 #: src/muse/ui/configuration_window.py:217
 msgid "JSON files"
-msgstr "file JSON"
+msgstr "File JSON"
 
 #: src/muse/ui/configuration_window.py:211
 msgid "Forms File"
-msgstr "File di moduli"
+msgstr "File delle forme"
 
 #: src/muse/ui/configuration_window.py:214
 msgid "Genres File"
@@ -3391,7 +3411,7 @@ msgstr ""
 
 #: src/muse/ui/configuration_window.py:235
 msgid "Prepare the next spot before the track ends"
-msgstr "Prepara il prossimo spot prima che il brano finisca"
+msgstr "Prepara il prossimo intervento prima che il brano finisca"
 
 #: src/muse/ui/configuration_window.py:237
 msgid "Start preparation this many minutes before the end"
@@ -3415,7 +3435,7 @@ msgstr "Fattore di probabilità di discussione"
 
 #: src/muse/ui/configuration_window.py:243
 msgid "Minimum seconds between spots"
-msgstr "Secondi minimi tra spot"
+msgstr "Secondi minimi tra gli interventi"
 
 #: src/muse/ui/configuration_window.py:280
 msgid "Language Learning"
@@ -3427,9 +3447,10 @@ msgid ""
 "learning several at once -- each persona teaches only the ones its \"Can "
 "Teach Languages\" setting allows."
 msgstr ""
-"Le lingue che l'ascoltatore sta attualmente imparando. Aggiungine più di una"
-" se ne stai imparando diverse contemporaneamente -- ogni persona insegna "
-"solo quelle consentite dalla sua impostazione \"Può insegnare lingue\"."
+"Le lingue che l'ascoltatore sta attualmente imparando. Aggiungine più di "
+"una se ne stai imparando diverse contemporaneamente: ogni personaggio "
+"insegna solo quelle consentite dalla sua impostazione \"Può insegnare "
+"lingue\"."
 
 #: src/muse/ui/configuration_window.py:307
 msgid "Level (e.g. beginner, intermediate)"
@@ -3455,7 +3476,7 @@ msgstr "Riproduzione"
 
 #: src/muse/ui/configuration_window.py:341
 msgid "Play Videos in Separate Window"
-msgstr "Giocare video in finestra separata"
+msgstr "Riprodurre video in finestra separata"
 
 #: src/muse/ui/configuration_window.py:344
 msgid "Play Videos in the Main Window"
@@ -3467,7 +3488,9 @@ msgstr "Mostra video di disco girante quando una traccia non ha copertina"
 
 #: src/muse/ui/configuration_window.py:352
 msgid "Main Artist Shuffle: Use the Last Name in a Combined Credit"
-msgstr "Mischia Artista Principale: Usa Cognome nel Credito Combinato"
+msgstr ""
+"Riproduzione casuale per artista principale: usa l'ultimo nome citato "
+"in un credito condiviso"
 
 #: src/muse/ui/configuration_window.py:356
 msgid "Copy an Album's Best Artwork to Its Other Tracks"
@@ -3475,7 +3498,7 @@ msgstr "Copia la migliore copertina dell'album negli altri brani"
 
 #: src/muse/ui/configuration_window.py:359
 msgid "Upcoming Track Ordering"
-msgstr "Prossimo ordine delle tracce"
+msgstr "Ordine dei prossimi brani"
 
 #: src/muse/ui/configuration_window.py:361
 #: src/muse/ui/network_media_window.py:603
@@ -3484,11 +3507,11 @@ msgstr "Attivo"
 
 #: src/muse/ui/configuration_window.py:362
 msgid "Off"
-msgstr "Spento"
+msgstr "Disattivo"
 
 #: src/muse/ui/configuration_window.py:366
 msgid "Recently Played Check Count"
-msgstr "Conteggio dei controlli giocati di recente"
+msgstr "Numero di controlli sui brani riprodotti di recente"
 
 #: src/muse/ui/configuration_window.py:370
 msgid "Fraction of a Track That Counts as a Play"
@@ -3496,19 +3519,20 @@ msgstr "Frazione di una traccia che conta come riproduzione"
 
 #: src/muse/ui/configuration_window.py:374
 msgid "Seconds That Always Count as a Play (0 to disable)"
-msgstr "Secondi che contano sempre come una partita (0 per disabilitare)"
+msgstr "Secondi che contano sempre come una riproduzione (0 per disabilitare)"
 
 #: src/muse/ui/configuration_window.py:380
 msgid "Max Search Results"
-msgstr "Massimi risultati della ricerca"
+msgstr "Numero massimo di risultati di ricerca"
 
 #: src/muse/ui/configuration_window.py:381
 msgid "Max Recent Searches"
-msgstr "Massimo ricerche recente"
+msgstr "Numero massimo di ricerche recenti"
 
 #: src/muse/ui/configuration_window.py:384
 msgid "Rank Search Results with Text Embeddings"
-msgstr "Classifica i risultati di ricerca con embeddings di testo"
+msgstr ""
+"Ordina i risultati di ricerca con rappresentazioni vettoriali del testo"
 
 #: src/muse/ui/configuration_window.py:388
 msgid "Include Tracks Whose Text Is Close to the Query"
@@ -3520,7 +3544,7 @@ msgstr "Campi indicizzati per la ricerca semantica"
 
 #: src/muse/ui/configuration_window.py:393
 msgid "Field name, such as title"
-msgstr "Nome campo, ad esempio titolo"
+msgstr "Nome del campo, ad es. title"
 
 #: src/muse/ui/configuration_window.py:395
 msgid "Semantic Candidates per Query"
@@ -3528,7 +3552,7 @@ msgstr "Candidati semantici per query"
 
 #: src/muse/ui/configuration_window.py:398
 msgid "Keep Candidates Within This of the Best Score"
-msgstr "Mantenere i candidati entro questo dal punteggio migliore"
+msgstr "Mantieni i candidati entro questo margine dal punteggio migliore"
 
 #: src/muse/ui/configuration_window.py:401
 msgid "Minimum Semantic Score"
@@ -3544,7 +3568,7 @@ msgstr "Minuti tra gli avvisi per una stazione"
 
 #: src/muse/ui/configuration_window.py:418
 msgid "Maximum Watched Stations"
-msgstr "Stazioni monitorate massime"
+msgstr "Numero massimo di stazioni monitorate"
 
 #: src/muse/ui/configuration_window.py:421
 msgid "Seconds Before a Stream Title Counts as Heard"
@@ -3576,7 +3600,7 @@ msgstr "Tag trattati come classici"
 
 #: src/muse/ui/configuration_window.py:442
 msgid "Tag, such as classical"
-msgstr "Tag, ad esempio classico"
+msgstr "Tag, ad es. classical"
 
 #: src/muse/ui/configuration_window.py:449
 msgid "Weather and News"
@@ -3592,7 +3616,7 @@ msgstr "Città OpenWeather"
 
 #: src/muse/ui/configuration_window.py:453
 msgid "News API Key"
-msgstr "News API Chiave"
+msgstr "Chiave di News API"
 
 #: src/muse/ui/configuration_window.py:454
 msgid "Last.fm API Key"
@@ -3659,8 +3683,8 @@ msgid ""
 "Leave the handle and app password blank to read the public AppView. The feed"
 " list is the only source that gets read."
 msgstr ""
-"Lascia vuoti l\\'handle e la password dell\\'app per leggere la AppView "
-"pubblica. L\\'elenco dei feed è l\\'unica fonte letta."
+"Lascia vuoti l'handle e la password dell'app per leggere la AppView "
+"pubblica. L'elenco dei feed è l'unica fonte letta."
 
 #: src/muse/ui/configuration_window.py:496
 msgid "Handle"
@@ -3698,7 +3722,7 @@ msgstr "Istanza"
 
 #: src/muse/ui/configuration_window.py:522
 msgid "All Social Sources"
-msgstr "Tutte le fonti sociali"
+msgstr "Tutte le reti sociali"
 
 #: src/muse/ui/configuration_window.py:525
 msgid ""
@@ -3718,11 +3742,11 @@ msgstr "Frazione massima scartata"
 
 #: src/muse/ui/configuration_window.py:786
 msgid "TTS Provider:"
-msgstr "Provider TTS"
+msgstr "Fornitore TTS:"
 
 #: src/muse/ui/configuration_window.py:802
 msgid "Max Chunk Tokens"
-msgstr "Gettoni massimi di pezzi"
+msgstr "Token massimi per frammento"
 
 #: src/muse/ui/configuration_window.py:807
 msgid "Coqui TTS"
@@ -3730,7 +3754,7 @@ msgstr "Coqui TTS"
 
 #: src/muse/ui/configuration_window.py:810
 msgid "Included in this build."
-msgstr "Incluso in questa build."
+msgstr "Incluso in questa versione compilata."
 
 #: src/muse/ui/configuration_window.py:814
 msgid "TTS Library Path"
@@ -3814,7 +3838,7 @@ msgstr "Qualità:"
 
 #: src/muse/ui/configuration_window.py:921
 msgid "Auto-download voice for language"
-msgstr "Autodownload della voce per lingua"
+msgstr "Scarica automaticamente la voce per la lingua"
 
 #: src/muse/ui/configuration_window.py:940
 msgid "Track Exclusion Filters"
@@ -3826,7 +3850,8 @@ msgid ""
 " be excluded from playlists."
 msgstr ""
 "I brani il cui percorso file contiene una di queste stringhe (senza "
-"distinzione tra maiuscole e minuscole) saranno esclusi dalle playlist."
+"distinzione tra maiuscole e minuscole) saranno esclusi dalle liste di "
+"riproduzione."
 
 #: src/muse/ui/configuration_window.py:960
 msgid "New exclusion string..."
@@ -3841,9 +3866,9 @@ msgid ""
 "When sorting by a group (composer, artist, album, etc.), stop playback after"
 " reaching either limit. Set to 0 to disable."
 msgstr ""
-"Quando si ordina per gruppo (compositore, artista, album, ecc.), "
-"interrompere la riproduzione dopo aver raggiunto uno dei limiti. Impostare 0"
-" per disabilitare."
+"Quando si ordina per gruppo (compositore, artista, album, ecc.), la "
+"riproduzione si interrompe al raggiungimento di uno dei limiti. Imposta 0 "
+"per disabilitare."
 
 #: src/muse/ui/configuration_window.py:984
 msgid "Max tracks per group:"
@@ -3878,7 +3903,7 @@ msgstr "Sfoglia"
 #: src/muse/ui/configuration_window.py:1260
 #: src/muse/ui/configuration_window.py:1273
 msgid "Close Configuration"
-msgstr "Configurazione chiusa"
+msgstr "Chiudi la configurazione"
 
 #: src/muse/ui/configuration_window.py:1261
 #: src/muse/ui/configuration_window.py:1274
@@ -3911,15 +3936,15 @@ msgstr "Configurazione salvata con successo"
 #: src/muse/ui/configuration_window.py:1376
 #: src/muse/ui/extensions_window.py:654
 msgid "Failed to save configuration"
-msgstr "Non riuscito a salvare la configurazione"
+msgstr "Impossibile salvare la configurazione"
 
 #: src/muse/ui/custom_title_bar.py:159
 msgid "Minimize"
-msgstr "Minimizza"
+msgstr "Riduci a icona"
 
 #: src/muse/ui/custom_title_bar.py:164 src/muse/ui/custom_title_bar.py:295
 msgid "Maximize"
-msgstr "Massimizza"
+msgstr "Ingrandisci"
 
 #: src/muse/ui/custom_title_bar.py:292
 msgid "Restore"
@@ -3931,11 +3956,11 @@ msgstr "Impostazioni di estensione"
 
 #: src/muse/ui/extensions_window.py:79
 msgid "Thread Status"
-msgstr "Stato di filetto"
+msgstr "Stato del thread"
 
 #: src/muse/ui/extensions_window.py:81
 msgid "Click Check Status to see thread state"
-msgstr "Fare clic su Verifica Stato per visualizzare lo stato di filetto"
+msgstr "Fare clic su «Verifica stato» per visualizzare lo stato del thread"
 
 #: src/muse/ui/extensions_window.py:86
 msgid "Check Status"
@@ -3955,7 +3980,7 @@ msgstr "Rifiuta"
 
 #: src/muse/ui/extensions_window.py:99
 msgid "View Rejected"
-msgstr "Visualizza rifiutati"
+msgstr "Visualizza rifiutate"
 
 #: src/muse/ui/extensions_window.py:103 src/muse/ui/extensions_window.py:491
 msgid "Extension Config"
@@ -3967,7 +3992,7 @@ msgstr "Strategia"
 
 #: src/muse/ui/extensions_window.py:118
 msgid "Clear History"
-msgstr "Cancellare la cronologia"
+msgstr "Cancella cronologia"
 
 #: src/muse/ui/extensions_window.py:122
 msgid "Statistics"
@@ -3992,7 +4017,7 @@ msgstr "Attributo"
 #: src/muse/ui/extensions_window.py:195 src/muse/ui/extensions_window.py:730
 #: src/muse/ui/playlist_window.py:967
 msgid "Search Query"
-msgstr "Quesito di ricerca"
+msgstr "Query di ricerca"
 
 #: src/muse/ui/extensions_window.py:198 src/muse/ui/tts_window.py:196
 msgid "Status"
@@ -4025,17 +4050,17 @@ msgstr "Strategia non valida selezionata: {0} - {1}"
 
 #: src/muse/ui/extensions_window.py:333
 msgid "Confirm Clear"
-msgstr "Confermare Cancella"
+msgstr "Conferma cancellazione"
 
 #: src/muse/ui/extensions_window.py:334
 msgid "Are you sure you want to clear all extension history?"
-msgstr "Sei sicuro di voler cancellare tutta la storia dell'estensione?"
+msgstr "Sei sicuro di voler cancellare tutta la cronologia delle estensioni?"
 
 #: src/muse/ui/extensions_window.py:367 src/muse/ui/extensions_window.py:786
 #: src/muse/ui/personas_window.py:407 src/muse/ui/track_details_window.py:712
 #: src/muse/ui/track_details_window.py:736
 msgid "Confirm Delete"
-msgstr "Conferma Cancella"
+msgstr "Conferma eliminazione"
 
 #: src/muse/ui/extensions_window.py:368
 msgid "Are you sure you want to delete this extension?"
@@ -4050,8 +4075,8 @@ msgid ""
 "Tip: If you've recently added or moved files, try checking 'Rescan Library' "
 "in the search options."
 msgstr ""
-"Suggerimento: se di recente hai aggiunto o spostato file, prova a spuntare "
-"'Rescan Library' nelle opzioni di ricerca."
+"Suggerimento: se di recente hai aggiunto o spostato file, prova a "
+"selezionare «Riscansiona la biblioteca» nelle opzioni di ricerca."
 
 #: src/muse/ui/extensions_window.py:405
 msgid "Error playing extension: {0}"
@@ -4059,23 +4084,23 @@ msgstr "Errore nella riproduzione dell’estensione: {0}"
 
 #: src/muse/ui/extensions_window.py:412
 msgid "No extension thread running"
-msgstr "Nessun filetto di estensione in esecuzione"
+msgstr "Nessun thread di estensione in esecuzione"
 
 #: src/muse/ui/extensions_window.py:414
 msgid "Extension thread terminated"
-msgstr "Filetto di estensione terminato"
+msgstr "Thread di estensione terminato"
 
 #: src/muse/ui/extensions_window.py:416
 msgid "Extension thread running"
-msgstr "Filetto di estensione in esecuzione"
+msgstr "Thread di estensione in esecuzione"
 
 #: src/muse/ui/extensions_window.py:418
 msgid " (with pending jobs)"
-msgstr " (con posti di lavoro in sospeso)"
+msgstr " (con attività in sospeso)"
 
 #: src/muse/ui/extensions_window.py:420
 msgid " (processing delayed operation)"
-msgstr " (processo di funzionamento ritardato)"
+msgstr " (elaborazione di un'operazione ritardata)"
 
 #: src/muse/ui/extensions_window.py:440
 msgid "Confirm Reject"
@@ -4091,7 +4116,7 @@ msgstr ""
 
 #: src/muse/ui/extensions_window.py:469
 msgid "Enable Library Extender"
-msgstr "Abilitare l'estensione della libreria"
+msgstr "Abilita estensione della biblioteca"
 
 #: src/muse/ui/extensions_window.py:470
 msgid "Auto-File Extensions"
@@ -4099,7 +4124,7 @@ msgstr "Archivia automaticamente le estensioni"
 
 #: src/muse/ui/extensions_window.py:471
 msgid "Embed Artwork for Extensions"
-msgstr "Incorporare l'arte per le estensioni"
+msgstr "Incorpora le copertine nelle estensioni"
 
 #: src/muse/ui/extensions_window.py:472
 msgid "Allow Emoji Titles"
@@ -4107,11 +4132,12 @@ msgstr "Consenti emoji nei titoli"
 
 #: src/muse/ui/extensions_window.py:473
 msgid "Score Search Results with the LLM"
-msgstr "Valutare i risultati di ricerca con il LLM"
+msgstr "Valuta i risultati di ricerca con l'LLM"
 
 #: src/muse/ui/extensions_window.py:474
 msgid "Score Search Results with Text Embeddings"
-msgstr "Valutare i risultati di ricerca con embedding testuali"
+msgstr ""
+"Valuta i risultati di ricerca con rappresentazioni vettoriali del testo"
 
 #: src/muse/ui/extensions_window.py:478
 msgid "Cycle Wait (minutes)"
@@ -4147,15 +4173,15 @@ msgstr "Max"
 
 #: src/muse/ui/extensions_window.py:571
 msgid "Auto-File Genres"
-msgstr "Generi di file automatici"
+msgstr "Generi per l'archiviazione automatica"
 
 #: src/muse/ui/extensions_window.py:575
 msgid ""
 "Genre folders auto-filing is allowed to use. Leave empty to let it use every"
 " Title-Case folder it finds."
 msgstr ""
-"È consentito l'archivio automatico delle cartelle di genere. Lascia vuoto "
-"per far sì che usi ogni cartella in Title-Case che trova."
+"Cartelle di genere che l'archiviazione automatica può usare. Lascia vuoto "
+"per consentire tutte le cartelle trovate con iniziali maiuscole."
 
 #: src/muse/ui/extensions_window.py:591
 msgid "Genre folder name"
@@ -4168,7 +4194,7 @@ msgstr ""
 
 #: src/muse/ui/extensions_window.py:808
 msgid "Extension Details"
-msgstr "Estensione Dettagli"
+msgstr "Dettagli dell'estensione"
 
 #: src/muse/ui/extensions_window.py:831
 msgid "Published:"
@@ -4188,7 +4214,7 @@ msgstr "Attributo:"
 
 #: src/muse/ui/extensions_window.py:862
 msgid "Search Query:"
-msgstr "Ricerca:"
+msgstr "Query di ricerca:"
 
 #: src/muse/ui/extensions_window.py:868
 msgid "Status:"
@@ -4213,7 +4239,7 @@ msgstr "File:"
 #: src/muse/ui/favorites_window.py:210 src/muse/ui/favorites_window.py:221
 #: src/muse/ui/favorites_window.py:226
 msgid "Favorite Exists"
-msgstr "Esisti preferiti"
+msgstr "Il preferito esiste già"
 
 #: src/muse/ui/favorites_window.py:210 src/muse/ui/favorites_window.py:221
 #: src/muse/ui/favorites_window.py:226
@@ -4226,11 +4252,11 @@ msgstr "Preferito aggiornato con successo."
 
 #: src/muse/ui/favorites_window.py:261
 msgid "Create Favorite From Current Track"
-msgstr "Crea favorito dalla pista corrente"
+msgstr "Crea preferito dalla traccia corrente"
 
 #: src/muse/ui/favorites_window.py:270 src/muse/ui/favorites_window.py:666
 msgid "Create Favorite"
-msgstr "Crea favorito"
+msgstr "Crea preferito"
 
 #: src/muse/ui/favorites_window.py:276
 msgid "Search Favorites"
@@ -4238,7 +4264,7 @@ msgstr "Cerca Preferiti"
 
 #: src/muse/ui/favorites_window.py:285
 msgid "Play Random Favorite"
-msgstr "Gioca Random Preferito"
+msgstr "Riproduci un preferito casuale"
 
 #: src/muse/ui/favorites_window.py:366
 msgid "Kind"
@@ -4250,7 +4276,7 @@ msgstr "Valore"
 
 #: src/muse/ui/favorites_window.py:431
 msgid "No favorites found."
-msgstr "Nessun favorito trovato."
+msgstr "Nessun preferito trovato."
 
 #: src/muse/ui/favorites_window.py:499
 msgid "Track not found for favorite {0}"
@@ -4259,8 +4285,8 @@ msgstr "Traccia non trovata per il preferito {0}"
 #: src/muse/ui/favorites_window.py:568
 msgid "No valid play query could be generated for this favorite"
 msgstr ""
-"Nessuna domanda di gioco valida potrebbe essere generato per questo "
-"preferito"
+"Non è stato possibile generare una query di riproduzione valida per "
+"questo preferito"
 
 #: src/muse/ui/favorites_window.py:581
 msgid "Error playing favorite: {0}"
@@ -4272,11 +4298,11 @@ msgstr "Nessun preferito"
 
 #: src/muse/ui/favorites_window.py:589
 msgid "No favorites available to play."
-msgstr "Nessun preferito disponibile per giocare."
+msgstr "Nessun preferito da riprodurre."
 
 #: src/muse/ui/favorites_window.py:603
 msgid "Favorite Details"
-msgstr "Dettagli di Favorite"
+msgstr "Dettagli del preferito"
 
 #: src/muse/ui/favorites_window.py:638
 msgid "Type: Track"
@@ -4284,23 +4310,23 @@ msgstr "Tipo: Traccia"
 
 #: src/muse/ui/favorites_window.py:666
 msgid "Update Favorite"
-msgstr "Aggiornamento Favorite"
+msgstr "Aggiorna preferito"
 
 #: src/muse/ui/favorites_window.py:672
 msgid "Remove Favorite"
-msgstr "Rimuovi i preferiti"
+msgstr "Rimuovi preferito"
 
 #: src/muse/ui/forms_window.py:45 src/muse/ui/forms_window.py:346
 msgid "New Form"
-msgstr "Nuovo modulo"
+msgstr "Nuova forma"
 
 #: src/muse/ui/forms_window.py:47
 msgid "Modify Form: {0}"
-msgstr "Modifica modulo: {0}"
+msgstr "Modifica forma: {0}"
 
 #: src/muse/ui/forms_window.py:78
 msgid "Modify Form"
-msgstr "Modifica modulo"
+msgstr "Modifica forma"
 
 #: src/muse/ui/forms_window.py:90 src/muse/ui/genres_window.py:90
 #: src/muse/ui/instruments_window.py:90
@@ -4313,28 +4339,28 @@ msgstr "separato da due punti, ad es. sonata:sonate:suonata"
 
 #: src/muse/ui/forms_window.py:234
 msgid "Failed to save form:"
-msgstr "Impossibile salvare il modulo:"
+msgstr "Impossibile salvare la forma:"
 
 #: src/muse/ui/forms_window.py:242
 msgid "Delete form"
-msgstr "Elimina modulo"
+msgstr "Elimina forma"
 
 #: src/muse/ui/forms_window.py:257
 msgid "Failed to delete form:"
-msgstr "Impossibile eliminare il modulo:"
+msgstr "Impossibile eliminare la forma:"
 
 #: src/muse/ui/forms_window.py:310 src/muse/ui/forms_window.py:419
 #: src/muse/ui/forms_window.py:460
 msgid "Form Search"
-msgstr "Ricerca modulo"
+msgstr "Ricerca forme"
 
 #: src/muse/ui/forms_window.py:310
 msgid "Search Forms"
-msgstr "Moduli di ricerca"
+msgstr "Cerca forme"
 
 #: src/muse/ui/forms_window.py:335 src/muse/ui/search_window.py:278
 msgid "Search Form"
-msgstr "Form di Ricerca"
+msgstr "Cerca forma"
 
 #: src/muse/ui/genres_window.py:45 src/muse/ui/genres_window.py:348
 msgid "New Genre"
@@ -4375,15 +4401,15 @@ msgstr "Cerca generi"
 
 #: src/muse/ui/history_window.py:105
 msgid "History Type"
-msgstr "Tipo di storia"
+msgstr "Tipo di cronologia"
 
 #: src/muse/ui/history_window.py:116
 msgid "Search History"
-msgstr "Storia della ricerca"
+msgstr "Cerca nella cronologia"
 
 #: src/muse/ui/history_window.py:174
 msgid "No history found."
-msgstr "Nessuna storia trovata."
+msgstr "Nessuna cronologia trovata."
 
 #: src/muse/ui/history_window.py:190
 msgid "Error getting track details for: {0} ({1})"
@@ -4428,7 +4454,7 @@ msgstr "Cerca strumenti"
 
 #: src/muse/ui/instruments_window.py:339 src/muse/ui/search_window.py:267
 msgid "Search Instrument"
-msgstr "Ricerca Strumento"
+msgstr "Cerca strumento"
 
 #: src/muse/ui/lastfm_window.py:55
 msgid "Last.fm Library Browser"
@@ -4610,7 +4636,7 @@ msgstr "Errore Last.fm"
 msgid "Could not read play counts for the library window: {0}"
 msgstr ""
 "Impossibile leggere il conteggio delle riproduzioni per la finestra della "
-"libreria: {0}"
+"biblioteca: {0}"
 
 #: src/muse/ui/library_window.py:106 src/muse/ui/library_window.py:116
 msgid "Library"
@@ -4643,11 +4669,12 @@ msgstr "Ultima riproduzione"
 #: src/muse/ui/library_window.py:221
 msgid "Error loading library window data: {0}"
 msgstr ""
-"Errore durante il caricamento dei dati della finestra della libreria: {0}"
+"Errore durante il caricamento dei dati della finestra della biblioteca: "
+"{0}"
 
 #: src/muse/ui/library_window.py:235
 msgid "Could not load library data: {0}"
-msgstr "Impossibile caricare i dati della libreria: {0}"
+msgstr "Impossibile caricare i dati della biblioteca: {0}"
 
 #: src/muse/ui/library_window.py:248
 msgid "Total Tracks: {}"
@@ -4655,7 +4682,7 @@ msgstr "Tracce totali: {}"
 
 #: src/muse/ui/library_window.py:249
 msgid "Total Albums: {}"
-msgstr "Totali degli album: {}"
+msgstr "Album totali: {}"
 
 #: src/muse/ui/library_window.py:250
 msgid "Total Artists: {}"
@@ -4684,23 +4711,24 @@ msgstr "Nessuna cache disponibile"
 #: src/muse/ui/media_controls_overlay.py:151
 #: src/muse/ui/media_controls_overlay.py:354
 msgid "Mute"
-msgstr "Muta"
+msgstr "Disattiva audio"
 
 #: src/muse/ui/media_controls_overlay.py:166
 msgid ""
 "Effective output volume after track normalization. Sidebar/overlay slider "
 "sets base volume."
 msgstr ""
-"Volume di uscita effettivo dopo la normalizzazione delle tracce. Il pulsante"
-" a tendina della barra laterale/sovrapposta imposta il volume base."
+"Volume di uscita effettivo dopo la normalizzazione della traccia. Il "
+"cursore della barra laterale o del pannello sovrapposto imposta il volume "
+"di base."
 
 #: src/muse/ui/media_controls_overlay.py:234
 msgid "LIVE"
-msgstr "LIVE"
+msgstr "DIRETTA"
 
 #: src/muse/ui/media_controls_overlay.py:354
 msgid "Unmute"
-msgstr "Smuttare"
+msgstr "Riattiva audio"
 
 #: src/muse/ui/media_frame.py:335
 msgid "Could not restart looped video {0}: {1}"
@@ -4716,7 +4744,7 @@ msgstr "Scopri nuovi brani"
 
 #: src/muse/ui/network_media_window.py:45
 msgid "Detect"
-msgstr "Rilevare"
+msgstr "Rileva"
 
 #: src/muse/ui/network_media_window.py:45
 msgid "Yes"
@@ -4762,7 +4790,7 @@ msgstr "Aggiungi voce di monitoraggio"
 #: src/muse/ui/network_media_window.py:587
 msgid "No station selected — use Search tab or enter UUID below."
 msgstr ""
-"Nessuna stazione selezionata — usare la scheda Cerca o inserire un UUID "
+"Nessuna stazione selezionata — usare la scheda Ricerca o inserire un UUID "
 "sotto."
 
 #: src/muse/ui/network_media_window.py:183
@@ -4782,19 +4810,20 @@ msgid ""
 "Match criteria: switch to the station when its title matches.\n"
 "Discover new tracks: suggest titles new to you, without switching."
 msgstr ""
-"Criterio di corrispondenza: passare alla stazione quando il suo titolo corrisponde.\n"
-"Scoprire nuove tracce: suggerire titoli nuovi per te, senza cambiare."
+"Criteri di corrispondenza: passa alla stazione quando il titolo trasmesso "
+"corrisponde.\nScopri nuovi brani: suggerisce titoli nuovi per te, senza "
+"cambiare."
 
 #: src/muse/ui/network_media_window.py:208
 msgid "Classical station:"
-msgstr "Stazione classica:"
+msgstr "Stazione di musica classica:"
 
 #: src/muse/ui/network_media_window.py:213
 msgid ""
 "On a classical station a new performer counts for less than a new composer."
 msgstr ""
-"Su una stazione classica, un nuovo interprete conta meno di un nuovo "
-"compositore."
+"Su una stazione di musica classica un nuovo interprete conta meno di un "
+"nuovo compositore."
 
 #: src/muse/ui/network_media_window.py:220
 msgid "Label:"
@@ -4844,14 +4873,15 @@ msgstr "Ricarica servizio di monitoraggio"
 #: src/muse/ui/network_media_window.py:278
 msgid "Restart background polling threads after editing the list"
 msgstr ""
-"Riavviare i thread di polling in background dopo la modifica dell'elenco"
+"Riavvia i thread di interrogazione in background dopo la modifica "
+"dell'elenco"
 
 #: src/muse/ui/network_media_window.py:286
 msgid ""
 "Allow every suggestion marked \"Don't Suggest Again\" to be suggested again"
 msgstr ""
-"Consentire che ogni suggerimento contrassegnato come \"Non suggerire di "
-"nuovo\" venga proposto nuovamente"
+"Consenti che i suggerimenti contrassegnati con \"Non suggerire più\" "
+"vengano riproposti"
 
 #: src/muse/ui/network_media_window.py:296
 msgid "Watch-list"
@@ -4941,7 +4971,7 @@ msgstr "Modalità"
 
 #: src/muse/ui/network_media_window.py:621
 msgid "Discover new tracks (classical: {0})"
-msgstr "Scopri nuove tracce (classico: {0})"
+msgstr "Scopri nuovi brani (classica: {0})"
 
 #: src/muse/ui/network_media_window.py:625
 msgid "any: {0}"
@@ -4973,7 +5003,7 @@ msgstr "Impossibile leggere i suggerimenti radio soppressi: {0}"
 
 #: src/muse/ui/personas_window.py:49 src/muse/ui/personas_window.py:81
 msgid "DJ Personas"
-msgstr "DJ Personaggi"
+msgstr "Personaggi DJ"
 
 #: src/muse/ui/personas_window.py:87 src/muse/ui/schedules_window.py:72
 msgid "Voice"
@@ -4997,11 +5027,11 @@ msgstr "Caratteristiche"
 
 #: src/muse/ui/personas_window.py:128
 msgid "System Prompt"
-msgstr "Richiesta di sistema"
+msgstr "Istruzione di sistema"
 
 #: src/muse/ui/personas_window.py:129
 msgid "Prompt Overrides"
-msgstr "Override prompt"
+msgstr "Istruzioni sostitutive"
 
 #: src/muse/ui/personas_window.py:138
 msgid "Save Changes"
@@ -5057,9 +5087,10 @@ msgid ""
 "Configuration) this persona is allowed to teach. A persona listing more than"
 " one code rotates between them. \"*\" allows any of them."
 msgstr ""
-"Quali lingue attuali di «Language Learning» dell'ascoltatore (vedere "
-"Configurazione) questa persona può insegnare. Una persona con più codici "
-"alterna tra essi. «*» consente qualsiasi."
+"Indica quali lingue attuali di «Apprendimento delle lingue» "
+"dell'ascoltatore (vedere Configurazione) questo personaggio può "
+"insegnare. Un personaggio con più codici li alterna. «*» le consente "
+"tutte."
 
 #: src/muse/ui/personas_window.py:211
 msgid "Characteristics:"
@@ -5075,15 +5106,15 @@ msgstr ""
 
 #: src/muse/ui/personas_window.py:224
 msgid "System Prompt:"
-msgstr "Richiesta di sistema:"
+msgstr "Istruzione di sistema:"
 
 #: src/muse/ui/personas_window.py:229
 msgid ""
 "Enter the system prompt that defines how this persona should behave and "
 "speak."
 msgstr ""
-"Inserisci il prompt di sistema che definisce come questo personaggio "
-"dovrebbe comportarsi e parlare."
+"Inserisci l'istruzione di sistema che definisce come questo "
+"personaggio dovrebbe comportarsi e parlare."
 
 #: src/muse/ui/personas_window.py:240
 msgid ""
@@ -5091,9 +5122,9 @@ msgid ""
 "persona only. Topics with no override use the normal "
 "prompts/<language>/<topic>.txt file."
 msgstr ""
-"Opzionale: sostituire il testo prompt condiviso per un argomento specifico, "
-"solo per questa persona. Gli argomenti senza override usano il file "
-"prompts/<language>/<topic>.txt normale."
+"Opzionale: sostituire il testo dell'istruzione condivisa per un "
+"argomento specifico, solo per questo personaggio. Gli argomenti senza "
+"sostituzione usano il file prompts/<language>/<topic>.txt normale."
 
 #: src/muse/ui/personas_window.py:251
 msgid "Topic:"
@@ -5101,15 +5132,15 @@ msgstr "Argomento:"
 
 #: src/muse/ui/personas_window.py:265
 msgid "Set Override for Topic"
-msgstr "Imposta override per argomento"
+msgstr "Imposta sostituzione per l'argomento"
 
 #: src/muse/ui/personas_window.py:268
 msgid "Clear Override for Topic"
-msgstr "Cancella override per argomento"
+msgstr "Rimuovi sostituzione per l'argomento"
 
 #: src/muse/ui/personas_window.py:273
 msgid "Topics with an override set:"
-msgstr "Argomenti con override impostato:"
+msgstr "Argomenti con sostituzione impostata:"
 
 #: src/muse/ui/personas_window.py:327
 msgid "Error updating language name from code: {0}"
@@ -5117,7 +5148,7 @@ msgstr "Errore nell'aggiornamento del nome della lingua dal codice: {0}"
 
 #: src/muse/ui/personas_window.py:330
 msgid "New Persona"
-msgstr "Nuova Persona"
+msgstr "Nuovo personaggio"
 
 #: src/muse/ui/personas_window.py:331
 msgid "friendly and engaging"
@@ -5178,11 +5209,11 @@ msgstr "Sei sicuro di voler eliminare il personaggio “{}”?"
 
 #: src/muse/ui/personas_window.py:421
 msgid "Persona deleted successfully."
-msgstr "Persona eliminata con successo."
+msgstr "Personaggio eliminato con successo."
 
 #: src/muse/ui/personas_window.py:425
 msgid "Failed to remove persona from manager."
-msgstr "Impossibile rimuovere il personaggio dal manager."
+msgstr "Impossibile rimuovere il personaggio dal gestore."
 
 #: src/muse/ui/personas_window.py:437
 msgid "Display name is required."
@@ -5194,15 +5225,15 @@ msgstr "Il nome della voce è obbligatorio."
 
 #: src/muse/ui/personas_window.py:455
 msgid "Tone is required."
-msgstr "È richiesto il tono."
+msgstr "Il tono è obbligatorio."
 
 #: src/muse/ui/personas_window.py:464
 msgid "System prompt is required."
-msgstr "È richiesta una richiesta di sistema."
+msgstr "È richiesta un'istruzione di sistema."
 
 #: src/muse/ui/personas_window.py:498
 msgid "Invalid persona data: {}"
-msgstr "Dati personali non validi: {}"
+msgstr "Dati del personaggio non validi: {}"
 
 #: src/muse/ui/personas_window.py:513
 msgid "Persona saved successfully."
@@ -5210,7 +5241,7 @@ msgstr "Personaggio salvato con successo."
 
 #: src/muse/ui/personas_window.py:515
 msgid "Error saving persona: {0}"
-msgstr "Errore nel salvataggio della persona: {0}"
+msgstr "Errore nel salvataggio del personaggio: {0}"
 
 #: src/muse/ui/personas_window.py:518
 msgid "Failed to save persona: {}"
@@ -5234,21 +5265,21 @@ msgstr "Impossibile ricaricare i personaggi: {}"
 
 #: src/muse/ui/playlist_window.py:103
 msgid "Available Playlists"
-msgstr "Liste di gioco disponibili"
+msgstr "Liste di riproduzione disponibili"
 
 #: src/muse/ui/playlist_window.py:111 src/muse/ui/playlist_window.py:918
 #: src/muse/ui/search_window.py:902
 msgid "New Playlist"
-msgstr "Nuova lista di giochi"
+msgstr "Nuova lista di riproduzione"
 
 #: src/muse/ui/playlist_window.py:117 src/muse/ui/playlist_window.py:310
 #: src/muse/ui/playlist_window.py:318 src/muse/ui/playlist_window.py:333
 msgid "Freeze to Tracks"
-msgstr "Congelare sulle tracce"
+msgstr "Congela in tracce"
 
 #: src/muse/ui/playlist_window.py:142
 msgid "Master Playlist"
-msgstr "Playlist principale"
+msgstr "Lista di riproduzione principale"
 
 #: src/muse/ui/playlist_window.py:152
 msgid "Weight:"
@@ -5268,20 +5299,20 @@ msgstr "Giù"
 
 #: src/muse/ui/playlist_window.py:168
 msgid "Shuffle"
-msgstr "Mescolare"
+msgstr "Mescola"
 
 #: src/muse/ui/playlist_window.py:175
 msgid "Stack (play sequentially)"
-msgstr "Lista (riproduce sequenzialmente)"
+msgstr "In sequenza (riproduzione una dopo l'altra)"
 
 #: src/muse/ui/playlist_window.py:182
 msgid "Sort Config Override..."
-msgstr "Sovrascrittura configurazione ordinamento..."
+msgstr "Sostituisci configurazione di ordinamento..."
 
 #: src/muse/ui/playlist_window.py:200 src/muse/ui/playlist_window.py:426
 #: src/muse/ui/playlist_window.py:563 src/muse/ui/playlist_window.py:658
 msgid "Interspersed Preview"
-msgstr "Anteprima interspersa"
+msgstr "Anteprima intercalata"
 
 #: src/muse/ui/playlist_window.py:262
 msgid "yes"
@@ -5293,11 +5324,11 @@ msgstr "no"
 
 #: src/muse/ui/playlist_window.py:311
 msgid "This playlist is already track-based."
-msgstr "Questa playlist è già basata su tracce."
+msgstr "Questa lista di riproduzione è già basata su tracce."
 
 #: src/muse/ui/playlist_window.py:315
 msgid "Library data not available."
-msgstr "I dati della libreria non sono disponibili."
+msgstr "I dati della biblioteca non sono disponibili."
 
 #: src/muse/ui/playlist_window.py:319
 msgid ""
@@ -5305,21 +5336,21 @@ msgid ""
 "\n"
 "This will resolve the current {1} source and replace it with a fixed list of tracks. This cannot be undone."
 msgstr ""
-"Converti \"{0}\" in un elenco esplicito di tracce?\n"
-"\n"
-"Questa azione rimpiazzerà l'attuale origine {1} con una lista fissa di tracce. Non può essere annullato."
+"Convertire \"{0}\" in un elenco esplicito di tracce?\n\nL'origine {1} attuale "
+"verrà valutata e sostituita con un elenco fisso di tracce. L'operazione "
+"non può essere annullata."
 
 #: src/muse/ui/playlist_window.py:334
 msgid "Playlist \"{0}\" frozen to {1} tracks."
-msgstr "La playlist \"{0}\" è congelata a {1} tracce."
+msgstr "La lista di riproduzione \"{0}\" è congelata a {1} tracce."
 
 #: src/muse/ui/playlist_window.py:337
 msgid "Failed to freeze playlist '{0}': {1}"
-msgstr "Impossibile congelare la playlist '{0}': {1}"
+msgstr "Impossibile congelare la lista di riproduzione '{0}': {1}"
 
 #: src/muse/ui/playlist_window.py:347
 msgid "Delete playlist \"{0}\"?"
-msgstr "Elimina la playlist \"{0}\"?"
+msgstr "Elimina la lista di riproduzione \"{0}\"?"
 
 #: src/muse/ui/playlist_window.py:372
 msgid "Failed to create PlaybackConfig from '{0}': {1}"
@@ -5331,11 +5362,11 @@ msgstr "Anteprima Sequenziale"
 
 #: src/muse/ui/playlist_window.py:479
 msgid "Failed to shuffle playlist '{0}': {1}"
-msgstr "Impossibile mescolare la playlist '{0}': {1}"
+msgstr "Impossibile mescolare la lista di riproduzione '{0}': {1}"
 
 #: src/muse/ui/playlist_window.py:658
 msgid "played"
-msgstr "giocato"
+msgstr "riprodotte"
 
 #: src/muse/ui/playlist_window.py:852
 msgid "skip_to_track failed: {0}"
@@ -5353,11 +5384,11 @@ msgstr "Salta a"
 
 #: src/muse/ui/playlist_window.py:918
 msgid "Edit Playlist"
-msgstr "Modifica playlist"
+msgstr "Modifica lista di riproduzione"
 
 #: src/muse/ui/playlist_window.py:954
 msgid "Playlist Name"
-msgstr "Nome della lista dei giochi"
+msgstr "Nome della lista di riproduzione"
 
 #: src/muse/ui/playlist_window.py:961
 msgid "Source Mode"
@@ -5365,7 +5396,7 @@ msgstr "Modalità Sorgente"
 
 #: src/muse/ui/playlist_window.py:968 src/muse/ui/playlist_window.py:1099
 msgid "Directory"
-msgstr "Elenco"
+msgstr "Cartella"
 
 #: src/muse/ui/playlist_window.py:969
 msgid "Explicit Tracks"
@@ -5377,7 +5408,7 @@ msgstr "Tipo di Ordinamento"
 
 #: src/muse/ui/playlist_window.py:1005
 msgid "Sort Options..."
-msgstr "Ordinare Opzioni..."
+msgstr "Opzioni di ordinamento..."
 
 #: src/muse/ui/playlist_window.py:1015
 msgid "Description (optional)"
@@ -5401,15 +5432,15 @@ msgstr "Dati della biblioteca non disponibili"
 
 #: src/muse/ui/playlist_window.py:1239
 msgid "Please enter a playlist name."
-msgstr "Si prega di inserire un nome per l'elenco playlist."
+msgstr "Inserire un nome per la lista di riproduzione."
 
 #: src/muse/ui/playlist_window.py:1245
 msgid "Overwrite"
-msgstr "Sovrascrivere"
+msgstr "Sovrascrivi"
 
 #: src/muse/ui/playlist_window.py:1246
 msgid "A playlist named \"{0}\" already exists. Overwrite?"
-msgstr "Una playlist denominata {0} esiste già. Sovrascrivere?"
+msgstr "Una lista di riproduzione denominata \"{0}\" esiste già. Sovrascrivere?"
 
 #: src/muse/ui/playlist_window.py:1266
 msgid "Please fill in at least one search field."
@@ -5425,15 +5456,15 @@ msgstr "Si prega di aggiungere almeno una traccia."
 
 #: src/muse/ui/playlist_window.py:1308
 msgid "Saved playlist descriptor: {0}"
-msgstr "Descrittore della playlist salvato: {0}"
+msgstr "Descrittore della lista di riproduzione salvato: {0}"
 
 #: src/muse/ui/playlist_window.py:1313
 msgid "Playlist updated successfully"
-msgstr "Playlist aggiornata completamente"
+msgstr "Lista di riproduzione aggiornata con successo"
 
 #: src/muse/ui/playlist_window.py:1313
 msgid "Playlist created successfully"
-msgstr "Playlist creata con successo"
+msgstr "Lista di riproduzione creata con successo"
 
 #: src/muse/ui/radio_suggestion_window.py:39
 msgid "new title"
@@ -5453,11 +5484,11 @@ msgstr "Novità in radio"
 
 #: src/muse/ui/radio_suggestion_window.py:111
 msgid "On {0}: {1}"
-msgstr "Il {0}: {1}"
+msgstr "Su {0}: {1}"
 
 #: src/muse/ui/radio_suggestion_window.py:121
 msgid "Switch"
-msgstr "Interruttore"
+msgstr "Passa alla stazione"
 
 #: src/muse/ui/radio_suggestion_window.py:122
 msgid "Stop what is playing and switch to this station"
@@ -5473,15 +5504,15 @@ msgstr "Non suggerire più"
 
 #: src/muse/ui/radio_suggestion_window.py:132
 msgid "Never suggest this title again, from any station"
-msgstr "Mai più suggerire questo titolo, da qualsiasi stazione"
+msgstr "Non suggerire mai più questo titolo, da nessuna stazione"
 
 #: src/muse/ui/radio_suggestion_window.py:134
 msgid "Never suggest this artist again, from any station"
-msgstr "Non suggerire più questo artista, da nessuna stazione"
+msgstr "Non suggerire mai più questo artista, da nessuna stazione"
 
 #: src/muse/ui/radio_suggestion_window.py:146
 msgid "This track has ended on the station"
-msgstr "Questo percorso termina alla stazione"
+msgstr "Questo brano è terminato sulla stazione"
 
 #: src/muse/ui/rename_confirmation_window.py:57
 msgid "Confirm Changes"
@@ -5527,7 +5558,7 @@ msgstr "Strumento musicale"
 #: src/muse/ui/rename_confirmation_window.py:98
 #: src/muse/ui/track_details_window.py:159
 msgid "Lyrics"
-msgstr "Testi"
+msgstr "Testo"
 
 #: src/muse/ui/rename_confirmation_window.py:99
 msgid "Comment"
@@ -5609,7 +5640,7 @@ msgstr "Sfoglia…"
 
 #: src/muse/ui/schedules_window.py:41
 msgid "Modify Preset Schedule: {0}"
-msgstr "Modificare la pianificazione preimpostata: {0}"
+msgstr "Modifica programma preimpostato: {0}"
 
 #: src/muse/ui/schedules_window.py:59
 msgid "Schedule Name"
@@ -5625,15 +5656,15 @@ msgstr "Ora di inizio"
 
 #: src/muse/ui/schedules_window.py:114
 msgid "End Time"
-msgstr "Ora della fine"
+msgstr "Ora di fine"
 
 #: src/muse/ui/schedules_window.py:130
 msgid "Shutdown Time"
-msgstr "Tempo di spegnimento"
+msgstr "Ora di spegnimento"
 
 #: src/muse/ui/schedules_window.py:170
 msgid "No days selected"
-msgstr "Nessun giorno che siano stati selezionati"
+msgstr "Nessun giorno selezionato"
 
 #: src/muse/ui/schedules_window.py:216
 msgid "Preset Schedules"
@@ -5641,11 +5672,11 @@ msgstr "Programmi preimpostati"
 
 #: src/muse/ui/schedules_window.py:232
 msgid "Create and modify schedules"
-msgstr "Creare e modificare le pianificazioni"
+msgstr "Crea e modifica programmi"
 
 #: src/muse/ui/schedules_window.py:236
 msgid "Clear schedules"
-msgstr "Cancella orari"
+msgstr "Cancella programmi"
 
 #: src/muse/ui/search_window.py:69
 msgid "Invalid search removed: {0}"
@@ -5657,11 +5688,11 @@ msgstr "Ignorate {0} ricerche duplicate"
 
 #: src/muse/ui/search_window.py:74
 msgid "Limiting searches from {0} to {1}"
-msgstr "Limitare le ricerche da {0} a {1}"
+msgstr "Riduzione del numero di ricerche da {0} a {1}"
 
 #: src/muse/ui/search_window.py:91
 msgid "Limiting stored searches from {0} to {1}"
-msgstr "Limitazione ricerche memorizzate da {0} a {1}"
+msgstr "Riduzione del numero di ricerche memorizzate da {0} a {1}"
 
 #: src/muse/ui/search_window.py:107
 msgid "No track found by ID, falling back to search"
@@ -5677,7 +5708,7 @@ msgstr "Errore in find_track: {0}"
 
 #: src/muse/ui/search_window.py:150
 msgid "Search Library"
-msgstr "Ricerca in biblioteca"
+msgstr "Cerca nella biblioteca"
 
 #: src/muse/ui/search_window.py:202
 msgid "Comma-separate multiple terms; prefix a term with - to exclude it."
@@ -5687,11 +5718,11 @@ msgstr ""
 
 #: src/muse/ui/search_window.py:204
 msgid "Search all fields"
-msgstr "Cerca tutti i campi"
+msgstr "Cerca in tutti i campi"
 
 #: src/muse/ui/search_window.py:212
 msgid "Search Title"
-msgstr "Titolo di Ricerca"
+msgstr "Cerca titolo"
 
 #: src/muse/ui/search_window.py:218 src/muse/ui/search_window.py:229
 #: src/muse/ui/search_window.py:240 src/muse/ui/search_window.py:251
@@ -5717,7 +5748,7 @@ msgstr ""
 
 #: src/muse/ui/search_window.py:307 src/muse/ui/search_window.py:871
 msgid "Save as Playlist"
-msgstr "Salva come Playlist"
+msgstr "Salva come lista di riproduzione"
 
 #: src/muse/ui/search_window.py:312
 msgid "Filter Results"
@@ -5730,12 +5761,12 @@ msgstr "(Nessun brano selezionato)"
 #: src/muse/ui/search_window.py:380 src/muse/ui/search_window.py:740
 msgid "Won't be played: matches playlist exclusion filter \"{0}\"."
 msgstr ""
-"Non verrà riprodotto: corrisponde al filtro di esclusione della playlist "
-"«{0}»."
+"Non verrà riprodotto: corrisponde al filtro di esclusione della lista "
+"di riproduzione «{0}»."
 
 #: src/muse/ui/search_window.py:493
 msgid "Please wait, rescanning library and searching..."
-msgstr "Attendere, ricontrollo della libreria e ricerca..."
+msgstr "Attendere, ricontrollo della biblioteca e ricerca..."
 
 #: src/muse/ui/search_window.py:495
 msgid "Searching..."
@@ -5755,7 +5786,8 @@ msgid ""
 "in the search options below."
 msgstr ""
 "Suggerimento: se hai aggiunto o spostato file di recente, prova a "
-"selezionare \"Rescan Library\" nelle opzioni di ricerca qui sotto."
+"selezionare «Riscansiona la biblioteca» nelle opzioni di ricerca qui "
+"sotto."
 
 #: src/muse/ui/search_window.py:637
 msgid "No results match the filter '{0}'."
@@ -5786,7 +5818,7 @@ msgstr "Trova altro"
 
 #: src/muse/ui/search_window.py:773
 msgid "+ Playlist"
-msgstr "+ Playlist"
+msgstr "+ Lista di riproduzione"
 
 #: src/muse/ui/search_window.py:864
 msgid "No Search"
@@ -5798,29 +5830,29 @@ msgstr "Si prega di compilare almeno un campo di ricerca prima."
 
 #: src/muse/ui/search_window.py:871
 msgid "Enter a name for this playlist:"
-msgstr "Inserisci un nome per questa playlist"
+msgstr "Inserisci un nome per questa lista di riproduzione:"
 
 #: src/muse/ui/search_window.py:885
 msgid "Playlist \"{0}\" saved"
-msgstr "Playlist «{0}» salvata"
+msgstr "Lista di riproduzione «{0}» salvata"
 
 #: src/muse/ui/search_window.py:903
 msgid "No track-based playlists exist. Enter a name for a new one:"
 msgstr ""
-"Nessuna playlist basata su tracce esiste. Inserisci un nome per crearne uno "
-"nuovo."
+"Non esistono liste di riproduzione basate su tracce. Inserisci un "
+"nome per crearne una nuova:"
 
 #: src/muse/ui/search_window.py:915
 msgid "Created playlist \"{0}\" with track"
-msgstr "Creato elenco playlist \"{0}\" con traccia"
+msgstr "Creata la lista di riproduzione \"{0}\" con la traccia"
 
 #: src/muse/ui/search_window.py:921
 msgid "Add to Playlist"
-msgstr "Aggiungi alla playlist"
+msgstr "Aggiungi alla lista di riproduzione"
 
 #: src/muse/ui/search_window.py:922
 msgid "Select a playlist:"
-msgstr "Seleziona una playlist"
+msgstr "Seleziona una lista di riproduzione:"
 
 #: src/muse/ui/search_window.py:931
 msgid "Added to \"{0}\""
@@ -5828,7 +5860,7 @@ msgstr "Aggiunto a '{0}'"
 
 #: src/muse/ui/sort_config_window.py:34
 msgid "Sort Config Override"
-msgstr "Sovrascrittura configurazione ordinamento"
+msgstr "Sostituzione della configurazione di ordinamento"
 
 #: src/muse/ui/sort_config_window.py:34
 msgid "Sort Options"
@@ -5837,17 +5869,17 @@ msgstr "Opzioni di ordinamento"
 #: src/muse/ui/sort_config_window.py:54
 msgid "Non-default values here override every playlist in the master config."
 msgstr ""
-"Valori non predefiniti qui sovrascrivono ogni playlist nel config "
-"principale."
+"I valori non predefiniti sovrascrivono qui ogni lista di riproduzione "
+"della configurazione principale."
 
 #: src/muse/ui/sort_config_window.py:60
 msgid "Skip memory reshuffle"
-msgstr "Saltare la riorganizzazione della memoria"
+msgstr "Salta il rimescolamento della memoria"
 
 #: src/muse/ui/sort_config_window.py:62
 msgid "Disable recently-played memory reshuffling"
 msgstr ""
-"Disabilitare la riorganizzazione della memoria recentemente utilizzata"
+"Disattiva il rimescolamento della memoria dei brani riprodotti di recente"
 
 #: src/muse/ui/sort_config_window.py:67
 msgid "Skip random start"
@@ -5856,22 +5888,22 @@ msgstr "Salta l'inizio casuale"
 #: src/muse/ui/sort_config_window.py:69
 msgid "Use deterministic grouping order instead of random start-track seeding"
 msgstr ""
-"Utilizza un ordinamento deterministico del gruppo invece di "
-"un'inzializzazione casuale del percorso (start-track)"
+"Usa un ordine di raggruppamento fisso invece di una traccia iniziale "
+"scelta a caso"
 
 #: src/muse/ui/sort_config_window.py:74
 msgid "Thorough playlist memory check"
-msgstr "Controllo della memoria di playlist"
+msgstr "Controllo approfondito della memoria della lista di riproduzione"
 
 #: src/muse/ui/sort_config_window.py:76
 msgid "Force the thorough scour-based memory check for all playlist sizes"
 msgstr ""
-"Forzare il controllo completo basato sulla pulizia della memoria per tutte "
-"le dimensioni delle playlist"
+"Forza il controllo approfondito della memoria tramite scansione "
+"completa per tutte le dimensioni delle liste di riproduzione"
 
 #: src/muse/ui/sort_config_window.py:81
 msgid "Randomize tracks within each group"
-msgstr "Randomizzare le tracce all'interno di ogni gruppo"
+msgstr "Mescola le tracce all'interno di ogni gruppo"
 
 #: src/muse/ui/sort_config_window.py:83
 msgid ""
@@ -5885,13 +5917,13 @@ msgstr ""
 
 #: src/muse/ui/sort_config_window.py:92
 msgid "Check count override:"
-msgstr "Sovrascrittura del controllo di conteggio:"
+msgstr "Sostituisci il numero di verifiche:"
 
 #: src/muse/ui/sort_config_window.py:95
 msgid "Override the adaptive recently-played check count with a fixed value"
 msgstr ""
-"Sovrascrivere il conto dei controlli recentemente riprodotto adattativo con "
-"un valore fisso"
+"Sostituisce con un valore fisso il numero adattivo di brani recenti da "
+"verificare"
 
 #: src/muse/ui/timer_window.py:56
 msgid "Could not set playback instance for timer: {0}"
@@ -5899,7 +5931,7 @@ msgstr "Impossibile impostare l'istanza di riproduzione per il timer: {0}"
 
 #: src/muse/ui/timer_window.py:71
 msgid "Set Timer"
-msgstr "Impostare il timer"
+msgstr "Imposta timer"
 
 #: src/muse/ui/timer_window.py:74
 msgid "Hours:"
@@ -5915,7 +5947,7 @@ msgstr "Secondi:"
 
 #: src/muse/ui/timer_window.py:101
 msgid "Timer Display"
-msgstr "Mostratore del timer"
+msgstr "Visualizzazione del timer"
 
 #: src/muse/ui/timer_window.py:115 src/muse/ui/timer_window.py:210
 #: src/muse/ui/timer_window.py:246
@@ -5924,7 +5956,7 @@ msgstr "Pronto"
 
 #: src/muse/ui/timer_window.py:123
 msgid "Start"
-msgstr "Inizio"
+msgstr "Avvia"
 
 #: src/muse/ui/timer_window.py:134
 msgid "Reset"
@@ -5932,11 +5964,11 @@ msgstr "Reimposta"
 
 #: src/muse/ui/timer_window.py:153 src/muse/ui/timer_window.py:244
 msgid "Running..."
-msgstr "Stando..."
+msgstr "In esecuzione..."
 
 #: src/muse/ui/timer_window.py:155 src/muse/ui/timer_window.py:239
 msgid "Timer Complete!"
-msgstr "Temporizzatore Completato!"
+msgstr "Timer terminato!"
 
 #: src/muse/ui/timer_window.py:157 src/muse/ui/timer_window.py:242
 msgid "Paused"
@@ -5944,7 +5976,7 @@ msgstr "In pausa"
 
 #: src/muse/ui/timer_window.py:175
 msgid "Invalid Time"
-msgstr "Ora non valida"
+msgstr "Tempo non valido"
 
 #: src/muse/ui/timer_window.py:176
 msgid "Please enter a valid time greater than 0."
@@ -5964,7 +5996,7 @@ msgstr "Riprendi"
 
 #: src/muse/ui/track_details_window.py:72 src/muse/ui/weather_window.py:60
 msgid "Update"
-msgstr "Aggiornamento"
+msgstr "Aggiorna"
 
 #: src/muse/ui/track_details_window.py:75
 #: src/muse/ui/track_details_window.py:369
@@ -6216,11 +6248,11 @@ msgstr "Opzioni"
 
 #: src/muse/ui/tts_window.py:124
 msgid "Provider:"
-msgstr "Provider:"
+msgstr "Fornitore:"
 
 #: src/muse/ui/tts_window.py:137 src/muse/ui/tts_window.py:236
 msgid "Speaker:"
-msgstr "Relatore::"
+msgstr "Voce parlante:"
 
 #: src/muse/ui/tts_window.py:152
 msgid "Path to reference audio (.wav)"
@@ -6240,15 +6272,15 @@ msgstr "Sfoglia .onnx"
 
 #: src/muse/ui/tts_window.py:179
 msgid "Split on lines"
-msgstr "Spalato su linee"
+msgstr "Dividi per righe"
 
 #: src/muse/ui/tts_window.py:186
 msgid "Speak Text"
-msgstr "Testo del discorso"
+msgstr "Leggi testo"
 
 #: src/muse/ui/tts_window.py:189
 msgid "Speak File"
-msgstr "Parlare File"
+msgstr "Leggi file"
 
 #: src/muse/ui/tts_window.py:261
 msgid "Ref. audio (F5-TTS):"
@@ -6268,7 +6300,7 @@ msgstr "Modello (.onnx):"
 
 #: src/muse/ui/tts_window.py:305
 msgid "Provider saved: {provider}, voice: {voice}"
-msgstr "Provider salvato: {provider}, voce: {voice}"
+msgstr "Fornitore salvato: {provider}, voce: {voice}"
 
 #: src/muse/ui/tts_window.py:307
 msgid "(auto)"
@@ -6280,7 +6312,7 @@ msgstr "Avviso: impossibile salvare la configurazione"
 
 #: src/muse/ui/tts_window.py:352
 msgid "Select Text File"
-msgstr "Selezionare File di testo"
+msgstr "Seleziona file di testo"
 
 #: src/muse/ui/tts_window.py:353
 msgid "Text files"
@@ -6354,7 +6386,7 @@ msgstr "Nuova password:"
 
 #: src/muse/ui/auth/password_admin_window.py:75
 msgid "Confirm New Password:"
-msgstr "Confermare la nuova password:"
+msgstr "Conferma la nuova password:"
 
 #: src/muse/ui/auth/password_admin_window.py:100
 msgid "Current password is incorrect."
@@ -6416,7 +6448,7 @@ msgstr "Impostazioni di timeout della sessione"
 #: src/muse/ui/auth/password_admin_window.py:250
 msgid "Enable session timeout (remember password for a period)"
 msgstr ""
-"Abilitare il timeout della sessione (ricordare la password per un certo "
+"Abilita il timeout della sessione (ricorda la password per un certo "
 "periodo)"
 
 #: src/muse/ui/auth/password_admin_window.py:259
@@ -6451,25 +6483,25 @@ msgstr "Impostare una password per attivare la protezione:"
 
 #: src/muse/ui/auth/password_admin_window.py:318
 msgid "Confirm Password:"
-msgstr "Confermare la password:"
+msgstr "Conferma password:"
 
 #: src/muse/ui/auth/password_admin_window.py:326
 msgid "Set Password"
-msgstr "Impostare la password"
+msgstr "Imposta password"
 
 #: src/muse/ui/auth/password_admin_window.py:339
 #: src/muse/ui/auth/password_admin_window.py:404
 msgid "Reset to Defaults"
-msgstr "Ripristino dei valori predefiniti"
+msgstr "Ripristina valori predefiniti"
 
 #: src/muse/ui/auth/password_admin_window.py:343
 #: src/muse/ui/auth/password_admin_window.py:432
 msgid "Set to Current"
-msgstr "Imposta su corrente"
+msgstr "Ripristina i valori salvati"
 
 #: src/muse/ui/auth/password_admin_window.py:347
 msgid "Export Cache as JSON"
-msgstr "Esportare la cache come JSON"
+msgstr "Esporta la cache come JSON"
 
 #: src/muse/ui/auth/password_admin_window.py:351
 msgid "Save Settings"
@@ -6484,25 +6516,24 @@ msgid ""
 "Are you sure you want to reset all password protection settings to their "
 "default values?"
 msgstr ""
-"Siete sicuri di voler ripristinare tutte le impostazioni di protezione della"
-" password ai valori predefiniti?"
+"Sei sicuro di voler ripristinare tutte le impostazioni di protezione con "
+"password ai valori predefiniti?"
 
 #: src/muse/ui/auth/password_admin_window.py:426
 msgid "Settings reset to defaults."
-msgstr "Le impostazioni vengono ripristinate ai valori predefiniti."
+msgstr "Impostazioni ripristinate ai valori predefiniti."
 
 #: src/muse/ui/auth/password_admin_window.py:434
 msgid ""
 "Are you sure you want to restore all settings to their current saved state? "
 "This will discard any unsaved changes."
 msgstr ""
-"Siete sicuri di voler ripristinare tutte le impostazioni allo stato attuale "
-"di salvataggio? In questo modo si elimina qualsiasi modifica non salvata."
+"Sei sicuro di voler ripristinare tutte le impostazioni allo stato "
+"attualmente salvato? Tutte le modifiche non salvate andranno perse."
 
 #: src/muse/ui/auth/password_admin_window.py:453
 msgid "Settings restored to current saved state."
-msgstr ""
-"Le impostazioni vengono ripristinate allo stato correntemente salvato."
+msgstr "Impostazioni ripristinate allo stato attualmente salvato."
 
 #: src/muse/ui/auth/password_admin_window.py:464
 msgid "Please enter a password."
@@ -6525,7 +6556,7 @@ msgid ""
 "Are you sure you want to remove password protection? This will disable all "
 "password requirements."
 msgstr ""
-"Siete sicuri di voler rimuovere la protezione con password? In questo modo "
+"Sei sicuro di voler rimuovere la protezione con password? In questo modo "
 "si disabilitano tutti i requisiti di password."
 
 #: src/muse/ui/auth/password_admin_window.py:512
@@ -6589,7 +6620,7 @@ msgstr "• Configurare la protezione con password per le azioni sensibili"
 
 #: src/muse/ui/auth/password_dialog.py:230
 msgid "• Continue without password protection (less secure)"
-msgstr "• Continuare senza password (meno sicuro)"
+msgstr "• Continuare senza protezione con password (meno sicuro)"
 
 #: src/muse/ui/auth/password_dialog.py:237
 msgid "Don't show this security advice again"
@@ -6597,12 +6628,12 @@ msgstr "Non mostrare più questo avviso di sicurezza"
 
 #: src/muse/ui/auth/password_dialog.py:249
 msgid "Continue Without Protection"
-msgstr "Continuare senza protezione"
+msgstr "Continua senza protezione"
 
 #: src/muse/ui/auth/password_dialog.py:252
 #: src/muse/ui/auth/password_dialog.py:270
 msgid "Configure Protection"
-msgstr "Configurare la protezione"
+msgstr "Configura protezione"
 
 #: src/muse/ui/auth/password_dialog.py:258
 msgid ""
@@ -6626,9 +6657,10 @@ msgid ""
 "does not include, so protected actions are unavailable. Use a build made "
 "with OQS support."
 msgstr ""
-"La password è memorizzata con crittografia quantistica sicura (OQS) che "
-"questa build non include, quindi le azioni protette non sono disponibili. "
-"Usa una build con supporto OQS."
+"La password è memorizzata con crittografia a prova di computer "
+"quantistici (OQS), che questa versione compilata non include, quindi "
+"le azioni protette non sono disponibili. Usa una versione compilata "
+"con supporto OQS."
 
 #: src/muse/utils/audio_device_manager.py:1559
 msgid "Audio Device Detection Failed"
@@ -6641,7 +6673,7 @@ msgstr "Impossibile rilevare il dispositivo di uscita audio corrente."
 #: src/muse/utils/audio_device_manager.py:1561
 #: src/muse/utils/audio_device_manager.py:1578
 msgid "Expected device for {0} time: {1}"
-msgstr "Dispositivo previsto per {0} tempo: {1}"
+msgstr "Dispositivo previsto (periodo: {0}): {1}"
 
 #: src/muse/utils/audio_device_manager.py:1562
 msgid ""
@@ -6658,7 +6690,7 @@ msgstr "Avviso dispositivo audio"
 
 #: src/muse/utils/audio_device_manager.py:1576
 msgid "Audio Device Mismatch"
-msgstr "Dispositivo audio non compatibile"
+msgstr "Il dispositivo audio non corrisponde"
 
 #: src/muse/utils/audio_device_manager.py:1577
 msgid "Current device: {0}"
@@ -6691,35 +6723,35 @@ msgstr "Sequenza"
 
 #: src/muse/utils/globals.py:243
 msgid "Album Shuffle"
-msgstr "Mischia di albumi"
+msgstr "Mescola album"
 
 #: src/muse/utils/globals.py:244
 msgid "Artist Shuffle"
-msgstr "Mischia di artisti"
+msgstr "Mescola artisti"
 
 #: src/muse/utils/globals.py:245
 msgid "Composer Shuffle"
-msgstr "Mischia di compositori"
+msgstr "Mescola compositori"
 
 #: src/muse/utils/globals.py:246
 msgid "Genre Shuffle"
-msgstr "Mischiare i generi"
+msgstr "Mescola generi"
 
 #: src/muse/utils/globals.py:247
 msgid "Form Shuffle"
-msgstr "Mischiare le forme"
+msgstr "Mescola forme"
 
 #: src/muse/utils/globals.py:248
 msgid "Instrument Shuffle"
-msgstr "Mischia di strumenti"
+msgstr "Mescola strumenti"
 
 #: src/muse/utils/globals.py:249
 msgid "Catalogue Shuffle"
-msgstr "Mischia di cataloghi"
+msgstr "Mescola cataloghi"
 
 #: src/muse/utils/globals.py:250
 msgid "Main Artist Shuffle"
-msgstr "Mescola artista principale"
+msgstr "Mescola artisti principali"
 
 #: src/muse/utils/globals.py:308
 msgid "All Music"
@@ -6727,7 +6759,7 @@ msgstr "Tutta la musica"
 
 #: src/muse/utils/globals.py:309
 msgid "Playlist Config"
-msgstr "Configurazione playlist"
+msgstr "Configurazione della lista di riproduzione"
 
 #: src/muse/utils/globals.py:480
 msgid "weather"
@@ -6739,7 +6771,7 @@ msgstr "notizie"
 
 #: src/muse/utils/globals.py:492
 msgid "joke"
-msgstr "scherzo"
+msgstr "barzelletta"
 
 #: src/muse/utils/globals.py:494
 msgid "fact"
@@ -6787,7 +6819,7 @@ msgstr "più sull'ultimo brano"
 
 #: src/muse/utils/globals.py:516
 msgid "more about our playlist"
-msgstr "Di più sulla nostra playlist"
+msgstr "di più sulla nostra lista di riproduzione"
 
 #: src/muse/utils/globals.py:518
 msgid "random wiki article"
@@ -6819,7 +6851,7 @@ msgstr "Rimuovi l'intero tag (se una parte corrisponde)"
 
 #: src/muse/utils/globals.py:685
 msgid "Fail prompt (block generation)"
-msgstr "Messaggio di errore (generazione di blocchi)"
+msgstr "Rifiuta l'istruzione (blocca la generazione)"
 
 #: src/muse/utils/globals.py:686
 msgid "Log only (do not remove, just log)"
@@ -6863,7 +6895,7 @@ msgstr "Visualizza la biblioteca"
 
 #: src/muse/utils/globals.py:877
 msgid "View History"
-msgstr "Visualizza la storia"
+msgstr "Visualizza la cronologia"
 
 #: src/muse/utils/globals.py:878
 msgid "Edit Library Vocabulary"
@@ -6875,15 +6907,15 @@ msgstr "Modifica personaggi"
 
 #: src/muse/utils/globals.py:880
 msgid "Edit Schedules"
-msgstr "Modificare gli orari"
+msgstr "Modifica programmi"
 
 #: src/muse/utils/globals.py:881
 msgid "Edit Extensions"
-msgstr "Modificare le estensioni"
+msgstr "Modifica estensioni"
 
 #: src/muse/utils/globals.py:882
 msgid "Edit Playlists"
-msgstr "Modifica degli elenchi di riproduzione"
+msgstr "Modifica liste di riproduzione"
 
 #: src/muse/utils/globals.py:883
 msgid "Edit Favorites"
@@ -6895,11 +6927,11 @@ msgstr "Modifica lista nera"
 
 #: src/muse/utils/globals.py:885
 msgid "Reveal Blacklist Concepts"
-msgstr "Rivelare i concetti della lista nera"
+msgstr "Rivela i concetti della lista nera"
 
 #: src/muse/utils/globals.py:886
 msgid "Delete Media"
-msgstr "Eliminare i media"
+msgstr "Elimina contenuti multimediali"
 
 #: src/muse/utils/globals.py:887
 msgid "Edit Configuration"
@@ -6907,7 +6939,7 @@ msgstr "Modifica la configurazione"
 
 #: src/muse/utils/globals.py:888
 msgid "Start Application"
-msgstr "Avvio dell'applicazione"
+msgstr "Avvia applicazione"
 
 #: src/muse/utils/globals.py:889
 msgid "Access Password Administration"
@@ -6915,7 +6947,7 @@ msgstr "Accesso all'amministrazione della password"
 
 #: lib/job_queue.py:47
 msgid " (Pending runs: {0})"
-msgstr " (Esecuzioni in corso: {0})"
+msgstr " (Esecuzioni in attesa: {0})"
 
 #: lib/translations.py:50
 msgid "Monday"
@@ -6983,11 +7015,11 @@ msgstr "Il server LLM all'indirizzo {0} non elenca alcun modello"
 
 #: extensions/llm/client.py:282
 msgid "The configured LLM does not accept images"
-msgstr "Il LLM configurato non accetta immagini"
+msgstr "L'LLM configurato non accetta immagini"
 
 #: extensions/llm/client.py:284
 msgid "The configured LLM does not accept video"
-msgstr "Il LLM configurato non accetta video"
+msgstr "L'LLM configurato non accetta video"
 
 #: extensions/llm/client.py:286
 msgid "The configured LLM does not accept documents"
@@ -7002,8 +7034,8 @@ msgid ""
 "The LLM server at {0} failed {1} times in a row; requests resume after a "
 "pause"
 msgstr ""
-"Il server LLM in {0} non riuscito {1} volte di seguito; le richieste "
-"riprendono dopo una pausa"
+"Il server LLM all'indirizzo {0} non ha risposto correttamente per {1} "
+"volte di seguito; le richieste riprendono dopo una pausa"
 
 #: extensions/llm/client.py:357
 msgid "The {0} server at {1} does not know the model \"{2}\": {3}"
@@ -7019,7 +7051,9 @@ msgstr "L'LLM non ha finito entro {0} secondi"
 
 #: extensions/llm/client.py:487
 msgid "Could not write the LLM prompt/response history: {0}"
-msgstr "Impossibile scrivere la cronologia prompt/risposta LLM: {0}"
+msgstr ""
+"Impossibile scrivere la cronologia delle istruzioni e delle risposte "
+"LLM: {0}"
 
 #: extensions/llm/json_extract.py:63
 msgid "The LLM response contains no JSON object"
@@ -7076,11 +7110,11 @@ msgstr "Raggiunto il limite giornaliero di {0} richieste LLM per {1}"
 
 #: extensions/llm/backends/__init__.py:35
 msgid "The LLM backend \"{0}\" is not available yet"
-msgstr "Il backend LLM \"{0}\" non è ancora disponibile"
+msgstr "Il motore LLM \"{0}\" non è ancora disponibile"
 
 #: extensions/llm/backends/anthropic.py:77
 msgid "This LLM backend does not accept {0}"
-msgstr "Questo backend LLM non accetta {0}"
+msgstr "Questo motore LLM non accetta {0}"
 
 #: extensions/llm/backends/anthropic.py:162
 msgid "The model {0} rejected adaptive thinking; sending requests without it"
@@ -7126,11 +7160,11 @@ msgstr "Ollama ha inviato una riga dello stream che non è JSON: {0}"
 
 #: extensions/llm/backends/openai_compat.py:101
 msgid "This LLM backend does not accept documents"
-msgstr "Questo backend LLM non accetta documenti"
+msgstr "Questo motore LLM non accetta documenti"
 
 #: extensions/llm/backends/openai_compat.py:103
 msgid "This LLM backend does not accept audio"
-msgstr "Questo backend LLM non accetta Audio"
+msgstr "Questo motore LLM non accetta audio"
 
 #: extensions/llm/backends/openai_compat.py:231
 msgid "The LLM server at {0} rejected some request fields; adjusted: {1}"
@@ -7143,11 +7177,11 @@ msgstr "La risposta dell'LLM non contiene alcuna scelta"
 
 #: extensions/llm/backends/systemone.py:62
 msgid "The audio service needs a question"
-msgstr "Il servizio Audio ha bisogno di una domanda"
+msgstr "Il servizio audio ha bisogno di una domanda"
 
 #: extensions/llm/backends/systemone.py:67
 msgid "The audio service accepts audio only"
-msgstr "Il servizio Audio accetta solo Audio"
+msgstr "Il servizio audio accetta solo audio"
 
 #: extensions/llm/backends/systemone.py:70
 msgid "The audio service needs an audio file"
@@ -7155,7 +7189,7 @@ msgstr "Il servizio audio ha bisogno di un file audio"
 
 #: extensions/llm/backends/systemone.py:104
 msgid "The audio service sent no probability: {0}"
-msgstr "Il servizio Audio non ha inviato alcuna probabilità: {0}"
+msgstr "Il servizio audio non ha inviato alcuna probabilità: {0}"
 
 #: src/muse/core/playback.py:295
 msgid "Could not play deferred DJ speech: {0}"
@@ -7164,7 +7198,8 @@ msgstr "Impossibile riprodurre la voce DJ posticipata: {0}"
 #: src/muse/core/voice.py:201
 msgid "Playing DJ speech that was deferred while a track played."
 msgstr ""
-"Riproduzione della voce del DJ rinviata mentre veniva riprodotto un traccia."
+"Riproduzione della voce del DJ rinviata mentre veniva riprodotta una "
+"traccia."
 
 #: src/muse/integrations/llm_adapter.py:159
 #: src/muse/integrations/llm_adapter.py:190
@@ -7225,7 +7260,7 @@ msgstr "Voce DJ scartata"
 
 #: src/muse/ui/configuration_window.py:266
 msgid "Discard"
-msgstr "Scartare"
+msgstr "Scarta"
 
 #: src/muse/ui/configuration_window.py:267
 msgid "Keep a copy for inspection"
@@ -7233,7 +7268,7 @@ msgstr "Conserva una copia per l'ispezione"
 
 #: src/muse/ui/configuration_window.py:268
 msgid "Keep a copy and play it at the next break"
-msgstr "Conservare una copia e suonarla alla prossima pausa"
+msgstr "Conserva una copia e riproducila alla prossima pausa"
 
 #: src/muse/ui/configuration_window.py:546
 msgid "Server"
@@ -7274,7 +7309,7 @@ msgstr "Modelli"
 
 #: src/muse/ui/configuration_window.py:580
 msgid "Model (blank for the first the server lists)"
-msgstr "Modello (vuoti per il primo elencato dal server)"
+msgstr "Modello (vuoto per il primo elencato dal server)"
 
 #: src/muse/ui/configuration_window.py:583
 msgid "Model for Searches and Scoring (blank for the same)"
@@ -7286,7 +7321,7 @@ msgstr "Limiti"
 
 #: src/muse/ui/configuration_window.py:588
 msgid "DJ Text Timeout (seconds)"
-msgstr "Timeout del testo DJ (secondi)"
+msgstr "Tempo limite per il testo del DJ (secondi)"
 
 #: src/muse/ui/configuration_window.py:590
 msgid "Search and Scoring Timeout (seconds)"
@@ -7302,11 +7337,11 @@ msgstr "Richieste a questo server"
 
 #: src/muse/ui/configuration_window.py:598
 msgid "Requests Sent at Once"
-msgstr "Richieste inviate una volta"
+msgstr "Richieste inviate contemporaneamente"
 
 #: src/muse/ui/configuration_window.py:601
 msgid "Thinking Budget (characters, blank for no limit)"
-msgstr "Budget di ragionamento (caratteri, vuoti per nessun limite)"
+msgstr "Budget di ragionamento (caratteri, vuoto per nessun limite)"
 
 #: src/muse/ui/configuration_window.py:604
 msgid "Stop repetitive output and apply the thinking budget"
@@ -7320,7 +7355,8 @@ msgstr "Solo Ollama"
 #: src/muse/ui/configuration_window.py:610
 msgid "Context Size in Tokens (0 for the model's default)"
 msgstr ""
-"Dimensione del contexto en gettoni (0 per il valore predefinito del Modello)"
+"Dimensione del contesto in token (0 per il valore predefinito del "
+"modello)"
 
 #: src/muse/ui/configuration_window.py:612
 msgid "Keep Model Loaded (e.g. 10m, -1 for always)"
@@ -7328,7 +7364,7 @@ msgstr "Conserva il modello caricato (ad es. 10m, -1 per sempre)"
 
 #: src/muse/ui/configuration_window.py:616
 msgid "Keep a file with prompts and responses"
-msgstr "Conserva un file con prompt e risposte"
+msgstr "Conserva un file con istruzioni e risposte"
 
 #: src/muse/ui/configuration_window.py:650
 msgid "(unknown)"
@@ -7363,7 +7399,7 @@ msgstr "Modelli: {0}"
 
 #: src/muse/ui/configuration_window.py:707
 msgid "(none listed)"
-msgstr "(none listed)"
+msgstr "(nessuno)"
 
 #: src/muse/ui/configuration_window.py:715
 msgid "The server's models could not be listed; enter the model name. ({0})"
@@ -7377,19 +7413,19 @@ msgstr "Impossibile elencare i modelli: {0}"
 
 #: src/muse/ui/configuration_window.py:734
 msgid "{0}: enter a number of at least {1}."
-msgstr "{0}: Inserire un numero di almeno {1}."
+msgstr "{0}: inserire un numero di almeno {1}."
 
 #: src/muse/ui/configuration_window.py:745
 #: tests/ui/windows/test_configuration_window_llm.py:131
 msgid "API Key Not Saved"
-msgstr "Chiave di API non salvata"
+msgstr "Chiave API non salvata"
 
 #: src/muse/ui/configuration_window.py:746
 msgid ""
 "The API key could not be written to encrypted storage. See the log for "
 "details."
 msgstr ""
-"Impossibile scrivere la chiave di API nell'archivio cifrato. Consulta il "
+"Impossibile scrivere la chiave API nell'archivio cifrato. Consulta il "
 "registro per i dettagli."
 
 #: src/muse/ui/configuration_window.py:759
@@ -7398,9 +7434,10 @@ msgid ""
 "persona texts will be sent to it, and hosted APIs can charge for each "
 "request."
 msgstr ""
-"Il server LLM {0} non si trova su questo computer. Gli verranno inviati "
-"prompt con i dettagli delle tracce e i testi dei personaggi, e le API "
-"ospitate possono addebitare un costo per ogni richiesta."
+"Il server LLM {0} non si trova su questo computer. Gli verranno "
+"inviate istruzioni con i dettagli delle tracce e i testi dei "
+"personaggi, e le API di terzi possono addebitare un costo per ogni "
+"richiesta."
 
 #: src/muse/ui/configuration_window.py:764
 msgid ""
@@ -7420,11 +7457,11 @@ msgstr "La configurazione dell'LLM non è valida: {0}"
 
 #: src/muse/utils/llm_secrets.py:78
 msgid "Could not store the LLM API key"
-msgstr "Impossibile archiviare la Chiave API LLM"
+msgstr "Impossibile archiviare la chiave API LLM"
 
 #: src/muse/utils/llm_secrets.py:83
 msgid "Could not store the LLM API key: {0}"
-msgstr "Impossibile archiviare la Chiave API LLM: {0}"
+msgstr "Impossibile archiviare la chiave API LLM: {0}"
 
 #: src/muse/utils/llm_secrets.py:96
 msgid "The LLM API key was moved from config.json into encrypted storage"
@@ -7436,8 +7473,8 @@ msgid ""
 "The LLM API key is now stored encrypted, but could not be removed from "
 "config.json"
 msgstr ""
-"La chiave API LLM è ora archiviata crittografata, ma Impossibile rimuoverla "
-"da config.json"
+"La chiave API LLM è ora archiviata crittografata, ma non è possibile "
+"rimuoverla da config.json"
 
 #: src/muse/tts/chunker.py:284
 msgid "Skipped {0} bracketed lines"
@@ -7475,19 +7512,19 @@ msgstr ""
 #: src/muse/integrations/library_extender_q_dict.py:67
 msgid "Failed to load library extender q_dict cache, will decrypt: {0}"
 msgstr ""
-"Impossibile caricare la cache della libreria di estensione q_dict; si "
-"procederà alla decrittografia di: {0}"
+"Impossibile caricare la cache q_dict dell'estensione della biblioteca; si "
+"procederà alla decrittografia: {0}"
 
 #: src/muse/integrations/library_extender_q_dict.py:76
 msgid "Could not write library extender q_dict cache: {0}"
 msgstr ""
-"Impossibile scrivere nella cache dell'estensione della libreria q_dict: {0}"
+"Impossibile scrivere la cache q_dict dell'estensione della biblioteca: {0}"
 
 #: src/muse/tts/tts_runner.py:333
 msgid "Speech audio did not start within {0} seconds, skipping it: {1}"
 msgstr ""
-"L'audio del discorso non è partito entro {0} secondi, quindi è stato "
-"saltato: {1}"
+"L'audio vocale non è partito entro {0} secondi, quindi è stato saltato: "
+"{1}"
 
 #: src/muse/tts/tts_runner.py:474
 msgid "File not found: {0}"
@@ -7503,7 +7540,7 @@ msgid ""
 " to combine the speech chunks into one file."
 msgstr ""
 "sox non è stato trovato. Installa sox e assicurati che sia presente nel "
-"PATH; è necessario per unire i frammenti di discorso in un unico file."
+"PATH; è necessario per unire i frammenti vocali in un unico file."
 
 #: src/muse/tts/tts_runner.py:490
 msgid ""
@@ -7523,7 +7560,7 @@ msgstr "{0} si è chiuso con codice {1}: {2}"
 
 #: src/muse/tts/tts_runner.py:579
 msgid "Could not create the speech audio file: {0}"
-msgstr "Impossibile creare il file audio del discorso: {0}"
+msgstr "Impossibile creare il file audio vocale: {0}"
 
 #: src/muse/utils/media_file_tools.py:38
 msgid "Could not read the configured directories: {0}"
@@ -7531,7 +7568,7 @@ msgstr "Impossibile leggere le directory configurate: {0}"
 
 #: src/muse/utils/media_file_tools.py:163
 msgid "Could not read the artwork of {0}: {1}"
-msgstr "Impossibile leggere la grafica di {0}: {1}"
+msgstr "Impossibile leggere la copertina di {0}: {1}"
 
 #: src/muse/utils/media_file_tools.py:177
 msgid "music_tag could not open the file"
@@ -7539,8 +7576,35 @@ msgstr "music_tag non è riuscito ad aprire il file"
 
 #: src/muse/utils/media_file_tools.py:181
 msgid "Could not write the artwork: {0}"
-msgstr "Impossibile scrivere l'immagine: {0}"
+msgstr "Impossibile scrivere la copertina: {0}"
 
 #: src/muse/utils/media_file_tools.py:183
 msgid "The artwork is still absent after writing"
-msgstr "L'immagine continua a non essere visualizzata dopo la scrittura"
+msgstr "La copertina è ancora assente dopo la scrittura"
+
+#: src/muse/core/dj_persona.py:143
+msgid "Unknown form of address \"{0}\" for persona \"{1}\", using the formal one"
+msgstr ""
+"Forma di trattamento “{0}” sconosciuta per il personaggio “{1}”, viene "
+"usata quella formale"
+
+#: src/muse/ui/personas_window.py:179
+msgid "Form of Address:"
+msgstr "Forma di trattamento:"
+
+#: src/muse/ui/personas_window.py:186
+msgid ""
+"How this persona addresses the listener, in languages that have a formal and"
+" an informal form. Characters in jokes and stories may speak differently."
+msgstr ""
+"Come questo personaggio si rivolge agli ascoltatori nelle lingue che "
+"distinguono tra forma formale e informale. I personaggi di barzellette e "
+"storie possono parlare diversamente."
+
+#: src/muse/utils/globals.py:807
+msgid "Formal"
+msgstr "Formale"
+
+#: src/muse/utils/globals.py:809
+msgid "Informal"
+msgstr "Informale"
