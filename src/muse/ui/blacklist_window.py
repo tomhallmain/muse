@@ -412,6 +412,12 @@ If you are young, not sure, or even an adult, click the close button on this win
         self.preview_btn = QPushButton(_("Preview"), self)
         self.preview_btn.clicked.connect(self.open_preview_window)
         row1.addWidget(self.preview_btn)
+        self.review_btn = QPushButton(_("Review Exclusions"), self)
+        self.review_btn.setToolTip(
+            _("Review the wording the LLM considers harmless although the blacklist matches it.")
+        )
+        self.review_btn.clicked.connect(self.open_review_window)
+        row1.addWidget(self.review_btn)
         layout.addLayout(row1)
 
         # Row: Add, Clear
@@ -550,6 +556,11 @@ If you are young, not sure, or even an adult, click the close button on this win
             BlacklistPreviewWindow(self, self.app_actions)
         except ImportError:
             self.app_actions.toast(_("Preview window not yet available."))
+
+    @require_password(ProtectedActions.EDIT_BLACKLIST, ProtectedActions.REVEAL_BLACKLIST_CONCEPTS)
+    def open_review_window(self, event=None):
+        from muse.ui.blacklist_review_window import BlacklistReviewWindow
+        BlacklistReviewWindow(self, self.app_actions)
 
     def refresh_blacklist_item(
         self, blacklist_item: BlacklistItem, is_new_item: bool, original_string: str

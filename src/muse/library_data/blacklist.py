@@ -2,7 +2,8 @@ import csv
 import json
 import os
 import re
-from typing import Optional
+from dataclasses import dataclass
+from typing import Iterable, Iterator, Mapping, Optional, Sequence
 
 from lib.app_info import AppInfo
 from muse.utils.globals import BlacklistItemType, BlacklistMode
@@ -292,28 +293,50 @@ class BlacklistItem:
             return BlacklistItemType.GENERAL
         return BlacklistItemType.GENERAL if item_type == BlacklistItemType.ANY else item_type
 
-    def matches_tag(self, tag: str) -> bool:
+    def matches_tag(self, tag: str, reviewed_exclusions: Sequence[re.Pattern] = ()) -> bool:
         """Check if a tag matches this blacklist item.
         
         Args:
             tag: The tag to check against this blacklist item
+            reviewed_exclusions: Patterns for harmless wording, see iter_matches
             
         Returns:
             bool: True if the tag matches this blacklist item, False otherwise
         """
+        return next(self.iter_matches(tag, reviewed_exclusions), None) is not None
+
+    def iter_matches(self, tag: str, reviewed_exclusions: Sequence[re.Pattern] = ()) -> Iterator[tuple[int, int]]:
+        """Yield the (start, end) of each match in tag, without the character
+        before it that the word boundary consumes.
+
+        There are two kinds of exception. The item's own exception_pattern is
+        part of the list, holds for every language and unfilters the whole tag.
+        reviewed_exclusions come from the blacklist review of one language
+        (muse.library_data.blacklist_review_store) and only unfilter matches that
+        begin inside the text they cover, so harmless wording does not hide
+        another match in the same tag.
+        """
         if not self.use_regex:
-            # For regex patterns, use the original tag (case-insensitive matching is handled by the regex)
-            # For non-regex patterns, convert tag to lowercase
+            # Regex patterns are compiled to ignore case, the others are lowercase.
             tag = tag.lower()
-            
-        # Always use the compiled regex pattern for the base string
-        if self.regex_pattern.search(tag):
-            # Check if there's an exception pattern that would unfilter this tag
-            if self.exception_regex_pattern and self.exception_regex_pattern.search(tag):
-                return False  # Exception pattern matches, so don't filter this tag
-            return True
-                
-        return False
+        if self.exception_regex_pattern and self.exception_regex_pattern.search(tag):
+            return
+        covered = [m.span() for pattern in reviewed_exclusions for m in pattern.finditer(tag)]
+        position = 0
+        while position <= len(tag):
+            match = self.regex_pattern.search(tag, position)
+            if match is None:
+                return
+            start = match.start()
+            if self.use_word_boundary:
+                # Group 1 is the boundary; it is unset (-1) when another
+                # alternative of the item's own regex matched.
+                start = max(start, match.end(1))
+            if not any(begin <= start < end for begin, end in covered):
+                yield start, match.end()
+            # A match can span several words, so the next search begins
+            # inside this one.
+            position = start + 1
 
     def _glob_to_regex(self, pattern: str) -> str:
         """Convert a glob pattern to a regex pattern with optional word start boundary matching.
@@ -376,6 +399,52 @@ class BlacklistItem:
 
     def __str__(self) -> str:
         return self.string
+
+
+@dataclass(frozen=True)
+class BlacklistMatch:
+    """One place in a text where a blacklist item matches."""
+
+    item: BlacklistItem
+    text: str
+    start: int
+    end: int
+
+    @property
+    def word_span(self) -> tuple[int, int]:
+        """The whole word the match begins in, which can start before the match."""
+        begin = end = self.start
+        while begin > 0 and self._is_word_char(begin - 1):
+            begin -= 1
+        while end < len(self.text) and self._is_word_char(end):
+            end += 1
+        return begin, end
+
+    @property
+    def word(self) -> str:
+        begin, end = self.word_span
+        return self.text[begin:end]
+
+    @property
+    def bare_text(self) -> str:
+        """The match with its first word cut to the shortest form that still
+        matches: "dick" for "dickste". This is the wording the item is for."""
+        word_end = self.word_span[1]
+        rest = self.text[word_end:self.end]
+        for end in range(self.start + 1, word_end + 1):
+            candidate = self.text[self.start:end] + rest
+            if self.item.regex_pattern.match(candidate if self.item.use_regex else candidate.lower()):
+                return candidate
+        return self.text[self.start:self.end]
+
+    def context(self, radius: int = 80) -> str:
+        """The text around the match, on one line."""
+        begin, end = self.word_span
+        return " ".join(self.text[max(0, begin - radius):end + radius].split())
+
+    def _is_word_char(self, index: int) -> bool:
+        char = self.text[index]
+        return char.isalnum() or char == "_"
 
 
 class Blacklist:
@@ -534,59 +603,83 @@ class Blacklist:
         return blacklist_item.item_type in (BlacklistItemType.GENERAL, item_type)
 
     @staticmethod
-    def find_blacklisted_items(text: str, item_type: Optional[BlacklistItemType] = None) -> dict:
+    def _iter_tags(text: str) -> Iterator[tuple[int, str]]:
+        """Yield the comma-separated, then the dot-separated parts of text with
+        their offsets, stripped of whitespace and outer brackets."""
+        for separator in (',', '.'):
+            offset = 0
+            for part in text.split(separator):
+                tag = part.strip()
+                while tag.startswith('(') or tag.startswith('['):
+                    tag = tag[1:].strip()
+                while tag.endswith(')') or tag.endswith(']'):
+                    tag = tag[:-1].strip()
+                if tag:
+                    yield offset + part.index(tag), tag
+                offset += len(part) + len(separator)
+
+    @staticmethod
+    def find_blacklisted_items(
+        text: str,
+        item_type: Optional[BlacklistItemType] = None,
+        reviewed_exclusions: Optional[Mapping[str, Sequence[re.Pattern]]] = None,
+    ) -> dict:
         """Find any blacklisted items in the given text.
 
         Args:
             text: The text to check for blacklisted items
             item_type: If given, only items typed ANY or matching this type are checked
+            reviewed_exclusions: Patterns for harmless wording by blacklist string, see
+                BlacklistItem.iter_matches
 
         Returns:
             dict: A dictionary mapping found blacklisted tags to their blacklist items.
                  Empty if no blacklisted items are found.
         """
+        reviewed_exclusions = reviewed_exclusions or {}
         filtered = {}
-        user_tags = text.split(',')
-
-        for tag in user_tags:
-            # Clean the tag by removing parentheses and extra whitespace
-            tag = tag.strip()
-            if not tag:
-                continue
-
-            # Remove outer parentheses if they exist
-            while tag.startswith('(') or tag.startswith('['):
-                tag = tag[1:].strip()
-            while tag.endswith(')') or tag.endswith(']'):
-                tag = tag[:-1].strip()
-
+        for _offset, tag in Blacklist._iter_tags(text):
             for blacklist_item in Blacklist.TAG_BLACKLIST:
                 if not blacklist_item.enabled or not Blacklist._item_applies(blacklist_item, item_type):
                     continue
-                if blacklist_item.matches_tag(tag):
+                if blacklist_item.matches_tag(tag, reviewed_exclusions.get(blacklist_item.string, ())):
                     filtered[tag] = blacklist_item.string
                     break
-
-        user_tags_dot = text.split('.')
-        for tag in user_tags_dot:
-            tag = tag.strip()
-            if not tag:
-                continue
-            while tag.startswith('(') or tag.startswith('['):
-                tag = tag[1:].strip()
-            while tag.endswith(')') or tag.endswith(']'):
-                tag = tag[:-1].strip()
-            for blacklist_item in Blacklist.TAG_BLACKLIST:
-                if not blacklist_item.enabled or not Blacklist._item_applies(blacklist_item, item_type):
-                    continue
-                if blacklist_item.matches_tag(tag):
-                    filtered[tag] = blacklist_item.string
-                    break
-
         return filtered
 
     @staticmethod
-    def find_violated_patterns(text: str, item_type: Optional[BlacklistItemType] = None) -> set:
+    def find_matches(
+        text: str,
+        reviewed_exclusions: Optional[Mapping[str, Sequence[re.Pattern]]] = None,
+        ignored_tags: Iterable[str] = (),
+    ) -> list[BlacklistMatch]:
+        """Every match of every enabled item in text, in text order.
+
+        find_blacklisted_items() names one item per tag; this also finds the
+        other items that match the tag. Tags in ignored_tags are not checked.
+        """
+        reviewed_exclusions = reviewed_exclusions or {}
+        ignored = set(ignored_tags)
+        found = {}
+        for offset, tag in Blacklist._iter_tags(text):
+            if tag in ignored:
+                continue
+            for item in Blacklist.TAG_BLACKLIST:
+                if not item.enabled:
+                    continue
+                for start, end in item.iter_matches(tag, reviewed_exclusions.get(item.string, ())):
+                    match = BlacklistMatch(item, text, offset + start, offset + end)
+                    # The comma and dot parts overlap, so one place can be found
+                    # twice, with the ends cut differently.
+                    found.setdefault((match.start, item.string), match)
+        return [found[key] for key in sorted(found)]
+
+    @staticmethod
+    def find_violated_patterns(
+        text: str,
+        item_type: Optional[BlacklistItemType] = None,
+        reviewed_exclusions: Optional[Mapping[str, Sequence[re.Pattern]]] = None,
+    ) -> set:
         """Return the set of distinct blacklist patterns matched in text.
 
         Unlike find_blacklisted_items(), which keys its result on the matched
@@ -594,7 +687,7 @@ class Blacklist:
         (due to comma- and dot-splitting), this method deduplicates by pattern
         so that one real violation is always counted as one.
         """
-        return set(Blacklist.find_blacklisted_items(text, item_type).values())
+        return set(Blacklist.find_blacklisted_items(text, item_type, reviewed_exclusions).values())
 
     @staticmethod
     def format_violations_summary(violations: dict) -> str:

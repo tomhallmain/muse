@@ -1,14 +1,14 @@
 # Translations template for APPLICATION.
-# Copyright (C) 2026 THOMAS HALL <tomhall.main@gmail.com>
+# Copyright (C) 2026 AUTHOR NAME <author@example.com>
 # This file is distributed under the same license as the APPLICATION project.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: APPLICATION 1.0\n"
-"Report-Msgid-Bugs-To: Thomas Hall <tomhall.main@gmail.com>\n"
-"POT-Creation-Date: 2026-12-29 23:32-0500\n"
-"PO-Revision-Date: 2026-12-29 23:32-0500\n"
+"Report-Msgid-Bugs-To: Translator Name <translator@example.com>\n"
+"POT-Creation-Date: 2026-12-30 20:33-0500\n"
+"PO-Revision-Date: 2026-12-30 20:33-0500\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -390,6 +390,22 @@ msgstr ""
 msgid "Caught signal, shutting down gracefully..."
 msgstr ""
 
+#: src/muse/core/blacklist_review.py:82
+msgid "The LLM considers some blacklist matches harmless ({0}), suggested exclusions:"
+msgstr ""
+
+#: src/muse/core/blacklist_review.py:85
+msgid "Blacklist bypassed for this text ({0}), suggested exclusions:"
+msgstr ""
+
+#: src/muse/core/blacklist_review.py:110
+msgid "Blacklist matches could not be reviewed: {0}"
+msgstr ""
+
+#: src/muse/core/blacklist_review.py:115
+msgid "The review of the blacklist matches returned an unusable response"
+msgstr ""
+
 #: src/muse/core/dj_persona.py:143
 msgid "Unknown form of address \"{0}\" for persona \"{1}\", using the formal one"
 msgstr ""
@@ -486,215 +502,215 @@ msgstr ""
 msgid "Error updating persona: {0}"
 msgstr ""
 
-#: src/muse/core/muse.py:108
+#: src/muse/core/muse.py:110
 msgid "Detected {0} unresolved topic failure(s) from history:"
 msgstr ""
 
-#: src/muse/core/muse.py:112
+#: src/muse/core/muse.py:114
 msgid " - Topic '{0}' last failed at {1} (type={2}, consecutive_failures={3}, last_success={4})"
 msgstr ""
 
-#: src/muse/core/muse.py:231
+#: src/muse/core/muse.py:233
 msgid "Starting with DJ {0} - until {1}"
 msgstr ""
 
-#: src/muse/core/muse.py:233
+#: src/muse/core/muse.py:235
 msgid "Switching DJ to {0} from {1} - until {2}"
 msgstr ""
 
-#: src/muse/core/muse.py:252
+#: src/muse/core/muse.py:254
 msgid "Hello, I'm {0}"
 msgstr ""
 
-#: src/muse/core/muse.py:255
+#: src/muse/core/muse.py:257
 msgid "Failed to generate introduction: {0}"
 msgstr ""
 
-#: src/muse/core/muse.py:256
+#: src/muse/core/muse.py:258
 msgid "Traceback: {0}"
 msgstr ""
 
-#: src/muse/core/muse.py:257 src/muse/core/muse.py:294 tests/unit/muse/core/test_introduction_request.py:79
+#: src/muse/core/muse.py:259 src/muse/core/muse.py:296 tests/unit/muse/core/test_introduction_request.py:79
 msgid "Hello, I'm your DJ"
 msgstr ""
 
-#: src/muse/core/muse.py:290
+#: src/muse/core/muse.py:292
 msgid "No persona found for voice {0}, using default voice"
 msgstr ""
 
-#: src/muse/core/muse.py:297
+#: src/muse/core/muse.py:299
 msgid "Failed to change voice to {0}: {1}"
 msgstr ""
 
-#: src/muse/core/muse.py:300
+#: src/muse/core/muse.py:302
 msgid "Hello"
 msgstr ""
 
-#: src/muse/core/muse.py:318
+#: src/muse/core/muse.py:320
 msgid "tonight"
 msgstr ""
 
-#: src/muse/core/muse.py:318
+#: src/muse/core/muse.py:320
 msgid "today"
 msgstr ""
 
-#: src/muse/core/muse.py:320
+#: src/muse/core/muse.py:322
 msgid "The scheduled shutdown time has arrived. That's it for {0}."
 msgstr ""
 
-#: src/muse/core/muse.py:324
+#: src/muse/core/muse.py:326
 msgid "I'll be on again tomorrow."
 msgstr ""
 
-#: src/muse/core/muse.py:326
+#: src/muse/core/muse.py:328
 msgid "Tomorrow you'll hear from {0}."
 msgstr ""
 
-#: src/muse/core/muse.py:330
+#: src/muse/core/muse.py:332
 msgid "The next time I'll be on is next week, at the same time."
 msgstr ""
 
-#: src/muse/core/muse.py:332
+#: src/muse/core/muse.py:334
 msgid "I'll be on again this coming {0}."
 msgstr ""
 
-#: src/muse/core/muse.py:343
+#: src/muse/core/muse.py:345
 msgid "Good morning"
 msgstr ""
 
-#: src/muse/core/muse.py:345
+#: src/muse/core/muse.py:347
 msgid "Good day"
 msgstr ""
 
-#: src/muse/core/muse.py:347
+#: src/muse/core/muse.py:349
 msgid "Good afternoon"
 msgstr ""
 
-#: src/muse/core/muse.py:349
+#: src/muse/core/muse.py:351
 msgid "Good evening"
 msgstr ""
 
-#: src/muse/core/muse.py:364
+#: src/muse/core/muse.py:366
 msgid "That was \"{0}\" in \"{1}\""
 msgstr ""
 
-#: src/muse/core/muse.py:366 src/muse/core/muse.py:412
+#: src/muse/core/muse.py:368 src/muse/core/muse.py:414
 msgid " by \"{0}\"."
 msgstr ""
 
-#: src/muse/core/muse.py:371
+#: src/muse/core/muse.py:373
 msgid "That was a new track. How'd you like that?"
 msgstr ""
 
-#: src/muse/core/muse.py:373
+#: src/muse/core/muse.py:375
 msgid "That was a new one. How'd you like it?"
 msgstr ""
 
-#: src/muse/core/muse.py:408
+#: src/muse/core/muse.py:410
 msgid "To start, we'll be playing: \"{0}\" from \"{1}\""
 msgstr ""
 
-#: src/muse/core/muse.py:410
+#: src/muse/core/muse.py:412
 msgid "Next up, we'll be playing: \"{0}\" from \"{1}\""
 msgstr ""
 
-#: src/muse/core/muse.py:417
+#: src/muse/core/muse.py:419
 msgid "This one is a new track."
 msgstr ""
 
-#: src/muse/core/muse.py:429
+#: src/muse/core/muse.py:431
 msgid "After that short interlude, we're back to our {0} shuffle."
 msgstr ""
 
-#: src/muse/core/muse.py:432
+#: src/muse/core/muse.py:434
 msgid "We've been listening to a group of tracks from the {0} {1}"
 msgstr ""
 
-#: src/muse/core/muse.py:442
+#: src/muse/core/muse.py:444
 msgid "We're listening to a group of tracks from the {0} {1}."
 msgstr ""
 
-#: src/muse/core/muse.py:445
+#: src/muse/core/muse.py:447
 msgid "We're going to start a new group of tracks from the {0} {1}."
 msgstr ""
 
-#: src/muse/core/muse.py:452
+#: src/muse/core/muse.py:454
 msgid "This {0} has {1} tracks in total."
 msgstr ""
 
-#: src/muse/core/muse.py:453
+#: src/muse/core/muse.py:455
 msgid "There are {0} tracks in this {1}."
 msgstr ""
 
-#: src/muse/core/muse.py:454
+#: src/muse/core/muse.py:456
 msgid "We've got {0} tracks from this {1} coming up."
 msgstr ""
 
-#: src/muse/core/muse.py:455
+#: src/muse/core/muse.py:457
 msgid "This {0} contains {1} tracks."
 msgstr ""
 
-#: src/muse/core/muse.py:503
+#: src/muse/core/muse.py:505
 msgid "get_topic: all topics excluded, returning None"
 msgstr ""
 
-#: src/muse/core/muse.py:538
+#: src/muse/core/muse.py:540
 msgid "First let's hear about {0}"
 msgstr ""
 
-#: src/muse/core/muse.py:540
+#: src/muse/core/muse.py:542
 msgid "But first, let's hear about {0}."
 msgstr ""
 
-#: src/muse/core/muse.py:591
+#: src/muse/core/muse.py:593
 msgid "Unhandled topic: {0}"
 msgstr ""
 
-#: src/muse/core/muse.py:699
+#: src/muse/core/muse.py:701
 msgid " [already mentioned]"
 msgstr ""
 
-#: src/muse/core/muse.py:740 tests/unit/muse/core/test_muse_favorites_prompt.py:34
+#: src/muse/core/muse.py:742 tests/unit/muse/core/test_muse_favorites_prompt.py:34
 msgid "The listener tends to lean toward:"
 msgstr ""
 
-#: src/muse/core/muse.py:818
+#: src/muse/core/muse.py:822
 msgid "Could not load dictionary for language learning prompt: {0}"
 msgstr ""
 
-#: src/muse/core/muse.py:894
+#: src/muse/core/muse.py:898
 msgid "No translation available for language {0} topic {1}, using English"
 msgstr ""
 
-#: src/muse/core/muse.py:907
+#: src/muse/core/muse.py:911
 msgid "Failed to translate prompt for topic {0} into language {1} with error: {2}"
 msgstr ""
 
-#: src/muse/core/muse.py:918
+#: src/muse/core/muse.py:922
 msgid "No system prompt available, using default prompt"
 msgstr ""
 
-#: src/muse/core/muse.py:1011
+#: src/muse/core/muse.py:1009
 msgid "We're having some technical difficulties in accessing our source for {0}. We'll try again later"
 msgstr ""
 
-#: src/muse/core/muse.py:1030
+#: src/muse/core/muse.py:1028
 msgid "It seems our writer for {0} is unexpectedly away at the moment. Did we forget to pay his salary again?"
 msgstr ""
 
-#: src/muse/core/muse.py:1035
+#: src/muse/core/muse.py:1033
 msgid "We've found problems with all of our {0} ideas. Please try again later."
 msgstr ""
 
-#: src/muse/core/muse.py:1041
+#: src/muse/core/muse.py:1039
 msgid "Something went wrong. We'll try to fix it soon."
 msgstr ""
 
-#: src/muse/core/muse.py:1097
+#: src/muse/core/muse.py:1095
 msgid "Starting tracks:"
 msgstr ""
 
-#: src/muse/core/muse.py:1099
+#: src/muse/core/muse.py:1097
 msgid "Error getting upcoming tracks: {0}"
 msgstr ""
 
@@ -1325,28 +1341,44 @@ msgstr ""
 msgid "Invalid search query"
 msgstr ""
 
-#: src/muse/library_data/blacklist.py:242
+#: src/muse/library_data/blacklist.py:243
 msgid "[regex]"
 msgstr ""
 
-#: src/muse/library_data/blacklist.py:244
+#: src/muse/library_data/blacklist.py:245
 msgid "[no boundary]"
 msgstr ""
 
-#: src/muse/library_data/blacklist.py:246
+#: src/muse/library_data/blacklist.py:247
 msgid "[no space conversion]"
 msgstr ""
 
-#: src/muse/library_data/blacklist.py:248
+#: src/muse/library_data/blacklist.py:249
 msgid "[exception: {0}]"
 msgstr ""
 
-#: src/muse/library_data/blacklist.py:505
+#: src/muse/library_data/blacklist.py:574
 msgid "Invalid blacklist item type: {0}"
 msgstr ""
 
-#: src/muse/library_data/blacklist.py:712
+#: src/muse/library_data/blacklist.py:805
 msgid "Invalid item type in JSON blacklist import: {0}"
+msgstr ""
+
+#: src/muse/library_data/blacklist_review_store.py:37
+msgid "Suggested"
+msgstr ""
+
+#: src/muse/library_data/blacklist_review_store.py:38
+msgid "Approved"
+msgstr ""
+
+#: src/muse/library_data/blacklist_review_store.py:39
+msgid "Rejected"
+msgstr ""
+
+#: src/muse/library_data/blacklist_review_store.py:83
+msgid "Ignoring an invalid blacklist exclusion: {0}"
 msgstr ""
 
 #: src/muse/library_data/composer.py:67
@@ -2109,20 +2141,20 @@ msgstr ""
 #: src/muse/ui/audio_device_window.py:382 src/muse/ui/audio_device_window.py:391 src/muse/ui/audio_device_window.py:414
 #: src/muse/ui/audio_device_window.py:417 src/muse/ui/auth/password_admin_window.py:131
 #: src/muse/ui/auth/password_admin_window.py:544 src/muse/ui/auth/password_dialog.py:284
-#: src/muse/ui/blacklist_window.py:188 src/muse/ui/composers_window.py:305 src/muse/ui/composers_window.py:330
-#: src/muse/ui/composers_window.py:459 src/muse/ui/composers_window.py:530 src/muse/ui/composers_window.py:925
-#: src/muse/ui/configuration_window.py:1376 src/muse/ui/configuration_window.py:1379 src/muse/ui/extensions_window.py:407
-#: src/muse/ui/extensions_window.py:654 src/muse/ui/extensions_window.py:657 src/muse/ui/favorites_window.py:583
-#: src/muse/ui/forms_window.py:233 src/muse/ui/forms_window.py:256 src/muse/ui/genres_window.py:233
-#: src/muse/ui/genres_window.py:256 src/muse/ui/instruments_window.py:233 src/muse/ui/instruments_window.py:258
-#: src/muse/ui/main_window.py:708 src/muse/ui/main_window.py:1573 src/muse/ui/main_window.py:1580
-#: src/muse/ui/main_window.py:1720 src/muse/ui/main_window.py:1777 src/muse/ui/personas_window.py:447
-#: src/muse/ui/personas_window.py:541 src/muse/ui/personas_window.py:555 src/muse/ui/personas_window.py:563
-#: src/muse/ui/personas_window.py:597 src/muse/ui/playlist_window.py:315 src/muse/ui/playlist_window.py:338
-#: src/muse/ui/playlist_window.py:373 src/muse/ui/playlist_window.py:1197 src/muse/ui/playlist_window.py:1239
-#: src/muse/ui/playlist_window.py:1265 src/muse/ui/playlist_window.py:1276 src/muse/ui/playlist_window.py:1282
-#: src/muse/ui/schedules_window.py:169 src/muse/ui/track_details_window.py:527 src/muse/ui/track_details_window.py:606
-#: src/muse/ui/track_details_window.py:793 src/muse/ui/track_details_window.py:813
+#: src/muse/ui/blacklist_review_window.py:149 src/muse/ui/blacklist_window.py:188 src/muse/ui/composers_window.py:305
+#: src/muse/ui/composers_window.py:330 src/muse/ui/composers_window.py:459 src/muse/ui/composers_window.py:530
+#: src/muse/ui/composers_window.py:925 src/muse/ui/configuration_window.py:1376 src/muse/ui/configuration_window.py:1379
+#: src/muse/ui/extensions_window.py:407 src/muse/ui/extensions_window.py:654 src/muse/ui/extensions_window.py:657
+#: src/muse/ui/favorites_window.py:583 src/muse/ui/forms_window.py:233 src/muse/ui/forms_window.py:256
+#: src/muse/ui/genres_window.py:233 src/muse/ui/genres_window.py:256 src/muse/ui/instruments_window.py:233
+#: src/muse/ui/instruments_window.py:258 src/muse/ui/main_window.py:708 src/muse/ui/main_window.py:1577
+#: src/muse/ui/main_window.py:1584 src/muse/ui/main_window.py:1724 src/muse/ui/main_window.py:1781
+#: src/muse/ui/personas_window.py:447 src/muse/ui/personas_window.py:541 src/muse/ui/personas_window.py:555
+#: src/muse/ui/personas_window.py:563 src/muse/ui/personas_window.py:597 src/muse/ui/playlist_window.py:315
+#: src/muse/ui/playlist_window.py:338 src/muse/ui/playlist_window.py:373 src/muse/ui/playlist_window.py:1197
+#: src/muse/ui/playlist_window.py:1239 src/muse/ui/playlist_window.py:1265 src/muse/ui/playlist_window.py:1276
+#: src/muse/ui/playlist_window.py:1282 src/muse/ui/schedules_window.py:169 src/muse/ui/track_details_window.py:527
+#: src/muse/ui/track_details_window.py:606 src/muse/ui/track_details_window.py:793 src/muse/ui/track_details_window.py:813
 msgid "Error"
 msgstr ""
 
@@ -2342,6 +2374,78 @@ msgstr ""
 msgid "  \"{0}\" → rule \"{1}\""
 msgstr ""
 
+#: src/muse/ui/blacklist_review_window.py:46
+msgid "Blacklist Review"
+msgstr ""
+
+#: src/muse/ui/blacklist_review_window.py:59
+msgid ""
+"Wording the LLM considers harmless although the blacklist matches it. An approved pattern applies to all texts in its"
+" language. Wording under a rejected pattern stays blocked."
+msgstr ""
+
+#: src/muse/ui/blacklist_review_window.py:70 src/muse/ui/extensions_window.py:198 src/muse/ui/tts_window.py:196
+msgid "Status"
+msgstr ""
+
+#: src/muse/ui/blacklist_review_window.py:70
+msgid "Language"
+msgstr ""
+
+#: src/muse/ui/blacklist_review_window.py:70 src/muse/ui/blacklist_window.py:100
+msgid "Blacklist String"
+msgstr ""
+
+#: src/muse/ui/blacklist_review_window.py:71 src/muse/ui/blacklist_review_window.py:139
+msgid "Exclusion Pattern"
+msgstr ""
+
+#: src/muse/ui/blacklist_review_window.py:71
+msgid "Count"
+msgstr ""
+
+#: src/muse/ui/blacklist_review_window.py:71
+msgid "Item Exception"
+msgstr ""
+
+#: src/muse/ui/blacklist_review_window.py:71
+msgid "Example"
+msgstr ""
+
+#: src/muse/ui/blacklist_review_window.py:74
+msgid "The blacklist item's own exception pattern, which applies in every language."
+msgstr ""
+
+#: src/muse/ui/blacklist_review_window.py:81
+msgid "Approve"
+msgstr ""
+
+#: src/muse/ui/blacklist_review_window.py:83 src/muse/ui/extensions_window.py:95
+msgid "Reject"
+msgstr ""
+
+#: src/muse/ui/blacklist_review_window.py:85 src/muse/ui/blacklist_review_window.py:139
+msgid "Edit Pattern"
+msgstr ""
+
+#: src/muse/ui/blacklist_review_window.py:87 src/muse/ui/blacklist_window.py:505 src/muse/ui/favorites_window.py:422
+#: src/muse/ui/playlist_window.py:1176 src/muse/ui/search_window.py:426
+msgid "Remove"
+msgstr ""
+
+#: src/muse/ui/blacklist_review_window.py:89
+msgid "Refresh"
+msgstr ""
+
+#: src/muse/ui/blacklist_review_window.py:120 src/muse/ui/blacklist_window.py:520 src/muse/ui/blacklist_window.py:527
+#: src/muse/ui/blacklist_window.py:534
+msgid "Select an item first"
+msgstr ""
+
+#: src/muse/ui/blacklist_review_window.py:149
+msgid "Invalid pattern: {0}"
+msgstr ""
+
 #: src/muse/ui/blacklist_window.py:62
 msgid "New Blacklist Item"
 msgstr ""
@@ -2350,15 +2454,11 @@ msgstr ""
 msgid "Modify Blacklist Item: {0}"
 msgstr ""
 
-#: src/muse/ui/blacklist_window.py:100
-msgid "Blacklist String"
-msgstr ""
-
-#: src/muse/ui/blacklist_window.py:110 src/muse/ui/blacklist_window.py:477
+#: src/muse/ui/blacklist_window.py:110 src/muse/ui/blacklist_window.py:483
 msgid "Enabled"
 msgstr ""
 
-#: src/muse/ui/blacklist_window.py:115 src/muse/ui/blacklist_window.py:477
+#: src/muse/ui/blacklist_window.py:115 src/muse/ui/blacklist_window.py:483
 msgid "Type"
 msgstr ""
 
@@ -2450,99 +2550,98 @@ msgstr ""
 msgid "Preview"
 msgstr ""
 
-#: src/muse/ui/blacklist_window.py:419
+#: src/muse/ui/blacklist_window.py:415
+msgid "Review Exclusions"
+msgstr ""
+
+#: src/muse/ui/blacklist_window.py:417
+msgid "Review the wording the LLM considers harmless although the blacklist matches it."
+msgstr ""
+
+#: src/muse/ui/blacklist_window.py:425
 msgid "Add to blacklist"
 msgstr ""
 
-#: src/muse/ui/blacklist_window.py:422
+#: src/muse/ui/blacklist_window.py:428
 msgid "Clear items"
 msgstr ""
 
-#: src/muse/ui/blacklist_window.py:455
+#: src/muse/ui/blacklist_window.py:461
 msgid ""
 "No blacklist items found. You can add items by clicking the 'Add to blacklist' button below, or load the default "
 "blacklist."
 msgstr ""
 
-#: src/muse/ui/blacklist_window.py:458
+#: src/muse/ui/blacklist_window.py:464
 msgid "Click below to reveal blacklist concepts."
 msgstr ""
 
-#: src/muse/ui/blacklist_window.py:461
+#: src/muse/ui/blacklist_window.py:467
 msgid ""
 "Default blacklist is loaded. You can load your own blacklist by editing the existing concepts, clearing the blacklist"
 " and adding your own, or importing concepts from a file."
 msgstr ""
 
-#: src/muse/ui/blacklist_window.py:469
+#: src/muse/ui/blacklist_window.py:475
 msgid "Reveal Concepts"
 msgstr ""
 
-#: src/muse/ui/blacklist_window.py:477
+#: src/muse/ui/blacklist_window.py:483
 msgid "Item"
 msgstr ""
 
-#: src/muse/ui/blacklist_window.py:488 src/muse/ui/blacklist_window.py:760
+#: src/muse/ui/blacklist_window.py:494 src/muse/ui/blacklist_window.py:771
 msgid "Disabled"
 msgstr ""
 
-#: src/muse/ui/blacklist_window.py:496 src/muse/ui/schedules_window.py:264
+#: src/muse/ui/blacklist_window.py:502 src/muse/ui/schedules_window.py:264
 msgid "Modify"
 msgstr ""
 
-#: src/muse/ui/blacklist_window.py:499 src/muse/ui/favorites_window.py:422 src/muse/ui/playlist_window.py:1176
-#: src/muse/ui/search_window.py:426
-msgid "Remove"
-msgstr ""
-
-#: src/muse/ui/blacklist_window.py:502
+#: src/muse/ui/blacklist_window.py:508
 msgid "Toggle"
 msgstr ""
 
-#: src/muse/ui/blacklist_window.py:514 src/muse/ui/blacklist_window.py:521 src/muse/ui/blacklist_window.py:528
-msgid "Select an item first"
-msgstr ""
-
-#: src/muse/ui/blacklist_window.py:552
+#: src/muse/ui/blacklist_window.py:558
 msgid "Preview window not yet available."
 msgstr ""
 
-#: src/muse/ui/blacklist_window.py:593 src/muse/ui/blacklist_window.py:635
+#: src/muse/ui/blacklist_window.py:604 src/muse/ui/blacklist_window.py:646
 msgid "Added item to blacklist: {0}"
 msgstr ""
 
-#: src/muse/ui/blacklist_window.py:597
+#: src/muse/ui/blacklist_window.py:608
 msgid "Modified blacklist item: {0}"
 msgstr ""
 
-#: src/muse/ui/blacklist_window.py:603
+#: src/muse/ui/blacklist_window.py:614
 msgid "Remove blacklist item"
 msgstr ""
 
-#: src/muse/ui/blacklist_window.py:604
+#: src/muse/ui/blacklist_window.py:615
 msgid ""
 "Are you sure you want to remove this blacklist concept?\n"
 "\n"
 "{0}"
 msgstr ""
 
-#: src/muse/ui/blacklist_window.py:615
+#: src/muse/ui/blacklist_window.py:626
 msgid "Removed item: {0}"
 msgstr ""
 
-#: src/muse/ui/blacklist_window.py:625
+#: src/muse/ui/blacklist_window.py:636
 msgid "Warning"
 msgstr ""
 
-#: src/muse/ui/blacklist_window.py:626
+#: src/muse/ui/blacklist_window.py:637
 msgid "Please enter a string to add to the blacklist."
 msgstr ""
 
-#: src/muse/ui/blacklist_window.py:721
+#: src/muse/ui/blacklist_window.py:732
 msgid "Confirm Clear Blacklist"
 msgstr ""
 
-#: src/muse/ui/blacklist_window.py:723
+#: src/muse/ui/blacklist_window.py:734
 msgid ""
 "Are you sure you want to clear all blacklist items?\n"
 "\n"
@@ -2554,31 +2653,31 @@ msgid ""
 "Do you want to continue?"
 msgstr ""
 
-#: src/muse/ui/blacklist_window.py:739
+#: src/muse/ui/blacklist_window.py:750
 msgid "Cleared item blacklist"
 msgstr ""
 
-#: src/muse/ui/blacklist_window.py:766
+#: src/muse/ui/blacklist_window.py:777
 msgid "Item \"{0}\" is now {1}"
 msgstr ""
 
-#: src/muse/ui/blacklist_window.py:768
+#: src/muse/ui/blacklist_window.py:779
 msgid "enabled"
 msgstr ""
 
-#: src/muse/ui/blacklist_window.py:768
+#: src/muse/ui/blacklist_window.py:779
 msgid "disabled"
 msgstr ""
 
-#: src/muse/ui/blacklist_window.py:781
+#: src/muse/ui/blacklist_window.py:792
 msgid "Concepts revealed"
 msgstr ""
 
-#: src/muse/ui/blacklist_window.py:787
+#: src/muse/ui/blacklist_window.py:798
 msgid "Confirm Load Default Blacklist"
 msgstr ""
 
-#: src/muse/ui/blacklist_window.py:789
+#: src/muse/ui/blacklist_window.py:800
 msgid ""
 "Are you sure you want to load the default blacklist?\n"
 "\n"
@@ -2589,43 +2688,43 @@ msgid ""
 "Do you want to continue?"
 msgstr ""
 
-#: src/muse/ui/blacklist_window.py:803
+#: src/muse/ui/blacklist_window.py:814
 msgid "Loaded default blacklist"
 msgstr ""
 
-#: src/muse/ui/blacklist_window.py:807
+#: src/muse/ui/blacklist_window.py:818
 msgid "Error loading default blacklist"
 msgstr ""
 
-#: src/muse/ui/blacklist_window.py:814
+#: src/muse/ui/blacklist_window.py:825
 msgid "Import Blacklist"
 msgstr ""
 
-#: src/muse/ui/blacklist_window.py:830
+#: src/muse/ui/blacklist_window.py:841
 msgid "Successfully imported blacklist"
 msgstr ""
 
-#: src/muse/ui/blacklist_window.py:833 src/muse/ui/composers_window.py:930
+#: src/muse/ui/blacklist_window.py:844 src/muse/ui/composers_window.py:930
 msgid "Import Error"
 msgstr ""
 
-#: src/muse/ui/blacklist_window.py:840
+#: src/muse/ui/blacklist_window.py:851
 msgid "Export Blacklist"
 msgstr ""
 
-#: src/muse/ui/blacklist_window.py:854
+#: src/muse/ui/blacklist_window.py:865
 msgid "Successfully exported blacklist"
 msgstr ""
 
-#: src/muse/ui/blacklist_window.py:857
+#: src/muse/ui/blacklist_window.py:868
 msgid "Export Error"
 msgstr ""
 
-#: src/muse/ui/blacklist_window.py:868
+#: src/muse/ui/blacklist_window.py:879
 msgid "Blacklist mode set to: {0}"
 msgstr ""
 
-#: src/muse/ui/blacklist_window.py:875
+#: src/muse/ui/blacklist_window.py:886
 msgid "Silent removal set to: {0}"
 msgstr ""
 
@@ -3578,7 +3677,7 @@ msgid "Configuration saved successfully"
 msgstr ""
 
 #: src/muse/ui/configuration_window.py:1371 src/muse/ui/main_window.py:94 src/muse/ui/main_window.py:95
-#: src/muse/ui/main_window.py:1627
+#: src/muse/ui/main_window.py:1631
 msgid " Muse "
 msgstr ""
 
@@ -3627,10 +3726,6 @@ msgstr ""
 msgid "None"
 msgstr ""
 
-#: src/muse/ui/extensions_window.py:95
-msgid "Reject"
-msgstr ""
-
 #: src/muse/ui/extensions_window.py:99
 msgid "View Rejected"
 msgstr ""
@@ -3676,10 +3771,6 @@ msgstr ""
 msgid "Search Query"
 msgstr ""
 
-#: src/muse/ui/extensions_window.py:198 src/muse/ui/tts_window.py:196
-msgid "Status"
-msgstr ""
-
 #: src/muse/ui/extensions_window.py:201 src/muse/ui/extensions_window.py:733
 msgid "Actions"
 msgstr ""
@@ -3689,7 +3780,7 @@ msgid "N/A"
 msgstr ""
 
 #: src/muse/ui/extensions_window.py:283 src/muse/ui/favorites_window.py:410 src/muse/ui/main_window.py:393
-#: src/muse/ui/main_window.py:1509 src/muse/ui/media_controls_overlay.py:359 src/muse/ui/network_media_window.py:391
+#: src/muse/ui/main_window.py:1513 src/muse/ui/media_controls_overlay.py:359 src/muse/ui/network_media_window.py:391
 #: src/muse/ui/search_window.py:399 src/muse/ui/search_window.py:757
 msgid "Play"
 msgstr ""
@@ -4698,43 +4789,43 @@ msgstr ""
 msgid "Could not resume the artwork video: {0}"
 msgstr ""
 
-#: src/muse/ui/main_window.py:1423
+#: src/muse/ui/main_window.py:1427
 msgid "VLC plugin cache"
 msgstr ""
 
-#: src/muse/ui/main_window.py:1425
+#: src/muse/ui/main_window.py:1429
 msgid ""
 "The VLC plugin index is out of date (often after a VLC update). Updating it requires administrator permission.\n"
 "\n"
 "Start the repair tool in a separate window? It will prompt for permission there."
 msgstr ""
 
-#: src/muse/ui/main_window.py:1497
+#: src/muse/ui/main_window.py:1501
 msgid "Continue"
 msgstr ""
 
-#: src/muse/ui/main_window.py:1499 src/muse/ui/media_controls_overlay.py:359 src/muse/ui/timer_window.py:126
+#: src/muse/ui/main_window.py:1503 src/muse/ui/media_controls_overlay.py:359 src/muse/ui/timer_window.py:126
 #: src/muse/ui/timer_window.py:195
 msgid "Pause"
 msgstr ""
 
-#: src/muse/ui/main_window.py:1538
+#: src/muse/ui/main_window.py:1542
 msgid "Staged Playlist: "
 msgstr ""
 
-#: src/muse/ui/main_window.py:1573
+#: src/muse/ui/main_window.py:1577
 msgid "Track not found in library for query: "
 msgstr ""
 
-#: src/muse/ui/main_window.py:1621
+#: src/muse/ui/main_window.py:1625
 msgid "Theme switched to {0}."
 msgstr ""
 
-#: src/muse/ui/main_window.py:1629
+#: src/muse/ui/main_window.py:1633
 msgid "Debug mode toggled."
 msgstr ""
 
-#: src/muse/ui/main_window.py:1790
+#: src/muse/ui/main_window.py:1794
 msgid "Password Admin Window Error"
 msgstr ""
 

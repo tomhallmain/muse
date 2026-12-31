@@ -11,8 +11,10 @@ from extensions.wiki_opensearch_api import WikiOpenSearchAPI
 from extensions.llm import LLMResponseException
 from muse.integrations.llm_adapter import LLM
 from muse.library_data.blacklist import Blacklist, BlacklistException
+from muse.library_data.blacklist_review_store import BlacklistReviewStore
 from muse.library_data.media_track import MediaTrack
 from muse.core import content_sources
+from muse.core.blacklist_review import find_violations_after_review
 from muse.core.dj_persona import DJPersona
 from muse.core.intro_type import determine_intro_type
 from muse.core.muse_memory import muse_memory
@@ -743,19 +745,21 @@ class Muse:
         article = None
         paragraph_skipped = False
         blacklisted_words_found = set()
+        # Articles come from the Wikipedia of this language.
+        exclusions = BlacklistReviewStore.patterns_for(self.wiki_search.language_code)
         for _attempt in range(11):
             candidate = self.wiki_search.random_wiki()
             if candidate is None or not candidate.is_valid():
                 raise Exception("No valid wiki article found")
 
             # Title (and the page title itself) must never contain a violation.
-            if Blacklist.find_blacklisted_items(candidate.title):
+            if Blacklist.find_blacklisted_items(candidate.title, reviewed_exclusions=exclusions):
                 continue
 
             # Check each body paragraph independently.
             violated = []
             for i, para in enumerate(candidate.paragraphs):
-                patterns = Blacklist.find_violated_patterns(para)
+                patterns = Blacklist.find_violated_patterns(para, reviewed_exclusions=exclusions)
                 if patterns:
                     violated.append((i, patterns))
 
@@ -963,11 +967,8 @@ class Muse:
 
         generations = []
         all_violations = {}
-        violations = {
-            tag: pattern
-            for tag, pattern in Blacklist.find_blacklisted_items(text).items()
-            if tag not in blacklisted_items_in_prompt
-        }
+        violations = find_violations_after_review(
+            self.llm, text, language_code, blacklisted_items_in_prompt, interrupt_on_skip)
         attempts = 0
         while violations:
             all_violations.update(violations)
@@ -979,11 +980,8 @@ class Muse:
             if text.strip() == "":
                 raise LLMResponseException("No response text was generated!")
             generations.append(text)
-            violations = {
-                tag: pattern
-                for tag, pattern in Blacklist.find_blacklisted_items(text).items()
-                if tag not in blacklisted_items_in_prompt
-            }
+            violations = find_violations_after_review(
+                self.llm, text, language_code, blacklisted_items_in_prompt, interrupt_on_skip)
             attempts += 1
             if attempts > 2:
                 texts_str = "\n".join(generations)

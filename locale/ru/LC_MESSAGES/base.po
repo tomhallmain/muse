@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
 "POT-Creation-Date: 2026-11-24 11:56-0500\n"
-"PO-Revision-Date: 2026-12-29 21:24-0500\n"
+"PO-Revision-Date: 2026-12-30 20:39-0500\n"
 "Last-Translator: Translator Name <translator@example.com>\n"
 "Language-Team: ru Team <<EMAIL>>\n"
 "Language: ru\n"
@@ -13,7 +13,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: src/muse/ui/configuration_window.py:1371 src/muse/ui/main_window.py:94
-#: src/muse/ui/main_window.py:95 src/muse/ui/main_window.py:1627
+#: src/muse/ui/main_window.py:95 src/muse/ui/main_window.py:1631
 msgid " Muse "
 msgstr " Муза "
 
@@ -224,11 +224,11 @@ msgid ""
 "see the media overlay number for resolved output volume."
 msgstr ""
 "Базовый уровень громкости. Фактическая громкость может отличаться для "
-"каждого трека из-за нормализации; итоговый уровень показывает число "
-"поверх изображения."
+"каждого трека из-за нормализации; итоговый уровень показывает число поверх "
+"изображения."
 
 #: src/muse/ui/extensions_window.py:283 src/muse/ui/favorites_window.py:410
-#: src/muse/ui/main_window.py:393 src/muse/ui/main_window.py:1509
+#: src/muse/ui/main_window.py:393 src/muse/ui/main_window.py:1513
 #: src/muse/ui/media_controls_overlay.py:359
 #: src/muse/ui/network_media_window.py:391 src/muse/ui/search_window.py:399
 #: src/muse/ui/search_window.py:757
@@ -351,10 +351,11 @@ msgstr "Выход из приложения"
 #: src/muse/ui/audio_device_window.py:417
 #: src/muse/ui/auth/password_admin_window.py:131
 #: src/muse/ui/auth/password_admin_window.py:544
-#: src/muse/ui/auth/password_dialog.py:284 src/muse/ui/blacklist_window.py:188
-#: src/muse/ui/composers_window.py:305 src/muse/ui/composers_window.py:330
-#: src/muse/ui/composers_window.py:459 src/muse/ui/composers_window.py:530
-#: src/muse/ui/composers_window.py:925
+#: src/muse/ui/auth/password_dialog.py:284
+#: src/muse/ui/blacklist_review_window.py:149
+#: src/muse/ui/blacklist_window.py:188 src/muse/ui/composers_window.py:305
+#: src/muse/ui/composers_window.py:330 src/muse/ui/composers_window.py:459
+#: src/muse/ui/composers_window.py:530 src/muse/ui/composers_window.py:925
 #: src/muse/ui/configuration_window.py:1376
 #: src/muse/ui/configuration_window.py:1379
 #: src/muse/ui/extensions_window.py:407 src/muse/ui/extensions_window.py:654
@@ -362,11 +363,11 @@ msgstr "Выход из приложения"
 #: src/muse/ui/forms_window.py:233 src/muse/ui/forms_window.py:256
 #: src/muse/ui/genres_window.py:233 src/muse/ui/genres_window.py:256
 #: src/muse/ui/instruments_window.py:233 src/muse/ui/instruments_window.py:258
-#: src/muse/ui/main_window.py:708 src/muse/ui/main_window.py:1573
-#: src/muse/ui/main_window.py:1580 src/muse/ui/main_window.py:1720
-#: src/muse/ui/main_window.py:1777 src/muse/ui/personas_window.py:424
-#: src/muse/ui/personas_window.py:517 src/muse/ui/personas_window.py:531
-#: src/muse/ui/personas_window.py:539 src/muse/ui/personas_window.py:573
+#: src/muse/ui/main_window.py:708 src/muse/ui/main_window.py:1577
+#: src/muse/ui/main_window.py:1584 src/muse/ui/main_window.py:1724
+#: src/muse/ui/main_window.py:1781 src/muse/ui/personas_window.py:447
+#: src/muse/ui/personas_window.py:541 src/muse/ui/personas_window.py:555
+#: src/muse/ui/personas_window.py:563 src/muse/ui/personas_window.py:597
 #: src/muse/ui/playlist_window.py:315 src/muse/ui/playlist_window.py:338
 #: src/muse/ui/playlist_window.py:373 src/muse/ui/playlist_window.py:1197
 #: src/muse/ui/playlist_window.py:1239 src/muse/ui/playlist_window.py:1265
@@ -495,11 +496,11 @@ msgstr "Не удалось приостановить видео обложки
 msgid "Could not resume the artwork video: {0}"
 msgstr "Не удалось возобновить видео обложки: {0}"
 
-#: src/muse/ui/main_window.py:1423
+#: src/muse/ui/main_window.py:1427
 msgid "VLC plugin cache"
 msgstr "Кэш плагинов VLC"
 
-#: src/muse/ui/main_window.py:1425
+#: src/muse/ui/main_window.py:1429
 msgid ""
 "The VLC plugin index is out of date (often after a VLC update). Updating it requires administrator permission.\n"
 "\n"
@@ -509,32 +510,32 @@ msgstr ""
 "\n"
 "Запустить инструмент восстановления в отдельном окне? Там будет запрошен доступ."
 
-#: src/muse/ui/main_window.py:1497
+#: src/muse/ui/main_window.py:1501
 msgid "Continue"
 msgstr "Продолжить"
 
-#: src/muse/ui/main_window.py:1499 src/muse/ui/media_controls_overlay.py:359
+#: src/muse/ui/main_window.py:1503 src/muse/ui/media_controls_overlay.py:359
 #: src/muse/ui/timer_window.py:126 src/muse/ui/timer_window.py:195
 msgid "Pause"
 msgstr "Пауза"
 
-#: src/muse/ui/main_window.py:1538
+#: src/muse/ui/main_window.py:1542
 msgid "Staged Playlist: "
 msgstr "Подготовленный плейлист: "
 
-#: src/muse/ui/main_window.py:1573
+#: src/muse/ui/main_window.py:1577
 msgid "Track not found in library for query: "
 msgstr "Трек по запросу не найден в библиотеке: "
 
-#: src/muse/ui/main_window.py:1621
+#: src/muse/ui/main_window.py:1625
 msgid "Theme switched to {0}."
 msgstr "Тема переключена на {0}."
 
-#: src/muse/ui/main_window.py:1629
+#: src/muse/ui/main_window.py:1633
 msgid "Debug mode toggled."
 msgstr "Режим отладки переключён."
 
-#: src/muse/ui/main_window.py:1790
+#: src/muse/ui/main_window.py:1794
 msgid "Password Admin Window Error"
 msgstr "Ошибка окна администрирования пароля"
 
@@ -682,8 +683,8 @@ msgid ""
 "LLM call failed for instrument '{0}' with genre '{1}', falling back to "
 "simple query: {2}"
 msgstr ""
-"Вызов БЯМ не удался для инструмента '{0}' с жанром '{1}', переход к "
-"простому запросу: {2}"
+"Вызов БЯМ не удался для инструмента '{0}' с жанром '{1}', переход к простому"
+" запросу: {2}"
 
 #: src/muse/integrations/extension_manager.py:708
 msgid "Extension \"{0}\" waiting for {1} minutes"
@@ -722,8 +723,8 @@ msgid ""
 "LLM scoring of search results failed, falling back to mechanical quality "
 "only: {0}"
 msgstr ""
-"Оценка результатов поиска с помощью БЯМ не удалась, используется "
-"только механическое качество: {0}"
+"Оценка результатов поиска с помощью БЯМ не удалась, используется только "
+"механическое качество: {0}"
 
 #: src/muse/integrations/extension_manager.py:931
 msgid ""
@@ -911,27 +912,27 @@ msgstr "Ошибка при удалении исполнителя: {0}"
 msgid "Invalid search query"
 msgstr "Некорректный запрос поиска"
 
-#: src/muse/library_data/blacklist.py:242
+#: src/muse/library_data/blacklist.py:243
 msgid "[regex]"
 msgstr "[regex]"
 
-#: src/muse/library_data/blacklist.py:244
+#: src/muse/library_data/blacklist.py:245
 msgid "[no boundary]"
 msgstr "[без словесной границы]"
 
-#: src/muse/library_data/blacklist.py:246
+#: src/muse/library_data/blacklist.py:247
 msgid "[no space conversion]"
 msgstr "[без преобразования пробелов]"
 
-#: src/muse/library_data/blacklist.py:248
+#: src/muse/library_data/blacklist.py:249
 msgid "[exception: {0}]"
 msgstr "[исключение: {0}]"
 
-#: src/muse/library_data/blacklist.py:505
+#: src/muse/library_data/blacklist.py:574
 msgid "Invalid blacklist item type: {0}"
 msgstr "Недопустимый тип элемента черного списка: {0}"
 
-#: src/muse/library_data/blacklist.py:712
+#: src/muse/library_data/blacklist.py:805
 msgid "Invalid item type in JSON blacklist import: {0}"
 msgstr "Недопустимый тип элемента при импорте JSON‑чёрного списка: {0}"
 
@@ -1397,8 +1398,8 @@ msgstr "Семантический поиск недоступен без numpy:
 msgid ""
 "Discarding the search index, it was built with {0} and the model is now {1}"
 msgstr ""
-"Поисковый индекс отброшен: он был построен с помощью {0}, а модель "
-"теперь {1}"
+"Поисковый индекс отброшен: он был построен с помощью {0}, а модель теперь "
+"{1}"
 
 #: src/muse/library_data/track_embedding_store.py:185
 msgid "Dropping {0} from the search index, {1} rows against {2} entries"
@@ -1448,108 +1449,107 @@ msgstr "Ошибка при сохранении произведений ком
 #: src/muse/library_data/works_data.py:121
 msgid "Error setting matched track for work {0}: {1}"
 msgstr ""
-"Ошибка при определении соответствующего трека для произведения {0}: "
-"{1}"
+"Ошибка при определении соответствующего трека для произведения {0}: {1}"
 
-#: src/muse/core/dj_persona.py:157
+#: src/muse/core/dj_persona.py:166
 msgid "Artwork path \"{0}\" does not exist, removing it"
 msgstr "Путь к изображению \"{0}\" не существует, удаляем"
 
-#: src/muse/core/dj_persona.py:159
+#: src/muse/core/dj_persona.py:168
 msgid "No valid artwork paths found for persona \"{0}\", using default artwork"
 msgstr ""
 "Не найдено действительных путей к изображениям для персонажа \"{0}\", "
 "используется изображение по умолчанию"
 
-#: src/muse/core/dj_persona.py:193
+#: src/muse/core/dj_persona.py:202
 msgid "a man"
 msgstr "мужчина"
 
-#: src/muse/core/dj_persona.py:195
+#: src/muse/core/dj_persona.py:204
 msgid "a woman"
 msgstr "женщина"
 
-#: src/muse/core/dj_persona.py:211
+#: src/muse/core/dj_persona.py:220
 msgid "The listener last tuned in {0} {1} ago"
 msgstr "Слушатель в последний раз включал эфир {0} {1} назад"
 
-#: src/muse/core/dj_persona.py:212
+#: src/muse/core/dj_persona.py:221
 msgid "The listener last tuned in recently"
 msgstr "Слушатель недавно включал эфир"
 
-#: src/muse/core/dj_persona.py:319
+#: src/muse/core/dj_persona.py:330
 msgid "Persona already exists, skipping: {0}"
 msgstr "Персонаж уже существует, пропуск: {0}"
 
-#: src/muse/core/dj_persona.py:321
+#: src/muse/core/dj_persona.py:332
 msgid "Error loading personas: {0}"
 msgstr "Ошибка загрузки персонажей: {0}"
 
-#: src/muse/core/dj_persona.py:341
+#: src/muse/core/dj_persona.py:352
 msgid "Removing mock persona: {0}"
 msgstr "Удаление тестового персонажа: {0}"
 
-#: src/muse/core/dj_persona.py:344 src/muse/ui/personas_window.py:571
+#: src/muse/core/dj_persona.py:355 src/muse/ui/personas_window.py:595
 msgid "Error reloading personas: {0}"
 msgstr "Ошибка при перезагрузке персонажей: {0}"
 
-#: src/muse/core/dj_persona.py:410
+#: src/muse/core/dj_persona.py:421
 msgid "Mock persona not found, creating new: {0}"
 msgstr "Тестовый персонаж не найден, создаю нового: {0}"
 
-#: src/muse/core/dj_persona.py:424
+#: src/muse/core/dj_persona.py:435
 msgid "Persona not found: {0}"
 msgstr "Персонаж не найден: {0}"
 
-#: src/muse/core/dj_persona.py:460
+#: src/muse/core/dj_persona.py:471
 msgid "Successfully saved {0} personas to configuration"
 msgstr "Персонажи успешно сохранены в конфигурации: {0}"
 
-#: src/muse/core/dj_persona.py:462
+#: src/muse/core/dj_persona.py:473
 msgid "Failed to save personas to configuration"
 msgstr "Не удалось сохранить персонажей в конфигурации"
 
-#: src/muse/core/dj_persona.py:467 src/muse/ui/personas_window.py:537
+#: src/muse/core/dj_persona.py:478 src/muse/ui/personas_window.py:561
 msgid "Error saving personas to config: {0}"
 msgstr "Ошибка при сохранении персонажей в конфигурации: {0}"
 
-#: src/muse/core/dj_persona.py:474
+#: src/muse/core/dj_persona.py:485
 msgid "Added persona: {0} ({1})"
 msgstr "Персонаж добавлен: {0} ({1})"
 
-#: src/muse/core/dj_persona.py:477
+#: src/muse/core/dj_persona.py:488
 msgid "Error adding persona: {0}"
 msgstr "Ошибка при добавлении персонажа: {0}"
 
-#: src/muse/core/dj_persona.py:486
+#: src/muse/core/dj_persona.py:497
 msgid "Removed persona: {0} ({1})"
 msgstr "Персонаж удалён: {0} ({1})"
 
-#: src/muse/core/dj_persona.py:489
+#: src/muse/core/dj_persona.py:500
 msgid "Persona not found for removal: {0}"
 msgstr "Персонаж для удаления не найден: {0}"
 
-#: src/muse/core/dj_persona.py:492
+#: src/muse/core/dj_persona.py:503
 msgid "Error removing persona: {0}"
 msgstr "Ошибка при удалении персонажа: {0}"
 
-#: src/muse/core/dj_persona.py:500
+#: src/muse/core/dj_persona.py:511
 msgid "Updated persona: {0} ({1})"
 msgstr "Персонаж обновлён: {0} ({1})"
 
-#: src/muse/core/dj_persona.py:503
+#: src/muse/core/dj_persona.py:514
 msgid "Persona not found for update: {0}"
 msgstr "Персонаж для обновления не найден: {0}"
 
-#: src/muse/core/dj_persona.py:506
+#: src/muse/core/dj_persona.py:517
 msgid "Error updating persona: {0}"
 msgstr "Ошибка при обновлении персонажа: {0}"
 
-#: src/muse/core/muse.py:108
+#: src/muse/core/muse.py:110
 msgid "Detected {0} unresolved topic failure(s) from history:"
 msgstr "Обнаружены неустранённые сбои тем из истории ({0}):"
 
-#: src/muse/core/muse.py:112
+#: src/muse/core/muse.py:114
 msgid ""
 " - Topic '{0}' last failed at {1} (type={2}, consecutive_failures={3}, "
 "last_success={4})"
@@ -1557,193 +1557,192 @@ msgstr ""
 " - Тема '{0}': последний сбой {1} (тип={2}, сбоев подряд={3}, последний "
 "успех={4})"
 
-#: src/muse/core/muse.py:231
+#: src/muse/core/muse.py:233
 msgid "Starting with DJ {0} - until {1}"
 msgstr "Начинаем с диджея {0} - до {1}"
 
-#: src/muse/core/muse.py:233
+#: src/muse/core/muse.py:235
 msgid "Switching DJ to {0} from {1} - until {2}"
 msgstr "Смена диджея: с {1} на {0} - до {2}"
 
-#: src/muse/core/muse.py:252
+#: src/muse/core/muse.py:254
 msgid "Hello, I'm {0}"
 msgstr "Привет, я {0}"
 
-#: src/muse/core/muse.py:255
+#: src/muse/core/muse.py:257
 msgid "Failed to generate introduction: {0}"
 msgstr "Не удалось сгенерировать вступление: {0}"
 
-#: src/muse/core/muse.py:256
+#: src/muse/core/muse.py:258
 msgid "Traceback: {0}"
 msgstr "Трассировка: {0}"
 
-#: src/muse/core/muse.py:257 src/muse/core/muse.py:294
+#: src/muse/core/muse.py:259 src/muse/core/muse.py:296
 #: tests/unit/muse/core/test_introduction_request.py:79
 msgid "Hello, I'm your DJ"
 msgstr "Привет, у микрофона диджей."
 
-#: src/muse/core/muse.py:290
+#: src/muse/core/muse.py:292
 msgid "No persona found for voice {0}, using default voice"
 msgstr "Не найдено персонажа для голоса {0}, используется голос по умолчанию"
 
-#: src/muse/core/muse.py:297
+#: src/muse/core/muse.py:299
 msgid "Failed to change voice to {0}: {1}"
 msgstr "Не удалось изменить голос на {0}: {1}"
 
-#: src/muse/core/muse.py:300
+#: src/muse/core/muse.py:302
 msgid "Hello"
 msgstr "Привет."
 
-#: src/muse/core/muse.py:318
+#: src/muse/core/muse.py:320
 msgid "tonight"
 msgstr "сегодня вечером"
 
-#: src/muse/core/muse.py:318
+#: src/muse/core/muse.py:320
 msgid "today"
 msgstr "сегодня"
 
-#: src/muse/core/muse.py:320
+#: src/muse/core/muse.py:322
 msgid "The scheduled shutdown time has arrived. That's it for {0}."
 msgstr "Наступило запланированное время выключения. На этом {0} всё."
 
-#: src/muse/core/muse.py:324
+#: src/muse/core/muse.py:326
 msgid "I'll be on again tomorrow."
 msgstr "Я вернусь завтра."
 
-#: src/muse/core/muse.py:326
+#: src/muse/core/muse.py:328
 msgid "Tomorrow you'll hear from {0}."
 msgstr "Завтра в эфире {0}."
 
-#: src/muse/core/muse.py:330
+#: src/muse/core/muse.py:332
 msgid "The next time I'll be on is next week, at the same time."
 msgstr "В следующий раз я выйду в эфир на следующей неделе, в то же время."
 
-#: src/muse/core/muse.py:332
+#: src/muse/core/muse.py:334
 msgid "I'll be on again this coming {0}."
 msgstr "Следующий эфир: {0}."
 
-#: src/muse/core/muse.py:343
+#: src/muse/core/muse.py:345
 msgid "Good morning"
 msgstr "Доброе утро"
 
-#: src/muse/core/muse.py:345
+#: src/muse/core/muse.py:347
 msgid "Good day"
 msgstr "Добрый день"
 
-#: src/muse/core/muse.py:347
+#: src/muse/core/muse.py:349
 msgid "Good afternoon"
 msgstr "Добрый день"
 
-#: src/muse/core/muse.py:349
+#: src/muse/core/muse.py:351
 msgid "Good evening"
 msgstr "Добрый вечер"
 
-#: src/muse/core/muse.py:364
+#: src/muse/core/muse.py:366
 msgid "That was \"{0}\" in \"{1}\""
 msgstr "Это было «{0}» в «{1}»"
 
-#: src/muse/core/muse.py:366 src/muse/core/muse.py:412
+#: src/muse/core/muse.py:368 src/muse/core/muse.py:414
 msgid " by \"{0}\"."
 msgstr " в исполнении «{0}»."
 
-#: src/muse/core/muse.py:371
+#: src/muse/core/muse.py:373
 msgid "That was a new track. How'd you like that?"
 msgstr "Это была новая песня. Ну как?"
 
-#: src/muse/core/muse.py:373
+#: src/muse/core/muse.py:375
 msgid "That was a new one. How'd you like it?"
 msgstr "Это было что-то новенькое. Ну как?"
 
-#: src/muse/core/muse.py:408
+#: src/muse/core/muse.py:410
 msgid "To start, we'll be playing: \"{0}\" from \"{1}\""
 msgstr "Для начала прозвучит: «{0}» из «{1}»."
 
-#: src/muse/core/muse.py:410
+#: src/muse/core/muse.py:412
 msgid "Next up, we'll be playing: \"{0}\" from \"{1}\""
 msgstr "Далее прозвучит: «{0}» из «{1}»"
 
-#: src/muse/core/muse.py:417
+#: src/muse/core/muse.py:419
 msgid "This one is a new track."
 msgstr "Это новый трек."
 
-#: src/muse/core/muse.py:429
+#: src/muse/core/muse.py:431
 msgid "After that short interlude, we're back to our {0} shuffle."
 msgstr ""
-"После этого короткого перерыва мы возвращаемся к нашему перемешиванию: "
-"{0}."
+"После этого короткого перерыва мы возвращаемся к нашему перемешиванию: {0}."
 
-#: src/muse/core/muse.py:432
+#: src/muse/core/muse.py:434
 msgid "We've been listening to a group of tracks from the {0} {1}"
 msgstr "Мы слушали группу треков: {0} {1}"
 
-#: src/muse/core/muse.py:442
+#: src/muse/core/muse.py:444
 msgid "We're listening to a group of tracks from the {0} {1}."
 msgstr "Мы слушаем группу треков: {0} {1}."
 
-#: src/muse/core/muse.py:445
+#: src/muse/core/muse.py:447
 msgid "We're going to start a new group of tracks from the {0} {1}."
 msgstr "Мы начинаем новую группу треков: {0} {1}."
 
-#: src/muse/core/muse.py:452
+#: src/muse/core/muse.py:454
 msgid "This {0} has {1} tracks in total."
 msgstr "Этот {0} содержит в общей сложности {1} треков."
 
-#: src/muse/core/muse.py:453
+#: src/muse/core/muse.py:455
 msgid "There are {0} tracks in this {1}."
 msgstr "В этом {1} есть {0} треков."
 
-#: src/muse/core/muse.py:454
+#: src/muse/core/muse.py:456
 msgid "We've got {0} tracks from this {1} coming up."
 msgstr "Впереди у нас {0} треков из этого {1}."
 
-#: src/muse/core/muse.py:455
+#: src/muse/core/muse.py:457
 msgid "This {0} contains {1} tracks."
 msgstr "Количество треков в этом {0}: {1}."
 
-#: src/muse/core/muse.py:503
+#: src/muse/core/muse.py:505
 msgid "get_topic: all topics excluded, returning None"
 msgstr "get_topic: все темы исключены, возвращаем None"
 
-#: src/muse/core/muse.py:538
+#: src/muse/core/muse.py:540
 msgid "First let's hear about {0}"
 msgstr "Сначала немного о {0}"
 
-#: src/muse/core/muse.py:540
+#: src/muse/core/muse.py:542
 msgid "But first, let's hear about {0}."
 msgstr "Но сначала немного о {0}."
 
-#: src/muse/core/muse.py:591
+#: src/muse/core/muse.py:593
 msgid "Unhandled topic: {0}"
 msgstr "Необработанная тема: {0}"
 
-#: src/muse/core/muse.py:699
+#: src/muse/core/muse.py:701
 msgid " [already mentioned]"
 msgstr " [уже упоминалось]"
 
-#: src/muse/core/muse.py:740
+#: src/muse/core/muse.py:742
 #: tests/unit/muse/core/test_muse_favorites_prompt.py:34
 msgid "The listener tends to lean toward:"
 msgstr "Слушатель склонен к:"
 
-#: src/muse/core/muse.py:818
+#: src/muse/core/muse.py:822
 msgid "Could not load dictionary for language learning prompt: {0}"
 msgstr "Не удалось загрузить словарь для запроса на изучение языка: {0}"
 
-#: src/muse/core/muse.py:894
+#: src/muse/core/muse.py:898
 msgid "No translation available for language {0} topic {1}, using English"
 msgstr ""
 "Нет доступного перевода для языка {0} темы {1}, используется английский"
 
-#: src/muse/core/muse.py:907
+#: src/muse/core/muse.py:911
 msgid ""
 "Failed to translate prompt for topic {0} into language {1} with error: {2}"
 msgstr "Не удалось перевести запрос для темы {0} на язык {1} с ошибкой: {2}"
 
-#: src/muse/core/muse.py:918
+#: src/muse/core/muse.py:922
 msgid "No system prompt available, using default prompt"
 msgstr "Системный запрос недоступен, используется запрос по умолчанию"
 
-#: src/muse/core/muse.py:998
+#: src/muse/core/muse.py:1009
 msgid ""
 "We're having some technical difficulties in accessing our source for {0}. "
 "We'll try again later"
@@ -1751,7 +1750,7 @@ msgstr ""
 "У нас возникли технические проблемы с доступом к источнику {0}. Попробуем "
 "позже."
 
-#: src/muse/core/muse.py:1017
+#: src/muse/core/muse.py:1028
 msgid ""
 "It seems our writer for {0} is unexpectedly away at the moment. Did we "
 "forget to pay his salary again?"
@@ -1759,22 +1758,21 @@ msgstr ""
 "Похоже, наш автор для {0} неожиданно отсутствует в данный момент. Мы снова "
 "забыли выплатить ему зарплату?"
 
-#: src/muse/core/muse.py:1022
+#: src/muse/core/muse.py:1033
 msgid ""
 "We've found problems with all of our {0} ideas. Please try again later."
 msgstr ""
-"Мы обнаружили проблемы со всеми нашими идеями для {0}. Попробуем "
-"позже."
+"Мы обнаружили проблемы со всеми нашими идеями для {0}. Попробуем позже."
 
-#: src/muse/core/muse.py:1028
+#: src/muse/core/muse.py:1039
 msgid "Something went wrong. We'll try to fix it soon."
 msgstr "Что-то пошло не так. Мы постараемся исправить это в ближайшее время."
 
-#: src/muse/core/muse.py:1084
+#: src/muse/core/muse.py:1095
 msgid "Starting tracks:"
 msgstr "Начальные треки:"
 
-#: src/muse/core/muse.py:1086
+#: src/muse/core/muse.py:1097
 msgid "Error getting upcoming tracks: {0}"
 msgstr "Ошибка при получении предстоящих треков: {0}"
 
@@ -1926,8 +1924,8 @@ msgstr "Не удалось упорядочить по близости, сох
 msgid ""
 "Could not find the end of the playing group, keeping the existing order: {0}"
 msgstr ""
-"Не удалось найти конец воспроизводимой группы, сохраняется текущий "
-"порядок: {0}"
+"Не удалось найти конец воспроизводимой группы, сохраняется текущий порядок: "
+"{0}"
 
 #: src/muse/core/playlist.py:758
 msgid "Could not read the upcoming group values: {0}"
@@ -2054,7 +2052,11 @@ msgid ""
 "{0}\n"
 "SCHEDULED SHUTDOWN: {1}\n"
 "{2}\n"
-msgstr "\n{0}\nЗАПЛАНИРОВАННОЕ ВЫКЛЮЧЕНИЕ: {1}\n{2}\n"
+msgstr ""
+"\n"
+"{0}\n"
+"ЗАПЛАНИРОВАННОЕ ВЫКЛЮЧЕНИЕ: {1}\n"
+"{2}\n"
 
 #: src/muse/core/run.py:150
 msgid ""
@@ -2123,8 +2125,8 @@ msgstr ""
 #: src/muse/core/track_affinity.py:262
 msgid "Could not read the playlist descriptor, leaving saturation off: {0}"
 msgstr ""
-"Не удалось прочитать дескриптор плейлиста, насыщение остаётся "
-"выключенным: {0}"
+"Не удалось прочитать дескриптор плейлиста, насыщение остаётся выключенным: "
+"{0}"
 
 #: src/muse/core/track_affinity.py:314
 msgid "Could not record listening time: {0}"
@@ -2320,8 +2322,7 @@ msgstr "Не удалось удалить временный файл выво�
 #: src/muse/tts/text_cleaner_ruleset.py:459
 msgid "No replacement found for locale {0}, using default locale {1}"
 msgstr ""
-"Не найдена замена для локали {0}, будет использована локаль по "
-"умолчанию {1}"
+"Не найдена замена для локали {0}, будет использована локаль по умолчанию {1}"
 
 #: src/muse/tts/text_cleaner_ruleset.py:531
 msgid "Failed to load English detection words from {0}: {1}"
@@ -2533,9 +2534,9 @@ msgstr "Новая заметка"
 #: src/muse/ui/forms_window.py:196 src/muse/ui/forms_window.py:213
 #: src/muse/ui/genres_window.py:196 src/muse/ui/genres_window.py:213
 #: src/muse/ui/instruments_window.py:196 src/muse/ui/instruments_window.py:213
-#: src/muse/ui/personas_window.py:436 src/muse/ui/personas_window.py:445
-#: src/muse/ui/personas_window.py:454 src/muse/ui/personas_window.py:463
-#: src/muse/ui/personas_window.py:497 src/muse/ui/track_details_window.py:479
+#: src/muse/ui/personas_window.py:459 src/muse/ui/personas_window.py:468
+#: src/muse/ui/personas_window.py:477 src/muse/ui/personas_window.py:486
+#: src/muse/ui/personas_window.py:521 src/muse/ui/track_details_window.py:479
 #: src/muse/ui/track_details_window.py:503
 msgid "Validation Error"
 msgstr "Ошибка проверки"
@@ -2753,15 +2754,16 @@ msgstr "Новый элемент чёрного списка"
 msgid "Modify Blacklist Item: {0}"
 msgstr "Изменить элемент чёрного списка: {0}"
 
+#: src/muse/ui/blacklist_review_window.py:70
 #: src/muse/ui/blacklist_window.py:100
 msgid "Blacklist String"
 msgstr "Строка черного списка"
 
-#: src/muse/ui/blacklist_window.py:110 src/muse/ui/blacklist_window.py:477
+#: src/muse/ui/blacklist_window.py:110 src/muse/ui/blacklist_window.py:483
 msgid "Enabled"
 msgstr "Включено"
 
-#: src/muse/ui/blacklist_window.py:115 src/muse/ui/blacklist_window.py:477
+#: src/muse/ui/blacklist_window.py:115 src/muse/ui/blacklist_window.py:483
 msgid "Type"
 msgstr "Тип"
 
@@ -2789,8 +2791,8 @@ msgstr "Преобразование пробелов в необязатель�
 #: src/muse/ui/blacklist_window.py:148
 msgid "Exception Pattern (optional regex to unfilter tags)"
 msgstr ""
-"Шаблон исключений (необязательное регулярное выражение, чтобы не "
-"фильтровать теги)"
+"Шаблон исключений (необязательное регулярное выражение, чтобы не фильтровать"
+" теги)"
 
 #: src/muse/ui/blacklist_window.py:165
 msgid "Done"
@@ -2818,12 +2820,9 @@ msgid ""
 "\n"
 "If you are young, not sure, or even an adult, click the close button on this window now and do something fun instead."
 msgstr ""
-"ПРЕДУПРЕЖДЕНИЕ: Вы уверены, что хотите раскрыть концепции «черного "
-"списка»? Эти понятия являются вредными или оскорбительными и НАНЕСУТ "
-"вам серьезный психологический вред. Ни при каких обстоятельствах не "
-"раскрывайте эти понятия несовершеннолетним.\n\nЕсли вы молоды, не "
-"уверены или даже взрослы, нажмите кнопку закрытия этого окна и "
-"займитесь чем-нибудь интересным."
+"ПРЕДУПРЕЖДЕНИЕ: Вы уверены, что хотите раскрыть концепции «черного списка»? Эти понятия являются вредными или оскорбительными и НАНЕСУТ вам серьезный психологический вред. Ни при каких обстоятельствах не раскрывайте эти понятия несовершеннолетним.\n"
+"\n"
+"Если вы молоды, не уверены или даже взрослы, нажмите кнопку закрытия этого окна и займитесь чем-нибудь интересным."
 
 #: src/muse/ui/blacklist_window.py:373
 msgid "Global Settings:"
@@ -2866,15 +2865,15 @@ msgstr "Загрузить по умолчанию"
 msgid "Preview"
 msgstr "Предварительный просмотр"
 
-#: src/muse/ui/blacklist_window.py:419
+#: src/muse/ui/blacklist_window.py:425
 msgid "Add to blacklist"
 msgstr "Добавить в черный список"
 
-#: src/muse/ui/blacklist_window.py:422
+#: src/muse/ui/blacklist_window.py:428
 msgid "Clear items"
 msgstr "Очистить элементы"
 
-#: src/muse/ui/blacklist_window.py:455
+#: src/muse/ui/blacklist_window.py:461
 msgid ""
 "No blacklist items found. You can add items by clicking the 'Add to "
 "blacklist' button below, or load the default blacklist."
@@ -2883,11 +2882,11 @@ msgstr ""
 "кнопку «Добавить в черный список» ниже, или загрузить черный список по "
 "умолчанию."
 
-#: src/muse/ui/blacklist_window.py:458
+#: src/muse/ui/blacklist_window.py:464
 msgid "Click below to reveal blacklist concepts."
 msgstr "Нажмите ниже, чтобы показать понятия чёрного списка."
 
-#: src/muse/ui/blacklist_window.py:461
+#: src/muse/ui/blacklist_window.py:467
 msgid ""
 "Default blacklist is loaded. You can load your own blacklist by editing the "
 "existing concepts, clearing the blacklist and adding your own, or importing "
@@ -2897,76 +2896,81 @@ msgstr ""
 "список: отредактировать существующие понятия, очистить список и добавить "
 "свои или импортировать понятия из файла."
 
-#: src/muse/ui/blacklist_window.py:469
+#: src/muse/ui/blacklist_window.py:475
 msgid "Reveal Concepts"
 msgstr "Показать понятия"
 
-#: src/muse/ui/blacklist_window.py:477
+#: src/muse/ui/blacklist_window.py:483
 msgid "Item"
 msgstr "Элемент"
 
-#: src/muse/ui/blacklist_window.py:488 src/muse/ui/blacklist_window.py:760
+#: src/muse/ui/blacklist_window.py:494 src/muse/ui/blacklist_window.py:771
 msgid "Disabled"
 msgstr "Не включено"
 
-#: src/muse/ui/blacklist_window.py:496 src/muse/ui/schedules_window.py:264
+#: src/muse/ui/blacklist_window.py:502 src/muse/ui/schedules_window.py:264
 msgid "Modify"
 msgstr "Изменить"
 
-#: src/muse/ui/blacklist_window.py:499 src/muse/ui/favorites_window.py:422
+#: src/muse/ui/blacklist_review_window.py:87
+#: src/muse/ui/blacklist_window.py:505 src/muse/ui/favorites_window.py:422
 #: src/muse/ui/playlist_window.py:1176 src/muse/ui/search_window.py:426
 msgid "Remove"
 msgstr "Удалить"
 
-#: src/muse/ui/blacklist_window.py:502
+#: src/muse/ui/blacklist_window.py:508
 msgid "Toggle"
 msgstr "Переключить"
 
-#: src/muse/ui/blacklist_window.py:514 src/muse/ui/blacklist_window.py:521
-#: src/muse/ui/blacklist_window.py:528
+#: src/muse/ui/blacklist_review_window.py:120
+#: src/muse/ui/blacklist_window.py:520 src/muse/ui/blacklist_window.py:527
+#: src/muse/ui/blacklist_window.py:534
 msgid "Select an item first"
 msgstr "Выберите элемент сначала"
 
-#: src/muse/ui/blacklist_window.py:552
+#: src/muse/ui/blacklist_window.py:558
 msgid "Preview window not yet available."
 msgstr "Окно предварительного просмотра пока недоступно."
 
-#: src/muse/ui/blacklist_window.py:593 src/muse/ui/blacklist_window.py:635
+#: src/muse/ui/blacklist_window.py:604 src/muse/ui/blacklist_window.py:646
 msgid "Added item to blacklist: {0}"
 msgstr "Добавлен элемент в черный список: {0}"
 
-#: src/muse/ui/blacklist_window.py:597
+#: src/muse/ui/blacklist_window.py:608
 msgid "Modified blacklist item: {0}"
 msgstr "Изменён элемент чёрного списка: {0}"
 
-#: src/muse/ui/blacklist_window.py:603
+#: src/muse/ui/blacklist_window.py:614
 msgid "Remove blacklist item"
 msgstr "Удалить элемент из чёрного списка"
 
-#: src/muse/ui/blacklist_window.py:604
+#: src/muse/ui/blacklist_window.py:615
 msgid ""
 "Are you sure you want to remove this blacklist concept?\n"
 "\n"
 "{0}"
-msgstr "Вы уверены, что хотите удалить это понятие из чёрного списка?\n\n{0}"
+msgstr ""
+"Вы уверены, что хотите удалить это понятие из чёрного списка?\n"
+"\n"
+"{0}"
 
-#: src/muse/ui/blacklist_window.py:615
+#: src/muse/ui/blacklist_window.py:626
 msgid "Removed item: {0}"
 msgstr "Удалён элемент: {0}"
 
-#: src/muse/ui/blacklist_window.py:625
+#: src/muse/ui/blacklist_window.py:636
 msgid "Warning"
 msgstr "Внимание"
 
-#: src/muse/ui/blacklist_window.py:626
+#: src/muse/ui/blacklist_window.py:637
 msgid "Please enter a string to add to the blacklist."
 msgstr "Введите строку для добавления в черный список."
 
-#: src/muse/ui/blacklist_window.py:721
+#: src/muse/ui/blacklist_window.py:732
 msgid "Confirm Clear Blacklist"
 msgstr "Подтвердите очистку черного списка"
 
-#: src/muse/ui/blacklist_window.py:723
+#: src/muse/ui/blacklist_window.py:734
 msgid ""
 "Are you sure you want to clear all blacklist items?\n"
 "\n"
@@ -2986,31 +2990,31 @@ msgstr ""
 "\n"
 "Вы хотите продолжить?"
 
-#: src/muse/ui/blacklist_window.py:739
+#: src/muse/ui/blacklist_window.py:750
 msgid "Cleared item blacklist"
 msgstr "Чёрный список очищен"
 
-#: src/muse/ui/blacklist_window.py:766
+#: src/muse/ui/blacklist_window.py:777
 msgid "Item \"{0}\" is now {1}"
 msgstr "Элемент «{0}» теперь {1}"
 
-#: src/muse/ui/blacklist_window.py:768
+#: src/muse/ui/blacklist_window.py:779
 msgid "enabled"
 msgstr "включено"
 
-#: src/muse/ui/blacklist_window.py:768
+#: src/muse/ui/blacklist_window.py:779
 msgid "disabled"
 msgstr "отключено"
 
-#: src/muse/ui/blacklist_window.py:781
+#: src/muse/ui/blacklist_window.py:792
 msgid "Concepts revealed"
 msgstr "Понятия показаны"
 
-#: src/muse/ui/blacklist_window.py:787
+#: src/muse/ui/blacklist_window.py:798
 msgid "Confirm Load Default Blacklist"
 msgstr "Подтверждение загрузки черного списка по умолчанию"
 
-#: src/muse/ui/blacklist_window.py:789
+#: src/muse/ui/blacklist_window.py:800
 msgid ""
 "Are you sure you want to load the default blacklist?\n"
 "\n"
@@ -3028,43 +3032,43 @@ msgstr ""
 "\n"
 "Вы хотите продолжить?"
 
-#: src/muse/ui/blacklist_window.py:803
+#: src/muse/ui/blacklist_window.py:814
 msgid "Loaded default blacklist"
 msgstr "Чёрный список по умолчанию загружен"
 
-#: src/muse/ui/blacklist_window.py:807
+#: src/muse/ui/blacklist_window.py:818
 msgid "Error loading default blacklist"
 msgstr "Ошибка при загрузке черного списка по умолчанию"
 
-#: src/muse/ui/blacklist_window.py:814
+#: src/muse/ui/blacklist_window.py:825
 msgid "Import Blacklist"
 msgstr "Импорт черного списка"
 
-#: src/muse/ui/blacklist_window.py:830
+#: src/muse/ui/blacklist_window.py:841
 msgid "Successfully imported blacklist"
 msgstr "Чёрный список успешно импортирован"
 
-#: src/muse/ui/blacklist_window.py:833 src/muse/ui/composers_window.py:930
+#: src/muse/ui/blacklist_window.py:844 src/muse/ui/composers_window.py:930
 msgid "Import Error"
 msgstr "Ошибка импорта"
 
-#: src/muse/ui/blacklist_window.py:840
+#: src/muse/ui/blacklist_window.py:851
 msgid "Export Blacklist"
 msgstr "Экспорт черного списка"
 
-#: src/muse/ui/blacklist_window.py:854
+#: src/muse/ui/blacklist_window.py:865
 msgid "Successfully exported blacklist"
 msgstr "Чёрный список успешно экспортирован"
 
-#: src/muse/ui/blacklist_window.py:857
+#: src/muse/ui/blacklist_window.py:868
 msgid "Export Error"
 msgstr "Ошибка экспорта"
 
-#: src/muse/ui/blacklist_window.py:868
+#: src/muse/ui/blacklist_window.py:879
 msgid "Blacklist mode set to: {0}"
 msgstr "Режим черного списка установлен на: {0}"
 
-#: src/muse/ui/blacklist_window.py:875
+#: src/muse/ui/blacklist_window.py:886
 msgid "Silent removal set to: {0}"
 msgstr "Удаление без уведомления: {0}"
 
@@ -3235,7 +3239,7 @@ msgstr "Настройки синтеза речи"
 msgid "Save Configuration"
 msgstr "Сохранить конфигурацию"
 
-#: src/muse/ui/configuration_window.py:129 src/muse/ui/personas_window.py:332
+#: src/muse/ui/configuration_window.py:129 src/muse/ui/personas_window.py:348
 msgid "English"
 msgstr "Английский"
 
@@ -3921,6 +3925,7 @@ msgstr "Ожидающее расширение"
 msgid "None"
 msgstr "Нет"
 
+#: src/muse/ui/blacklist_review_window.py:83
 #: src/muse/ui/extensions_window.py:95
 msgid "Reject"
 msgstr "Отклонить"
@@ -3966,6 +3971,7 @@ msgstr "Атрибут"
 msgid "Search Query"
 msgstr "Поисковый запрос"
 
+#: src/muse/ui/blacklist_review_window.py:70
 #: src/muse/ui/extensions_window.py:198 src/muse/ui/tts_window.py:196
 msgid "Status"
 msgstr "Статус"
@@ -4004,7 +4010,7 @@ msgid "Are you sure you want to clear all extension history?"
 msgstr "Вы уверены, что хотите очистить всю историю расширений?"
 
 #: src/muse/ui/extensions_window.py:367 src/muse/ui/extensions_window.py:786
-#: src/muse/ui/personas_window.py:407 src/muse/ui/track_details_window.py:712
+#: src/muse/ui/personas_window.py:430 src/muse/ui/track_details_window.py:712
 #: src/muse/ui/track_details_window.py:736
 msgid "Confirm Delete"
 msgstr "Подтвердить удаление"
@@ -4126,9 +4132,9 @@ msgid ""
 "Genre folders auto-filing is allowed to use. Leave empty to let it use every"
 " Title-Case folder it finds."
 msgstr ""
-"Папки жанров, которые может использовать автоматическое размещение. "
-"Оставьте поле пустым, чтобы разрешить все найденные папки, названия "
-"которых пишутся с заглавных букв."
+"Папки жанров, которые может использовать автоматическое размещение. Оставьте"
+" поле пустым, чтобы разрешить все найденные папки, названия которых пишутся "
+"с заглавных букв."
 
 #: src/muse/ui/extensions_window.py:591
 msgid "Genre folder name"
@@ -4231,8 +4237,7 @@ msgstr "Трек не найден для избранного {0}"
 #: src/muse/ui/favorites_window.py:568
 msgid "No valid play query could be generated for this favorite"
 msgstr ""
-"Не удалось создать корректный запрос воспроизведения для этого "
-"избранного."
+"Не удалось создать корректный запрос воспроизведения для этого избранного."
 
 #: src/muse/ui/favorites_window.py:581
 msgid "Error playing favorite: {0}"
@@ -4661,8 +4666,8 @@ msgid ""
 "Effective output volume after track normalization. Sidebar/overlay slider "
 "sets base volume."
 msgstr ""
-"Итоговая громкость после нормализации трека. Ползунок на боковой "
-"панели или поверх изображения задаёт базовую громкость."
+"Итоговая громкость после нормализации трека. Ползунок на боковой панели или "
+"поверх изображения задаёт базовую громкость."
 
 #: src/muse/ui/media_controls_overlay.py:234
 msgid "LIVE"
@@ -4751,9 +4756,8 @@ msgid ""
 "Match criteria: switch to the station when its title matches.\n"
 "Discover new tracks: suggest titles new to you, without switching."
 msgstr ""
-"Критерии совпадения: переключиться на станцию, когда совпадает название "
-"звучащего трека.\nНаходить новые треки: предлагать незнакомые вам "
-"названия, без переключения."
+"Критерии совпадения: переключиться на станцию, когда совпадает название звучащего трека.\n"
+"Находить новые треки: предлагать незнакомые вам названия, без переключения."
 
 #: src/muse/ui/network_media_window.py:208
 msgid "Classical station:"
@@ -4818,7 +4822,8 @@ msgstr "Перезапустить фоновые потоки опроса по
 #: src/muse/ui/network_media_window.py:286
 msgid ""
 "Allow every suggestion marked \"Don't Suggest Again\" to be suggested again"
-msgstr "Разрешить повторно предлагать всё, что помечено «Больше не предлагать»"
+msgstr ""
+"Разрешить повторно предлагать всё, что помечено «Больше не предлагать»"
 
 #: src/muse/ui/network_media_window.py:296
 msgid "Watch-list"
@@ -5002,23 +5007,23 @@ msgstr "Пол:"
 msgid "Tone:"
 msgstr "Тон:"
 
-#: src/muse/ui/personas_window.py:179
+#: src/muse/ui/personas_window.py:195
 msgid "Language:"
 msgstr "Язык:"
 
-#: src/muse/ui/personas_window.py:185
+#: src/muse/ui/personas_window.py:201
 msgid "Language Code:"
 msgstr "Код языка:"
 
-#: src/muse/ui/personas_window.py:192
+#: src/muse/ui/personas_window.py:208
 msgid "Can Teach Languages:"
 msgstr "Может обучать языкам:"
 
-#: src/muse/ui/personas_window.py:196
+#: src/muse/ui/personas_window.py:212
 msgid "* (any) or comma-separated codes, e.g. fr,es"
 msgstr "* (любой) или коды через запятую, напр. fr,es"
 
-#: src/muse/ui/personas_window.py:200
+#: src/muse/ui/personas_window.py:216
 msgid ""
 "Which of the listener's current \"Language Learning\" languages (see "
 "Configuration) this persona is allowed to teach. A persona listing more than"
@@ -5028,11 +5033,11 @@ msgstr ""
 "«Конфигурация») может преподавать этот персонаж. Персонаж с несколькими "
 "кодами чередует их. «*» разрешает любой."
 
-#: src/muse/ui/personas_window.py:211
+#: src/muse/ui/personas_window.py:227
 msgid "Characteristics:"
 msgstr "Характеристики:"
 
-#: src/muse/ui/personas_window.py:216
+#: src/muse/ui/personas_window.py:232
 msgid ""
 "Enter one characteristic per line. These describe the persona's personality "
 "and expertise."
@@ -5040,73 +5045,73 @@ msgstr ""
 "Введите по одной характеристике в строку. Они описывают личность и опыт "
 "персонажа."
 
-#: src/muse/ui/personas_window.py:224
+#: src/muse/ui/personas_window.py:240
 msgid "System Prompt:"
 msgstr "Системный запрос:"
 
-#: src/muse/ui/personas_window.py:229
+#: src/muse/ui/personas_window.py:245
 msgid ""
 "Enter the system prompt that defines how this persona should behave and "
 "speak."
 msgstr ""
-"Введите системный запрос, который определяет, как этот персонаж "
-"должен вести себя и говорить."
+"Введите системный запрос, который определяет, как этот персонаж должен вести"
+" себя и говорить."
 
-#: src/muse/ui/personas_window.py:240
+#: src/muse/ui/personas_window.py:256
 msgid ""
 "Optional: replace the shared prompt text for a specific topic, for this "
 "persona only. Topics with no override use the normal "
 "prompts/<language>/<topic>.txt file."
 msgstr ""
-"Необязательно: заменить общий текст запроса для конкретной темы "
-"только для этого персонажа. Темы без переопределения используют "
-"обычный файл prompts/<language>/<topic>.txt."
+"Необязательно: заменить общий текст запроса для конкретной темы только для "
+"этого персонажа. Темы без переопределения используют обычный файл "
+"prompts/<language>/<topic>.txt."
 
-#: src/muse/ui/personas_window.py:251
+#: src/muse/ui/personas_window.py:267
 msgid "Topic:"
 msgstr "Тема:"
 
-#: src/muse/ui/personas_window.py:265
+#: src/muse/ui/personas_window.py:281
 msgid "Set Override for Topic"
 msgstr "Задать переопределение для темы"
 
-#: src/muse/ui/personas_window.py:268
+#: src/muse/ui/personas_window.py:284
 msgid "Clear Override for Topic"
 msgstr "Сбросить переопределение для темы"
 
-#: src/muse/ui/personas_window.py:273
+#: src/muse/ui/personas_window.py:289
 msgid "Topics with an override set:"
 msgstr "Темы с заданным переопределением:"
 
-#: src/muse/ui/personas_window.py:327
+#: src/muse/ui/personas_window.py:343
 msgid "Error updating language name from code: {0}"
 msgstr "Ошибка при обновлении названия языка из кода: {0}"
 
-#: src/muse/ui/personas_window.py:330
+#: src/muse/ui/personas_window.py:346
 msgid "New Persona"
 msgstr "Новый персонаж"
 
-#: src/muse/ui/personas_window.py:331
+#: src/muse/ui/personas_window.py:347
 msgid "friendly and engaging"
 msgstr "дружелюбный и привлекательный"
 
-#: src/muse/ui/personas_window.py:344
+#: src/muse/ui/personas_window.py:361
 msgid "music enthusiast"
 msgstr "меломан"
 
-#: src/muse/ui/personas_window.py:345
+#: src/muse/ui/personas_window.py:362
 msgid "knowledgeable about various genres"
 msgstr "разбирающийся в различных жанрах"
 
-#: src/muse/ui/personas_window.py:346
+#: src/muse/ui/personas_window.py:363
 msgid "engaging storyteller"
 msgstr "увлекательный рассказчик"
 
-#: src/muse/ui/personas_window.py:347
+#: src/muse/ui/personas_window.py:364
 msgid "passionate about sharing music"
 msgstr "страстно любящий делиться музыкой"
 
-#: src/muse/ui/personas_window.py:351
+#: src/muse/ui/personas_window.py:368
 msgid ""
 "You are a knowledgeable and engaging DJ with a passion for music. Your "
 "speaking style is friendly and engaging, with a talent for connecting with "
@@ -5126,75 +5131,75 @@ msgstr ""
 "способ заставить слушателей почувствовать, что они вместе с вами открывают "
 "для себя что-то замечательное."
 
-#: src/muse/ui/personas_window.py:389 src/muse/ui/personas_window.py:400
+#: src/muse/ui/personas_window.py:412 src/muse/ui/personas_window.py:423
 msgid "No Selection"
 msgstr "Без выбора"
 
-#: src/muse/ui/personas_window.py:390
+#: src/muse/ui/personas_window.py:413
 msgid "Please select a persona to edit."
 msgstr "Выберите персонажа для редактирования."
 
-#: src/muse/ui/personas_window.py:401
+#: src/muse/ui/personas_window.py:424
 msgid "Please select a persona to delete."
 msgstr "Выберите персонажа для удаления."
 
-#: src/muse/ui/personas_window.py:408
+#: src/muse/ui/personas_window.py:431
 msgid "Are you sure you want to delete the persona '{}'?"
 msgstr "Вы уверены, что хотите удалить персонажа «{}»?"
 
-#: src/muse/ui/personas_window.py:421
+#: src/muse/ui/personas_window.py:444
 msgid "Persona deleted successfully."
 msgstr "Персонаж успешно удалён."
 
-#: src/muse/ui/personas_window.py:425
+#: src/muse/ui/personas_window.py:448
 msgid "Failed to remove persona from manager."
 msgstr "Не удалось удалить персонажа из менеджера."
 
-#: src/muse/ui/personas_window.py:437
+#: src/muse/ui/personas_window.py:460
 msgid "Display name is required."
 msgstr "Имя для отображения является обязательным."
 
-#: src/muse/ui/personas_window.py:446
+#: src/muse/ui/personas_window.py:469
 msgid "Voice name is required."
 msgstr "Необходимо указать имя голоса."
 
-#: src/muse/ui/personas_window.py:455
+#: src/muse/ui/personas_window.py:478
 msgid "Tone is required."
 msgstr "Необходимо указать тон."
 
-#: src/muse/ui/personas_window.py:464
+#: src/muse/ui/personas_window.py:487
 msgid "System prompt is required."
 msgstr "Требуется системный запрос."
 
-#: src/muse/ui/personas_window.py:498
+#: src/muse/ui/personas_window.py:522
 msgid "Invalid persona data: {}"
 msgstr "Недопустимые данные персонажа: {}"
 
-#: src/muse/ui/personas_window.py:513
+#: src/muse/ui/personas_window.py:537
 msgid "Persona saved successfully."
 msgstr "Персонаж успешно сохранён."
 
-#: src/muse/ui/personas_window.py:515
+#: src/muse/ui/personas_window.py:539
 msgid "Error saving persona: {0}"
 msgstr "Ошибка при сохранении персонажа: {0}"
 
-#: src/muse/ui/personas_window.py:518
+#: src/muse/ui/personas_window.py:542
 msgid "Failed to save persona: {}"
 msgstr "Не удалось сохранить персонажа: {}"
 
-#: src/muse/ui/personas_window.py:532
+#: src/muse/ui/personas_window.py:556
 msgid "Failed to save personas to configuration."
 msgstr "Не удалось сохранить персонажей в конфигурации."
 
-#: src/muse/ui/personas_window.py:540
+#: src/muse/ui/personas_window.py:564
 msgid "Failed to save personas to configuration: {}"
 msgstr "Не удалось сохранить персонажей в конфигурации: {}"
 
-#: src/muse/ui/personas_window.py:569
+#: src/muse/ui/personas_window.py:593
 msgid "Personas reloaded from configuration."
 msgstr "Персонажи перезагружены из конфигурации."
 
-#: src/muse/ui/personas_window.py:574
+#: src/muse/ui/personas_window.py:598
 msgid "Failed to reload personas: {}"
 msgstr "Не удалось перезагрузить персонажей: {}"
 
@@ -5271,9 +5276,9 @@ msgid ""
 "\n"
 "This will resolve the current {1} source and replace it with a fixed list of tracks. This cannot be undone."
 msgstr ""
-"Преобразовать \"{0}\" в явный список треков?\n\nТекущий источник {1} будет "
-"обработан и заменён фиксированным списком треков. Это действие нельзя "
-"отменить."
+"Преобразовать \"{0}\" в явный список треков?\n"
+"\n"
+"Текущий источник {1} будет обработан и заменён фиксированным списком треков. Это действие нельзя отменить."
 
 #: src/muse/ui/playlist_window.py:334
 msgid "Playlist \"{0}\" frozen to {1} tracks."
@@ -5797,8 +5802,8 @@ msgstr "Параметры сортировки"
 #: src/muse/ui/sort_config_window.py:54
 msgid "Non-default values here override every playlist in the master config."
 msgstr ""
-"Заданные здесь значения, отличные от значений по умолчанию, "
-"переопределяют настройки каждого плейлиста в главной конфигурации."
+"Заданные здесь значения, отличные от значений по умолчанию, переопределяют "
+"настройки каждого плейлиста в главной конфигурации."
 
 #: src/muse/ui/sort_config_window.py:60
 msgid "Skip memory reshuffle"
@@ -5839,8 +5844,8 @@ msgid ""
 "separate them."
 msgstr ""
 "Воспроизводить треки группы в случайном порядке, а не в порядке файлов. "
-"Порядок файлов сохраняет части произведения вместе и по порядку, поэтому "
-"эта настройка их разъединит."
+"Порядок файлов сохраняет части произведения вместе и по порядку, поэтому эта"
+" настройка их разъединит."
 
 #: src/muse/ui/sort_config_window.py:92
 msgid "Check count override:"
@@ -6793,75 +6798,75 @@ msgstr "Мужской"
 msgid "Female"
 msgstr "Женский"
 
-#: src/muse/utils/globals.py:806 src/muse/utils/globals.py:828
+#: src/muse/utils/globals.py:822 src/muse/utils/globals.py:844
 msgid "Introduction"
 msgstr "Вступление"
 
-#: src/muse/utils/globals.py:808 src/muse/utils/globals.py:829
+#: src/muse/utils/globals.py:824 src/muse/utils/globals.py:845
 msgid "Re-introduction"
 msgstr "Повторное вступление"
 
-#: src/muse/utils/globals.py:810 src/muse/utils/globals.py:830
+#: src/muse/utils/globals.py:826 src/muse/utils/globals.py:846
 msgid "No introduction"
 msgstr "Без вступления"
 
-#: src/muse/utils/globals.py:875
+#: src/muse/utils/globals.py:891
 msgid "Run Search"
 msgstr "Выполнить поиск"
 
-#: src/muse/utils/globals.py:876
+#: src/muse/utils/globals.py:892
 msgid "View Library"
 msgstr "Посмотреть библиотеку"
 
-#: src/muse/utils/globals.py:877
+#: src/muse/utils/globals.py:893
 msgid "View History"
 msgstr "Посмотреть историю"
 
-#: src/muse/utils/globals.py:878
+#: src/muse/utils/globals.py:894
 msgid "Edit Library Vocabulary"
 msgstr "Редактировать словарь библиотеки"
 
-#: src/muse/utils/globals.py:879
+#: src/muse/utils/globals.py:895
 msgid "Edit Personas"
 msgstr "Редактировать персонажей"
 
-#: src/muse/utils/globals.py:880
+#: src/muse/utils/globals.py:896
 msgid "Edit Schedules"
 msgstr "Редактировать расписания"
 
-#: src/muse/utils/globals.py:881
+#: src/muse/utils/globals.py:897
 msgid "Edit Extensions"
 msgstr "Редактировать расширения"
 
-#: src/muse/utils/globals.py:882
+#: src/muse/utils/globals.py:898
 msgid "Edit Playlists"
 msgstr "Редактировать плейлисты"
 
-#: src/muse/utils/globals.py:883
+#: src/muse/utils/globals.py:899
 msgid "Edit Favorites"
 msgstr "Редактировать избранное"
 
-#: src/muse/utils/globals.py:884
+#: src/muse/utils/globals.py:900
 msgid "Edit Blacklist"
 msgstr "Редактировать черный список"
 
-#: src/muse/utils/globals.py:885
+#: src/muse/utils/globals.py:901
 msgid "Reveal Blacklist Concepts"
 msgstr "Показать понятия чёрного списка"
 
-#: src/muse/utils/globals.py:886
+#: src/muse/utils/globals.py:902
 msgid "Delete Media"
 msgstr "Удалить медиа"
 
-#: src/muse/utils/globals.py:887
+#: src/muse/utils/globals.py:903
 msgid "Edit Configuration"
 msgstr "Редактировать конфигурацию"
 
-#: src/muse/utils/globals.py:888
+#: src/muse/utils/globals.py:904
 msgid "Start Application"
 msgstr "Запустить приложение"
 
-#: src/muse/utils/globals.py:889
+#: src/muse/utils/globals.py:905
 msgid "Access Password Administration"
 msgstr "Доступ к администрированию пароля"
 
@@ -6954,8 +6959,8 @@ msgid ""
 "The LLM server at {0} failed {1} times in a row; requests resume after a "
 "pause"
 msgstr ""
-"Сервер БЯМ по адресу {0} не ответил {1} раз подряд; запросы "
-"возобновятся после паузы"
+"Сервер БЯМ по адресу {0} не ответил {1} раз подряд; запросы возобновятся "
+"после паузы"
 
 #: extensions/llm/client.py:357
 msgid "The {0} server at {1} does not know the model \"{2}\": {3}"
@@ -7063,8 +7068,8 @@ msgstr ""
 msgid ""
 "Ollama at {0} rejected token probabilities; sending requests without them"
 msgstr ""
-"Ollama по адресу {0} отклонила вероятности токенов; запросы отправляются "
-"без них"
+"Ollama по адресу {0} отклонила вероятности токенов; запросы отправляются без"
+" них"
 
 #: extensions/llm/backends/ollama.py:218
 msgid "Ollama reported an error: {0}"
@@ -7085,8 +7090,8 @@ msgstr "Этот движок БЯМ не принимает аудио"
 #: extensions/llm/backends/openai_compat.py:231
 msgid "The LLM server at {0} rejected some request fields; adjusted: {1}"
 msgstr ""
-"Сервер БЯМ по адресу {0} отклонил некоторые поля запроса; "
-"скорректировано: {1}"
+"Сервер БЯМ по адресу {0} отклонил некоторые поля запроса; скорректировано: "
+"{1}"
 
 #: extensions/llm/backends/openai_compat.py:260
 msgid "The LLM response contains no choices"
@@ -7140,8 +7145,8 @@ msgid ""
 "A track is playing, so DJ speech was dropped. Thread: {0}. Called from: {1}."
 " Text: {2}"
 msgstr ""
-"Трек воспроизводится, поэтому речь диджея отброшена. Поток: {0}. Вызвано "
-"из: {1}. Текст: {2}"
+"Трек воспроизводится, поэтому речь диджея отброшена. Поток: {0}. Вызвано из:"
+" {1}. Текст: {2}"
 
 #: src/muse/tts/speech_gate.py:166 src/muse/tts/speech_gate.py:168
 msgid "Could not report dropped DJ speech: {0}"
@@ -7166,8 +7171,7 @@ msgstr "БЯМ"
 #: src/muse/ui/configuration_window.py:261
 msgid "Notify when DJ speech is dropped because a track is playing"
 msgstr ""
-"Уведомлять, когда речь диджея отбрасывается, потому что воспроизводится "
-"трек"
+"Уведомлять, когда речь диджея отбрасывается, потому что воспроизводится трек"
 
 #: src/muse/ui/configuration_window.py:264
 msgid "Dropped DJ speech"
@@ -7200,8 +7204,7 @@ msgstr "Ollama"
 #: src/muse/ui/configuration_window.py:550
 msgid "OpenAI-compatible (Basalt, llama.cpp, LM Studio, vLLM, hosted APIs)"
 msgstr ""
-"Совместимо с OpenAI (Basalt, llama.cpp, LM Studio, vLLM, сторонние "
-"API)"
+"Совместимо с OpenAI (Basalt, llama.cpp, LM Studio, vLLM, сторонние API)"
 
 #: src/muse/ui/configuration_window.py:551
 msgid "Anthropic"
@@ -7336,8 +7339,8 @@ msgid ""
 "The API key could not be written to encrypted storage. See the log for "
 "details."
 msgstr ""
-"Не удалось записать ключ API в зашифрованное хранилище. Подробности "
-"см. в журнале."
+"Не удалось записать ключ API в зашифрованное хранилище. Подробности см. в "
+"журнале."
 
 #: src/muse/ui/configuration_window.py:759
 msgid ""
@@ -7345,9 +7348,9 @@ msgid ""
 "persona texts will be sent to it, and hosted APIs can charge for each "
 "request."
 msgstr ""
-"Сервер БЯМ {0} не находится на этом компьютере. Ему будут "
-"отправляться запросы с деталями треков и текстами персонажей, а "
-"сторонние API могут брать плату за каждый запрос."
+"Сервер БЯМ {0} не находится на этом компьютере. Ему будут отправляться "
+"запросы с деталями треков и текстами персонажей, а сторонние API могут брать"
+" плату за каждый запрос."
 
 #: src/muse/ui/configuration_window.py:764
 msgid ""
@@ -7382,8 +7385,8 @@ msgid ""
 "The LLM API key is now stored encrypted, but could not be removed from "
 "config.json"
 msgstr ""
-"Ключ API БЯМ теперь хранится в зашифрованном виде, но не удалось "
-"удалить его из config.json"
+"Ключ API БЯМ теперь хранится в зашифрованном виде, но не удалось удалить его"
+" из config.json"
 
 #: src/muse/tts/chunker.py:284
 msgid "Skipped {0} bracketed lines"
@@ -7489,11 +7492,118 @@ msgstr "Не удалось записать обложку: {0}"
 msgid "The artwork is still absent after writing"
 msgstr "Обложка по-прежнему отсутствует после записи"
 
+#: src/muse/core/blacklist_review.py:82
+msgid ""
+"The LLM considers some blacklist matches harmless ({0}), suggested "
+"exclusions:"
+msgstr ""
+"БЯМ считает некоторые совпадения черного списка безвредными ({0}), "
+"предлагаемые исключения:"
+
+#: src/muse/core/blacklist_review.py:85
+msgid "Blacklist bypassed for this text ({0}), suggested exclusions:"
+msgstr ""
+"Черный список для этого текста обойден ({0}), предлагаемые исключения:"
+
+#: src/muse/core/blacklist_review.py:110
+msgid "Blacklist matches could not be reviewed: {0}"
+msgstr "Не удалось проверить совпадения с черным списком: {0}"
+
+#: src/muse/core/blacklist_review.py:115
+msgid "The review of the blacklist matches returned an unusable response"
+msgstr "Проверка совпадений с черным списком вернула непригодный ответ"
+
+#: src/muse/library_data/blacklist_review_store.py:37
+msgid "Suggested"
+msgstr "Предложения"
+
+#: src/muse/library_data/blacklist_review_store.py:38
+msgid "Approved"
+msgstr "Одобрено"
+
+#: src/muse/library_data/blacklist_review_store.py:39
+msgid "Rejected"
+msgstr "Отклонено"
+
+#: src/muse/library_data/blacklist_review_store.py:83
+msgid "Ignoring an invalid blacklist exclusion: {0}"
+msgstr "Пропуск недействительного исключения чёрного списка: {0}"
+
+#: src/muse/ui/blacklist_review_window.py:46
+msgid "Blacklist Review"
+msgstr "Проверка черного списка"
+
+#: src/muse/ui/blacklist_review_window.py:59
+msgid ""
+"Wording the LLM considers harmless although the blacklist matches it. An "
+"approved pattern applies to all texts in its language. Wording under a "
+"rejected pattern stays blocked."
+msgstr ""
+"Формулировка, которую БЯМ считает безвредной, хотя она соответствует черного"
+" списка. Одобрженный шаблон применяется ко всем текстам на его языке. "
+"Формулировка под отклонённым шаблоном остаётся заблокированной."
+
+#: src/muse/ui/blacklist_review_window.py:70
+msgid "Language"
+msgstr "Язык"
+
+#: src/muse/ui/blacklist_review_window.py:71
+#: src/muse/ui/blacklist_review_window.py:139
+msgid "Exclusion Pattern"
+msgstr "Шаблон исключения"
+
+#: src/muse/ui/blacklist_review_window.py:71
+msgid "Count"
+msgstr "Количество"
+
+#: src/muse/ui/blacklist_review_window.py:71
+msgid "Item Exception"
+msgstr "Исключение элемента"
+
+#: src/muse/ui/blacklist_review_window.py:71
+msgid "Example"
+msgstr "Пример"
+
+#: src/muse/ui/blacklist_review_window.py:74
+msgid ""
+"The blacklist item's own exception pattern, which applies in every language."
+msgstr ""
+"Собственный шаблон исключений элемента чёрного списка, который применяется "
+"на всех языках."
+
+#: src/muse/ui/blacklist_review_window.py:81
+msgid "Approve"
+msgstr "Одобрить"
+
+#: src/muse/ui/blacklist_review_window.py:85
+#: src/muse/ui/blacklist_review_window.py:139
+msgid "Edit Pattern"
+msgstr "Редактировать шаблон"
+
+#: src/muse/ui/blacklist_review_window.py:89
+msgid "Refresh"
+msgstr "Обновить"
+
+#: src/muse/ui/blacklist_review_window.py:149
+msgid "Invalid pattern: {0}"
+msgstr "Недействительный шаблон: {0}"
+
+#: src/muse/ui/blacklist_window.py:415
+msgid "Review Exclusions"
+msgstr "Проверить исключения"
+
+#: src/muse/ui/blacklist_window.py:417
+msgid ""
+"Review the wording the LLM considers harmless although the blacklist matches"
+" it."
+msgstr ""
+"Проверить формулировку, которую БЯМ считает безвредной, хотя черный список "
+"ей соответствует."
+
 #: src/muse/core/dj_persona.py:143
 msgid "Unknown form of address \"{0}\" for persona \"{1}\", using the formal one"
 msgstr ""
-"Неизвестная форма обращения «{0}» для персонажа «{1}», используется "
-"вежливая"
+"Неизвестная форма обращения «{0}» для персонажа «{1}», используется вежливая"
 
 #: src/muse/ui/personas_window.py:179
 msgid "Form of Address:"

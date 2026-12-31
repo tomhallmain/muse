@@ -73,6 +73,7 @@ def fixture_library_data(audio_library_media_tracks, audio_library_dir):
 
 def _reset_window_state():
     """Reset all known window class-level singletons and recent-item lists."""
+    from muse.ui.blacklist_review_window import BlacklistReviewWindow
     from muse.ui.blacklist_preview_window import BlacklistPreviewWindow
     from muse.ui.composers_window import ComposersWindow
     from muse.ui.configuration_window import ConfigurationWindow
@@ -110,6 +111,7 @@ def _reset_window_state():
     HistoryWindow.top_level = None
     LibraryWindow.top_level = None
     MasterPlaylistWindow.top_level = None
+    BlacklistReviewWindow.top_level = None
     BlacklistPreviewWindow.top_level = None
     WeatherWindow.top_level = None
     WeatherWindow.CITY = None

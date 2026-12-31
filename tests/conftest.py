@@ -141,6 +141,17 @@ def _reset_library_caches() -> None:
     library_data.LibraryData.albums_without_artwork = set()
 
 
+def _reset_blacklist() -> None:
+    """Empty the blacklist. MainWindow loads the shipped one into class state,
+    where it would decide about the texts of later tests."""
+    from muse.library_data.blacklist import Blacklist
+    from muse.utils.globals import BlacklistMode
+
+    Blacklist.set_blacklist([])
+    Blacklist.set_blacklist_mode(BlacklistMode.REMOVE_ENTIRE_TAG)
+    Blacklist.set_blacklist_silent_removal(False)
+
+
 def _reset_playlist_history() -> None:
     from muse.core.playlist import Playlist
 
@@ -334,6 +345,11 @@ def isolated_singletons(tmp_path, monkeypatch):
     isolated_db_conn = _make_isolated_db_conn()
     _patch_db_connection_singleton(monkeypatch, isolated_db_conn)
 
+    # Imported before the sweeps, which cannot reach a module that is first
+    # imported during a test. It brings in the modules under muse.core and
+    # muse.library_data that hold the cache or the config.
+    importlib.import_module("muse.core.muse")
+
     cache_module = importlib.import_module("muse.utils.app_info_cache")
     old_cache = cache_module.app_info_cache
     new_cache = cache_module.AppInfoCache()
@@ -510,11 +526,13 @@ def reset_app_globals():
     _reset_playback_state()
     _reset_library_caches()
     _reset_playlist_history()
+    _reset_blacklist()
     _reset_key_material()
     yield
     _reset_playback_state()
     _reset_library_caches()
     _reset_playlist_history()
+    _reset_blacklist()
     _reset_key_material()
 
 
